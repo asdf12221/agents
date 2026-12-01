@@ -10,7 +10,7 @@ import re
 import subprocess
 
 
-def vsi(source, output, n, seed, frame_count, exclude_ids=frozenset(), exclude_scenes=frozenset()):
+def vsi(source, output, n, seed, frame_count, exclude_ids=frozenset(), exclude_scenes=frozenset(), *, selected_ids=None):
     pools = defaultdict(list)
     for line in (source / "test.jsonl").open():
         r = json.loads(line)
@@ -18,7 +18,8 @@ def vsi(source, output, n, seed, frame_count, exclude_ids=frozenset(), exclude_s
         if (r.get("options") and r["ground_truth"] in tuple("ABCDEF")
                 and f'vsi-{r["id"]}' not in exclude_ids and sid not in exclude_scenes):
             pools[r["dataset"], r["question_type"]].append(r)
-    rows = pick(pools, n, seed, lambda r: (r["dataset"], r["scene_name"]))
+    rows = (pick(pools, n, seed, lambda r: (r["dataset"], r["scene_name"])) if selected_ids is None
+            else pick_ids(pools, "vsi", selected_ids))
     for r in rows:
         key = f'{r["dataset"]}-{r["scene_name"]}'
         path = source / "videos" / r["dataset"] / (r["scene_name"] + ".mp4")
@@ -63,6 +64,16 @@ def pick(pools, n, seed, scene):
     return picked
 
 
+def pick_ids(pools, prefix, ids):
+    by_id = {f"{prefix}-{r['id']}": r for pool in pools.values() for r in pool}
+    if not ids or len(set(ids)) != len(ids):
+        raise ValueError("ID selection must be nonempty and unique")
+    missing = set(ids) - by_id.keys()
+    if missing:
+        raise ValueError(f"{len(missing)} selected IDs not in the eligible source rows: {sorted(missing)[:5]}")
+    return [by_id[i] for i in ids]
+
+
 def image_save(payload, path):
     from PIL import Image
     if isinstance(payload, dict):
@@ -103,7 +114,7 @@ def mmsi(source, output, n, seed, exclude_ids=frozenset()):
                    question=r["question"], answer=r["answer"], images=paths)
 
 
-def mario(source, output, n, seed, exclude_ids=frozenset(), exclude_views=frozenset(), normalize_answer=False):
+def mario(source, output, n, seed, exclude_ids=frozenset(), exclude_views=frozenset(), normalize_answer=False, *, selected_ids=None):
     import pyarrow.parquet as pq
     paths = sorted(source.glob("*.parquet")) if source.is_dir() else [source]
     pools = defaultdict(list)
@@ -115,7 +126,8 @@ def mario(source, output, n, seed, exclude_ids=frozenset(), exclude_views=frozen
                 continue
             r["shard"], r["row"] = j, i
             pools[r["skill"], r["num_agents"]].append(r)
-    subset = pick(pools, n, seed, lambda r: tuple(sorted(r["image_paths"])))
+    subset = (pick(pools, n, seed, lambda r: tuple(sorted(r["image_paths"]))) if selected_ids is None
+              else pick_ids(pools, "mario", selected_ids))
     selected = defaultdict(list)
     for i, r in enumerate(subset):
         selected[r["shard"]].append((i, r))
@@ -158,12 +170,17 @@ def main():
     p.add_argument("dataset", choices=["vsi", "mmsi", "mario"])
     p.add_argument("source", type=Path)
     p.add_argument("output", type=Path)
-    p.add_argument("--samples", type=int, required=True)
+    selection = p.add_mutually_exclusive_group(required=True)
+    selection.add_argument("--samples", type=int)
+    selection.add_argument("--ids", type=Path, help="Read frozen IDs in order from an input-inventory JSON (VSI or MaRiO).")
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--frames", type=int, default=6)
     p.add_argument("--exclude", type=Path, help="Exclude IDs and MaRiO view groups or VSI videos from a previous JSONL.")
     p.add_argument("--normalize-answer", action="store_true", help="Map MaRiO ground truth to option letters for v1.")
     args = p.parse_args()
+    if args.ids and (args.dataset == "mmsi" or args.exclude):
+        p.error("--ids is limited to VSI and MaRiO and cannot be combined with --exclude")
+    selected_ids = [r["id"] for r in json.loads(args.ids.read_text())["rows"]] if args.ids else None
     if args.frames < 2:
         p.error("--frames must be at least 2")
     old = [json.loads(line) for line in args.exclude.read_text().splitlines() if line.strip()] if args.exclude else []
@@ -172,11 +189,12 @@ def main():
     (args.output / "images").mkdir(exist_ok=True, parents=True)
     if args.dataset == "vsi":
         rows = vsi(args.source, args.output, args.samples, args.seed, args.frames, ids,
-                   {r.get("scene_id") for r in old})
+                   {r.get("scene_id") for r in old}, selected_ids=selected_ids)
     elif args.dataset == "mmsi":
         rows = mmsi(args.source, args.output, args.samples, args.seed, ids)
     else:
-        rows = mario(args.source, args.output, args.samples, args.seed, ids, views, args.normalize_answer)
+        rows = mario(args.source, args.output, args.samples, args.seed, ids, views,
+                     args.normalize_answer, selected_ids=selected_ids)
     with (args.output / "samples.jsonl").open("w") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
