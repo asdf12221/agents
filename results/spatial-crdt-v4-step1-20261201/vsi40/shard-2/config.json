@@ -1,0 +1,80 @@
+{
+  "source": "evaluation/spatial_crdt_v4_step1",
+  "manifest": "datasets/vsi-patch-pilot-20261201/vsi/samples.jsonl",
+  "output": "results/spatial-crdt-v4-step1-20261201/vsi40/shard-2",
+  "dataset": "vsibench_multiview",
+  "model": "Qwen3-VL-4B-Instruct",
+  "base_url": null,
+  "jobs": 8,
+  "hf_schema_batch": 4,
+  "start": 20,
+  "end": 30,
+  "schemas": [
+    "discrete_bearing"
+  ],
+  "modes": [
+    "single_view",
+    "crdt_raw",
+    "crdt_audit_only",
+    "spatial_crdt_full"
+  ],
+  "poses": [
+    "none"
+  ],
+  "pose_dir": null,
+  "select": null,
+  "variants": [
+    "default",
+    "no_anchor",
+    "no_queries",
+    "verbose",
+    "no_dots"
+  ],
+  "sample_ids": [
+    "vsi-4218",
+    "vsi-2106",
+    "vsi-1584",
+    "vsi-1126",
+    "vsi-3155",
+    "vsi-2434",
+    "vsi-3621",
+    "vsi-3700",
+    "vsi-4269",
+    "vsi-2872"
+  ],
+  "manifest_sha256": "bb1110f617d48bf5429f65cb5f2c2db65e0f8adcba4a39b8726524bdd759c852",
+  "source_sha256": {
+    "__init__.py": "b1115630c7094546a47b621258b94431fd66bc7b90baebf91412267a2818b595",
+    "coordinator.py": "5e6faf94081704d16e79e62a37d2ee4da2c9b4854fd9126957a6e574b2b1d30d",
+    "crdt_state.py": "ce44209389ce4ae0276908ec271f5dd774f17aa3ef60812eca8ff29bddd8e924",
+    "datasets.py": "63f7d9077d6dd94487573c60dd4c685f1854d6179b71014841b6c193202020dc",
+    "evaluator.py": "0e970e04be4122620fdc48e013be018a3c157d404ee52560bbf2b798b84e3373",
+    "geo_tests.py": "71da62c32fa90eb62071b50e69247f31280c7e3d6e0cdfccf07895310725b5a8",
+    "landmark_matcher.py": "423d9d7b8f308e7f53f66e38f301ebd246c57521a5014b6477e0e47ae9263ab4",
+    "patches.py": "2855f873b4e07f614fc424ba338ca4fa0d78390e75b1ed864d37e76321864f03",
+    "pose_estimator.py": "29d56728ada8a8f13aec5962261034f79e5510ce54daa5429f0627e60e43aec5",
+    "render_gt_bench.py": "d008715a73eb1b4b7809a45ea9676b7e4adb774efa32ab4a6824ff9ca8692c6d",
+    "vlm_backend.py": "369eb8b6fe3402c0b3d6411b1ffc46fa4c6063f9775a31148b004395a36dc9b1"
+  },
+  "runner_sha256": "8cf89048d22bee0b183c79d281ecf1fbd960e03a0016c894f7ccd35a3cfc4eff",
+  "pose_record_sha256": {},
+  "geometry_runner_sha256": "7d88a55300a1cf2c895eacc47211e697ea5d503c43722fb633ebfd6de56a48fe",
+  "model_config_sha256": {
+    "chat_template.json": "6f8a6a55027e3da5160105556cda5dd69f6423f1c32645f6730d32de7773d0c4",
+    "config.json": "edac7703329133edfc53e46ac0081835144c99d7eebf28b71c732694d435224d",
+    "configuration.json": "f888421726665e8a84b738eed42a64875aed79de8be7daade851ac8bf4c0cef9",
+    "generation_config.json": "8469742d1fce0de951c8909b26a2c0c0d8490837ce476efb114da9e0cefc4d44",
+    "model.safetensors.index.json": "58a7841d7bff2548dd91577d216274a83cf1b500bc6a534b809d6c1b1707cf2b",
+    "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+    "tokenizer.json": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+    "tokenizer_config.json": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
+    "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "backend_sha256": "a380ca0f395f1a5db24406c2a3228e36927c7259b0d17fc1f7d3d7563ca614ba",
+  "versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "xgrammar": "0.1.29"
+  }
+}

@@ -1,0 +1,1042 @@
+diff '--color=auto' -ru -x __pycache__ -x '*.pyc' /working_dir/c_d6bf5f58bac0e475/agents_repo/evaluation/spatial_crdt_v3_fixed/scripts/run_eval.py /working_dir/c_d6bf5f58bac0e475/spatial_crdt_v4_step1/scripts/run_eval.py
+--- /working_dir/c_d6bf5f58bac0e475/agents_repo/evaluation/spatial_crdt_v3_fixed/scripts/run_eval.py	2026-12-01 04:05:55.044927309 +0000
++++ /working_dir/c_d6bf5f58bac0e475/spatial_crdt_v4_step1/scripts/run_eval.py	2026-12-01 04:24:23.868831060 +0000
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""CLI runner for SpatialCRDT v3 with pluggable pose sources (none / gt_oracle / vggt / vlm_guess)."""
++"""CLI runner for SpatialCRDT v4 (Step-1) with single-factor ablation flags."""
+ 
+ from __future__ import annotations
+ 
+@@ -44,30 +44,28 @@
+ 
+ 
+ def parse_args() -> argparse.Namespace:
+-    parser = argparse.ArgumentParser(description="Run SpatialCRDT v3 multi-agent spatial evaluation.")
++    parser = argparse.ArgumentParser(description="Run SpatialCRDT v4 (Step-1) evaluation.")
+     parser.add_argument("--dataset", choices=["synthetic", "rendered_gt", "mario", "vsibench_multiview"], default="synthetic")
+     parser.add_argument("--data-path", type=str, default=None)
+     parser.add_argument("--image-root", type=str, default=None)
+     parser.add_argument("--num-samples", type=int, default=30)
+     parser.add_argument("--num-agents", type=int, default=2)
+     parser.add_argument("--schema", choices=["discrete_bearing", "continuous_xy"], default="discrete_bearing")
+-    parser.add_argument(
+-        "--pose-source",
+-        choices=["none", "gt_oracle", "vggt", "vlm_guess"],
+-        default="none",
+-        help="Camera pose provider: none (abstain disconnected), gt_oracle (upper bound), vggt (facebook/VGGT-1B), or vlm_guess (legacy).",
+-    )
+-    parser.add_argument("--pose-cache", type=str, default=None, help="Optional JSON cache path for VGGT/oracle poses.")
++    parser.add_argument("--pose-source", choices=["none", "gt_oracle", "vggt", "vlm_guess"], default="none")
++    parser.add_argument("--pose-cache", type=str, default=None)
+     parser.add_argument("--vggt-checkpoint", type=str, default="facebook/VGGT-1B")
+     parser.add_argument("--vggt-device", type=str, default="cuda:0")
++    parser.add_argument("--no-compact-patch", action="store_true", help="Disable compact wire schema (revert to verbose v3 JSON).")
++    parser.add_argument("--no-final-anchor-image", action="store_true", help="Omit Agent 0 private image in final readout (revert to text-only).")
++    parser.add_argument("--no-disconnected-occlusion", action="store_true", help="Disable dispatching occlusion queries when disconnected.")
+     parser.add_argument("--backend", choices=["mock", "vllm", "hf"], default="mock")
+     parser.add_argument("--model", type=str, default="Qwen/Qwen3-VL-8B-Instruct")
+     parser.add_argument("--base-url", type=str, default="http://127.0.0.1:8000/v1")
+     parser.add_argument("--modes", nargs="+", default=ALL_MODES, choices=ALL_MODES)
+     parser.add_argument("--max-repair-rounds", type=int, default=1)
+-    parser.add_argument("--max-patch-tokens", type=int, default=1024)
++    parser.add_argument("--max-patch-tokens", type=int, default=512)
+     parser.add_argument("--seed", type=int, default=42)
+-    parser.add_argument("--output-dir", type=str, default="outputs/spatial_crdt_v3_run")
++    parser.add_argument("--output-dir", type=str, default="outputs/spatial_crdt_v4_step1")
+     return parser.parse_args()
+ 
+ 
+@@ -121,6 +119,9 @@
+         pose_estimator=estimator,
+         schema_mode=args.schema,
+         allow_vlm_pose_guess=allow_vlm_guess,
++        compact_patch=not args.no_compact_patch,
++        final_include_anchor_image=not args.no_final_anchor_image,
++        dispatch_occlusion_when_disconnected=not args.no_disconnected_occlusion,
+         max_repair_rounds=args.max_repair_rounds,
+         max_patch_tokens=args.max_patch_tokens,
+         retry_on_bad_patch=True,
+@@ -148,12 +149,15 @@
+                             "correct": t.correct,
+                             "missing_answer": t.missing_answer,
+                             "comm_tokens": t.comm_tokens,
++                            "wire_bytes": t.wire_bytes_total,
+                             "rounds_used": t.rounds_used,
+                             "audit_r0": t.audit_status_round0,
+                             "audit_final": t.audit_status_final,
+                             "geo_consistent": t.geo_consistent,
+                             "order_invariant": t.order_invariant,
+                             "ops_final": t.total_ops_final,
++                            "retracted_dots": t.retracted_relation_dots_count,
++                            "occlusion_dispatched": t.occlusion_queries_dispatched,
+                             "yaw_mae_deg": t.yaw_mae_deg,
+                             "xy_rmse_m": t.xy_rmse_m,
+                             "bearing_acc": t.bearing_acc,
+@@ -177,6 +181,9 @@
+         "dataset": args.dataset,
+         "schema": args.schema,
+         "pose_source": args.pose_source,
++        "compact_patch": not args.no_compact_patch,
++        "final_include_anchor_image": not args.no_final_anchor_image,
++        "dispatch_occlusion_when_disconnected": not args.no_disconnected_occlusion,
+         "backend": args.backend,
+         "model": args.model,
+         "num_samples": len(samples),
+diff '--color=auto' -ru -x __pycache__ -x '*.pyc' /working_dir/c_d6bf5f58bac0e475/agents_repo/evaluation/spatial_crdt_v3_fixed/spatial_crdt/coordinator.py /working_dir/c_d6bf5f58bac0e475/spatial_crdt_v4_step1/spatial_crdt/coordinator.py
+--- /working_dir/c_d6bf5f58bac0e475/agents_repo/evaluation/spatial_crdt_v3_fixed/spatial_crdt/coordinator.py	2026-12-01 04:05:55.044927309 +0000
++++ /working_dir/c_d6bf5f58bac0e475/spatial_crdt_v4_step1/spatial_crdt/coordinator.py	2026-12-01 04:24:05.885832470 +0000
+@@ -1,4 +1,16 @@
+-"""SpatialCRDT v3 Multi-Agent Coordinator (Provenance-Tagged Poses, Landmark Matching & Abstention-Safe Audit)."""
++"""SpatialCRDT v4 (Step-1) Multi-Agent Coordinator.
++
++Builds directly on `spatial_crdt_v3_fixed` with 4 surgical, single-factor-ablatable upgrades:
++  1. `final_include_anchor_image=True`: Canonical Agent 0 retains its own private RGB image at final
++     readout (0 bytes cross-agent transfer), matching the visual entry point across single_view,
++     nl_debate, and CRDT modes.
++  2. Relation `dot` exposure in scene snapshots & conflict prompts so Round-1 repair can actually
++     retract conflicting relations (`supersedes_dots`/`rep` or `retract_relation_dots`/`x`).
++  3. `dispatch_occlusion_when_disconnected=True`: Explicit `report_occlusion` peer queries dispatch
++     even when `audit_r0.status == "DISCONNECTED_ABSTAIN"`, without ever forcing yaw guesses.
++  4. `compact_patch=True`: Ultra-compact xgrammar wire schema (`{"s": ..., "ops": [max 6]}`) targeting
++     <200 tokens/question while expanding transparently into canonical CRDT ops.
++"""
+ 
+ from __future__ import annotations
+ 
+@@ -30,6 +42,7 @@
+ - {"op": "add_entity", "args": {"entity_id": str, "label": str, "frame_id": str, "position_xy": [x_m, y_m], "confidence": float}}
+ - {"op": "link_alias", "args": {"entity_a": str, "entity_b": str}}
+ - {"op": "assert_relation", "args": {"subject_id": str, "predicate": "left_of|right_of|in_front_of|behind|above|below|occludes|distance_m", "object_id": str, "frame_id": str, "confidence": float, "value": null_or_float}}
++- {"op": "retract_relation_dots", "args": {"dots": [str]}}
+ - {"op": "report_occlusion", "args": {"occluder_id": str, "target_id": str, "ask_agents": [str]}}
+ - {"op": "resolve_blind_spot", "args": {"task_id": str}}
+ Use descriptive color+object entity_ids (e.g. "blue_table", "red_cube"). Do NOT guess camera extrinsics if uncalibrated."""
+@@ -40,10 +53,31 @@
+ - {"op": "add_entity", "args": {"entity_id": str, "label": str, "frame_id": str, "bearing_sector": "front|front_left|left|back_left|back|back_right|right|front_right", "depth_rank": 1_to_5, "confidence": float}}
+ - {"op": "link_alias", "args": {"entity_a": str, "entity_b": str}}
+ - {"op": "assert_relation", "args": {"subject_id": str, "predicate": "left_of|right_of|in_front_of|behind|above|below|occludes|closer_than", "object_id": str, "frame_id": str, "confidence": float}}
++- {"op": "retract_relation_dots", "args": {"dots": [str]}}
+ - {"op": "report_occlusion", "args": {"occluder_id": str, "target_id": str, "ask_agents": [str]}}
+ - {"op": "resolve_blind_spot", "args": {"task_id": str}}
+ Use descriptive color+object entity_ids (e.g. "blue_table", "red_cube") and depth_rank 1=closest..5=farthest. Do NOT guess camera extrinsics."""
+ 
++PATCH_PROMPT_COMPACT_DISCRETE = """You are an egocentric spatial code-agent. Output ONLY compact JSON: {"s": "<=120 char view summary", "ops": [1..6 ops]}.
++Op tags:
++- {"o":"e","id":"blue_table","b":"F|FL|L|BL|B|BR|R|FR","d":1..5} (entity; d=1 closest..5 farthest)
++- {"o":"r","a":"obj1","p":"left|right|front|behind|above|below|occ|closer","b":"obj2"} (optional "rep":["dot"] to replace wrong dot)
++- {"o":"q","occ":"box","tgt":"chair","ask":["agent_1"]} (ask peer about occluded target)
++- {"o":"x","dots":["agent_0:r0:op1"]} (retract wrong relation dot)
++- {"o":"v","tid":"task_id"} (mark blind-spot resolved)
++- {"o":"l","a":"id1","b":"id2"} (link alias)
++Report ONLY question-relevant objects/relations. Keep JSON minimal."""
++
++PATCH_PROMPT_COMPACT_CONTINUOUS = """You are an egocentric spatial code-agent. Output ONLY compact JSON: {"s": "<=120 char view summary", "ops": [1..6 ops]}.
++Op tags:
++- {"o":"e","id":"blue_table","xy":[x_m,y_m]}
++- {"o":"r","a":"obj1","p":"left|right|front|behind|above|below|occ|closer","b":"obj2"} (optional "rep":["dot"] to replace wrong dot)
++- {"o":"q","occ":"box","tgt":"chair","ask":["agent_1"]}
++- {"o":"x","dots":["agent_0:r0:op1"]}
++- {"o":"v","tid":"task_id"}
++- {"o":"l","a":"id1","b":"id2"}
++Report ONLY question-relevant objects/relations. Keep JSON minimal."""
++
+ FINAL_SYSTEM_PROMPT = (
+     "You are a spatial reasoning verifier. Output ONLY a JSON object with keys "
+     '"rationale" (1 short sentence) and "answer" (single uppercase option letter such as "A", "B", "C", or "D").'
+@@ -51,13 +85,10 @@
+ 
+ 
+ def extract_mcq_letter_strict(text: str, valid_options: Sequence[str] = ("A", "B", "C", "D")) -> Optional[str]:
+-    """Strictly parse an explicit MCQ letter; returns None if missing/unparseable (never silently guesses)."""
+     valid_set = {v.upper() for v in valid_options}
+     cleaned = text.strip()
+     if not cleaned:
+         return None
+-
+-    # 1. Try JSON object {"answer": "X"}
+     try:
+         m_json = re.search(r"\{.*\}", cleaned, flags=re.DOTALL)
+         if m_json:
+@@ -68,8 +99,6 @@
+                 return ans if ans in valid_set else None
+     except Exception:
+         pass
+-
+-    # 2. Explicit answer patterns
+     patterns = [
+         r"^\s*(?:Final )?Answer\s*[:\-]\s*\(?([A-F])\)?[.)]?\s*$",
+         r'"answer"\s*:\s*"([A-F])"',
+@@ -88,7 +117,6 @@
+     scene_gt: Optional[Dict[str, Any]],
+     verified_only: bool = True,
+ ) -> Dict[str, Optional[float]]:
+-    """Quantitatively evaluate predicted poses, XY positions, bearings, and entity coverage against GT."""
+     if not scene_gt:
+         return {"yaw_mae_deg": None, "xy_rmse_m": None, "bearing_acc": None, "entity_coverage": None}
+ 
+@@ -157,6 +185,9 @@
+     num_geo_violations_final: int = 0
+     parse_statuses_round0: List[str] = field(default_factory=list)
+     total_ops_final: int = 0
++    retracted_relation_dots_count: int = 0
++    occlusion_queries_dispatched: int = 0
++    wire_bytes_total: int = 0
+     yaw_mae_deg: Optional[float] = None
+     xy_rmse_m: Optional[float] = None
+     bearing_acc: Optional[float] = None
+@@ -169,7 +200,7 @@
+ 
+ 
+ class SpatialCRDTCoordinator:
+-    """Orchestrates SpatialCRDT v3 with pluggable geometric pose estimators and abstention-safe audit."""
++    """Orchestrates SpatialCRDT v4 (Step-1) with clean single-factor ablation switches."""
+ 
+     def __init__(
+         self,
+@@ -177,8 +208,11 @@
+         pose_estimator: Optional[BasePoseEstimator] = None,
+         schema_mode: str = "discrete_bearing",
+         allow_vlm_pose_guess: bool = False,
++        compact_patch: bool = True,
++        final_include_anchor_image: bool = True,
++        dispatch_occlusion_when_disconnected: bool = True,
+         max_repair_rounds: int = 1,
+-        max_patch_tokens: int = 1024,
++        max_patch_tokens: int = 512,
+         retry_on_bad_patch: bool = True,
+         verify_order_invariance: bool = True,
+         seed: int = 42,
+@@ -187,6 +221,9 @@
+         self.pose_estimator = pose_estimator or NonePoseEstimator()
+         self.schema_mode = schema_mode
+         self.allow_vlm_pose_guess = allow_vlm_pose_guess
++        self.compact_patch = compact_patch
++        self.final_include_anchor_image = final_include_anchor_image
++        self.dispatch_occlusion_when_disconnected = dispatch_occlusion_when_disconnected
+         self.max_repair_rounds = max_repair_rounds
+         self.max_patch_tokens = max_patch_tokens
+         self.retry_on_bad_patch = retry_on_bad_patch
+@@ -286,6 +323,7 @@
+     def _run_nl_debate(self, sample: MultiAgentSpatialSample) -> RunTrace:
+         transcript: List[str] = []
+         comm_tokens = 0
++        wire_bytes = 0
+         for r in range(2):
+             for ag in sample.agents:
+                 history = "\n".join(transcript) if transcript else "(no messages yet)"
+@@ -303,12 +341,16 @@
+                     metadata={"role": "nl_debate_turn", "agent_id": ag.agent_id, "round": r, "scene_gt": sample.scene_gt},
+                 )
+                 transcript.append(f"[{ag.agent_id} r{r}]: {msg}")
+-                comm_tokens += max(1, (len(msg) + 3) // 4)
++                b_len = len(msg.encode("utf-8"))
++                wire_bytes += b_len
++                comm_tokens += max(1, (b_len + 3) // 4)
++        anchor_imgs = sample.agents[0].image_paths if self.final_include_anchor_image else ()
++        img_note = "You are Agent 0 (your own camera image is attached).\n" if anchor_imgs else ""
+         final_prompt = (
+-            "Team discussion:\n" + "\n".join(transcript) + "\n\n"
++            f"{img_note}Team discussion:\n" + "\n".join(transcript) + "\n\n"
+             f"Question: {sample.question}\nOptions:\n{format_options(sample.options)}"
+         )
+-        pred = self._ask_final_mcq(sample, final_prompt, (), mode="nl_debate")
++        pred = self._ask_final_mcq(sample, final_prompt, anchor_imgs, mode="nl_debate")
+         return RunTrace(
+             sample_id=sample.sample_id,
+             mode="nl_debate",
+@@ -319,6 +361,7 @@
+             correct=(pred == sample.answer),
+             missing_answer=(pred is None),
+             comm_tokens=comm_tokens,
++            wire_bytes_total=wire_bytes,
+             rounds_used=2,
+             audit_status_round0="SKIPPED",
+             audit_status_final="SKIPPED",
+@@ -334,8 +377,15 @@
+         image_paths: Sequence[str],
+         metadata: Dict[str, Any],
+     ) -> SpatialPatch:
+-        sys_prompt = PATCH_PROMPT_CONTINUOUS if self.schema_mode == "continuous_xy" else PATCH_PROMPT_DISCRETE
+-        schema = get_patch_json_schema(self.schema_mode, self.allow_vlm_pose_guess)
++        use_compact = self.compact_patch and not self.allow_vlm_pose_guess
++        if use_compact:
++            sys_prompt = PATCH_PROMPT_COMPACT_CONTINUOUS if self.schema_mode == "continuous_xy" else PATCH_PROMPT_COMPACT_DISCRETE
++            max_ops = 6
++        else:
++            sys_prompt = PATCH_PROMPT_CONTINUOUS if self.schema_mode == "continuous_xy" else PATCH_PROMPT_DISCRETE
++            max_ops = 10
++
++        schema = get_patch_json_schema(self.schema_mode, self.allow_vlm_pose_guess, compact=use_compact)
+         if self.allow_vlm_pose_guess:
+             sys_prompt = sys_prompt.rsplit("Do NOT guess camera extrinsics", 1)[0] + (
+                 "Legacy diagnostic: an assert_frame_transform may estimate yaw from your local frame into the team frame. "
+@@ -350,9 +400,9 @@
+             metadata=metadata,
+         )
+         patch = parse_patch_text(agent_id=agent_id, round_idx=round_idx, text=raw)
+-        patch = validate_patch_ops(patch, self.schema_mode, self.allow_vlm_pose_guess)
++        patch = validate_patch_ops(patch, self.schema_mode, self.allow_vlm_pose_guess, max_ops=max_ops)
+         if self.retry_on_bad_patch and (patch.parse_status in ("truncated", "empty") or len(patch.ops) == 0):
+-            retry_prompt = user_prompt + "\nIMPORTANT: Keep JSON under 6 operations total."
++            retry_prompt = user_prompt + "\nIMPORTANT: Keep JSON under 4 concise operations total."
+             raw2 = self.backend.generate(
+                 system_prompt=sys_prompt,
+                 user_prompt=retry_prompt,
+@@ -362,7 +412,7 @@
+                 metadata=metadata,
+             )
+             patch2 = parse_patch_text(agent_id=agent_id, round_idx=round_idx, text=raw2)
+-            patch2 = validate_patch_ops(patch2, self.schema_mode, self.allow_vlm_pose_guess)
++            patch2 = validate_patch_ops(patch2, self.schema_mode, self.allow_vlm_pose_guess, max_ops=max_ops)
+             if patch2.ops and (patch2.parse_status == "valid_json" or len(patch2.ops) > len(patch.ops)):
+                 return patch2
+         return patch
+@@ -377,10 +427,9 @@
+         expected_agents = [ag.agent_id for ag in sample.agents]
+         base_state = SpatialCRDTState(scene_id=sample.sample_id, canonical_frame=canonical_frame)
+ 
+-        # 1. Inject verified geometric poses from pluggable pose_estimator (gt_oracle / vggt / none)
++        # 1. Inject verified geometric poses from pluggable pose_estimator
+         pose_edges = self.pose_estimator.estimate_edges(sample)
+         if self.schema_mode == "continuous_xy":
+-            # RGB-only VGGT translation has arbitrary global scale, incompatible with metre-valued points.
+             pose_edges = [edge for edge in pose_edges if not edge.provenance.startswith("vggt")]
+         pose_state = base_state.copy()
+         for edge in pose_edges:
+@@ -390,12 +439,13 @@
+         round0_states: List[SpatialCRDTState] = []
+         parse_statuses: List[str] = []
+         comm_tokens = 0
++        wire_bytes = 0
+         for ag in sample.agents:
+             user_prompt = (
+-                f"You are {ag.agent_id}. Use frame_id={ag.agent_id} for every local entity and relation. Canonical team frame is {canonical_frame}.\n"
++                f"You are {ag.agent_id}. Team anchor is {canonical_frame}.\n"
+                 f"Question: {sample.question}\nOptions:\n{format_options(sample.options)}\n"
+                 f"Emit a compact SpatialPatch JSON describing key landmarks, question-relevant objects, "
+-                f"and local spatial relations/occlusions."
++                f"and local spatial relations or occlusions."
+             )
+             patch = self._emit_patch_with_retry(
+                 agent_id=ag.agent_id,
+@@ -406,22 +456,23 @@
+                     "role": "patch_round0",
+                     "agent_id": ag.agent_id,
+                     "schema_mode": self.schema_mode,
++                    "compact": self.compact_patch,
+                     "scene_gt": sample.scene_gt,
+                 },
+             )
+             parse_statuses.append(patch.parse_status)
++            wire_bytes += patch.wire_bytes()
+             comm_tokens += patch.estimated_tokens()
+             round0_states.append(apply_patch(base_state, patch))
+ 
+-        # 3. Deterministic CRDT Join across pose_state + all agent states
++        # 3. Deterministic CRDT Join
+         merged = pose_state
+         for st in round0_states:
+             merged = merge_states(merged, st)
+ 
+-        # 4. Deterministic provenance-tagged shared landmark correspondence
++        # 4. Deterministic shared landmark correspondence
+         match_shared_landmarks(merged)
+ 
+-        # Optional order-invariance check across random permutations
+         order_invariant: Optional[bool] = None
+         if self.verify_order_invariance and len(round0_states) >= 2:
+             perm = [pose_state] + list(round0_states)
+@@ -439,25 +490,36 @@
+             verified_only=self.verified_only,
+         )
+         rounds_used = 1
++        occlusion_queries_dispatched = 0
+ 
+-        # 5. Abstention-safe repair: ONLY fires on FAILED_CONFLICT or INSUFFICIENT_EVIDENCE (never DISCONNECTED_ABSTAIN!)
+-        if run_audit and enable_repair and audit_r0.should_trigger_repair:
+-            for task in audit_r0.blind_spot_tasks:
+-                merged.add_blind_spot(task)
++        # 5. Decoupled Round-1 Repair / Occlusion Query Dispatch:
++        #    - Triggers on FAILED_CONFLICT or INSUFFICIENT_EVIDENCE (never yaw-guess on DISCONNECTED_ABSTAIN)
++        #    - ALSO triggers when explicit `report_occlusion` queries exist (decoupled from DISCONNECTED_ABSTAIN!)
++        has_open_occ = self.dispatch_occlusion_when_disconnected and bool(merged.open_blind_spots())
++        if run_audit and enable_repair and (audit_r0.should_trigger_repair or has_open_occ):
++            if audit_r0.should_trigger_repair:
++                for task in audit_r0.blind_spot_tasks:
++                    merged.add_blind_spot(task)
+ 
+             for r_idx in range(1, self.max_repair_rounds + 1):
+-                open_tasks = [
+-                    t for tid, t in sorted(merged.blind_spots.items())
+-                    if not t.resolved and tid not in merged.resolved_blind_spots
+-                ]
++                open_tasks = merged.open_blind_spots()
+                 if not open_tasks:
+                     break
+                 agent_map = {ag.agent_id: ag for ag in sample.agents}
+                 queried_agents: Dict[str, List[str]] = {}
+                 for task in open_tasks:
+-                    for aid in task.target_agents:
+-                        if aid in agent_map:
+-                            queried_agents.setdefault(aid, []).append(f"[{task.task_id}] {task.question}")
++                    targets = [aid for aid in task.target_agents if aid in agent_map]
++                    # For occlusion queries with empty/self-only ask_agents, route to all other peers
++                    if task.kind == "occlusion_query":
++                        reporter = task.task_id.split(":")[1] if task.task_id.startswith("occ:") and len(task.task_id.split(":")) >= 2 else ""
++                        peer_targets = [aid for aid in targets if aid != reporter]
++                        if not peer_targets:
++                            peer_targets = [aid for aid in expected_agents if aid != reporter]
++                        targets = peer_targets
++                        if targets:
++                            occlusion_queries_dispatched += 1
++                    for aid in targets:
++                        queried_agents.setdefault(aid, []).append(f"[{task.task_id}] {task.question}")
+ 
+                 if not queried_agents:
+                     break
+@@ -465,10 +527,11 @@
+                 for aid, questions in sorted(queried_agents.items()):
+                     ag = agent_map[aid]
+                     repair_prompt = (
+-                        f"You are {aid}. Use frame_id={aid} for local observations. Geometric unit tests flagged:\n" + "\n".join(questions) + "\n\n"
+-                        f"Current merged scene code:\n"
+-                        f"{merged.to_python_scene_code(verified_only=self.verified_only, expected_agents=expected_agents)}\n\n"
+-                        f"Re-inspect your local view and emit a compact corrective SpatialPatch JSON."
++                        f"You are {aid}. Resolve the following audit/occlusion queries:\n"
++                        + "\n".join(questions)
++                        + "\n\nCurrent merged scene state (use exact 'dot' IDs in 'rep'/'supersedes_dots' or 'x'/'retract_relation_dots' to retract wrong relations, and 'v'/'resolve_blind_spot' for resolved task_ids):\n"
++                        + f"{merged.to_python_scene_code(verified_only=self.verified_only, expected_agents=expected_agents)}\n\n"
++                        + "Re-inspect your local view and emit a compact corrective SpatialPatch JSON."
+                     )
+                     patch = self._emit_patch_with_retry(
+                         agent_id=aid,
+@@ -480,23 +543,25 @@
+                             "agent_id": aid,
+                             "round": r_idx,
+                             "schema_mode": self.schema_mode,
++                            "compact": self.compact_patch,
+                             "open_tasks": [t.to_dict() for t in open_tasks],
+                             "scene_gt": sample.scene_gt,
+                         },
+                     )
++                    wire_bytes += patch.wire_bytes()
+                     comm_tokens += patch.estimated_tokens()
+                     merged = merge_states(merged, apply_patch(base_state, patch))
+ 
+-                # Recompute inferred aliases after evidence changes, without retaining stale links.
+                 derived = [k for k in merged.alias_records if k[2] == "semantic_landmark_match"]
+                 for key in derived:
+                     merged.alias_records.pop(key)
+                     if not any(k[:2] == key[:2] for k in merged.alias_records):
+                         merged.alias_links.discard(key[:2])
+                 match_shared_landmarks(merged)
+-                if not run_geometric_unit_tests(
++                next_audit = run_geometric_unit_tests(
+                     merged, expected_agents=expected_agents, schema_mode=self.schema_mode, verified_only=self.verified_only
+-                ).should_trigger_repair:
++                )
++                if not next_audit.should_trigger_repair and not merged.open_blind_spots():
+                     break
+ 
+         audit_final = run_geometric_unit_tests(
+@@ -514,13 +579,20 @@
+             audit_block = ""
+             mode_name = "crdt_raw"
+ 
++        # Canonical Agent 0 retains its own private image (0 cross-agent image transmission!)
++        anchor_imgs = sample.agents[0].image_paths if self.final_include_anchor_image else ()
++        img_note = (
++            f"You are {canonical_frame} (your own camera image is attached; peer views are summarized below without sharing raw peer images).\n"
++            if anchor_imgs
++            else ""
++        )
+         final_prompt = (
+-            f"Merged SpatialCRDT Executable Scene State:\n```python\n{scene_code}\n```\n\n"
++            f"{img_note}Merged SpatialCRDT Executable Scene State:\n```python\n{scene_code}\n```\n\n"
+             f"{audit_block}"
+             f"Question: {sample.question}\n"
+             f"Options:\n{format_options(sample.options)}"
+         )
+-        pred = self._ask_final_mcq(sample, final_prompt, (), mode=mode_name, crdt_state=merged)
++        pred = self._ask_final_mcq(sample, final_prompt, anchor_imgs, mode=mode_name, crdt_state=merged)
+         gt_errs = compute_gt_geometry_errors(merged, sample.scene_gt, verified_only=self.verified_only)
+ 
+         return RunTrace(
+@@ -533,6 +605,7 @@
+             correct=(pred == sample.answer),
+             missing_answer=(pred is None),
+             comm_tokens=comm_tokens,
++            wire_bytes_total=wire_bytes,
+             rounds_used=rounds_used,
+             audit_status_round0=audit_r0.status if run_audit else "SKIPPED",
+             audit_status_final=audit_final.status if run_audit else "SKIPPED",
+@@ -542,6 +615,8 @@
+             num_geo_violations_final=audit_final.num_violations,
+             parse_statuses_round0=parse_statuses,
+             total_ops_final=merged.total_active_ops(),
++            retracted_relation_dots_count=len(merged.relation_tombstones),
++            occlusion_queries_dispatched=occlusion_queries_dispatched,
+             yaw_mae_deg=gt_errs["yaw_mae_deg"],
+             xy_rmse_m=gt_errs["xy_rmse_m"],
+             bearing_acc=gt_errs["bearing_acc"],
+diff '--color=auto' -ru -x __pycache__ -x '*.pyc' /working_dir/c_d6bf5f58bac0e475/agents_repo/evaluation/spatial_crdt_v3_fixed/spatial_crdt/crdt_state.py /working_dir/c_d6bf5f58bac0e475/spatial_crdt_v4_step1/spatial_crdt/crdt_state.py
+--- /working_dir/c_d6bf5f58bac0e475/agents_repo/evaluation/spatial_crdt_v3_fixed/spatial_crdt/crdt_state.py	2026-12-01 04:05:55.045927309 +0000
++++ /working_dir/c_d6bf5f58bac0e475/spatial_crdt_v4_step1/spatial_crdt/crdt_state.py	2026-12-01 04:22:23.288840991 +0000
+@@ -358,6 +358,12 @@
+             if dot not in self.relation_tombstones
+         }
+ 
++    def open_blind_spots(self) -> List[BlindSpotTask]:
++        return [
++            t for tid, t in sorted(self.blind_spots.items())
++            if not t.resolved and tid not in self.resolved_blind_spots
++        ]
++
+     def add_blind_spot(self, task: BlindSpotTask) -> None:
+         existing = self.blind_spots.get(task.task_id)
+         if existing is None:
+@@ -614,11 +620,11 @@
+             lines.append("]")
+         lines.append("")
+         lines.append("RELATIONS = [")
+-        for _, r in self.active_relations().items():
++        for dot, r in self.active_relations().items():
+             sub = self.resolve_entity_id(r.subject_id)
+             obj = self.resolve_entity_id(r.object_id)
+             lines.append(
+-                f"    ({sub!r}, {r.predicate!r}, {obj!r}, {{'frame': {r.frame_id!r}, 'agent': {r.agent_id!r}, 'conf': {r.confidence}, 'val': {r.value!r}}}),"
++                f"    ({sub!r}, {r.predicate!r}, {obj!r}, {{'dot': {dot!r}, 'frame': {r.frame_id!r}, 'agent': {r.agent_id!r}, 'conf': {r.confidence}, 'val': {r.value!r}}}),"
+             )
+         lines.append("]")
+         if self.agent_summaries:
+@@ -627,6 +633,13 @@
+             for dot in sorted(self.agent_summaries.keys()):
+                 lines.append(f"    {dot!r}: {self.agent_summaries[dot]!r},")
+             lines.append("}")
++        open_bs = self.open_blind_spots()
++        if open_bs:
++            lines.append("")
++            lines.append("OPEN_BLIND_SPOTS = [")
++            for t in open_bs:
++                lines.append(f"    {t.to_dict()!r},")
++            lines.append("]")
+         return "\n".join(lines)
+ 
+     def __eq__(self, other: object) -> bool:
+diff '--color=auto' -ru -x __pycache__ -x '*.pyc' /working_dir/c_d6bf5f58bac0e475/agents_repo/evaluation/spatial_crdt_v3_fixed/spatial_crdt/evaluator.py /working_dir/c_d6bf5f58bac0e475/spatial_crdt_v4_step1/spatial_crdt/evaluator.py
+--- /working_dir/c_d6bf5f58bac0e475/agents_repo/evaluation/spatial_crdt_v3_fixed/spatial_crdt/evaluator.py	2026-12-01 04:05:55.045927309 +0000
++++ /working_dir/c_d6bf5f58bac0e475/spatial_crdt_v4_step1/spatial_crdt/evaluator.py	2026-12-01 04:24:22.332831180 +0000
+@@ -1,4 +1,4 @@
+-"""Evaluation summary, 4-state audit rates, parse health, GT geometry errors & coverage, and paired bootstrap CI (v3)."""
++"""Evaluation summary for SpatialCRDT v4 (Step-1), tracking retraction, occlusion dispatch, and wire bytes."""
+ 
+ from __future__ import annotations
+ 
+@@ -45,8 +45,11 @@
+         "conflict_rate": round(conflict_rate, 4),
+         "order_invariance_rate": round(oir, 4) if oir is not None else None,
+         "avg_comm_tokens": round(sum(t.comm_tokens for t in traces) / n, 2),
++        "avg_wire_bytes": round(sum(t.wire_bytes_total for t in traces) / n, 1),
+         "avg_rounds": round(sum(t.rounds_used for t in traces) / n, 2),
+         "avg_ops_final": round(sum(t.total_ops_final for t in traces) / n, 2),
++        "total_retracted_relation_dots": sum(t.retracted_relation_dots_count for t in traces),
++        "total_occlusion_queries_dispatched": sum(t.occlusion_queries_dispatched for t in traces),
+         "round0_valid_json_rate": round(valid_json_rate, 4) if valid_json_rate is not None else None,
+         "round0_truncated_rate": round(truncated_rate, 4) if truncated_rate is not None else None,
+         "round0_empty_patch_rate": round(empty_patch_rate, 4) if empty_patch_rate is not None else None,
+diff '--color=auto' -ru -x __pycache__ -x '*.pyc' /working_dir/c_d6bf5f58bac0e475/agents_repo/evaluation/spatial_crdt_v3_fixed/spatial_crdt/geo_tests.py /working_dir/c_d6bf5f58bac0e475/spatial_crdt_v4_step1/spatial_crdt/geo_tests.py
+--- /working_dir/c_d6bf5f58bac0e475/agents_repo/evaluation/spatial_crdt_v3_fixed/spatial_crdt/geo_tests.py	2026-12-01 04:05:55.045927309 +0000
++++ /working_dir/c_d6bf5f58bac0e475/spatial_crdt_v4_step1/spatial_crdt/geo_tests.py	2026-12-01 04:22:23.906840919 +0000
+@@ -251,7 +251,7 @@
+ 
+     claims_by_scope: Dict[str, Dict] = {}
+     canon_claims: Dict[Tuple[str, str], Dict[str, List[Tuple[str, float]]]] = {}
+-    for _, r in state.active_relations().items():
++    for dot, r in state.active_relations().items():
+         if r.predicate not in OPPOSITE_PREDICATES:
+             continue
+         sub = state.resolve_entity_id(r.subject_id)
+@@ -266,9 +266,9 @@
+         ):
+             if pred is None:
+                 continue
+-            bucket.setdefault((sub, obj), {}).setdefault(pred, []).append((r.agent_id, r.confidence))
++            bucket.setdefault((sub, obj), {}).setdefault(pred, []).append((r.agent_id, r.confidence, dot))
+             opp = OPPOSITE_PREDICATES[pred]
+-            bucket.setdefault((obj, sub), {}).setdefault(opp, []).append((r.agent_id, r.confidence))
++            bucket.setdefault((obj, sub), {}).setdefault(opp, []).append((r.agent_id, r.confidence, dot))
+ 
+     for scope, claims in [*sorted(claims_by_scope.items()), ("team", canon_claims)]:
+         seen_conflicts: Set[Tuple[str, str, str]] = set()
+@@ -279,15 +279,19 @@
+                     if key in seen_conflicts:
+                         continue
+                     seen_conflicts.add(key)
+-                    agents_involved = tuple(sorted({a for a, _ in pred_map[pred]} | {a for a, _ in pred_map[opp]}))
+-                    violations.append(f"Relational contradiction on ({sub}, {obj}): both {pred} and {opp}")
++                    agents_involved = tuple(sorted({a for a, _, _ in pred_map[pred]} | {a for a, _, _ in pred_map[opp]}))
++                    conflict_dots = sorted({d for _, _, d in pred_map[pred]} | {d for _, _, d in pred_map[opp]})
++                    violations.append(f"Relational contradiction on ({sub}, {obj}): both {pred} and {opp} (dots={conflict_dots})")
+                     tasks.append(
+                         BlindSpotTask(
+                             task_id=f"rel_conflict:{scope}:{key[0]}:{key[1]}:{pred}",
+                             kind="relation_conflict",
+                             target_agents=agents_involved,
+                             entities=(key[0], key[1]),
+-                            question=f"Conflicting relation between {sub} and {obj} ({pred} vs {opp}). Re-verify in your local view.",
++                            question=(
++                                f"Conflicting relation between {sub} and {obj} ({pred} vs {opp}); "
++                                f"conflicting_dots={conflict_dots}. Re-verify and retract the wrong dot(s) via supersedes_dots/rep or retract_relation_dots."
++                            ),
+                             priority=0.95,
+                         )
+                     )
+@@ -295,10 +299,12 @@
+         for pred in ("left_of", "in_front_of", "above"):
+             edges: Dict[str, Set[str]] = {}
+             edge_agents: Dict[Tuple[str, str], Set[str]] = {}
++            edge_dots: Dict[Tuple[str, str], Set[str]] = {}
+             for (u, v), pred_map in claims.items():
+                 if pred in pred_map and OPPOSITE_PREDICATES[pred] not in pred_map:
+                     edges.setdefault(u, set()).add(v)
+-                    edge_agents[(u, v)] = {a for a, _ in pred_map[pred]}
++                    edge_agents[(u, v)] = {a for a, _, _ in pred_map[pred]}
++                    edge_dots[(u, v)] = {d for _, _, d in pred_map[pred]}
+             for a in sorted(edges.keys()):
+                 for b in sorted(edges.get(a, ())):
+                     for c in sorted(edges.get(b, ())):
+@@ -321,7 +327,11 @@
+                                     kind="relation_conflict",
+                                     target_agents=involved,
+                                     entities=cyc,
+-                                    question=f"Cyclic {pred} ordering among {cyc}. Re-check ordering.",
++                                    question=(
++                                f"Cyclic {pred} ordering among {cyc}; "
++                                f"conflicting_dots={sorted(edge_dots.get((a, b), set()) | edge_dots.get((b, c), set()) | edge_dots.get((c, a), set()))}. "
++                                f"Retract the wrong dot(s) via supersedes_dots/rep or retract_relation_dots."
++                            ),
+                                     priority=0.9,
+                                 )
+                             )
+@@ -343,8 +353,9 @@
+     # Scope `closer_than` per frame_id! (A can be closer than B from agent_0 while B is closer than A from agent_1!)
+     closer_by_frame: Dict[str, Dict[str, Set[str]]] = {}
+     closer_agents: Dict[Tuple[str, str, str], Set[str]] = {}
++    closer_dots: Dict[Tuple[str, str, str], Set[str]] = {}
+ 
+-    for _, r in state.active_relations().items():
++    for dot, r in state.active_relations().items():
+         u = state.resolve_entity_id(r.subject_id)
+         v = state.resolve_entity_id(r.object_id)
+         if u == v:
+@@ -355,6 +366,7 @@
+         elif r.predicate == "closer_than":
+             closer_by_frame.setdefault(r.frame_id, {}).setdefault(u, set()).add(v)
+             closer_agents.setdefault((r.frame_id, u, v), set()).add(r.agent_id)
++            closer_dots.setdefault((r.frame_id, u, v), set()).add(dot)
+ 
+     mean_d = {p: sum(v for v, _ in vals) / len(vals) for p, vals in dists.items()}
+     nodes = sorted({x for p in mean_d.keys() for x in p})
+@@ -405,7 +417,11 @@
+                             kind="depth_conflict",
+                             target_agents=agents,
+                             entities=pair,
+-                            question=f"Within-frame depth contradiction in {fid} between {pair[0]} and {pair[1]}.",
++                            question=(
++                                f"Within-frame depth contradiction in {fid} between {pair[0]} and {pair[1]}; "
++                                f"conflicting_dots={sorted(closer_dots.get((fid, u, v), set()) | closer_dots.get((fid, v, u), set()))}. "
++                                f"Retract the wrong dot(s) via supersedes_dots/rep or retract_relation_dots."
++                            ),
+                             priority=0.85,
+                         )
+                     )
+diff '--color=auto' -ru -x __pycache__ -x '*.pyc' /working_dir/c_d6bf5f58bac0e475/agents_repo/evaluation/spatial_crdt_v3_fixed/spatial_crdt/patches.py /working_dir/c_d6bf5f58bac0e475/spatial_crdt_v4_step1/spatial_crdt/patches.py
+--- /working_dir/c_d6bf5f58bac0e475/agents_repo/evaluation/spatial_crdt_v3_fixed/spatial_crdt/patches.py	2026-12-01 04:05:55.045927309 +0000
++++ /working_dir/c_d6bf5f58bac0e475/spatial_crdt_v4_step1/spatial_crdt/patches.py	2026-12-01 04:22:23.695840943 +0000
+@@ -1,10 +1,9 @@
+-"""Constrained JSON-Schema SpatialPatch DSL and parser (v2).
++"""Constrained JSON-Schema SpatialPatch DSL and parser (v4 Step-1).
+ 
+-Fixes v1's truncation and bare-array parsing failures by:
+-  1. Exporting strict JSON Schemas for vLLM `response_format={"type": "json_schema", ...}`
+-     for both `continuous_xy` and `discrete_bearing` representations, plus `final_answer`.
+-  2. Recording parse diagnostics (`parse_status`: valid_json | salvaged_array | salvaged_dsl | truncated | empty).
+-  3. Capping ops count in schema so VLM outputs stay compact (~150-350 tokens) well below max_tokens.
++Preserves 100% of v3_fixed's per-op `anyOf` JSON Schema & local validation, and adds:
++  - `compact=True` ultra-compact wire schema (`{"s": ..., "ops": [max 6]}` with 1-2 char keys)
++    targeting <200 Qwen tokens/question while compiling transparently into canonical `PatchOp`s.
++  - Exact wire-byte/token measurement over the actual emitted compact JSON.
+ """
+ 
+ from __future__ import annotations
+@@ -51,6 +50,30 @@
+     "visible_from",
+ ]
+ 
++COMPACT_BEARING_MAP = {
++    "F": "front",
++    "FL": "front_left",
++    "L": "left",
++    "BL": "back_left",
++    "B": "back",
++    "BR": "back_right",
++    "R": "right",
++    "FR": "front_right",
++}
++
++COMPACT_PRED_MAP = {
++    "left": "left_of",
++    "right": "right_of",
++    "front": "in_front_of",
++    "behind": "behind",
++    "above": "above",
++    "below": "below",
++    "occ": "occludes",
++    "closer": "closer_than",
++    "dist": "distance_m",
++    "vis": "visible_from",
++}
++
+ 
+ def _object(properties, required):
+     return {"type": "object", "properties": properties, "required": list(required), "additionalProperties": False}
+@@ -92,8 +115,83 @@
+     }
+ 
+ 
+-def get_patch_json_schema(schema_mode: str = "discrete_bearing", allow_vlm_pose: bool = False) -> Dict[str, Any]:
++def get_compact_patch_json_schema(schema_mode: str = "discrete_bearing") -> Dict[str, Any]:
++    """Ultra-compact xgrammar-compatible JSON Schema (<200 tokens/question)."""
++    short_id = {"type": "string", "minLength": 1, "maxLength": 48}
++    refs = {"type": "array", "items": short_id, "maxItems": 4}
++    num = {"type": "number", "minimum": -1e4, "maximum": 1e4}
++
++    if schema_mode == "continuous_xy":
++        ent_variant = _object(
++            {"o": {"type": "string", "enum": ["e"]}, "id": short_id, "xy": {"type": "array", "items": num, "minItems": 2, "maxItems": 2}},
++            ("o", "id", "xy"),
++        )
++    elif schema_mode == "discrete_bearing":
++        ent_variant = _object(
++            {
++                "o": {"type": "string", "enum": ["e"]},
++                "id": short_id,
++                "b": {"type": "string", "enum": list(COMPACT_BEARING_MAP.keys())},
++                "d": {"type": "integer", "minimum": 1, "maximum": 5},
++            },
++            ("o", "id", "b", "d"),
++        )
++    else:
++        raise ValueError(f"Unknown schema {schema_mode!r}")
++
++    rel_variant = _object(
++        {
++            "o": {"type": "string", "enum": ["r"]},
++            "a": short_id,
++            "p": {"type": "string", "enum": list(COMPACT_PRED_MAP.keys())},
++            "b": short_id,
++            "rep": refs,
++        },
++        ("o", "a", "p", "b"),
++    )
++    occ_variant = _object(
++        {"o": {"type": "string", "enum": ["q"]}, "occ": short_id, "tgt": short_id, "ask": refs},
++        ("o", "occ", "tgt", "ask"),
++    )
++    retract_variant = _object(
++        {"o": {"type": "string", "enum": ["x"]}, "dots": refs},
++        ("o", "dots"),
++    )
++    resolve_variant = _object(
++        {"o": {"type": "string", "enum": ["v"]}, "tid": short_id},
++        ("o", "tid"),
++    )
++    alias_variant = _object(
++        {"o": {"type": "string", "enum": ["l"]}, "a": short_id, "b": short_id},
++        ("o", "a", "b"),
++    )
++
++    return {
++        "name": f"spatial_crdt_compact_{schema_mode}",
++        "strict": False,
++        "schema": _object(
++            {
++                "s": {"type": "string", "maxLength": 120},
++                "ops": {
++                    "type": "array",
++                    "minItems": 1,
++                    "maxItems": 6,
++                    "items": {"anyOf": [ent_variant, rel_variant, occ_variant, retract_variant, resolve_variant, alias_variant]},
++                },
++            },
++            ("s", "ops"),
++        ),
++    }
++
++
++def get_patch_json_schema(
++    schema_mode: str = "discrete_bearing",
++    allow_vlm_pose: bool = False,
++    compact: bool = False,
++) -> Dict[str, Any]:
+     """Constrain each operation to the fields of its matching tag."""
++    if compact and not allow_vlm_pose:
++        return get_compact_patch_json_schema(schema_mode)
+     variants = [_object(dict(op={"type": "string", "enum": [op]}, args=spec), ("op", "args"))
+                 for op, spec in _op_arg_schemas(schema_mode).items()
+                 if allow_vlm_pose or op not in {"assert_frame_transform", "retract_frame_dots"}]
+@@ -116,7 +214,6 @@
+ 
+ 
+ def _matches_schema(value, spec):
+-    """Interpret the limited JSON Schema vocabulary emitted above, including finite numeric bounds."""
+     if "anyOf" in spec:
+         return any(_matches_schema(value, s) for s in spec["anyOf"])
+     kind = spec["type"]
+@@ -140,25 +237,29 @@
+             and spec.get("minimum", -math.inf) <= value <= spec.get("maximum", math.inf))
+ 
+ 
+-def validate_patch_ops(patch: "SpatialPatch", schema_mode: str, allow_vlm_pose: bool = False) -> "SpatialPatch":
++def validate_patch_ops(
++    patch: "SpatialPatch",
++    schema_mode: str,
++    allow_vlm_pose: bool = False,
++    max_ops: int = 10,
++) -> "SpatialPatch":
+     """Keep only typed operations after parsing or salvage, independent of the backend."""
+     schemas = _op_arg_schemas(schema_mode)
+     for op in patch.ops:
+-        # Coordinates are egocentric; a round-0 model can confuse the named team frame with its own.
+-        if op.op in {"add_entity", "assert_relation"} and isinstance(op.args.get("frame_id"), str):
++        if op.op in {"add_entity", "assert_relation"}:
+             op.args["frame_id"] = patch.agent_id
+     patch.ops = [
+         op for op in patch.ops
+-        if _matches_schema(op.args, schemas[op.op])
++        if op.op in schemas
++        and _matches_schema(op.args, schemas[op.op])
+         and (allow_vlm_pose or op.op not in {"assert_frame_transform", "retract_frame_dots"})
+-    ][:10]
++    ][:max_ops]
+     if not patch.ops and patch.parse_status != "truncated":
+         patch.parse_status = "empty"
+     return patch
+ 
+ 
+ def get_final_answer_json_schema(valid_options: List[str]) -> Dict[str, Any]:
+-    """Return strict JSON Schema for final MCQ answer extraction (eliminates missing answers)."""
+     return {
+         "name": "spatial_crdt_final_mcq",
+         "strict": True,
+@@ -192,7 +293,14 @@
+     ops: List[PatchOp] = field(default_factory=list)
+     view_summary: str = ""
+     raw_text: str = ""
+-    parse_status: str = "empty"  # valid_json | salvaged_array | salvaged_dsl | truncated | empty
++    parse_status: str = "empty"
++    is_compact: bool = False
++
++    def wire_bytes(self) -> int:
++        """Exact wire byte length of the emitted payload (compact raw JSON if available)."""
++        if self.raw_text:
++            return len(self.raw_text.strip().encode("utf-8"))
++        return self.byte_size()
+ 
+     def byte_size(self) -> int:
+         payload = json.dumps(
+@@ -207,7 +315,7 @@
+         return len(payload.encode("utf-8"))
+ 
+     def estimated_tokens(self) -> int:
+-        return max(1, (self.byte_size() + 3) // 4)
++        return max(1, (self.wire_bytes() + 3) // 4)
+ 
+ 
+ def _extract_code_block(text: str) -> str:
+@@ -217,28 +325,81 @@
+     return text.strip()
+ 
+ 
+-def _parse_ops_list(raw_ops: List[Any]) -> List[PatchOp]:
++def _expand_compact_op(item: Dict[str, Any], agent_id: str) -> Optional[PatchOp]:
++    tag = str(item.get("o", "")).strip()
++    if tag == "e":
++        eid = str(item.get("id", "")).strip()
++        if not eid:
++            return None
++        args: Dict[str, Any] = {"entity_id": eid, "label": eid.replace("_", " "), "frame_id": agent_id}
++        if "xy" in item:
++            args["position_xy"] = item["xy"]
++        if "b" in item:
++            b_val = str(item["b"]).strip().upper()
++            args["bearing_sector"] = COMPACT_BEARING_MAP.get(b_val, b_val.lower())
++        if "d" in item:
++            args["depth_rank"] = item["d"]
++        return PatchOp(op="add_entity", args=args)
++    if tag == "r":
++        pred_raw = str(item.get("p", "")).strip().lower()
++        pred = COMPACT_PRED_MAP.get(pred_raw, pred_raw)
++        args = {
++            "subject_id": str(item.get("a", "")).strip(),
++            "predicate": pred,
++            "object_id": str(item.get("b", "")).strip(),
++            "frame_id": agent_id,
++        }
++        if item.get("rep"):
++            args["supersedes_dots"] = list(item["rep"])
++        return PatchOp(op="assert_relation", args=args)
++    if tag == "q":
++        return PatchOp(
++            op="report_occlusion",
++            args={
++                "occluder_id": str(item.get("occ", "")).strip(),
++                "target_id": str(item.get("tgt", "")).strip(),
++                "ask_agents": list(item.get("ask") or []),
++            },
++        )
++    if tag == "x":
++        return PatchOp(op="retract_relation_dots", args={"dots": list(item.get("dots") or [])})
++    if tag == "v":
++        return PatchOp(op="resolve_blind_spot", args={"task_id": str(item.get("tid", "")).strip()})
++    if tag == "l":
++        return PatchOp(
++            op="link_alias",
++            args={"entity_a": str(item.get("a", "")).strip(), "entity_b": str(item.get("b", "")).strip()},
++        )
++    return None
++
++
++def _parse_ops_list(raw_ops: List[Any], agent_id: str) -> Tuple[List[PatchOp], bool]:
+     ops: List[PatchOp] = []
++    saw_compact = False
+     for item in raw_ops:
+         if not isinstance(item, dict):
+             continue
++        if "o" in item and "op" not in item:
++            expanded = _expand_compact_op(item, agent_id)
++            if expanded is not None:
++                saw_compact = True
++                ops.append(expanded)
++            continue
+         op_name = str(item.get("op", "")).strip()
+         if op_name in ALLOWED_OPS:
+             args = item.get("args")
+             if not isinstance(args, dict):
+                 args = {k: v for k, v in item.items() if k != "op"}
+             ops.append(PatchOp(op=op_name, args=args))
+-    return ops
++    return ops, saw_compact
+ 
+ 
+-def _salvage_truncated_json_ops(text: str) -> List[PatchOp]:
+-    """Recover complete op objects from a truncated JSON stream before giving up."""
++def _salvage_truncated_json_ops(text: str, agent_id: str) -> List[PatchOp]:
+     ops: List[PatchOp] = []
+-    # Match individual complete JSON objects containing `"op": "..."`
+     decoder = json.JSONDecoder()
+     idx = 0
+     n = len(text)
+-    pattern = re.compile(r'\{\s*"op"\s*:')
++    pattern = re.compile(r'\{\s*"(?:op|o)"\s*:')
+     while idx < n:
+         hit = pattern.search(text, idx)
+         if hit is None:
+@@ -246,14 +407,19 @@
+         pos = hit.start()
+         try:
+             obj, end = decoder.raw_decode(text, pos)
+-            if isinstance(obj, dict) and obj.get("op") in ALLOWED_OPS:
+-                args = obj.get("args")
+-                if not isinstance(args, dict):
+-                    args = {k: v for k, v in obj.items() if k != "op"}
+-                ops.append(PatchOp(op=str(obj["op"]), args=args))
++            if isinstance(obj, dict):
++                if "o" in obj and "op" not in obj:
++                    exp = _expand_compact_op(obj, agent_id)
++                    if exp is not None:
++                        ops.append(exp)
++                elif obj.get("op") in ALLOWED_OPS:
++                    args = obj.get("args")
++                    if not isinstance(args, dict):
++                        args = {k: v for k, v in obj.items() if k != "op"}
++                    ops.append(PatchOp(op=str(obj["op"]), args=args))
+             idx = end
+         except Exception:
+-            idx = pos + 5
++            idx = pos + 4
+     return ops
+ 
+ 
+@@ -285,11 +451,10 @@
+ 
+ 
+ def parse_patch_text(agent_id: str, round_idx: int, text: str) -> SpatialPatch:
+-    """Parse VLM output into a SpatialPatch with explicit parse_status diagnostics."""
++    """Parse VLM output (full or compact JSON, or Python DSL) into canonical SpatialPatch."""
+     cleaned = _extract_code_block(text)
+     view_summary = ""
+ 
+-    # 1. Try strict JSON object/array parsing
+     json_candidate = cleaned
+     if not json_candidate.startswith("{") and not json_candidate.startswith("["):
+         m = re.search(r"(\{.*\}|\[.*\])", cleaned, flags=re.DOTALL)
+@@ -298,8 +463,10 @@
+     try:
+         parsed = json.loads(json_candidate)
+         if isinstance(parsed, dict):
+-            view_summary = str(parsed.get("view_summary", "")).strip()
+-            ops = _parse_ops_list(parsed.get("ops", []))
++            view_summary = str(parsed.get("view_summary", parsed.get("s", ""))).strip()
++            ops, is_compact = _parse_ops_list(parsed.get("ops", []), agent_id)
++            if "s" in parsed and "view_summary" not in parsed:
++                is_compact = True
+             status = "valid_json" if ops else "empty"
+             return SpatialPatch(
+                 agent_id=agent_id,
+@@ -308,9 +475,10 @@
+                 view_summary=view_summary,
+                 raw_text=text,
+                 parse_status=status,
++                is_compact=is_compact,
+             )
+         if isinstance(parsed, list):
+-            ops = _parse_ops_list(parsed)
++            ops, is_compact = _parse_ops_list(parsed, agent_id)
+             status = "salvaged_array" if ops else "empty"
+             return SpatialPatch(
+                 agent_id=agent_id,
+@@ -318,12 +486,12 @@
+                 ops=ops,
+                 raw_text=text,
+                 parse_status=status,
++                is_compact=is_compact,
+             )
+     except Exception:
+         pass
+ 
+-    # 2. Try salvaging complete op objects from truncated JSON
+-    salvaged = _salvage_truncated_json_ops(cleaned)
++    salvaged = _salvage_truncated_json_ops(cleaned, agent_id)
+     if salvaged:
+         return SpatialPatch(
+             agent_id=agent_id,
+@@ -333,7 +501,6 @@
+             parse_status="truncated",
+         )
+ 
+-    # 3. Fallback: AST-safe Python DSL calls
+     try:
+         dsl_ops = _parse_python_dsl(cleaned)
+         if dsl_ops:
+@@ -358,7 +525,6 @@
+ 
+ 
+ def apply_patch(state: SpatialCRDTState, patch: SpatialPatch) -> SpatialCRDTState:
+-    """Apply a SpatialPatch onto a copy of `state` using deterministic causal dots."""
+     next_state = state.copy()
+     if patch.view_summary:
+         next_state.add_agent_summary(f"{patch.agent_id}:r{patch.round_idx}:summary", patch.view_summary)
+Only in /working_dir/c_d6bf5f58bac0e475/spatial_crdt_v4_step1/tests: test_v4_step1.py
+Only in /working_dir/c_d6bf5f58bac0e475/spatial_crdt_v4_step1: v3_fixed_to_v4_step1.diff
