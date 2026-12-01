@@ -1,0 +1,46 @@
+{
+  "source": "evaluation/spatial_crdt_v4_step2",
+  "manifest": "datasets/spatial-crdt-v4-egoteam-clips/agents-4.jsonl",
+  "output": "results/spatial-crdt-v4-aim-tg-20261201/egoteam-4",
+  "model": "/home/jingyue/icml2027/projects/image-token-selector/models/Qwen3-VL-8B-Instruct",
+  "dataset": "egoteam",
+  "jobs": 6,
+  "hf_schema_batch": 2,
+  "mode": "aim_fixed_tg",
+  "upstream": "fc031b0",
+  "rounds": 2,
+  "max_turn_tokens": 512,
+  "manifest_sha256": "e4dcfa80cd75e0a918e34c865cb82f1b523e86625b1c63042a9d613857522f01",
+  "backend_sha256": "a380ca0f395f1a5db24406c2a3228e36927c7259b0d17fc1f7d3d7563ca614ba",
+  "runner_sha256": "d4139f78d7f176898f9fbb6e55dce5513df7153bec31e83c684f4675b8d3737f",
+  "versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "xgrammar": "0.1.29"
+  },
+  "model_config_sha256": {
+    "chat_template.json": "5c72a170d2a4a1a3bc5adad2e689ae28138a9700e5b8c96c0266331e86c0acce",
+    "configuration.json": "f888421726665e8a84b738eed42a64875aed79de8be7daade851ac8bf4c0cef9",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+    "model.safetensors.index.json": "520b2e05079402e9468a8701d03d1154d14b2599593afb6effa7fb60c1bff070",
+    "tokenizer_config.json": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
+    "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+    "tokenizer.json": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+    "config.json": "5cd452860dc1e9c29dd71cc3cef7f39b338b7a40793f7a260655c2d3568f3661",
+    "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+    "generation_config.json": "8469742d1fce0de951c8909b26a2c0c0d8490837ce476efb114da9e0cefc4d44"
+  },
+  "source_sha256": {
+    "datasets.py": "63f7d9077d6dd94487573c60dd4c685f1854d6179b71014841b6c193202020dc",
+    "geo_tests.py": "da0d13db5de201c13fffab15c648fce77a765586c27a73003bc1374193ada88b",
+    "vlm_backend.py": "369eb8b6fe3402c0b3d6411b1ffc46fa4c6063f9775a31148b004395a36dc9b1",
+    "patches.py": "86e6b1d8caea67d4dd78a76f2c1b86b376b8fefe1eeeee7adeed80ed737463c5",
+    "pose_estimator.py": "29d56728ada8a8f13aec5962261034f79e5510ce54daa5429f0627e60e43aec5",
+    "landmark_matcher.py": "423d9d7b8f308e7f53f66e38f301ebd246c57521a5014b6477e0e47ae9263ab4",
+    "coordinator.py": "7813e242e6fcfbd0bb8a01e546e154974817345030a42c5b3da9113d28d84e66",
+    "evaluator.py": "651269a3701a1145fe1ebdefcab0629b4d415aa12d36cc21d7ee8197d4308f6f",
+    "render_gt_bench.py": "d008715a73eb1b4b7809a45ea9676b7e4adb774efa32ab4a6824ff9ca8692c6d",
+    "crdt_state.py": "ce44209389ce4ae0276908ec271f5dd774f17aa3ef60812eca8ff29bddd8e924",
+    "__init__.py": "b1115630c7094546a47b621258b94431fd66bc7b90baebf91412267a2818b595"
+  }
+}
