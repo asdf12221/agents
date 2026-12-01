@@ -1,0 +1,715 @@
+diff -ru spatial_crdt_v3_original/spatial_crdt/coordinator.py evaluation/spatial_crdt_v3_fixed/spatial_crdt/coordinator.py
+--- spatial_crdt_v3_original/spatial_crdt/coordinator.py	2026-12-01 03:08:58.000000000 +0800
++++ evaluation/spatial_crdt_v3_fixed/spatial_crdt/coordinator.py	2026-12-01 11:21:12.530132437 +0800
+@@ -9,16 +9,17 @@
+ from dataclasses import dataclass, field
+ from typing import Any, Dict, List, Optional, Sequence
+ 
+-from .crdt_state import SpatialCRDTState, merge_states, normalize_angle_deg, xy_to_bearing_sector
++from .crdt_state import SE2Transform, SpatialCRDTState, merge_states, normalize_angle_deg, xy_to_bearing_sector
+ from .datasets import MultiAgentSpatialSample
+ from .geo_tests import GeometricAuditReport, run_geometric_unit_tests
+-from .landmark_matcher import match_entity_id_to_gt, match_shared_landmarks
++from .landmark_matcher import match_gt_entities, match_shared_landmarks
+ from .patches import (
+     SpatialPatch,
+     apply_patch,
+     get_final_answer_json_schema,
+     get_patch_json_schema,
+     parse_patch_text,
++    validate_patch_ops,
+ )
+ from .pose_estimator import BasePoseEstimator, NonePoseEstimator
+ from .vlm_backend import BaseVLMBackend
+@@ -50,31 +51,32 @@
+ 
+ 
+ def extract_mcq_letter_strict(text: str, valid_options: Sequence[str] = ("A", "B", "C", "D")) -> Optional[str]:
++    """Strictly parse an explicit MCQ letter; returns None if missing/unparseable (never silently guesses)."""
+     valid_set = {v.upper() for v in valid_options}
+     cleaned = text.strip()
+     if not cleaned:
+         return None
++
++    # 1. Try JSON object {"answer": "X"}
+     try:
+         m_json = re.search(r"\{.*\}", cleaned, flags=re.DOTALL)
+         if m_json:
+             obj = json.loads(m_json.group(0))
+-            if isinstance(obj, dict) and obj.get("answer"):
+-                ans = str(obj["answer"]).strip().upper()[0]
+-                if ans in valid_set:
+-                    return ans
++            if isinstance(obj, dict) and "answer" in obj:
++                value = obj["answer"]
++                ans = value.strip().upper() if isinstance(value, str) else None
++                return ans if ans in valid_set else None
+     except Exception:
+         pass
++
++    # 2. Explicit answer patterns
+     patterns = [
+-        r"Final Answer\s*[:\-]\s*\(?([A-F])\)?",
+-        r"Answer\s*[:\-]\s*\(?([A-F])\)?",
++        r"^\s*(?:Final )?Answer\s*[:\-]\s*\(?([A-F])\)?[.)]?\s*$",
+         r'"answer"\s*:\s*"([A-F])"',
+         r"^\s*\(?([A-F])\)?[\.\)]?\s*$",
+     ]
+-    for pat in patterns:
+-        m = re.search(pat, cleaned, flags=re.IGNORECASE | re.MULTILINE)
+-        if m and m.group(1).upper() in valid_set:
+-            return m.group(1).upper()
+-    return None
++    matches = {x.upper() for pat in patterns for x in re.findall(pat, cleaned, flags=re.IGNORECASE | re.MULTILINE)}
++    return next(iter(matches)) if len(matches) == 1 and matches <= valid_set else None
+ 
+ 
+ def format_options(options: Dict[str, str]) -> str:
+@@ -92,11 +94,13 @@
+ 
+     yaw_errors: List[float] = []
+     gt_poses = scene_gt.get("gt_camera_poses") or {}
++    ref = gt_poses.get(state.canonical_frame, {})
++    world_to_ref = SE2Transform(ref.get("tx", 0.0), ref.get("ty", 0.0), ref.get("yaw_deg", 0.0)).inverse()
+     pred_tfs = state.compute_canonical_frame_transforms(verified_only=verified_only)
+     for aid, gt_pose in gt_poses.items():
+         if aid == state.canonical_frame or aid not in pred_tfs:
+             continue
+-        gt_yaw = float(gt_pose["yaw_deg"])
++        gt_yaw = world_to_ref.yaw_deg + float(gt_pose["yaw_deg"])
+         yaw_errors.append(abs(normalize_angle_deg(pred_tfs[aid].yaw_deg - gt_yaw)))
+ 
+     gt_xy_map = scene_gt.get("gt_entity_xy") or {}
+@@ -108,12 +112,11 @@
+     bearing_hits: List[float] = []
+     matched_count = 0
+ 
+-    for gt_eid, gt_xy in gt_xy_map.items():
+-        matched_cid = match_entity_id_to_gt(gt_eid, canon_ents)
+-        if matched_cid is None:
+-            continue
++    matches = match_gt_entities(gt_xy_map, canon_ents)
++    for gt_eid, matched_cid in matches.items():
++        gt_xy = gt_xy_map[gt_eid]
+         matched_count += 1
+-        gx, gy = float(gt_xy[0]), float(gt_xy[1])
++        gx, gy = world_to_ref.transform_point(float(gt_xy[0]), float(gt_xy[1]))
+         if matched_cid in pred_xy_map:
+             px, py = pred_xy_map[matched_cid]
+             xy_sq_errs.append((px - gx) ** 2 + (py - gy) ** 2)
+@@ -123,6 +126,10 @@
+ 
+     coverage = (matched_count / len(gt_xy_map)) if gt_xy_map else None
+     return {
++        "counts": dict(pose_expected=max(0, len(gt_poses) - 1), pose_evaluated=len(yaw_errors),
++                       yaw_abs_sum=sum(yaw_errors), xy_evaluated=len(xy_sq_errs), xy_sq_sum=sum(xy_sq_errs),
++                       bearing_evaluated=len(bearing_hits), bearing_hit=int(sum(bearing_hits)),
++                       entity_expected=len(gt_xy_map), entity_matched=matched_count, gt_matches=matches),
+         "yaw_mae_deg": round(sum(yaw_errors) / len(yaw_errors), 3) if yaw_errors else None,
+         "xy_rmse_m": round(math.sqrt(sum(xy_sq_errs) / len(xy_sq_errs)), 4) if xy_sq_errs else None,
+         "bearing_acc": round(sum(bearing_hits) / len(bearing_hits), 4) if bearing_hits else None,
+@@ -155,6 +162,9 @@
+     bearing_acc: Optional[float] = None
+     entity_coverage: Optional[float] = None
+     scene_code: str = ""
++    audit_round0: Optional[Dict[str, Any]] = None
++    geometry_counts: Dict[str, Any] = field(default_factory=dict)
++    applied_pose_edges: List[Dict[str, Any]] = field(default_factory=list)
+     audit_final: Optional[Dict[str, Any]] = None
+ 
+ 
+@@ -325,7 +335,12 @@
+         metadata: Dict[str, Any],
+     ) -> SpatialPatch:
+         sys_prompt = PATCH_PROMPT_CONTINUOUS if self.schema_mode == "continuous_xy" else PATCH_PROMPT_DISCRETE
+-        schema = get_patch_json_schema(self.schema_mode)
++        schema = get_patch_json_schema(self.schema_mode, self.allow_vlm_pose_guess)
++        if self.allow_vlm_pose_guess:
++            sys_prompt = sys_prompt.rsplit("Do NOT guess camera extrinsics", 1)[0] + (
++                "Legacy diagnostic: an assert_frame_transform may estimate yaw from your local frame into the team frame. "
++                "Use zero translation and yaw in multiples of 45 degrees for discrete_bearing."
++            )
+         raw = self.backend.generate(
+             system_prompt=sys_prompt,
+             user_prompt=user_prompt,
+@@ -335,8 +350,9 @@
+             metadata=metadata,
+         )
+         patch = parse_patch_text(agent_id=agent_id, round_idx=round_idx, text=raw)
++        patch = validate_patch_ops(patch, self.schema_mode, self.allow_vlm_pose_guess)
+         if self.retry_on_bad_patch and (patch.parse_status in ("truncated", "empty") or len(patch.ops) == 0):
+-            retry_prompt = user_prompt + "\nIMPORTANT: Keep JSON under 6 concise operations total."
++            retry_prompt = user_prompt + "\nIMPORTANT: Keep JSON under 6 operations total."
+             raw2 = self.backend.generate(
+                 system_prompt=sys_prompt,
+                 user_prompt=retry_prompt,
+@@ -346,7 +362,8 @@
+                 metadata=metadata,
+             )
+             patch2 = parse_patch_text(agent_id=agent_id, round_idx=round_idx, text=raw2)
+-            if len(patch2.ops) > len(patch.ops):
++            patch2 = validate_patch_ops(patch2, self.schema_mode, self.allow_vlm_pose_guess)
++            if patch2.ops and (patch2.parse_status == "valid_json" or len(patch2.ops) > len(patch.ops)):
+                 return patch2
+         return patch
+ 
+@@ -362,6 +379,9 @@
+ 
+         # 1. Inject verified geometric poses from pluggable pose_estimator (gt_oracle / vggt / none)
+         pose_edges = self.pose_estimator.estimate_edges(sample)
++        if self.schema_mode == "continuous_xy":
++            # RGB-only VGGT translation has arbitrary global scale, incompatible with metre-valued points.
++            pose_edges = [edge for edge in pose_edges if not edge.provenance.startswith("vggt")]
+         pose_state = base_state.copy()
+         for edge in pose_edges:
+             pose_state.add_frame_edge(edge)
+@@ -372,7 +392,7 @@
+         comm_tokens = 0
+         for ag in sample.agents:
+             user_prompt = (
+-                f"You are {ag.agent_id}. Canonical team frame is {canonical_frame}.\n"
++                f"You are {ag.agent_id}. Use frame_id={ag.agent_id} for every local entity and relation. Canonical team frame is {canonical_frame}.\n"
+                 f"Question: {sample.question}\nOptions:\n{format_options(sample.options)}\n"
+                 f"Emit a compact SpatialPatch JSON describing key landmarks, question-relevant objects, "
+                 f"and local spatial relations/occlusions."
+@@ -432,7 +452,6 @@
+                 ]
+                 if not open_tasks:
+                     break
+-                rounds_used += 1
+                 agent_map = {ag.agent_id: ag for ag in sample.agents}
+                 queried_agents: Dict[str, List[str]] = {}
+                 for task in open_tasks:
+@@ -440,10 +459,13 @@
+                         if aid in agent_map:
+                             queried_agents.setdefault(aid, []).append(f"[{task.task_id}] {task.question}")
+ 
++                if not queried_agents:
++                    break
++                rounds_used += 1
+                 for aid, questions in sorted(queried_agents.items()):
+                     ag = agent_map[aid]
+                     repair_prompt = (
+-                        f"You are {aid}. Geometric unit tests flagged:\n" + "\n".join(questions) + "\n\n"
++                        f"You are {aid}. Use frame_id={aid} for local observations. Geometric unit tests flagged:\n" + "\n".join(questions) + "\n\n"
+                         f"Current merged scene code:\n"
+                         f"{merged.to_python_scene_code(verified_only=self.verified_only, expected_agents=expected_agents)}\n\n"
+                         f"Re-inspect your local view and emit a compact corrective SpatialPatch JSON."
+@@ -465,6 +487,12 @@
+                     comm_tokens += patch.estimated_tokens()
+                     merged = merge_states(merged, apply_patch(base_state, patch))
+ 
++                # Recompute inferred aliases after evidence changes, without retaining stale links.
++                derived = [k for k in merged.alias_records if k[2] == "semantic_landmark_match"]
++                for key in derived:
++                    merged.alias_records.pop(key)
++                    if not any(k[:2] == key[:2] for k in merged.alias_records):
++                        merged.alias_links.discard(key[:2])
+                 match_shared_landmarks(merged)
+                 if not run_geometric_unit_tests(
+                     merged, expected_agents=expected_agents, schema_mode=self.schema_mode, verified_only=self.verified_only
+@@ -519,5 +547,8 @@
+             bearing_acc=gt_errs["bearing_acc"],
+             entity_coverage=gt_errs["entity_coverage"],
+             scene_code=scene_code,
++            audit_round0=audit_r0.summary_dict(),
++            applied_pose_edges=[e.to_dict() for e in pose_edges],
++            geometry_counts=gt_errs.get("counts", {}),
+             audit_final=audit_final.summary_dict(),
+         )
+diff -ru spatial_crdt_v3_original/spatial_crdt/crdt_state.py evaluation/spatial_crdt_v3_fixed/spatial_crdt/crdt_state.py
+--- spatial_crdt_v3_original/spatial_crdt/crdt_state.py	2026-12-01 03:07:28.000000000 +0800
++++ evaluation/spatial_crdt_v3_fixed/spatial_crdt/crdt_state.py	2026-12-01 11:21:12.386133333 +0800
+@@ -167,8 +167,7 @@
+ 
+     def merge_from(self, other: "EntityNode") -> None:
+         for dot, obs in other.observations.items():
+-            if dot not in self.observations:
+-                self.observations[dot] = obs
++            self.observations[dot] = max(self.observations.get(dot, obs), obs, key=repr)
+         self.tombstones |= other.tombstones
+ 
+ 
+@@ -319,7 +318,7 @@
+         self.alias_links.add((a, b))
+         key = (a, b, link.provenance)
+         existing = self.alias_records.get(key)
+-        if existing is None or link.confidence > existing.confidence:
++        if existing is None or (link.confidence, link.evidence or "") > (existing.confidence, existing.evidence or ""):
+             self.alias_records[key] = AliasLink(
+                 entity_a=a,
+                 entity_b=b,
+@@ -498,20 +497,23 @@
+             sin_s, cos_s, w_s = 0.0, 0.0, 0.0
+             dr_sum, dr_w = 0.0, 0.0
+             for obs in obs_list:
+-                sec = obs.bearing_sector
+-                if sec is None and obs.position_xy is not None:
+-                    sec = xy_to_bearing_sector(obs.position_xy[0], obs.position_xy[1])
+-                if sec not in BEARING_SECTOR_TO_DEG:
+-                    continue
+                 tf = frame_tfs.get(obs.frame_id)
+                 if tf is None:
+                     continue
++                # A ray and an ordinal rank do not identify a point under camera translation.
++                if obs.position_xy is not None:
++                    gx, gy = tf.transform_point(*obs.position_xy)
++                    sec = xy_to_bearing_sector(gx, gy)
++                    canon_deg = BEARING_SECTOR_TO_DEG[sec]
++                elif obs.frame_id == self.canonical_frame and obs.bearing_sector in BEARING_SECTOR_TO_DEG:
++                    canon_deg = BEARING_SECTOR_TO_DEG[obs.bearing_sector]
++                else:
++                    continue
+                 w = max(obs.confidence, 1e-3)
+-                canon_deg = normalize_angle_deg(BEARING_SECTOR_TO_DEG[sec] + tf.yaw_deg)
+                 sin_s += math.sin(math.radians(canon_deg)) * w
+                 cos_s += math.cos(math.radians(canon_deg)) * w
+                 w_s += w
+-                if obs.depth_rank is not None:
++                if obs.frame_id == self.canonical_frame and obs.depth_rank is not None:
+                     dr_sum += float(obs.depth_rank) * w
+                     dr_w += w
+             if w_s > 0:
+@@ -597,6 +599,8 @@
+             )
+         lines.append("}")
+         lines.append("")
++        lines.append("# VGGT translations have arbitrary scale; local_xy and metric positions are not on that scale.")
++        lines.append("# Ordinal depth ranks and image bearings are local to the observer.")
+         lines.append("VERIFIED_FRAME_TRANSFORMS = {")
+         for fid, tf in sorted(frame_tfs.items()):
+             lines.append(f"    {fid!r}: {{'tx': {tf.tx}, 'ty': {tf.ty}, 'yaw_deg': {tf.yaw_deg}}},")
+@@ -633,10 +637,9 @@
+ 
+ def merge_states(a: SpatialCRDTState, b: SpatialCRDTState) -> SpatialCRDTState:
+     """Pure, deterministic CRDT join (a ⊔ b). Guaranteed Commutative, Associative, Idempotent."""
+-    merged = SpatialCRDTState(
+-        scene_id=min(a.scene_id, b.scene_id),
+-        canonical_frame=min(a.canonical_frame, b.canonical_frame),
+-    )
++    if (a.scene_id, a.canonical_frame) != (b.scene_id, b.canonical_frame):
++        raise ValueError("Cannot join different scenes or canonical frames")
++    merged = SpatialCRDTState(scene_id=a.scene_id, canonical_frame=a.canonical_frame)
+     all_eids = sorted(set(a.entities.keys()) | set(b.entities.keys()))
+     for eid in all_eids:
+         node = EntityNode(entity_id=eid)
+@@ -651,15 +654,15 @@
+         merged.add_alias_link(rec)
+ 
+     for dot in sorted(set(a.frame_edges.keys()) | set(b.frame_edges.keys())):
+-        merged.frame_edges[dot] = a.frame_edges[dot] if dot in a.frame_edges else b.frame_edges[dot]
++        merged.frame_edges[dot] = max((m[dot] for m in (a.frame_edges, b.frame_edges) if dot in m), key=repr)
+     merged.frame_tombstones = set(a.frame_tombstones) | set(b.frame_tombstones)
+ 
+     for dot in sorted(set(a.relations.keys()) | set(b.relations.keys())):
+-        merged.relations[dot] = a.relations[dot] if dot in a.relations else b.relations[dot]
++        merged.relations[dot] = max((m[dot] for m in (a.relations, b.relations) if dot in m), key=repr)
+     merged.relation_tombstones = set(a.relation_tombstones) | set(b.relation_tombstones)
+ 
+     for dot in sorted(set(a.agent_summaries.keys()) | set(b.agent_summaries.keys())):
+-        merged.agent_summaries[dot] = a.agent_summaries[dot] if dot in a.agent_summaries else b.agent_summaries[dot]
++        merged.agent_summaries[dot] = max((m[dot] for m in (a.agent_summaries, b.agent_summaries) if dot in m), key=repr)
+ 
+     merged.resolved_blind_spots = set(a.resolved_blind_spots) | set(b.resolved_blind_spots)
+     for tid in sorted(set(a.blind_spots.keys()) | set(b.blind_spots.keys())):
+diff -ru spatial_crdt_v3_original/spatial_crdt/geo_tests.py evaluation/spatial_crdt_v3_fixed/spatial_crdt/geo_tests.py
+--- spatial_crdt_v3_original/spatial_crdt/geo_tests.py	2026-12-01 03:07:28.000000000 +0800
++++ evaluation/spatial_crdt_v3_fixed/spatial_crdt/geo_tests.py	2026-12-01 11:21:12.890130196 +0800
+@@ -249,6 +249,7 @@
+     violations: List[str] = []
+     tasks: List[BlindSpotTask] = []
+ 
++    claims_by_scope: Dict[str, Dict] = {}
+     canon_claims: Dict[Tuple[str, str], Dict[str, List[Tuple[str, float]]]] = {}
+     for _, r in state.active_relations().items():
+         if r.predicate not in OPPOSITE_PREDICATES:
+@@ -258,69 +259,72 @@
+         if sub == obj:
+             continue
+         tf = frame_tfs.get(r.frame_id)
+-        if tf is None:
+-            continue
+-        canon_pred = _rotate_planar_predicate(r.predicate, tf.yaw_deg)
+-        if canon_pred is None:
+-            continue
+-        canon_claims.setdefault((sub, obj), {}).setdefault(canon_pred, []).append((r.agent_id, r.confidence))
+-        opp = OPPOSITE_PREDICATES[canon_pred]
+-        canon_claims.setdefault((obj, sub), {}).setdefault(opp, []).append((r.agent_id, r.confidence))
++        local = claims_by_scope.setdefault(r.frame_id, {})
++        for bucket, pred in [(local, r.predicate)] + (
++            [(canon_claims, _rotate_planar_predicate(r.predicate, tf.yaw_deg))]
++            if tf is not None and abs(tf.yaw_deg / 90 - round(tf.yaw_deg / 90)) < 1e-6 else []
++        ):
++            if pred is None:
++                continue
++            bucket.setdefault((sub, obj), {}).setdefault(pred, []).append((r.agent_id, r.confidence))
++            opp = OPPOSITE_PREDICATES[pred]
++            bucket.setdefault((obj, sub), {}).setdefault(opp, []).append((r.agent_id, r.confidence))
+ 
+-    seen_conflicts: Set[Tuple[str, str, str]] = set()
+-    for (sub, obj), pred_map in sorted(canon_claims.items()):
+-        for pred, opp in (("left_of", "right_of"), ("in_front_of", "behind"), ("above", "below")):
+-            if pred in pred_map and opp in pred_map:
+-                key = (min(sub, obj), max(sub, obj), pred)
+-                if key in seen_conflicts:
+-                    continue
+-                seen_conflicts.add(key)
+-                agents_involved = tuple(sorted({a for a, _ in pred_map[pred]} | {a for a, _ in pred_map[opp]}))
+-                violations.append(f"Relational contradiction on ({sub}, {obj}): both {pred} and {opp}")
+-                tasks.append(
+-                    BlindSpotTask(
+-                        task_id=f"rel_conflict:{key[0]}:{key[1]}:{pred}",
+-                        kind="relation_conflict",
+-                        target_agents=agents_involved,
+-                        entities=(key[0], key[1]),
+-                        question=f"Conflicting canonical relation between {sub} and {obj} ({pred} vs {opp}). Re-verify in your local view.",
+-                        priority=0.95,
++    for scope, claims in [*sorted(claims_by_scope.items()), ("team", canon_claims)]:
++        seen_conflicts: Set[Tuple[str, str, str]] = set()
++        for (sub, obj), pred_map in sorted(claims.items()):
++            for pred, opp in (("left_of", "right_of"), ("in_front_of", "behind"), ("above", "below")):
++                if pred in pred_map and opp in pred_map:
++                    key = (min(sub, obj), max(sub, obj), pred)
++                    if key in seen_conflicts:
++                        continue
++                    seen_conflicts.add(key)
++                    agents_involved = tuple(sorted({a for a, _ in pred_map[pred]} | {a for a, _ in pred_map[opp]}))
++                    violations.append(f"Relational contradiction on ({sub}, {obj}): both {pred} and {opp}")
++                    tasks.append(
++                        BlindSpotTask(
++                            task_id=f"rel_conflict:{scope}:{key[0]}:{key[1]}:{pred}",
++                            kind="relation_conflict",
++                            target_agents=agents_involved,
++                            entities=(key[0], key[1]),
++                            question=f"Conflicting relation between {sub} and {obj} ({pred} vs {opp}). Re-verify in your local view.",
++                            priority=0.95,
++                        )
+                     )
+-                )
+ 
+-    for pred in ("left_of", "in_front_of", "above"):
+-        edges: Dict[str, Set[str]] = {}
+-        edge_agents: Dict[Tuple[str, str], Set[str]] = {}
+-        for (u, v), pred_map in canon_claims.items():
+-            if pred in pred_map and OPPOSITE_PREDICATES[pred] not in pred_map:
+-                edges.setdefault(u, set()).add(v)
+-                edge_agents[(u, v)] = {a for a, _ in pred_map[pred]}
+-        for a in sorted(edges.keys()):
+-            for b in sorted(edges.get(a, ())):
+-                for c in sorted(edges.get(b, ())):
+-                    if a in edges.get(c, ()):
+-                        cyc = tuple(sorted((a, b, c)))
+-                        tid = f"trans_cycle:{pred}:{cyc[0]}:{cyc[1]}:{cyc[2]}"
+-                        if any(t.task_id == tid for t in tasks):
+-                            continue
+-                        involved = tuple(
+-                            sorted(
+-                                edge_agents.get((a, b), set())
+-                                | edge_agents.get((b, c), set())
+-                                | edge_agents.get((c, a), set())
++        for pred in ("left_of", "in_front_of", "above"):
++            edges: Dict[str, Set[str]] = {}
++            edge_agents: Dict[Tuple[str, str], Set[str]] = {}
++            for (u, v), pred_map in claims.items():
++                if pred in pred_map and OPPOSITE_PREDICATES[pred] not in pred_map:
++                    edges.setdefault(u, set()).add(v)
++                    edge_agents[(u, v)] = {a for a, _ in pred_map[pred]}
++            for a in sorted(edges.keys()):
++                for b in sorted(edges.get(a, ())):
++                    for c in sorted(edges.get(b, ())):
++                        if a in edges.get(c, ()):
++                            cyc = tuple(sorted((a, b, c)))
++                            tid = f"trans_cycle:{scope}:{pred}:{cyc[0]}:{cyc[1]}:{cyc[2]}"
++                            if any(t.task_id == tid for t in tasks):
++                                continue
++                            involved = tuple(
++                                sorted(
++                                    edge_agents.get((a, b), set())
++                                    | edge_agents.get((b, c), set())
++                                    | edge_agents.get((c, a), set())
++                                )
+                             )
+-                        )
+-                        violations.append(f"Transitivity cycle for {pred}: {a}->{b}->{c}->{a}")
+-                        tasks.append(
+-                            BlindSpotTask(
+-                                task_id=tid,
+-                                kind="relation_conflict",
+-                                target_agents=involved,
+-                                entities=cyc,
+-                                question=f"Cyclic {pred} ordering among {cyc}. Re-check ordering.",
+-                                priority=0.9,
++                            violations.append(f"Transitivity cycle for {pred}: {a}->{b}->{c}->{a}")
++                            tasks.append(
++                                BlindSpotTask(
++                                    task_id=tid,
++                                    kind="relation_conflict",
++                                    target_agents=involved,
++                                    entities=cyc,
++                                    question=f"Cyclic {pred} ordering among {cyc}. Re-check ordering.",
++                                    priority=0.9,
++                                )
+                             )
+-                        )
+ 
+     return GeometricTestResult(
+         name="relational_consistency",
+diff -ru spatial_crdt_v3_original/spatial_crdt/landmark_matcher.py evaluation/spatial_crdt_v3_fixed/spatial_crdt/landmark_matcher.py
+--- spatial_crdt_v3_original/spatial_crdt/landmark_matcher.py	2026-12-01 03:07:28.000000000 +0800
++++ evaluation/spatial_crdt_v3_fixed/spatial_crdt/landmark_matcher.py	2026-12-01 11:21:12.002135724 +0800
+@@ -60,42 +60,55 @@
+         agents = {o.agent_id for o in obs_list}
+         alive_nodes.append((eid, sig, agents))
+ 
+-    emitted: List[AliasLink] = []
+-    for i in range(len(alive_nodes)):
+-        eid_a, sig_a, ag_a = alive_nodes[i]
+-        if not sig_a:
+-            continue
+-        for j in range(i + 1, len(alive_nodes)):
+-            eid_b, sig_b, ag_b = alive_nodes[j]
+-            if not sig_b:
++    candidates = []
++    degree: Dict[str, int] = {}
++    for i, (eid_a, sig_a, ag_a) in enumerate(alive_nodes):
++        for eid_b, sig_b, ag_b in alive_nodes[i + 1:]:
++            if not ag_a or not ag_b or ag_a & ag_b:
+                 continue
+-            # Prefer linking observations across distinct agents (or exact normalized matches)
+             inter = sig_a & sig_b
+-            union = sig_a | sig_b
+-            if not inter:
++            colors_a, colors_b = sig_a & COLOR_TOKENS, sig_b & COLOR_TOKENS
++            if len(colors_a) != 1 or colors_a != colors_b or not (inter - COLOR_TOKENS):
+                 continue
+-            # Conflict guard: never link two entities with explicitly different colors!
+-            colors_a = sig_a & COLOR_TOKENS
+-            colors_b = sig_b & COLOR_TOKENS
+-            if colors_a and colors_b and not (colors_a & colors_b):
++            jacc = len(inter) / len(sig_a | sig_b)
++            if jacc < min_jaccard:
+                 continue
+-            jacc = len(inter) / len(union)
+-            # Match if Jaccard >= threshold, or if one signature is a clean subset containing >=2 tokens (e.g. color+noun)
+-            is_match = (jacc >= min_jaccard) or (len(inter) >= 2 and (sig_a <= sig_b or sig_b <= sig_a))
+-            if is_match:
+-                pair = (eid_a, eid_b) if eid_a < eid_b else (eid_b, eid_a)
+-                link = AliasLink(
+-                    entity_a=pair[0],
+-                    entity_b=pair[1],
+-                    provenance="semantic_landmark_match",
+-                    confidence=round(min(0.95, 0.5 + 0.5 * jacc), 4),
+-                    evidence=f"shared_tokens={sorted(inter)}",
+-                )
+-                state.add_alias_link(link)
+-                emitted.append(link)
++            candidates.append(AliasLink(eid_a, eid_b, "semantic_landmark_match",
++                                        round(min(0.95, 0.5 + 0.5 * jacc), 4),
++                                        f"shared_tokens={sorted(inter)}"))
++            degree[eid_a] = degree.get(eid_a, 0) + 1
++            degree[eid_b] = degree.get(eid_b, 0) + 1
++    # Abstain on ambiguous correspondences. Materialize only on a disposable inference copy.
++    emitted = [a for a in candidates if degree[a.entity_a] == degree[a.entity_b] == 1]
++    for alias in emitted:
++        state.add_alias_link(alias)
+     return emitted
+ 
+ 
++def match_gt_entities(gt_ids, candidate_ids):
++    """One-to-one diagnostic; exact IDs first, then unique color+noun matches."""
++    left = set(candidate_ids)
++    matches = {gid: gid for gid in gt_ids if gid in left}
++    left -= set(matches.values())
++    pending = {}
++    for gid in sorted(set(gt_ids) - set(matches)):
++        gt = normalize_entity_tokens(gid)
++        colors = gt & COLOR_TOKENS
++        if len(colors) != 1:
++            continue
++        options = []
++        for cid in sorted(left):
++            pred = entity_token_signature(cid, candidate_ids[cid])
++            if colors != pred & COLOR_TOKENS or not ((gt & pred) - COLOR_TOKENS):
++                continue
++            options.append((len(gt & pred) / len(gt | pred), cid))
++        options.sort(reverse=True)
++        if options and (len(options) == 1 or options[0][0] > options[1][0]):
++            pending[gid] = options[0][1]
++    matches.update({g: c for g, c in pending.items() if list(pending.values()).count(c) == 1})
++    return matches
++
++
+ def match_entity_id_to_gt(
+     gt_eid: str,
+     candidate_ids: Dict[str, List[EntityObservation]],
+diff -ru spatial_crdt_v3_original/spatial_crdt/patches.py evaluation/spatial_crdt_v3_fixed/spatial_crdt/patches.py
+--- spatial_crdt_v3_original/spatial_crdt/patches.py	2026-12-01 02:00:38.000000000 +0800
++++ evaluation/spatial_crdt_v3_fixed/spatial_crdt/patches.py	2026-12-01 11:19:23.754819299 +0800
+@@ -11,6 +11,7 @@
+ 
+ import ast
+ import json
++import math
+ import re
+ from dataclasses import dataclass, field
+ from typing import Any, Dict, List, Optional, Tuple
+@@ -51,51 +52,111 @@
+ ]
+ 
+ 
+-def get_patch_json_schema(schema_mode: str = "discrete_bearing") -> Dict[str, Any]:
+-    """Return strict JSON Schema for vLLM/OpenAI structured output decoding."""
+-    entity_args_props: Dict[str, Any] = {
+-        "entity_id": {"type": "string"},
+-        "label": {"type": "string"},
+-        "frame_id": {"type": "string"},
+-        "confidence": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+-    }
++def _object(properties, required):
++    return {"type": "object", "properties": properties, "required": list(required), "additionalProperties": False}
++
++
++def _op_arg_schemas(schema_mode):
++    text = {"type": "string", "minLength": 1, "maxLength": 160}
++    refs = {"type": "array", "items": text, "maxItems": 12}
++    num = {"type": "number", "minimum": -1e6, "maximum": 1e6}
++    prob = {"type": "number", "minimum": 0, "maximum": 1}
++    common = dict(frame_id=text, confidence=prob)
++    entity = dict(common, entity_id=text, label=text)
++    transform = dict(src_frame=text, dst_frame=text, tx=num, ty=num, yaw_deg=num,
++                     confidence=prob, supersedes_dots=refs)
+     if schema_mode == "continuous_xy":
+-        entity_args_props["position_xy"] = {
+-            "type": "array",
+-            "items": {"type": "number"},
+-            "minItems": 2,
+-            "maxItems": 2,
+-        }
++        entity["position_xy"] = {"type": "array", "items": num, "minItems": 2, "maxItems": 2}
++        location = ("position_xy",)
++    elif schema_mode == "discrete_bearing":
++        entity.update(bearing_sector={"type": "string", "enum": ALLOWED_BEARINGS},
++                      depth_rank={"type": "integer", "minimum": 1, "maximum": 5})
++        location = ("bearing_sector", "depth_rank")
++        transform.update(tx={"type": "number", "enum": [0]}, ty={"type": "number", "enum": [0]},
++                         yaw_deg={"type": "number", "enum": [-180, -135, -90, -45, 0, 45, 90, 135, 180]})
+     else:
+-        entity_args_props["bearing_sector"] = {"type": "string", "enum": ALLOWED_BEARINGS}
+-        entity_args_props["depth_rank"] = {"type": "integer", "minimum": 1, "maximum": 5}
++        raise ValueError(f"Unknown schema {schema_mode!r}")
++    return {
++        "add_entity": _object(entity, ("entity_id", "frame_id", *location)),
++        "link_alias": _object(dict(entity_a=text, entity_b=text), ("entity_a", "entity_b")),
++        "assert_frame_transform": _object(transform, ("src_frame", "dst_frame", "tx", "ty", "yaw_deg")),
++        "assert_relation": _object(dict(common, subject_id=text, object_id=text, supersedes_dots=refs,
++                                          predicate={"type": "string", "enum": ALLOWED_PREDICATES},
++                                          value={"anyOf": [num, {"type": "null"}]}),
++                                   ("subject_id", "object_id", "predicate", "frame_id")),
++        "retract_frame_dots": _object(dict(dots=refs), ("dots",)),
++        "retract_relation_dots": _object(dict(dots=refs), ("dots",)),
++        "report_occlusion": _object(dict(occluder_id=text, target_id=text, ask_agents=refs, priority=prob),
++                                    ("occluder_id", "target_id", "ask_agents")),
++        "resolve_blind_spot": _object(dict(task_id=text), ("task_id",)),
++    }
++
+ 
++def get_patch_json_schema(schema_mode: str = "discrete_bearing", allow_vlm_pose: bool = False) -> Dict[str, Any]:
++    """Constrain each operation to the fields of its matching tag."""
++    variants = [_object(dict(op={"type": "string", "enum": [op]}, args=spec), ("op", "args"))
++                for op, spec in _op_arg_schemas(schema_mode).items()
++                if allow_vlm_pose or op not in {"assert_frame_transform", "retract_frame_dots"}]
+     return {
+         "name": f"spatial_crdt_patch_{schema_mode}",
+         "strict": False,
+-        "schema": {
+-            "type": "object",
+-            "properties": {
++        "schema": _object(
++            {
+                 "view_summary": {"type": "string", "maxLength": 240},
+                 "ops": {
+                     "type": "array",
+                     "minItems": 1,
+-                    "maxItems": 14,
+-                    "items": {
+-                        "type": "object",
+-                        "properties": {
+-                            "op": {"type": "string", "enum": sorted(ALLOWED_OPS)},
+-                            "args": {"type": "object"},
+-                        },
+-                        "required": ["op", "args"],
+-                    },
++                    "maxItems": 10,
++                    "items": {"anyOf": variants},
+                 },
+             },
+-            "required": ["view_summary", "ops"],
+-        },
++            ("view_summary", "ops"),
++        ),
+     }
+ 
+ 
++def _matches_schema(value, spec):
++    """Interpret the limited JSON Schema vocabulary emitted above, including finite numeric bounds."""
++    if "anyOf" in spec:
++        return any(_matches_schema(value, s) for s in spec["anyOf"])
++    kind = spec["type"]
++    if kind == "null":
++        return value is None
++    if kind == "object":
++        props = spec["properties"]
++        return (isinstance(value, dict) and set(spec["required"]) <= value.keys() <= props.keys()
++                and all(_matches_schema(v, props[k]) for k, v in value.items()))
++    if kind == "array":
++        return (isinstance(value, (list, tuple)) and spec.get("minItems", 0) <= len(value) <= spec["maxItems"]
++                and all(_matches_schema(x, spec["items"]) for x in value))
++    if kind == "string":
++        return (isinstance(value, str) and bool(value.strip())
++                and len(value) <= spec.get("maxLength", math.inf)
++                and ("enum" not in spec or value in spec["enum"]))
++    if type(value) not in (int, float) or (type(value) is float and not math.isfinite(value)):
++        return False
++    return ((kind != "integer" or type(value) is int or value.is_integer())
++            and ("enum" not in spec or value in spec["enum"])
++            and spec.get("minimum", -math.inf) <= value <= spec.get("maximum", math.inf))
++
++
++def validate_patch_ops(patch: "SpatialPatch", schema_mode: str, allow_vlm_pose: bool = False) -> "SpatialPatch":
++    """Keep only typed operations after parsing or salvage, independent of the backend."""
++    schemas = _op_arg_schemas(schema_mode)
++    for op in patch.ops:
++        # Coordinates are egocentric; a round-0 model can confuse the named team frame with its own.
++        if op.op in {"add_entity", "assert_relation"} and isinstance(op.args.get("frame_id"), str):
++            op.args["frame_id"] = patch.agent_id
++    patch.ops = [
++        op for op in patch.ops
++        if _matches_schema(op.args, schemas[op.op])
++        and (allow_vlm_pose or op.op not in {"assert_frame_transform", "retract_frame_dots"})
++    ][:10]
++    if not patch.ops and patch.parse_status != "truncated":
++        patch.parse_status = "empty"
++    return patch
++
++
+ def get_final_answer_json_schema(valid_options: List[str]) -> Dict[str, Any]:
+     """Return strict JSON Schema for final MCQ answer extraction (eliminates missing answers)."""
+     return {
+@@ -177,12 +238,12 @@
+     decoder = json.JSONDecoder()
+     idx = 0
+     n = len(text)
++    pattern = re.compile(r'\{\s*"op"\s*:')
+     while idx < n:
+-        pos = text.find('{"op"', idx)
+-        if pos == -1:
+-            pos = text.find('{ "op"', idx)
+-        if pos == -1:
++        hit = pattern.search(text, idx)
++        if hit is None:
+             break
++        pos = hit.start()
+         try:
+             obj, end = decoder.raw_decode(text, pos)
+             if isinstance(obj, dict) and obj.get("op") in ALLOWED_OPS:
+Only in evaluation/spatial_crdt_v3_fixed/tests: test_v3_regressions.py

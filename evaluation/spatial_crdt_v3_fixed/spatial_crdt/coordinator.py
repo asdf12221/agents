@@ -1,0 +1,554 @@
+"""SpatialCRDT v3 Multi-Agent Coordinator (Provenance-Tagged Poses, Landmark Matching & Abstention-Safe Audit)."""
+
+from __future__ import annotations
+
+import json
+import math
+import random
+import re
+from dataclasses import dataclass, field
+from typing import Any, Dict, List, Optional, Sequence
+
+from .crdt_state import SE2Transform, SpatialCRDTState, merge_states, normalize_angle_deg, xy_to_bearing_sector
+from .datasets import MultiAgentSpatialSample
+from .geo_tests import GeometricAuditReport, run_geometric_unit_tests
+from .landmark_matcher import match_gt_entities, match_shared_landmarks
+from .patches import (
+    SpatialPatch,
+    apply_patch,
+    get_final_answer_json_schema,
+    get_patch_json_schema,
+    parse_patch_text,
+    validate_patch_ops,
+)
+from .pose_estimator import BasePoseEstimator, NonePoseEstimator
+from .vlm_backend import BaseVLMBackend
+
+PATCH_PROMPT_CONTINUOUS = """You are a spatial perception code-agent observing a scene from your own egocentric camera.
+Output ONLY a compact JSON object with keys "view_summary" (<= 1 sentence) and "ops" (at most 10 concise operations).
+Allowed ops:
+- {"op": "add_entity", "args": {"entity_id": str, "label": str, "frame_id": str, "position_xy": [x_m, y_m], "confidence": float}}
+- {"op": "link_alias", "args": {"entity_a": str, "entity_b": str}}
+- {"op": "assert_relation", "args": {"subject_id": str, "predicate": "left_of|right_of|in_front_of|behind|above|below|occludes|distance_m", "object_id": str, "frame_id": str, "confidence": float, "value": null_or_float}}
+- {"op": "report_occlusion", "args": {"occluder_id": str, "target_id": str, "ask_agents": [str]}}
+- {"op": "resolve_blind_spot", "args": {"task_id": str}}
+Use descriptive color+object entity_ids (e.g. "blue_table", "red_cube"). Do NOT guess camera extrinsics if uncalibrated."""
+
+PATCH_PROMPT_DISCRETE = """You are a spatial perception code-agent observing a scene from an egocentric camera.
+Output ONLY a compact JSON object with keys "view_summary" (<= 1 sentence) and "ops" (at most 10 concise operations).
+Allowed ops:
+- {"op": "add_entity", "args": {"entity_id": str, "label": str, "frame_id": str, "bearing_sector": "front|front_left|left|back_left|back|back_right|right|front_right", "depth_rank": 1_to_5, "confidence": float}}
+- {"op": "link_alias", "args": {"entity_a": str, "entity_b": str}}
+- {"op": "assert_relation", "args": {"subject_id": str, "predicate": "left_of|right_of|in_front_of|behind|above|below|occludes|closer_than", "object_id": str, "frame_id": str, "confidence": float}}
+- {"op": "report_occlusion", "args": {"occluder_id": str, "target_id": str, "ask_agents": [str]}}
+- {"op": "resolve_blind_spot", "args": {"task_id": str}}
+Use descriptive color+object entity_ids (e.g. "blue_table", "red_cube") and depth_rank 1=closest..5=farthest. Do NOT guess camera extrinsics."""
+
+FINAL_SYSTEM_PROMPT = (
+    "You are a spatial reasoning verifier. Output ONLY a JSON object with keys "
+    '"rationale" (1 short sentence) and "answer" (single uppercase option letter such as "A", "B", "C", or "D").'
+)
+
+
+def extract_mcq_letter_strict(text: str, valid_options: Sequence[str] = ("A", "B", "C", "D")) -> Optional[str]:
+    """Strictly parse an explicit MCQ letter; returns None if missing/unparseable (never silently guesses)."""
+    valid_set = {v.upper() for v in valid_options}
+    cleaned = text.strip()
+    if not cleaned:
+        return None
+
+    # 1. Try JSON object {"answer": "X"}
+    try:
+        m_json = re.search(r"\{.*\}", cleaned, flags=re.DOTALL)
+        if m_json:
+            obj = json.loads(m_json.group(0))
+            if isinstance(obj, dict) and "answer" in obj:
+                value = obj["answer"]
+                ans = value.strip().upper() if isinstance(value, str) else None
+                return ans if ans in valid_set else None
+    except Exception:
+        pass
+
+    # 2. Explicit answer patterns
+    patterns = [
+        r"^\s*(?:Final )?Answer\s*[:\-]\s*\(?([A-F])\)?[.)]?\s*$",
+        r'"answer"\s*:\s*"([A-F])"',
+        r"^\s*\(?([A-F])\)?[\.\)]?\s*$",
+    ]
+    matches = {x.upper() for pat in patterns for x in re.findall(pat, cleaned, flags=re.IGNORECASE | re.MULTILINE)}
+    return next(iter(matches)) if len(matches) == 1 and matches <= valid_set else None
+
+
+def format_options(options: Dict[str, str]) -> str:
+    return "\n".join(f"{k}. {v}" for k, v in sorted(options.items()))
+
+
+def compute_gt_geometry_errors(
+    state: SpatialCRDTState,
+    scene_gt: Optional[Dict[str, Any]],
+    verified_only: bool = True,
+) -> Dict[str, Optional[float]]:
+    """Quantitatively evaluate predicted poses, XY positions, bearings, and entity coverage against GT."""
+    if not scene_gt:
+        return {"yaw_mae_deg": None, "xy_rmse_m": None, "bearing_acc": None, "entity_coverage": None}
+
+    yaw_errors: List[float] = []
+    gt_poses = scene_gt.get("gt_camera_poses") or {}
+    ref = gt_poses.get(state.canonical_frame, {})
+    world_to_ref = SE2Transform(ref.get("tx", 0.0), ref.get("ty", 0.0), ref.get("yaw_deg", 0.0)).inverse()
+    pred_tfs = state.compute_canonical_frame_transforms(verified_only=verified_only)
+    for aid, gt_pose in gt_poses.items():
+        if aid == state.canonical_frame or aid not in pred_tfs:
+            continue
+        gt_yaw = world_to_ref.yaw_deg + float(gt_pose["yaw_deg"])
+        yaw_errors.append(abs(normalize_angle_deg(pred_tfs[aid].yaw_deg - gt_yaw)))
+
+    gt_xy_map = scene_gt.get("gt_entity_xy") or {}
+    canon_ents = state.canonical_entities()
+    pred_xy_map = state.canonical_entity_positions(verified_only=verified_only)
+    pred_bearings = state.canonical_entity_bearings(verified_only=verified_only)
+
+    xy_sq_errs: List[float] = []
+    bearing_hits: List[float] = []
+    matched_count = 0
+
+    matches = match_gt_entities(gt_xy_map, canon_ents)
+    for gt_eid, matched_cid in matches.items():
+        gt_xy = gt_xy_map[gt_eid]
+        matched_count += 1
+        gx, gy = world_to_ref.transform_point(float(gt_xy[0]), float(gt_xy[1]))
+        if matched_cid in pred_xy_map:
+            px, py = pred_xy_map[matched_cid]
+            xy_sq_errs.append((px - gx) ** 2 + (py - gy) ** 2)
+        if matched_cid in pred_bearings:
+            gt_sec = xy_to_bearing_sector(gx, gy)
+            bearing_hits.append(1.0 if pred_bearings[matched_cid][0] == gt_sec else 0.0)
+
+    coverage = (matched_count / len(gt_xy_map)) if gt_xy_map else None
+    return {
+        "counts": dict(pose_expected=max(0, len(gt_poses) - 1), pose_evaluated=len(yaw_errors),
+                       yaw_abs_sum=sum(yaw_errors), xy_evaluated=len(xy_sq_errs), xy_sq_sum=sum(xy_sq_errs),
+                       bearing_evaluated=len(bearing_hits), bearing_hit=int(sum(bearing_hits)),
+                       entity_expected=len(gt_xy_map), entity_matched=matched_count, gt_matches=matches),
+        "yaw_mae_deg": round(sum(yaw_errors) / len(yaw_errors), 3) if yaw_errors else None,
+        "xy_rmse_m": round(math.sqrt(sum(xy_sq_errs) / len(xy_sq_errs)), 4) if xy_sq_errs else None,
+        "bearing_acc": round(sum(bearing_hits) / len(bearing_hits), 4) if bearing_hits else None,
+        "entity_coverage": round(coverage, 4) if coverage is not None else None,
+    }
+
+
+@dataclass
+class RunTrace:
+    sample_id: str
+    mode: str
+    schema_mode: str
+    pose_source: str
+    predicted_answer: Optional[str]
+    ground_truth: str
+    correct: bool
+    missing_answer: bool
+    comm_tokens: int
+    rounds_used: int
+    audit_status_round0: str
+    audit_status_final: str
+    geo_consistent: bool
+    order_invariant: Optional[bool] = None
+    num_geo_violations_round0: int = 0
+    num_geo_violations_final: int = 0
+    parse_statuses_round0: List[str] = field(default_factory=list)
+    total_ops_final: int = 0
+    yaw_mae_deg: Optional[float] = None
+    xy_rmse_m: Optional[float] = None
+    bearing_acc: Optional[float] = None
+    entity_coverage: Optional[float] = None
+    scene_code: str = ""
+    audit_round0: Optional[Dict[str, Any]] = None
+    geometry_counts: Dict[str, Any] = field(default_factory=dict)
+    applied_pose_edges: List[Dict[str, Any]] = field(default_factory=list)
+    audit_final: Optional[Dict[str, Any]] = None
+
+
+class SpatialCRDTCoordinator:
+    """Orchestrates SpatialCRDT v3 with pluggable geometric pose estimators and abstention-safe audit."""
+
+    def __init__(
+        self,
+        backend: BaseVLMBackend,
+        pose_estimator: Optional[BasePoseEstimator] = None,
+        schema_mode: str = "discrete_bearing",
+        allow_vlm_pose_guess: bool = False,
+        max_repair_rounds: int = 1,
+        max_patch_tokens: int = 1024,
+        retry_on_bad_patch: bool = True,
+        verify_order_invariance: bool = True,
+        seed: int = 42,
+    ) -> None:
+        self.backend = backend
+        self.pose_estimator = pose_estimator or NonePoseEstimator()
+        self.schema_mode = schema_mode
+        self.allow_vlm_pose_guess = allow_vlm_pose_guess
+        self.max_repair_rounds = max_repair_rounds
+        self.max_patch_tokens = max_patch_tokens
+        self.retry_on_bad_patch = retry_on_bad_patch
+        self.verify_order_invariance = verify_order_invariance
+        self.rng = random.Random(seed)
+
+    @property
+    def verified_only(self) -> bool:
+        return not self.allow_vlm_pose_guess
+
+    def run_sample(self, sample: MultiAgentSpatialSample, mode: str = "spatial_crdt_full") -> RunTrace:
+        if mode == "single_view":
+            return self._run_single_view(sample)
+        if mode == "centralized_concat":
+            return self._run_centralized_concat(sample)
+        if mode == "nl_debate":
+            return self._run_nl_debate(sample)
+        if mode == "crdt_raw":
+            return self._run_spatial_crdt(sample, run_audit=False, enable_repair=False)
+        if mode == "crdt_audit_only":
+            return self._run_spatial_crdt(sample, run_audit=True, enable_repair=False)
+        if mode == "spatial_crdt_full":
+            return self._run_spatial_crdt(sample, run_audit=True, enable_repair=True)
+        raise ValueError(f"Unknown mode: {mode}")
+
+    def _ask_final_mcq(
+        self,
+        sample: MultiAgentSpatialSample,
+        user_prompt: str,
+        image_paths: Sequence[str],
+        mode: str,
+        crdt_state: Optional[SpatialCRDTState] = None,
+    ) -> Optional[str]:
+        valid_opts = sorted(sample.options.keys())
+        resp = self.backend.generate(
+            system_prompt=FINAL_SYSTEM_PROMPT,
+            user_prompt=user_prompt,
+            image_paths=image_paths,
+            max_tokens=256,
+            json_schema=get_final_answer_json_schema(valid_opts),
+            metadata={
+                "role": "final_answer",
+                "mode": mode,
+                "crdt_state": crdt_state,
+                "scene_gt": sample.scene_gt,
+            },
+        )
+        return extract_mcq_letter_strict(resp, valid_opts)
+
+    def _run_single_view(self, sample: MultiAgentSpatialSample) -> RunTrace:
+        a0 = sample.agents[0]
+        prompt = f"Question: {sample.question}\nOptions:\n{format_options(sample.options)}"
+        pred = self._ask_final_mcq(sample, prompt, a0.image_paths, mode="single_view")
+        return RunTrace(
+            sample_id=sample.sample_id,
+            mode="single_view",
+            schema_mode=self.schema_mode,
+            pose_source=self.pose_estimator.source_name,
+            predicted_answer=pred,
+            ground_truth=sample.answer,
+            correct=(pred == sample.answer),
+            missing_answer=(pred is None),
+            comm_tokens=0,
+            rounds_used=0,
+            audit_status_round0="SKIPPED",
+            audit_status_final="SKIPPED",
+            geo_consistent=False,
+        )
+
+    def _run_centralized_concat(self, sample: MultiAgentSpatialSample) -> RunTrace:
+        all_imgs = [p for ag in sample.agents for p in ag.image_paths]
+        view_notes = "\n".join(
+            f"- {ag.agent_id}: {ag.description or f'{len(ag.image_paths)} image(s)'}"
+            for ag in sample.agents
+        )
+        prompt = (
+            f"All agent views are provided in order:\n{view_notes}\n\n"
+            f"Question: {sample.question}\nOptions:\n{format_options(sample.options)}"
+        )
+        pred = self._ask_final_mcq(sample, prompt, all_imgs, mode="centralized_concat")
+        return RunTrace(
+            sample_id=sample.sample_id,
+            mode="centralized_concat",
+            schema_mode=self.schema_mode,
+            pose_source=self.pose_estimator.source_name,
+            predicted_answer=pred,
+            ground_truth=sample.answer,
+            correct=(pred == sample.answer),
+            missing_answer=(pred is None),
+            comm_tokens=max(0, len(sample.agents) - 1) * 512,
+            rounds_used=1,
+            audit_status_round0="SKIPPED",
+            audit_status_final="SKIPPED",
+            geo_consistent=False,
+        )
+
+    def _run_nl_debate(self, sample: MultiAgentSpatialSample) -> RunTrace:
+        transcript: List[str] = []
+        comm_tokens = 0
+        for r in range(2):
+            for ag in sample.agents:
+                history = "\n".join(transcript) if transcript else "(no messages yet)"
+                prompt = (
+                    f"You are {ag.agent_id}. Question: {sample.question}\n"
+                    f"Options:\n{format_options(sample.options)}\n"
+                    f"Prior team messages:\n{history}\n"
+                    f"Share your spatial observation in 2 concise sentences."
+                )
+                msg = self.backend.generate(
+                    system_prompt="You are a collaborative spatial reasoning agent.",
+                    user_prompt=prompt,
+                    image_paths=ag.image_paths,
+                    max_tokens=256,
+                    metadata={"role": "nl_debate_turn", "agent_id": ag.agent_id, "round": r, "scene_gt": sample.scene_gt},
+                )
+                transcript.append(f"[{ag.agent_id} r{r}]: {msg}")
+                comm_tokens += max(1, (len(msg) + 3) // 4)
+        final_prompt = (
+            "Team discussion:\n" + "\n".join(transcript) + "\n\n"
+            f"Question: {sample.question}\nOptions:\n{format_options(sample.options)}"
+        )
+        pred = self._ask_final_mcq(sample, final_prompt, (), mode="nl_debate")
+        return RunTrace(
+            sample_id=sample.sample_id,
+            mode="nl_debate",
+            schema_mode=self.schema_mode,
+            pose_source=self.pose_estimator.source_name,
+            predicted_answer=pred,
+            ground_truth=sample.answer,
+            correct=(pred == sample.answer),
+            missing_answer=(pred is None),
+            comm_tokens=comm_tokens,
+            rounds_used=2,
+            audit_status_round0="SKIPPED",
+            audit_status_final="SKIPPED",
+            geo_consistent=False,
+            order_invariant=False,
+        )
+
+    def _emit_patch_with_retry(
+        self,
+        agent_id: str,
+        round_idx: int,
+        user_prompt: str,
+        image_paths: Sequence[str],
+        metadata: Dict[str, Any],
+    ) -> SpatialPatch:
+        sys_prompt = PATCH_PROMPT_CONTINUOUS if self.schema_mode == "continuous_xy" else PATCH_PROMPT_DISCRETE
+        schema = get_patch_json_schema(self.schema_mode, self.allow_vlm_pose_guess)
+        if self.allow_vlm_pose_guess:
+            sys_prompt = sys_prompt.rsplit("Do NOT guess camera extrinsics", 1)[0] + (
+                "Legacy diagnostic: an assert_frame_transform may estimate yaw from your local frame into the team frame. "
+                "Use zero translation and yaw in multiples of 45 degrees for discrete_bearing."
+            )
+        raw = self.backend.generate(
+            system_prompt=sys_prompt,
+            user_prompt=user_prompt,
+            image_paths=image_paths,
+            max_tokens=self.max_patch_tokens,
+            json_schema=schema,
+            metadata=metadata,
+        )
+        patch = parse_patch_text(agent_id=agent_id, round_idx=round_idx, text=raw)
+        patch = validate_patch_ops(patch, self.schema_mode, self.allow_vlm_pose_guess)
+        if self.retry_on_bad_patch and (patch.parse_status in ("truncated", "empty") or len(patch.ops) == 0):
+            retry_prompt = user_prompt + "\nIMPORTANT: Keep JSON under 6 operations total."
+            raw2 = self.backend.generate(
+                system_prompt=sys_prompt,
+                user_prompt=retry_prompt,
+                image_paths=image_paths,
+                max_tokens=self.max_patch_tokens,
+                json_schema=schema,
+                metadata=metadata,
+            )
+            patch2 = parse_patch_text(agent_id=agent_id, round_idx=round_idx, text=raw2)
+            patch2 = validate_patch_ops(patch2, self.schema_mode, self.allow_vlm_pose_guess)
+            if patch2.ops and (patch2.parse_status == "valid_json" or len(patch2.ops) > len(patch.ops)):
+                return patch2
+        return patch
+
+    def _run_spatial_crdt(
+        self,
+        sample: MultiAgentSpatialSample,
+        run_audit: bool = True,
+        enable_repair: bool = True,
+    ) -> RunTrace:
+        canonical_frame = sample.agents[0].agent_id
+        expected_agents = [ag.agent_id for ag in sample.agents]
+        base_state = SpatialCRDTState(scene_id=sample.sample_id, canonical_frame=canonical_frame)
+
+        # 1. Inject verified geometric poses from pluggable pose_estimator (gt_oracle / vggt / none)
+        pose_edges = self.pose_estimator.estimate_edges(sample)
+        if self.schema_mode == "continuous_xy":
+            # RGB-only VGGT translation has arbitrary global scale, incompatible with metre-valued points.
+            pose_edges = [edge for edge in pose_edges if not edge.provenance.startswith("vggt")]
+        pose_state = base_state.copy()
+        for edge in pose_edges:
+            pose_state.add_frame_edge(edge)
+
+        # 2. Parallel egocentric Patch emission
+        round0_states: List[SpatialCRDTState] = []
+        parse_statuses: List[str] = []
+        comm_tokens = 0
+        for ag in sample.agents:
+            user_prompt = (
+                f"You are {ag.agent_id}. Use frame_id={ag.agent_id} for every local entity and relation. Canonical team frame is {canonical_frame}.\n"
+                f"Question: {sample.question}\nOptions:\n{format_options(sample.options)}\n"
+                f"Emit a compact SpatialPatch JSON describing key landmarks, question-relevant objects, "
+                f"and local spatial relations/occlusions."
+            )
+            patch = self._emit_patch_with_retry(
+                agent_id=ag.agent_id,
+                round_idx=0,
+                user_prompt=user_prompt,
+                image_paths=ag.image_paths,
+                metadata={
+                    "role": "patch_round0",
+                    "agent_id": ag.agent_id,
+                    "schema_mode": self.schema_mode,
+                    "scene_gt": sample.scene_gt,
+                },
+            )
+            parse_statuses.append(patch.parse_status)
+            comm_tokens += patch.estimated_tokens()
+            round0_states.append(apply_patch(base_state, patch))
+
+        # 3. Deterministic CRDT Join across pose_state + all agent states
+        merged = pose_state
+        for st in round0_states:
+            merged = merge_states(merged, st)
+
+        # 4. Deterministic provenance-tagged shared landmark correspondence
+        match_shared_landmarks(merged)
+
+        # Optional order-invariance check across random permutations
+        order_invariant: Optional[bool] = None
+        if self.verify_order_invariance and len(round0_states) >= 2:
+            perm = [pose_state] + list(round0_states)
+            self.rng.shuffle(perm)
+            alt = perm[0]
+            for st in perm[1:]:
+                alt = merge_states(alt, st)
+            match_shared_landmarks(alt)
+            order_invariant = (merged.state_hash() == alt.state_hash())
+
+        audit_r0: GeometricAuditReport = run_geometric_unit_tests(
+            merged,
+            expected_agents=expected_agents,
+            schema_mode=self.schema_mode,
+            verified_only=self.verified_only,
+        )
+        rounds_used = 1
+
+        # 5. Abstention-safe repair: ONLY fires on FAILED_CONFLICT or INSUFFICIENT_EVIDENCE (never DISCONNECTED_ABSTAIN!)
+        if run_audit and enable_repair and audit_r0.should_trigger_repair:
+            for task in audit_r0.blind_spot_tasks:
+                merged.add_blind_spot(task)
+
+            for r_idx in range(1, self.max_repair_rounds + 1):
+                open_tasks = [
+                    t for tid, t in sorted(merged.blind_spots.items())
+                    if not t.resolved and tid not in merged.resolved_blind_spots
+                ]
+                if not open_tasks:
+                    break
+                agent_map = {ag.agent_id: ag for ag in sample.agents}
+                queried_agents: Dict[str, List[str]] = {}
+                for task in open_tasks:
+                    for aid in task.target_agents:
+                        if aid in agent_map:
+                            queried_agents.setdefault(aid, []).append(f"[{task.task_id}] {task.question}")
+
+                if not queried_agents:
+                    break
+                rounds_used += 1
+                for aid, questions in sorted(queried_agents.items()):
+                    ag = agent_map[aid]
+                    repair_prompt = (
+                        f"You are {aid}. Use frame_id={aid} for local observations. Geometric unit tests flagged:\n" + "\n".join(questions) + "\n\n"
+                        f"Current merged scene code:\n"
+                        f"{merged.to_python_scene_code(verified_only=self.verified_only, expected_agents=expected_agents)}\n\n"
+                        f"Re-inspect your local view and emit a compact corrective SpatialPatch JSON."
+                    )
+                    patch = self._emit_patch_with_retry(
+                        agent_id=aid,
+                        round_idx=r_idx,
+                        user_prompt=repair_prompt,
+                        image_paths=ag.image_paths,
+                        metadata={
+                            "role": "patch_repair",
+                            "agent_id": aid,
+                            "round": r_idx,
+                            "schema_mode": self.schema_mode,
+                            "open_tasks": [t.to_dict() for t in open_tasks],
+                            "scene_gt": sample.scene_gt,
+                        },
+                    )
+                    comm_tokens += patch.estimated_tokens()
+                    merged = merge_states(merged, apply_patch(base_state, patch))
+
+                # Recompute inferred aliases after evidence changes, without retaining stale links.
+                derived = [k for k in merged.alias_records if k[2] == "semantic_landmark_match"]
+                for key in derived:
+                    merged.alias_records.pop(key)
+                    if not any(k[:2] == key[:2] for k in merged.alias_records):
+                        merged.alias_links.discard(key[:2])
+                match_shared_landmarks(merged)
+                if not run_geometric_unit_tests(
+                    merged, expected_agents=expected_agents, schema_mode=self.schema_mode, verified_only=self.verified_only
+                ).should_trigger_repair:
+                    break
+
+        audit_final = run_geometric_unit_tests(
+            merged, expected_agents=expected_agents, schema_mode=self.schema_mode, verified_only=self.verified_only
+        )
+        scene_code = merged.to_python_scene_code(verified_only=self.verified_only, expected_agents=expected_agents)
+
+        if run_audit:
+            audit_block = (
+                f"Geometric Audit Status: {audit_final.status} "
+                f"(violations={audit_final.num_violations})\n\n"
+            )
+            mode_name = "spatial_crdt_full" if enable_repair else "crdt_audit_only"
+        else:
+            audit_block = ""
+            mode_name = "crdt_raw"
+
+        final_prompt = (
+            f"Merged SpatialCRDT Executable Scene State:\n```python\n{scene_code}\n```\n\n"
+            f"{audit_block}"
+            f"Question: {sample.question}\n"
+            f"Options:\n{format_options(sample.options)}"
+        )
+        pred = self._ask_final_mcq(sample, final_prompt, (), mode=mode_name, crdt_state=merged)
+        gt_errs = compute_gt_geometry_errors(merged, sample.scene_gt, verified_only=self.verified_only)
+
+        return RunTrace(
+            sample_id=sample.sample_id,
+            mode=mode_name,
+            schema_mode=self.schema_mode,
+            pose_source=self.pose_estimator.source_name,
+            predicted_answer=pred,
+            ground_truth=sample.answer,
+            correct=(pred == sample.answer),
+            missing_answer=(pred is None),
+            comm_tokens=comm_tokens,
+            rounds_used=rounds_used,
+            audit_status_round0=audit_r0.status if run_audit else "SKIPPED",
+            audit_status_final=audit_final.status if run_audit else "SKIPPED",
+            geo_consistent=audit_final.all_passed,
+            order_invariant=order_invariant,
+            num_geo_violations_round0=audit_r0.num_violations,
+            num_geo_violations_final=audit_final.num_violations,
+            parse_statuses_round0=parse_statuses,
+            total_ops_final=merged.total_active_ops(),
+            yaw_mae_deg=gt_errs["yaw_mae_deg"],
+            xy_rmse_m=gt_errs["xy_rmse_m"],
+            bearing_acc=gt_errs["bearing_acc"],
+            entity_coverage=gt_errs["entity_coverage"],
+            scene_code=scene_code,
+            audit_round0=audit_r0.summary_dict(),
+            applied_pose_edges=[e.to_dict() for e in pose_edges],
+            geometry_counts=gt_errs.get("counts", {}),
+            audit_final=audit_final.summary_dict(),
+        )

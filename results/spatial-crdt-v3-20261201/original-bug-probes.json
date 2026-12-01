@@ -1,0 +1,21 @@
+{
+  "bad_numeric_patch_raises": "could not convert string to float: 'one'",
+  "local_occlusion": 1,
+  "status": "DISCONNECTED_ABSTAIN",
+  "should_trigger_repair": false,
+  "truth_pose_plus_peer_only_bearing": [
+    "left",
+    1.0
+  ],
+  "example_for_peer_in_front": {
+    "one_metre_position_in_ref": [
+      2.6,
+      3.2
+    ],
+    "five_metre_position_in_ref": [
+      -1.4,
+      3.2
+    ],
+    "why": "identical source front bearing, different reference bearings with a translated origin"
+  }
+}
