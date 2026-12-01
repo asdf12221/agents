@@ -1,0 +1,26 @@
+{
+  "python": "3.10.12",
+  "libraries": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "xgrammar": "0.1.29",
+    "numpy": "2.2.6",
+    "pillow": "12.3.0",
+    "tokenizers": "0.23.3",
+    "accelerate": "1.15.0",
+    "matplotlib": "3.10.9",
+    "jsonschema": "3.2.0"
+  },
+  "model_backends": [
+    "Qwen3-VL-4B-Instruct",
+    "Qwen3-VL-8B-Instruct"
+  ],
+  "decoder": "HF + xgrammar",
+  "gpu": "RTX 4090",
+  "physical_gpu_ids": [
+    1,
+    2,
+    3,
+    4
+  ]
+}

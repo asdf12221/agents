@@ -1,0 +1,580 @@
+diff '--color=auto' -ru -x __pycache__ -x '*.pyc' -x v3_fixed_to_v4_step1.diff /working_dir/c_d6bf5f58bac0e475/spatial_crdt_v4_step1/spatial_crdt/coordinator.py /working_dir/c_d6bf5f58bac0e475/spatial_crdt_v4_step2/spatial_crdt/coordinator.py
+--- /working_dir/c_d6bf5f58bac0e475/spatial_crdt_v4_step1/spatial_crdt/coordinator.py	2026-12-01 04:24:05.885832470 +0000
++++ /working_dir/c_d6bf5f58bac0e475/spatial_crdt_v4_step2/spatial_crdt/coordinator.py	2026-12-01 05:47:44.667443418 +0000
+@@ -28,6 +28,7 @@
+ from .patches import (
+     SpatialPatch,
+     apply_patch,
++    enforce_patch_boundaries,
+     get_final_answer_json_schema,
+     get_patch_json_schema,
+     parse_patch_text,
+@@ -64,7 +65,7 @@
+ - {"o":"r","a":"obj1","p":"left|right|front|behind|above|below|occ|closer","b":"obj2"} (optional "rep":["dot"] to replace wrong dot)
+ - {"o":"q","occ":"box","tgt":"chair","ask":["agent_1"]} (ask peer about occluded target)
+ - {"o":"x","dots":["agent_0:r0:op1"]} (retract wrong relation dot)
+-- {"o":"v","tid":"task_id"} (mark blind-spot resolved)
++- {"o":"v","tid":"occ_xxxx","st":"seen|not_seen|uncertain","ev":"short evidence"} (verify blind-spot; use not_seen/uncertain if unsure—do NOT guess!)
+ - {"o":"l","a":"id1","b":"id2"} (link alias)
+ Report ONLY question-relevant objects/relations. Keep JSON minimal."""
+ 
+@@ -187,6 +188,12 @@
+     total_ops_final: int = 0
+     retracted_relation_dots_count: int = 0
+     occlusion_queries_dispatched: int = 0
++    occlusion_verified_seen: int = 0
++    occlusion_not_seen_or_uncertain: int = 0
++    blocked_cross_agent_retractions: int = 0
++    blocked_inactive_retractions: int = 0
++    blocked_unassigned_task_closures: int = 0
++    gated_out_guess_ops: int = 0
+     wire_bytes_total: int = 0
+     yaw_mae_deg: Optional[float] = None
+     xy_rmse_m: Optional[float] = None
+@@ -417,6 +424,36 @@
+                 return patch2
+         return patch
+ 
++    @staticmethod
++    def _build_scoped_repair_context(
++        state: SpatialCRDTState,
++        agent_id: str,
++        tasks: Sequence[Any],
++    ) -> str:
++        """Minimal scoped repair context: only target entities and `agent_id`'s OWN active relations/dots."""
++        target_ents = sorted({state.resolve_entity_id(e) for t in tasks for e in t.entities})
++        own_rels = [
++            f"  ({state.resolve_entity_id(r.subject_id)!r}, {r.predicate!r}, {state.resolve_entity_id(r.object_id)!r}, dot={dot!r})"
++            for dot, r in state.active_relations().items()
++            if r.agent_id == agent_id
++        ]
++        own_ents = [
++            f"  {cid!r}: bearing={o.bearing_sector}, depth_rank={o.depth_rank}"
++            for cid, obs_list in sorted(state.canonical_entities().items())
++            for o in obs_list
++            if o.agent_id == agent_id
++        ]
++        lines = [
++            f"TARGET_ENTITIES = {target_ents!r}",
++            "YOUR_OWN_ENTITIES = [",
++            *(own_ents or ["  # none"]),
++            "]",
++            "YOUR_OWN_ACTIVE_RELATIONS (you may ONLY retract your own dot IDs listed here) = [",
++            *(own_rels or ["  # none"]),
++            "]",
++        ]
++        return "\n".join(lines)
++
+     def _run_spatial_crdt(
+         self,
+         sample: MultiAgentSpatialSample,
+@@ -440,6 +477,14 @@
+         parse_statuses: List[str] = []
+         comm_tokens = 0
+         wire_bytes = 0
++        boundary_totals: Dict[str, int] = {
++            "blocked_cross_agent_retractions": 0,
++            "blocked_inactive_retractions": 0,
++            "blocked_unassigned_task_closures": 0,
++            "occlusion_verified_seen": 0,
++            "occlusion_not_seen_or_uncertain": 0,
++            "gated_out_guess_ops": 0,
++        }
+         for ag in sample.agents:
+             user_prompt = (
+                 f"You are {ag.agent_id}. Team anchor is {canonical_frame}.\n"
+@@ -463,6 +508,14 @@
+             parse_statuses.append(patch.parse_status)
+             wire_bytes += patch.wire_bytes()
+             comm_tokens += patch.estimated_tokens()
++            patch, bstats0 = enforce_patch_boundaries(
++                patch,
++                base_state,
++                allowed_task_ids=set(),
++                allow_cross_agent_retract=False,
++            )
++            for k, v in bstats0.items():
++                boundary_totals[k] += v
+             round0_states.append(apply_patch(base_state, patch))
+ 
+         # 3. Deterministic CRDT Join
+@@ -506,12 +559,12 @@
+                 if not open_tasks:
+                     break
+                 agent_map = {ag.agent_id: ag for ag in sample.agents}
+-                queried_agents: Dict[str, List[str]] = {}
++                queried_agents: Dict[str, List[Any]] = {}
+                 for task in open_tasks:
+                     targets = [aid for aid in task.target_agents if aid in agent_map]
+-                    # For occlusion queries with empty/self-only ask_agents, route to all other peers
+                     if task.kind == "occlusion_query":
+-                        reporter = task.task_id.split(":")[1] if task.task_id.startswith("occ:") and len(task.task_id.split(":")) >= 2 else ""
++                        m_rep = re.match(r"Agent\s+(\S+)\s+reports", task.question)
++                        reporter = m_rep.group(1) if m_rep else ""
+                         peer_targets = [aid for aid in targets if aid != reporter]
+                         if not peer_targets:
+                             peer_targets = [aid for aid in expected_agents if aid != reporter]
+@@ -519,19 +572,23 @@
+                         if targets:
+                             occlusion_queries_dispatched += 1
+                     for aid in targets:
+-                        queried_agents.setdefault(aid, []).append(f"[{task.task_id}] {task.question}")
++                        queried_agents.setdefault(aid, []).append(task)
+ 
+                 if not queried_agents:
+                     break
+                 rounds_used += 1
+-                for aid, questions in sorted(queried_agents.items()):
++                for aid, assigned_tasks in sorted(queried_agents.items()):
+                     ag = agent_map[aid]
++                    q_lines = [f"[{t.task_id}] {t.question}" for t in assigned_tasks]
++                    scoped_ctx = self._build_scoped_repair_context(merged, aid, assigned_tasks)
+                     repair_prompt = (
+-                        f"You are {aid}. Resolve the following audit/occlusion queries:\n"
+-                        + "\n".join(questions)
+-                        + "\n\nCurrent merged scene state (use exact 'dot' IDs in 'rep'/'supersedes_dots' or 'x'/'retract_relation_dots' to retract wrong relations, and 'v'/'resolve_blind_spot' for resolved task_ids):\n"
+-                        + f"{merged.to_python_scene_code(verified_only=self.verified_only, expected_agents=expected_agents)}\n\n"
+-                        + "Re-inspect your local view and emit a compact corrective SpatialPatch JSON."
++                        f"You are {aid}. Resolve ONLY your assigned queries below:\n"
++                        + "\n".join(q_lines)
++                        + "\n\n"
++                        + scoped_ctx
++                        + "\n\nRules: (1) Only retract YOUR OWN active dot IDs listed above; NEVER retract another agent's dot. "
++                        + "(2) For occlusion queries, emit v with tid and st='seen'|'not_seen'|'uncertain' + short ev; "
++                        + "ONLY add target entities/relations if st='seen' in YOUR image."
+                     )
+                     patch = self._emit_patch_with_retry(
+                         agent_id=aid,
+@@ -544,12 +601,22 @@
+                             "round": r_idx,
+                             "schema_mode": self.schema_mode,
+                             "compact": self.compact_patch,
+-                            "open_tasks": [t.to_dict() for t in open_tasks],
++                            "open_tasks": [t.to_dict() for t in assigned_tasks],
+                             "scene_gt": sample.scene_gt,
+                         },
+                     )
+                     wire_bytes += patch.wire_bytes()
+                     comm_tokens += patch.estimated_tokens()
++                    assigned_map = {t.task_id: t for t in assigned_tasks}
++                    patch, bstats = enforce_patch_boundaries(
++                        patch,
++                        merged,
++                        allowed_task_ids=set(assigned_map.keys()),
++                        dispatched_tasks=assigned_map,
++                        allow_cross_agent_retract=False,
++                    )
++                    for k, v in bstats.items():
++                        boundary_totals[k] += v
+                     merged = merge_states(merged, apply_patch(base_state, patch))
+ 
+                 derived = [k for k in merged.alias_records if k[2] == "semantic_landmark_match"]
+@@ -617,6 +684,12 @@
+             total_ops_final=merged.total_active_ops(),
+             retracted_relation_dots_count=len(merged.relation_tombstones),
+             occlusion_queries_dispatched=occlusion_queries_dispatched,
++            occlusion_verified_seen=boundary_totals["occlusion_verified_seen"],
++            occlusion_not_seen_or_uncertain=boundary_totals["occlusion_not_seen_or_uncertain"],
++            blocked_cross_agent_retractions=boundary_totals["blocked_cross_agent_retractions"],
++            blocked_inactive_retractions=boundary_totals["blocked_inactive_retractions"],
++            blocked_unassigned_task_closures=boundary_totals["blocked_unassigned_task_closures"],
++            gated_out_guess_ops=boundary_totals["gated_out_guess_ops"],
+             yaw_mae_deg=gt_errs["yaw_mae_deg"],
+             xy_rmse_m=gt_errs["xy_rmse_m"],
+             bearing_acc=gt_errs["bearing_acc"],
+diff '--color=auto' -ru -x __pycache__ -x '*.pyc' -x v3_fixed_to_v4_step1.diff /working_dir/c_d6bf5f58bac0e475/spatial_crdt_v4_step1/spatial_crdt/evaluator.py /working_dir/c_d6bf5f58bac0e475/spatial_crdt_v4_step2/spatial_crdt/evaluator.py
+--- /working_dir/c_d6bf5f58bac0e475/spatial_crdt_v4_step1/spatial_crdt/evaluator.py	2026-12-01 04:24:22.332831180 +0000
++++ /working_dir/c_d6bf5f58bac0e475/spatial_crdt_v4_step2/spatial_crdt/evaluator.py	2026-12-01 05:47:45.800443319 +0000
+@@ -50,6 +50,12 @@
+         "avg_ops_final": round(sum(t.total_ops_final for t in traces) / n, 2),
+         "total_retracted_relation_dots": sum(t.retracted_relation_dots_count for t in traces),
+         "total_occlusion_queries_dispatched": sum(t.occlusion_queries_dispatched for t in traces),
++        "total_occlusion_verified_seen": sum(t.occlusion_verified_seen for t in traces),
++        "total_occlusion_not_seen_or_uncertain": sum(t.occlusion_not_seen_or_uncertain for t in traces),
++        "total_blocked_cross_agent_retractions": sum(t.blocked_cross_agent_retractions for t in traces),
++        "total_blocked_inactive_retractions": sum(t.blocked_inactive_retractions for t in traces),
++        "total_blocked_unassigned_task_closures": sum(t.blocked_unassigned_task_closures for t in traces),
++        "total_gated_out_guess_ops": sum(t.gated_out_guess_ops for t in traces),
+         "round0_valid_json_rate": round(valid_json_rate, 4) if valid_json_rate is not None else None,
+         "round0_truncated_rate": round(truncated_rate, 4) if truncated_rate is not None else None,
+         "round0_empty_patch_rate": round(empty_patch_rate, 4) if empty_patch_rate is not None else None,
+diff '--color=auto' -ru -x __pycache__ -x '*.pyc' -x v3_fixed_to_v4_step1.diff /working_dir/c_d6bf5f58bac0e475/spatial_crdt_v4_step1/spatial_crdt/geo_tests.py /working_dir/c_d6bf5f58bac0e475/spatial_crdt_v4_step2/spatial_crdt/geo_tests.py
+--- /working_dir/c_d6bf5f58bac0e475/spatial_crdt_v4_step1/spatial_crdt/geo_tests.py	2026-12-01 04:22:23.906840919 +0000
++++ /working_dir/c_d6bf5f58bac0e475/spatial_crdt_v4_step2/spatial_crdt/geo_tests.py	2026-12-01 05:47:43.638443506 +0000
+@@ -18,6 +18,7 @@
+ from typing import Dict, List, Optional, Sequence, Set, Tuple
+ 
+ from .crdt_state import BlindSpotTask, SpatialCRDTState
++from .patches import make_short_task_id
+ 
+ OPPOSITE_PREDICATES = {
+     "left_of": "right_of",
+@@ -284,7 +285,7 @@
+                     violations.append(f"Relational contradiction on ({sub}, {obj}): both {pred} and {opp} (dots={conflict_dots})")
+                     tasks.append(
+                         BlindSpotTask(
+-                            task_id=f"rel_conflict:{scope}:{key[0]}:{key[1]}:{pred}",
++                            task_id=make_short_task_id("rel", scope, key[0], key[1], pred),
+                             kind="relation_conflict",
+                             target_agents=agents_involved,
+                             entities=(key[0], key[1]),
+@@ -310,7 +311,7 @@
+                     for c in sorted(edges.get(b, ())):
+                         if a in edges.get(c, ()):
+                             cyc = tuple(sorted((a, b, c)))
+-                            tid = f"trans_cycle:{scope}:{pred}:{cyc[0]}:{cyc[1]}:{cyc[2]}"
++                            tid = make_short_task_id("trn", scope, pred, cyc[0], cyc[1], cyc[2])
+                             if any(t.task_id == tid for t in tasks):
+                                 continue
+                             involved = tuple(
+@@ -413,7 +414,7 @@
+                     violations.append(f"Within-frame depth contradiction in {fid}: {u} <-> {v}")
+                     tasks.append(
+                         BlindSpotTask(
+-                            task_id=f"depth_conflict:{fid}:{pair[0]}:{pair[1]}",
++                            task_id=make_short_task_id("dep", fid, pair[0], pair[1]),
+                             kind="depth_conflict",
+                             target_agents=agents,
+                             entities=pair,
+@@ -460,7 +461,7 @@
+                 violations.append(f"Entity {obj} occluded by {sub} from {r.agent_id} with no peer observation yet")
+                 tasks.append(
+                     BlindSpotTask(
+-                        task_id=f"vis_occ:{r.agent_id}:{sub}:{obj}",
++                        task_id=make_short_task_id("voc", r.agent_id, sub, obj),
+                         kind="occlusion_query",
+                         target_agents=unobstructed_peers,
+                         entities=tuple(sorted((sub, obj))),
+@@ -487,7 +488,7 @@
+                         peers = tuple(sorted(a for a in all_agents if a != r.agent_id)) or (r.agent_id,)
+                         tasks.append(
+                             BlindSpotTask(
+-                                task_id=f"vis_ray:{r.agent_id}:{other_id}:{sub}",
++                                task_id=make_short_task_id("vry", r.agent_id, other_id, sub),
+                                 kind="occlusion_query",
+                                 target_agents=peers,
+                                 entities=tuple(sorted((other_id, sub))),
+diff '--color=auto' -ru -x __pycache__ -x '*.pyc' -x v3_fixed_to_v4_step1.diff /working_dir/c_d6bf5f58bac0e475/spatial_crdt_v4_step1/spatial_crdt/patches.py /working_dir/c_d6bf5f58bac0e475/spatial_crdt_v4_step2/spatial_crdt/patches.py
+--- /working_dir/c_d6bf5f58bac0e475/spatial_crdt_v4_step1/spatial_crdt/patches.py	2026-12-01 04:22:23.695840943 +0000
++++ /working_dir/c_d6bf5f58bac0e475/spatial_crdt_v4_step2/spatial_crdt/patches.py	2026-12-01 05:47:40.225443798 +0000
+@@ -1,19 +1,24 @@
+-"""Constrained JSON-Schema SpatialPatch DSL and parser (v4 Step-1).
++"""Constrained JSON-Schema SpatialPatch DSL, deterministic short IDs, and Step-2 boundary enforcement.
+ 
+-Preserves 100% of v3_fixed's per-op `anyOf` JSON Schema & local validation, and adds:
+-  - `compact=True` ultra-compact wire schema (`{"s": ..., "ops": [max 6]}` with 1-2 char keys)
+-    targeting <200 Qwen tokens/question while compiling transparently into canonical `PatchOp`s.
+-  - Exact wire-byte/token measurement over the actual emitted compact JSON.
++Step-2 upgrades on top of v4_step1:
++  1. Deterministic fixed-length task IDs (`occ_<8hex>`, <=16 chars) so compact `v.tid` (max 48) never overflows.
++  2. `enforce_patch_boundaries()`:
++       - Active-dot allowlist: rejects inactive/non-existent/future dots before tombstone insertion.
++       - Ownership boundary: blocks cross-agent relation retraction by default.
++       - Task-ID allowlist: only allows closing `tid`s actually dispatched to that agent.
++       - Tri-state occlusion evidence gate (`seen` | `not_seen` | `uncertain`): strips target guesses
++         when an agent reports `not_seen` or `uncertain`.
+ """
+ 
+ from __future__ import annotations
+ 
+ import ast
++import hashlib
+ import json
+ import math
+ import re
+ from dataclasses import dataclass, field
+-from typing import Any, Dict, List, Optional, Tuple
++from typing import Any, Dict, List, Optional, Set, Tuple
+ 
+ from .crdt_state import (
+     BEARING_SECTOR_TO_DEG,
+@@ -49,6 +54,7 @@
+     "distance_m",
+     "visible_from",
+ ]
++ALLOWED_VERIFY_STATUSES = ["seen", "not_seen", "uncertain"]
+ 
+ COMPACT_BEARING_MAP = {
+     "F": "front",
+@@ -75,6 +81,12 @@
+ }
+ 
+ 
++def make_short_task_id(prefix: str, *parts: str) -> str:
++    """Create a deterministic, CRDT-safe fixed-length task ID (<=16 chars, well under 48-char schema limit)."""
++    digest = hashlib.sha256("|".join(str(p) for p in parts).encode("utf-8")).hexdigest()[:8]
++    return f"{prefix}_{digest}"
++
++
+ def _object(properties, required):
+     return {"type": "object", "properties": properties, "required": list(required), "additionalProperties": False}
+ 
+@@ -111,12 +123,19 @@
+         "retract_relation_dots": _object(dict(dots=refs), ("dots",)),
+         "report_occlusion": _object(dict(occluder_id=text, target_id=text, ask_agents=refs, priority=prob),
+                                     ("occluder_id", "target_id", "ask_agents")),
+-        "resolve_blind_spot": _object(dict(task_id=text), ("task_id",)),
++        "resolve_blind_spot": _object(
++            dict(
++                task_id=text,
++                status={"type": "string", "enum": ALLOWED_VERIFY_STATUSES},
++                evidence={"type": "string", "maxLength": 120},
++            ),
++            ("task_id",),
++        ),
+     }
+ 
+ 
+ def get_compact_patch_json_schema(schema_mode: str = "discrete_bearing") -> Dict[str, Any]:
+-    """Ultra-compact xgrammar-compatible JSON Schema (<200 tokens/question)."""
++    """Ultra-compact xgrammar-compatible JSON Schema with tri-state blind-spot verification."""
+     short_id = {"type": "string", "minLength": 1, "maxLength": 48}
+     refs = {"type": "array", "items": short_id, "maxItems": 4}
+     num = {"type": "number", "minimum": -1e4, "maximum": 1e4}
+@@ -158,7 +177,12 @@
+         ("o", "dots"),
+     )
+     resolve_variant = _object(
+-        {"o": {"type": "string", "enum": ["v"]}, "tid": short_id},
++        {
++            "o": {"type": "string", "enum": ["v"]},
++            "tid": short_id,
++            "st": {"type": "string", "enum": ALLOWED_VERIFY_STATUSES},
++            "ev": {"type": "string", "maxLength": 96},
++        },
+         ("o", "tid"),
+     )
+     alias_variant = _object(
+@@ -189,7 +213,6 @@
+     allow_vlm_pose: bool = False,
+     compact: bool = False,
+ ) -> Dict[str, Any]:
+-    """Constrain each operation to the fields of its matching tag."""
+     if compact and not allow_vlm_pose:
+         return get_compact_patch_json_schema(schema_mode)
+     variants = [_object(dict(op={"type": "string", "enum": [op]}, args=spec), ("op", "args"))
+@@ -243,7 +266,6 @@
+     allow_vlm_pose: bool = False,
+     max_ops: int = 10,
+ ) -> "SpatialPatch":
+-    """Keep only typed operations after parsing or salvage, independent of the backend."""
+     schemas = _op_arg_schemas(schema_mode)
+     for op in patch.ops:
+         if op.op in {"add_entity", "assert_relation"}:
+@@ -259,6 +281,123 @@
+     return patch
+ 
+ 
++def enforce_patch_boundaries(
++    patch: "SpatialPatch",
++    state: SpatialCRDTState,
++    allowed_task_ids: Optional[Set[str]] = None,
++    dispatched_tasks: Optional[Dict[str, BlindSpotTask]] = None,
++    allow_cross_agent_retract: bool = False,
++) -> Tuple["SpatialPatch", Dict[str, int]]:
++    """Enforce Step-2 ownership, active-dot, task-ID, and tri-state occlusion evidence boundaries."""
++    active_rels = state.active_relations()
++    stats = {
++        "blocked_cross_agent_retractions": 0,
++        "blocked_inactive_retractions": 0,
++        "blocked_unassigned_task_closures": 0,
++        "occlusion_verified_seen": 0,
++        "occlusion_not_seen_or_uncertain": 0,
++        "gated_out_guess_ops": 0,
++    }
++
++    # First pass: inspect resolve_blind_spot ops for tri-state occlusion gating & task allowlist
++    unseen_targets: Set[str] = set()
++    kept_ops_pass1: List[PatchOp] = []
++    for op in patch.ops:
++        if op.op == "resolve_blind_spot":
++            tid = str(op.args.get("task_id", "")).strip()
++            if allowed_task_ids is not None and tid not in allowed_task_ids:
++                stats["blocked_unassigned_task_closures"] += 1
++                continue
++            status = str(op.args.get("status", "")).strip().lower()
++            task = (dispatched_tasks or {}).get(tid) or state.blind_spots.get(tid)
++            if task is not None and task.kind == "occlusion_query":
++                if status in ("not_seen", "uncertain"):
++                    stats["occlusion_not_seen_or_uncertain"] += 1
++                    # Target entity is the occluded target (entities contains (occluder, target) sorted;
++                    # gate out guesses about any entity from this occlusion task not previously observed by this agent)
++                    already_seen = {
++                        cid for cid, obs_list in state.canonical_entities().items()
++                        if any(o.agent_id == patch.agent_id for o in obs_list)
++                    }
++                    for ent in task.entities:
++                        cid = state.resolve_entity_id(ent)
++                        if cid not in already_seen:
++                            unseen_targets.add(ent)
++                            unseen_targets.add(cid)
++                elif status == "seen":
++                    stats["occlusion_verified_seen"] += 1
++            kept_ops_pass1.append(op)
++        else:
++            kept_ops_pass1.append(op)
++
++    # Second pass: filter retractions & strip hallucinated guesses about unseen occluded targets
++    final_ops: List[PatchOp] = []
++    for op in kept_ops_pass1:
++        if op.op == "retract_relation_dots":
++            valid_dots: List[str] = []
++            for d in op.args.get("dots") or []:
++                d_str = str(d)
++                if d_str not in active_rels:
++                    stats["blocked_inactive_retractions"] += 1
++                elif not allow_cross_agent_retract and active_rels[d_str].agent_id != patch.agent_id:
++                    stats["blocked_cross_agent_retractions"] += 1
++                else:
++                    valid_dots.append(d_str)
++            if valid_dots:
++                final_ops.append(PatchOp(op="retract_relation_dots", args={"dots": valid_dots}))
++            continue
++
++        if op.op == "assert_relation":
++            sub = str(op.args.get("subject_id", "")).strip()
++            obj = str(op.args.get("object_id", "")).strip()
++            if unseen_targets and (
++                sub in unseen_targets
++                or obj in unseen_targets
++                or state.resolve_entity_id(sub) in unseen_targets
++                or state.resolve_entity_id(obj) in unseen_targets
++            ):
++                stats["gated_out_guess_ops"] += 1
++                continue
++            args = dict(op.args)
++            if "supersedes_dots" in args:
++                valid_sup: List[str] = []
++                for d in args.get("supersedes_dots") or []:
++                    d_str = str(d)
++                    if d_str not in active_rels:
++                        stats["blocked_inactive_retractions"] += 1
++                    elif not allow_cross_agent_retract and active_rels[d_str].agent_id != patch.agent_id:
++                        stats["blocked_cross_agent_retractions"] += 1
++                    else:
++                        valid_sup.append(d_str)
++                if valid_sup:
++                    args["supersedes_dots"] = valid_sup
++                else:
++                    args.pop("supersedes_dots", None)
++            final_ops.append(PatchOp(op="assert_relation", args=args))
++            continue
++
++        if op.op == "add_entity":
++            eid = str(op.args.get("entity_id", "")).strip()
++            if unseen_targets and (eid in unseen_targets or state.resolve_entity_id(eid) in unseen_targets):
++                stats["gated_out_guess_ops"] += 1
++                continue
++            final_ops.append(op)
++            continue
++
++        final_ops.append(op)
++
++    filtered = SpatialPatch(
++        agent_id=patch.agent_id,
++        round_idx=patch.round_idx,
++        ops=final_ops,
++        view_summary=patch.view_summary,
++        raw_text=patch.raw_text,
++        parse_status=patch.parse_status,
++        is_compact=patch.is_compact,
++    )
++    return filtered, stats
++
++
+ def get_final_answer_json_schema(valid_options: List[str]) -> Dict[str, Any]:
+     return {
+         "name": "spatial_crdt_final_mcq",
+@@ -286,8 +425,6 @@
+ 
+ @dataclass
+ class SpatialPatch:
+-    """A single agent's structured CRDT delta patch with parse diagnostics."""
+-
+     agent_id: str
+     round_idx: int
+     ops: List[PatchOp] = field(default_factory=list)
+@@ -297,7 +434,6 @@
+     is_compact: bool = False
+ 
+     def wire_bytes(self) -> int:
+-        """Exact wire byte length of the emitted payload (compact raw JSON if available)."""
+         if self.raw_text:
+             return len(self.raw_text.strip().encode("utf-8"))
+         return self.byte_size()
+@@ -364,7 +500,12 @@
+     if tag == "x":
+         return PatchOp(op="retract_relation_dots", args={"dots": list(item.get("dots") or [])})
+     if tag == "v":
+-        return PatchOp(op="resolve_blind_spot", args={"task_id": str(item.get("tid", "")).strip()})
++        v_args: Dict[str, Any] = {"task_id": str(item.get("tid", "")).strip()}
++        if item.get("st"):
++            v_args["status"] = str(item["st"]).strip().lower()
++        if item.get("ev"):
++            v_args["evidence"] = str(item["ev"]).strip()
++        return PatchOp(op="resolve_blind_spot", args=v_args)
+     if tag == "l":
+         return PatchOp(
+             op="link_alias",
+@@ -451,7 +592,6 @@
+ 
+ 
+ def parse_patch_text(agent_id: str, round_idx: int, text: str) -> SpatialPatch:
+-    """Parse VLM output (full or compact JSON, or Python DSL) into canonical SpatialPatch."""
+     cleaned = _extract_code_block(text)
+     view_summary = ""
+ 
+@@ -633,14 +773,15 @@
+         elif op.op == "report_occlusion":
+             occluder = str(a.get("occluder_id", "unknown"))
+             target = str(a.get("target_id", "unknown"))
+-            tid = f"occ:{patch.agent_id}:{occluder}:{target}"
++            # Deterministic fixed-length task ID (12 chars) guaranteed <= 48-char compact schema limit!
++            tid = make_short_task_id("occ", patch.agent_id, occluder, target)
+             next_state.add_blind_spot(
+                 BlindSpotTask(
+                     task_id=tid,
+                     kind="occlusion_query",
+                     target_agents=tuple(sorted(str(x) for x in a.get("ask_agents", []))),
+                     entities=tuple(sorted([occluder, target])),
+-                    question=f"Agent {patch.agent_id} reports {target} is occluded by {occluder}; verify visibility and bearing/position of {target}.",
++                    question=f"Agent {patch.agent_id} reports {target} is occluded by {occluder}; check your view and report st=seen|not_seen|uncertain for {target}.",
+                     priority=float(a.get("priority", 0.9)),
+                     resolved=False,
+                 )
+@@ -649,5 +790,12 @@
+             tid = str(a.get("task_id", "")).strip()
+             if tid:
+                 next_state.resolve_blind_spot(tid)
++                st_str = str(a.get("status", "")).strip().lower()
++                ev_str = str(a.get("evidence", "")).strip()
++                if st_str or ev_str:
++                    note = f"verify[{tid}] {patch.agent_id}: st={st_str or 'resolved'}"
++                    if ev_str:
++                        note += f" ({ev_str})"
++                    next_state.add_agent_summary(f"{dot}:verify", note)
+ 
+     return next_state
+diff '--color=auto' -ru -x __pycache__ -x '*.pyc' -x v3_fixed_to_v4_step1.diff /working_dir/c_d6bf5f58bac0e475/spatial_crdt_v4_step1/tests/test_v4_step1.py /working_dir/c_d6bf5f58bac0e475/spatial_crdt_v4_step2/tests/test_v4_step1.py
+--- /working_dir/c_d6bf5f58bac0e475/spatial_crdt_v4_step1/tests/test_v4_step1.py	2026-12-01 04:24:51.226828918 +0000
++++ /working_dir/c_d6bf5f58bac0e475/spatial_crdt_v4_step2/tests/test_v4_step1.py	2026-12-01 05:48:25.826439903 +0000
+@@ -10,7 +10,7 @@
+ from spatial_crdt.crdt_state import RelationFactor, SpatialCRDTState
+ from spatial_crdt.datasets import AgentObservationInput, MultiAgentSpatialSample
+ from spatial_crdt.geo_tests import run_geometric_unit_tests
+-from spatial_crdt.patches import apply_patch, get_patch_json_schema, parse_patch_text, validate_patch_ops
++from spatial_crdt.patches import apply_patch, get_patch_json_schema, make_short_task_id, parse_patch_text, validate_patch_ops
+ from spatial_crdt.pose_estimator import NonePoseEstimator
+ from spatial_crdt.vlm_backend import BaseVLMBackend
+ 
+@@ -101,7 +101,7 @@
+                         "s": "Red chair is behind box.",
+                         "ops": [
+                             {"o": "e", "id": "red_chair", "b": "F", "d": 2},
+-                            {"o": "v", "tid": "occ:agent_0:box:red_chair"},
++                            {"o": "v", "tid": make_short_task_id("occ", "agent_0", "box", "red_chair"), "st": "seen", "ev": "chair visible behind box"},
+                         ],
+                     }
+                 )
+Only in /working_dir/c_d6bf5f58bac0e475/spatial_crdt_v4_step2/tests: test_v4_step2.py
+Only in /working_dir/c_d6bf5f58bac0e475/spatial_crdt_v4_step2: v4_step1_to_step2.diff

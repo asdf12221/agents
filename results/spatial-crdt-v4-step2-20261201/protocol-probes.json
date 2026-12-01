@@ -1,0 +1,86 @@
+{
+  "task_id": {
+    "request_valid": true,
+    "length": 12,
+    "deterministic": true,
+    "compact_closure_valid": true
+  },
+  "relation_boundary": {
+    "own_active_removed": true,
+    "peer_active_retained": true,
+    "later_write_retained": true
+  },
+  "unassigned_round0_close_blocked": true,
+  "verifications": {
+    "not_seen": {
+      "target_entity_accepted": false,
+      "task_marked_closed": true,
+      "summary_retained": true,
+      "boundary_counts": {
+        "blocked_cross_agent_retractions": 0,
+        "blocked_inactive_retractions": 0,
+        "blocked_unassigned_task_closures": 0,
+        "occlusion_verified_seen": 0,
+        "occlusion_not_seen_or_uncertain": 1,
+        "gated_out_guess_ops": 1
+      }
+    },
+    "uncertain": {
+      "target_entity_accepted": false,
+      "task_marked_closed": true,
+      "summary_retained": true,
+      "boundary_counts": {
+        "blocked_cross_agent_retractions": 0,
+        "blocked_inactive_retractions": 0,
+        "blocked_unassigned_task_closures": 0,
+        "occlusion_verified_seen": 0,
+        "occlusion_not_seen_or_uncertain": 1,
+        "gated_out_guess_ops": 1
+      }
+    },
+    "seen": {
+      "target_entity_accepted": true,
+      "task_marked_closed": true,
+      "summary_retained": true,
+      "boundary_counts": {
+        "blocked_cross_agent_retractions": 0,
+        "blocked_inactive_retractions": 0,
+        "blocked_unassigned_task_closures": 0,
+        "occlusion_verified_seen": 1,
+        "occlusion_not_seen_or_uncertain": 0,
+        "gated_out_guess_ops": 0
+      }
+    },
+    "missing_status": {
+      "target_entity_accepted": true,
+      "task_marked_closed": true,
+      "summary_retained": true,
+      "boundary_counts": {
+        "blocked_cross_agent_retractions": 0,
+        "blocked_inactive_retractions": 0,
+        "blocked_unassigned_task_closures": 0,
+        "occlusion_verified_seen": 0,
+        "occlusion_not_seen_or_uncertain": 0,
+        "gated_out_guess_ops": 0
+      }
+    },
+    "no_response_op": {
+      "target_entity_accepted": true,
+      "task_marked_closed": false,
+      "summary_retained": true,
+      "boundary_counts": {
+        "blocked_cross_agent_retractions": 0,
+        "blocked_inactive_retractions": 0,
+        "blocked_unassigned_task_closures": 0,
+        "occlusion_verified_seen": 0,
+        "occlusion_not_seen_or_uncertain": 0,
+        "gated_out_guess_ops": 0
+      }
+    }
+  },
+  "multi_recipient": {
+    "first_negative_closes_task": true,
+    "another_preassigned_reply_allowed": true,
+    "resolution_is_boolean": true
+  }
+}

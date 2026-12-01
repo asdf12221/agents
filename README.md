@@ -1,9 +1,14 @@
 # agents
 
-## SpatialCRDT v4 Step 1
+## SpatialCRDT v4 Step 2
 
-- [第四轮完整报告](results/spatial-crdt-v4-step1-20261201/report.md)：VSI-Bench 40、Rendered-GT 40、MaRiO 200。
-- [原包源码与测试](evaluation/spatial_crdt_v4_step1/) · [复现与环境](requirements/spatial-crdt-v4-step1.md) · [逐题评分、输入哈希与图表](results/spatial-crdt-v4-step1-20261201/)
+- [复核协议与通信实验报告](results/spatial-crdt-v4-step2-20261201/report.md)：VSI-Bench 40、Rendered-GT 40、MaRiO 200。
+- [原包源码](evaluation/spatial_crdt_v4_step2/) · [复现与环境](requirements/spatial-crdt-v4-step2.md) · [逐题评分、输入哈希与图表](results/spatial-crdt-v4-step2-20261201/)
+
+## SpatialCRDT v4 Step 2
+
+- [复核协议与通信实验报告](results/spatial-crdt-v4-step2-20261201/report.md)：VSI-Bench 40、Rendered-GT 40、MaRiO 200。
+- [原包源码](evaluation/spatial_crdt_v4_step2/) · [复现与环境](requirements/spatial-crdt-v4-step2.md) · [逐题评分、输入哈希与图表](results/spatial-crdt-v4-step2-20261201/)
 
 ## SpatialCRDT v4 Step 1
 
