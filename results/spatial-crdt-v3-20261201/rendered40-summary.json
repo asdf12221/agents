@@ -1,0 +1,2002 @@
+{
+  "configs": [
+    {
+      "source": "evaluation/spatial_crdt_v3_fixed",
+      "manifest": "datasets/spatial-crdt-v2-rendered40/rendered_gt_bench.jsonl",
+      "output": "results/spatial-crdt-v3-20261201/rendered40-grammar/shard-0",
+      "dataset": "rendered_gt",
+      "model": "Qwen3-VL-8B-Instruct",
+      "base_url": null,
+      "jobs": 8,
+      "hf_schema_batch": 4,
+      "start": 0,
+      "end": 10,
+      "schemas": [
+        "discrete_bearing"
+      ],
+      "modes": [
+        "single_view",
+        "centralized_concat",
+        "nl_debate",
+        "crdt_raw",
+        "crdt_audit_only",
+        "spatial_crdt_full"
+      ],
+      "poses": [
+        "none",
+        "gt_oracle",
+        "identity",
+        "vggt_raw",
+        "vggt_gated"
+      ],
+      "pose_dir": "results/spatial-crdt-v3-20261201/pose-render40/vg",
+      "select": null,
+      "sample_ids": [
+        "render_gt_000",
+        "render_gt_001",
+        "render_gt_002",
+        "render_gt_003",
+        "render_gt_004",
+        "render_gt_005",
+        "render_gt_006",
+        "render_gt_007",
+        "render_gt_008",
+        "render_gt_009"
+      ],
+      "manifest_sha256": "42cad3e5df7de9820935783478d4e62cce86f78aba03a40dc4999eb17dfa806c",
+      "source_sha256": {
+        "__init__.py": "b1115630c7094546a47b621258b94431fd66bc7b90baebf91412267a2818b595",
+        "coordinator.py": "5b95eda6cc0053ed654aac185768b859bc9ca6c2497d5242c2ff5a21f52b23cf",
+        "crdt_state.py": "b7876b80e8877514f0d93135902544e783debed7466406b626d7719644b196ac",
+        "datasets.py": "63f7d9077d6dd94487573c60dd4c685f1854d6179b71014841b6c193202020dc",
+        "evaluator.py": "4d8b6cfb66d754527720e6e7bcd7fb16c933c5ff8fc1c6407efa336be19f7d97",
+        "geo_tests.py": "dc517149613a720bc46bc30bfcad590c3b5e4510d5776c6759856d11d565d99f",
+        "landmark_matcher.py": "423d9d7b8f308e7f53f66e38f301ebd246c57521a5014b6477e0e47ae9263ab4",
+        "patches.py": "681fbc17abfdfc198d489fba12c738f771d6ec74218a0151206e78b7900a700c",
+        "pose_estimator.py": "29d56728ada8a8f13aec5962261034f79e5510ce54daa5429f0627e60e43aec5",
+        "render_gt_bench.py": "d008715a73eb1b4b7809a45ea9676b7e4adb774efa32ab4a6824ff9ca8692c6d",
+        "vlm_backend.py": "369eb8b6fe3402c0b3d6411b1ffc46fa4c6063f9775a31148b004395a36dc9b1"
+      },
+      "runner_sha256": "b43478380ec8c90a0ffdf7a4e9fc4cd52b59de4a76cc7398a4527d0d7fd7566e",
+      "pose_record_sha256": {
+        "render_gt_000": "a07c6469cbb4d90d79cd79337a8866cff622cf69a4c6bc23c42db0af192b3a2e",
+        "render_gt_001": "74fa48aae512506b3efcafb232762ab8ab2df422a5ccac42a7794206877fdd8c",
+        "render_gt_002": "88d49978e759fb40c2cc930eaf536a4002307d0b67eb00941ef385bbceeb9134",
+        "render_gt_003": "b45b2b76d1572f16a9030b77eee80b9923dd3e1ef218d75dad34545858b9d5af",
+        "render_gt_004": "e60c91b56137d681f7d509bfd23304f4f8bee9994b905278399d4188dfdb16af",
+        "render_gt_005": "2986e6a4b9edeb939b892cc9c470728c51889fd5a58b52603c44f0e3a46734f4",
+        "render_gt_006": "f45a4d136a1114e61d78fbe93b0e53e7ee43dbe690fd39a5808c6925146114cc",
+        "render_gt_007": "43abda91b42c9d5d4b7a6d0f10e344194a247ea3672116b9410b5abef04d16ad",
+        "render_gt_008": "d82dbb221aa66bfde26f665542923fdfd78c3d17275be4dc91c74914f1f8883f",
+        "render_gt_009": "595fc9090e1d3ecd1039208331855c29e591e7adad3ce56ede8ba764c20186a6"
+      },
+      "geometry_runner_sha256": "7d88a55300a1cf2c895eacc47211e697ea5d503c43722fb633ebfd6de56a48fe",
+      "model_config_sha256": {
+        "chat_template.json": "5c72a170d2a4a1a3bc5adad2e689ae28138a9700e5b8c96c0266331e86c0acce",
+        "config.json": "5cd452860dc1e9c29dd71cc3cef7f39b338b7a40793f7a260655c2d3568f3661",
+        "configuration.json": "f888421726665e8a84b738eed42a64875aed79de8be7daade851ac8bf4c0cef9",
+        "generation_config.json": "8469742d1fce0de951c8909b26a2c0c0d8490837ce476efb114da9e0cefc4d44",
+        "model.safetensors.index.json": "520b2e05079402e9468a8701d03d1154d14b2599593afb6effa7fb60c1bff070",
+        "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+        "tokenizer.json": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+        "tokenizer_config.json": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
+        "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      "backend_sha256": "a380ca0f395f1a5db24406c2a3228e36927c7259b0d17fc1f7d3d7563ca614ba",
+      "versions": {
+        "torch": "2.14.1",
+        "transformers": "5.20.2",
+        "xgrammar": "0.1.29"
+      }
+    },
+    {
+      "source": "evaluation/spatial_crdt_v3_fixed",
+      "manifest": "datasets/spatial-crdt-v2-rendered40/rendered_gt_bench.jsonl",
+      "output": "results/spatial-crdt-v3-20261201/rendered40-grammar/shard-1",
+      "dataset": "rendered_gt",
+      "model": "Qwen3-VL-8B-Instruct",
+      "base_url": null,
+      "jobs": 8,
+      "hf_schema_batch": 4,
+      "start": 10,
+      "end": 20,
+      "schemas": [
+        "discrete_bearing"
+      ],
+      "modes": [
+        "single_view",
+        "centralized_concat",
+        "nl_debate",
+        "crdt_raw",
+        "crdt_audit_only",
+        "spatial_crdt_full"
+      ],
+      "poses": [
+        "none",
+        "gt_oracle",
+        "identity",
+        "vggt_raw",
+        "vggt_gated"
+      ],
+      "pose_dir": "results/spatial-crdt-v3-20261201/pose-render40/vg",
+      "select": null,
+      "sample_ids": [
+        "render_gt_010",
+        "render_gt_011",
+        "render_gt_012",
+        "render_gt_013",
+        "render_gt_014",
+        "render_gt_015",
+        "render_gt_016",
+        "render_gt_017",
+        "render_gt_018",
+        "render_gt_019"
+      ],
+      "manifest_sha256": "42cad3e5df7de9820935783478d4e62cce86f78aba03a40dc4999eb17dfa806c",
+      "source_sha256": {
+        "__init__.py": "b1115630c7094546a47b621258b94431fd66bc7b90baebf91412267a2818b595",
+        "coordinator.py": "5b95eda6cc0053ed654aac185768b859bc9ca6c2497d5242c2ff5a21f52b23cf",
+        "crdt_state.py": "b7876b80e8877514f0d93135902544e783debed7466406b626d7719644b196ac",
+        "datasets.py": "63f7d9077d6dd94487573c60dd4c685f1854d6179b71014841b6c193202020dc",
+        "evaluator.py": "4d8b6cfb66d754527720e6e7bcd7fb16c933c5ff8fc1c6407efa336be19f7d97",
+        "geo_tests.py": "dc517149613a720bc46bc30bfcad590c3b5e4510d5776c6759856d11d565d99f",
+        "landmark_matcher.py": "423d9d7b8f308e7f53f66e38f301ebd246c57521a5014b6477e0e47ae9263ab4",
+        "patches.py": "681fbc17abfdfc198d489fba12c738f771d6ec74218a0151206e78b7900a700c",
+        "pose_estimator.py": "29d56728ada8a8f13aec5962261034f79e5510ce54daa5429f0627e60e43aec5",
+        "render_gt_bench.py": "d008715a73eb1b4b7809a45ea9676b7e4adb774efa32ab4a6824ff9ca8692c6d",
+        "vlm_backend.py": "369eb8b6fe3402c0b3d6411b1ffc46fa4c6063f9775a31148b004395a36dc9b1"
+      },
+      "runner_sha256": "b43478380ec8c90a0ffdf7a4e9fc4cd52b59de4a76cc7398a4527d0d7fd7566e",
+      "pose_record_sha256": {
+        "render_gt_010": "0a91c45018508920e366ed357bc85246936df9cba666b16d9b11ff550be3d00e",
+        "render_gt_011": "0cd9c78fc137dc6e6138463560595647747679392385b7da987ddff6b305902d",
+        "render_gt_012": "a882f839267e46e16589d77e60d2850e74e01a484e581e861101d991e96814b5",
+        "render_gt_013": "81e1952be7ef8351d9dd11bcc09fd643bbaa737d8b63e8936813fb066be15d30",
+        "render_gt_014": "2824d0b58499e8b50b9a9194cc10651bc81deb057733021699b8f934c64ac9ef",
+        "render_gt_015": "e8c16dfcb04777dd9b37b15b42e6346303160742ed08f65fe4a597f404c26cbc",
+        "render_gt_016": "5244f094d9268e26d72d9396758e9064e3e6a740ac3899ebf63d763ebf0ebebd",
+        "render_gt_017": "61c68856b39930109b0651488c73a310d3f6ea0b1a114fd62970514fbe3fafdc",
+        "render_gt_018": "bd5a88d865d84e07ba4ba990a1c81aa01d3f69176a4735e14531ea1c62b77cb2",
+        "render_gt_019": "6593a4f9115462ada546cf23fc6337fae1f4d61783900d3346211430dbef473c"
+      },
+      "geometry_runner_sha256": "7d88a55300a1cf2c895eacc47211e697ea5d503c43722fb633ebfd6de56a48fe",
+      "model_config_sha256": {
+        "chat_template.json": "5c72a170d2a4a1a3bc5adad2e689ae28138a9700e5b8c96c0266331e86c0acce",
+        "config.json": "5cd452860dc1e9c29dd71cc3cef7f39b338b7a40793f7a260655c2d3568f3661",
+        "configuration.json": "f888421726665e8a84b738eed42a64875aed79de8be7daade851ac8bf4c0cef9",
+        "generation_config.json": "8469742d1fce0de951c8909b26a2c0c0d8490837ce476efb114da9e0cefc4d44",
+        "model.safetensors.index.json": "520b2e05079402e9468a8701d03d1154d14b2599593afb6effa7fb60c1bff070",
+        "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+        "tokenizer.json": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+        "tokenizer_config.json": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
+        "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      "backend_sha256": "a380ca0f395f1a5db24406c2a3228e36927c7259b0d17fc1f7d3d7563ca614ba",
+      "versions": {
+        "torch": "2.14.1",
+        "transformers": "5.20.2",
+        "xgrammar": "0.1.29"
+      }
+    },
+    {
+      "source": "evaluation/spatial_crdt_v3_fixed",
+      "manifest": "datasets/spatial-crdt-v2-rendered40/rendered_gt_bench.jsonl",
+      "output": "results/spatial-crdt-v3-20261201/rendered40-grammar/shard-2",
+      "dataset": "rendered_gt",
+      "model": "Qwen3-VL-8B-Instruct",
+      "base_url": null,
+      "jobs": 8,
+      "hf_schema_batch": 4,
+      "start": 20,
+      "end": 30,
+      "schemas": [
+        "discrete_bearing"
+      ],
+      "modes": [
+        "single_view",
+        "centralized_concat",
+        "nl_debate",
+        "crdt_raw",
+        "crdt_audit_only",
+        "spatial_crdt_full"
+      ],
+      "poses": [
+        "none",
+        "gt_oracle",
+        "identity",
+        "vggt_raw",
+        "vggt_gated"
+      ],
+      "pose_dir": "results/spatial-crdt-v3-20261201/pose-render40/vg",
+      "select": null,
+      "sample_ids": [
+        "render_gt_020",
+        "render_gt_021",
+        "render_gt_022",
+        "render_gt_023",
+        "render_gt_024",
+        "render_gt_025",
+        "render_gt_026",
+        "render_gt_027",
+        "render_gt_028",
+        "render_gt_029"
+      ],
+      "manifest_sha256": "42cad3e5df7de9820935783478d4e62cce86f78aba03a40dc4999eb17dfa806c",
+      "source_sha256": {
+        "__init__.py": "b1115630c7094546a47b621258b94431fd66bc7b90baebf91412267a2818b595",
+        "coordinator.py": "5b95eda6cc0053ed654aac185768b859bc9ca6c2497d5242c2ff5a21f52b23cf",
+        "crdt_state.py": "b7876b80e8877514f0d93135902544e783debed7466406b626d7719644b196ac",
+        "datasets.py": "63f7d9077d6dd94487573c60dd4c685f1854d6179b71014841b6c193202020dc",
+        "evaluator.py": "4d8b6cfb66d754527720e6e7bcd7fb16c933c5ff8fc1c6407efa336be19f7d97",
+        "geo_tests.py": "dc517149613a720bc46bc30bfcad590c3b5e4510d5776c6759856d11d565d99f",
+        "landmark_matcher.py": "423d9d7b8f308e7f53f66e38f301ebd246c57521a5014b6477e0e47ae9263ab4",
+        "patches.py": "681fbc17abfdfc198d489fba12c738f771d6ec74218a0151206e78b7900a700c",
+        "pose_estimator.py": "29d56728ada8a8f13aec5962261034f79e5510ce54daa5429f0627e60e43aec5",
+        "render_gt_bench.py": "d008715a73eb1b4b7809a45ea9676b7e4adb774efa32ab4a6824ff9ca8692c6d",
+        "vlm_backend.py": "369eb8b6fe3402c0b3d6411b1ffc46fa4c6063f9775a31148b004395a36dc9b1"
+      },
+      "runner_sha256": "b43478380ec8c90a0ffdf7a4e9fc4cd52b59de4a76cc7398a4527d0d7fd7566e",
+      "pose_record_sha256": {
+        "render_gt_020": "54890ac935510efb4559aa6b23b4df917f5c574ded78a26d78592186fb6517e7",
+        "render_gt_021": "023be90b08b343f0cbd897f5e2d08a2c430049feff8a00a71df0535482c29503",
+        "render_gt_022": "b74c2941b8ff895cfd1a3b8b9b89df5de24d9f06d64c8630240527a27b72bbc4",
+        "render_gt_023": "e95d3e47bde51197236aa3970e1e5a72210669806a7c7869238c02a816cce13c",
+        "render_gt_024": "e4c1bb300d9cd5bb69d4eb919a025eab2139c1be2d700528bdf1bd01859aec72",
+        "render_gt_025": "3642d679d63f44d7e80951e0618d315f203fc336980c7f62e5386f47774c50ff",
+        "render_gt_026": "bf1ad4fcb48ae581894ac7ca72a2888f7e4274022b288684254863e8e6384ad5",
+        "render_gt_027": "104f1e49f5aa338a043f7cb580c12bd7986269f1a0aea665e871ec14339b7cf8",
+        "render_gt_028": "db7de5ccc010f2ab4ee9079f49f707c53d625bd928424513055e9521fe2d3fe6",
+        "render_gt_029": "42ba215afe86f63c08e9737eb929ee2bac03cb7071147a8424a4cdec743c7007"
+      },
+      "geometry_runner_sha256": "7d88a55300a1cf2c895eacc47211e697ea5d503c43722fb633ebfd6de56a48fe",
+      "model_config_sha256": {
+        "chat_template.json": "5c72a170d2a4a1a3bc5adad2e689ae28138a9700e5b8c96c0266331e86c0acce",
+        "config.json": "5cd452860dc1e9c29dd71cc3cef7f39b338b7a40793f7a260655c2d3568f3661",
+        "configuration.json": "f888421726665e8a84b738eed42a64875aed79de8be7daade851ac8bf4c0cef9",
+        "generation_config.json": "8469742d1fce0de951c8909b26a2c0c0d8490837ce476efb114da9e0cefc4d44",
+        "model.safetensors.index.json": "520b2e05079402e9468a8701d03d1154d14b2599593afb6effa7fb60c1bff070",
+        "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+        "tokenizer.json": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+        "tokenizer_config.json": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
+        "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      "backend_sha256": "a380ca0f395f1a5db24406c2a3228e36927c7259b0d17fc1f7d3d7563ca614ba",
+      "versions": {
+        "torch": "2.14.1",
+        "transformers": "5.20.2",
+        "xgrammar": "0.1.29"
+      }
+    },
+    {
+      "source": "evaluation/spatial_crdt_v3_fixed",
+      "manifest": "datasets/spatial-crdt-v2-rendered40/rendered_gt_bench.jsonl",
+      "output": "results/spatial-crdt-v3-20261201/rendered40-grammar/shard-3",
+      "dataset": "rendered_gt",
+      "model": "Qwen3-VL-8B-Instruct",
+      "base_url": null,
+      "jobs": 8,
+      "hf_schema_batch": 4,
+      "start": 30,
+      "end": 40,
+      "schemas": [
+        "discrete_bearing"
+      ],
+      "modes": [
+        "single_view",
+        "centralized_concat",
+        "nl_debate",
+        "crdt_raw",
+        "crdt_audit_only",
+        "spatial_crdt_full"
+      ],
+      "poses": [
+        "none",
+        "gt_oracle",
+        "identity",
+        "vggt_raw",
+        "vggt_gated"
+      ],
+      "pose_dir": "results/spatial-crdt-v3-20261201/pose-render40/vg",
+      "select": null,
+      "sample_ids": [
+        "render_gt_030",
+        "render_gt_031",
+        "render_gt_032",
+        "render_gt_033",
+        "render_gt_034",
+        "render_gt_035",
+        "render_gt_036",
+        "render_gt_037",
+        "render_gt_038",
+        "render_gt_039"
+      ],
+      "manifest_sha256": "42cad3e5df7de9820935783478d4e62cce86f78aba03a40dc4999eb17dfa806c",
+      "source_sha256": {
+        "__init__.py": "b1115630c7094546a47b621258b94431fd66bc7b90baebf91412267a2818b595",
+        "coordinator.py": "5b95eda6cc0053ed654aac185768b859bc9ca6c2497d5242c2ff5a21f52b23cf",
+        "crdt_state.py": "b7876b80e8877514f0d93135902544e783debed7466406b626d7719644b196ac",
+        "datasets.py": "63f7d9077d6dd94487573c60dd4c685f1854d6179b71014841b6c193202020dc",
+        "evaluator.py": "4d8b6cfb66d754527720e6e7bcd7fb16c933c5ff8fc1c6407efa336be19f7d97",
+        "geo_tests.py": "dc517149613a720bc46bc30bfcad590c3b5e4510d5776c6759856d11d565d99f",
+        "landmark_matcher.py": "423d9d7b8f308e7f53f66e38f301ebd246c57521a5014b6477e0e47ae9263ab4",
+        "patches.py": "681fbc17abfdfc198d489fba12c738f771d6ec74218a0151206e78b7900a700c",
+        "pose_estimator.py": "29d56728ada8a8f13aec5962261034f79e5510ce54daa5429f0627e60e43aec5",
+        "render_gt_bench.py": "d008715a73eb1b4b7809a45ea9676b7e4adb774efa32ab4a6824ff9ca8692c6d",
+        "vlm_backend.py": "369eb8b6fe3402c0b3d6411b1ffc46fa4c6063f9775a31148b004395a36dc9b1"
+      },
+      "runner_sha256": "b43478380ec8c90a0ffdf7a4e9fc4cd52b59de4a76cc7398a4527d0d7fd7566e",
+      "pose_record_sha256": {
+        "render_gt_030": "e6918e3a721e41c2251d425b5cd216a7756dcb717d76a9b7bac3f8540066588d",
+        "render_gt_031": "62e96826b7e0ddb7caa2fe76935565f1701c308f4648ac6816a5ddd35e9aa625",
+        "render_gt_032": "e1670738cb5e2acd5cab685f2aaa71630956ef09dd2111d31853c828ce7d7bfc",
+        "render_gt_033": "29eaa58005c5d3a8769a35f7f3391707eb877cb1ad4b2c7628cd3c71911c1e4a",
+        "render_gt_034": "81348064e8acc12fb067884f0d135190ee4a5c9e4587998b84192804291b53e3",
+        "render_gt_035": "c1885467d3b342e241d8209626c90599d383e58045cefcf9e4bbe2e89d8a57f7",
+        "render_gt_036": "5d634665fd04269e0b039fcc33df8684a9c246e1d688c15373088405874a4933",
+        "render_gt_037": "7b949eab26237d90abe6fc0ffcd8d3d7a7c290d685eafeb5076350188a082d10",
+        "render_gt_038": "7dffd1441952024e8e40a34e3a7ab2d701e57af83372f811ae37636bfa2d3dbc",
+        "render_gt_039": "a1fce71a8358c5ad98c77cc1f657f82d93117394d7fd11e4e8f2b4de69444029"
+      },
+      "geometry_runner_sha256": "7d88a55300a1cf2c895eacc47211e697ea5d503c43722fb633ebfd6de56a48fe",
+      "model_config_sha256": {
+        "chat_template.json": "5c72a170d2a4a1a3bc5adad2e689ae28138a9700e5b8c96c0266331e86c0acce",
+        "config.json": "5cd452860dc1e9c29dd71cc3cef7f39b338b7a40793f7a260655c2d3568f3661",
+        "configuration.json": "f888421726665e8a84b738eed42a64875aed79de8be7daade851ac8bf4c0cef9",
+        "generation_config.json": "8469742d1fce0de951c8909b26a2c0c0d8490837ce476efb114da9e0cefc4d44",
+        "model.safetensors.index.json": "520b2e05079402e9468a8701d03d1154d14b2599593afb6effa7fb60c1bff070",
+        "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+        "tokenizer.json": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+        "tokenizer_config.json": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
+        "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      "backend_sha256": "a380ca0f395f1a5db24406c2a3228e36927c7259b0d17fc1f7d3d7563ca614ba",
+      "versions": {
+        "torch": "2.14.1",
+        "transformers": "5.20.2",
+        "xgrammar": "0.1.29"
+      }
+    }
+  ],
+  "expected": 40,
+  "partial": false,
+  "groups": {
+    "discrete_bearing/none/single_view": {
+      "n": 40,
+      "correct": 23,
+      "missing": 0,
+      "order_checked": 0,
+      "order_invariant": 0,
+      "with_repair": 0,
+      "with_applied_poses": 0,
+      "applied_pose_edges": 0,
+      "violations_reduced": 0,
+      "violations_increased": 0,
+      "with_explicit_occlusion_op_r0": 0,
+      "occlusion_op_but_disconnected_no_repair": 0,
+      "round0_audit": {
+        "SKIPPED": 40
+      },
+      "final_audit": {
+        "SKIPPED": 40
+      },
+      "round0_failed_tests": {},
+      "selected_round0_parse": {},
+      "roles": {
+        "final_answer": 40
+      },
+      "schema_diagnostics": {
+        "final_answer": {
+          "calls": 40,
+          "generated": 40,
+          "schema_ok": 40,
+          "first": 40,
+          "first_schema_ok": 40,
+          "valid_object": 40
+        }
+      },
+      "geom": {},
+      "entity_matches": {},
+      "category": {
+        "rendered_2cam_occlusion_relpos": {
+          "n": 20,
+          "correct": 13
+        },
+        "rendered_3cam_occlusion_relpos": {
+          "n": 20,
+          "correct": 10
+        }
+      },
+      "avg_comm_tokens_heuristic": 0
+    },
+    "discrete_bearing/none/centralized_concat": {
+      "n": 40,
+      "correct": 18,
+      "missing": 0,
+      "order_checked": 0,
+      "order_invariant": 0,
+      "with_repair": 0,
+      "with_applied_poses": 0,
+      "applied_pose_edges": 0,
+      "violations_reduced": 0,
+      "violations_increased": 0,
+      "with_explicit_occlusion_op_r0": 0,
+      "occlusion_op_but_disconnected_no_repair": 0,
+      "round0_audit": {
+        "SKIPPED": 40
+      },
+      "final_audit": {
+        "SKIPPED": 40
+      },
+      "round0_failed_tests": {},
+      "selected_round0_parse": {},
+      "roles": {
+        "final_answer": 40
+      },
+      "schema_diagnostics": {
+        "final_answer": {
+          "calls": 40,
+          "generated": 40,
+          "schema_ok": 40,
+          "first": 40,
+          "first_schema_ok": 40,
+          "valid_object": 40
+        }
+      },
+      "geom": {},
+      "entity_matches": {},
+      "category": {
+        "rendered_2cam_occlusion_relpos": {
+          "n": 20,
+          "correct": 12
+        },
+        "rendered_3cam_occlusion_relpos": {
+          "n": 20,
+          "correct": 6
+        }
+      },
+      "avg_comm_tokens_heuristic": 768
+    },
+    "discrete_bearing/none/nl_debate": {
+      "n": 40,
+      "correct": 22,
+      "missing": 0,
+      "order_checked": 0,
+      "order_invariant": 0,
+      "with_repair": 0,
+      "with_applied_poses": 0,
+      "applied_pose_edges": 0,
+      "violations_reduced": 0,
+      "violations_increased": 0,
+      "with_explicit_occlusion_op_r0": 0,
+      "occlusion_op_but_disconnected_no_repair": 0,
+      "round0_audit": {
+        "SKIPPED": 40
+      },
+      "final_audit": {
+        "SKIPPED": 40
+      },
+      "round0_failed_tests": {},
+      "selected_round0_parse": {},
+      "roles": {
+        "nl_debate_turn": 200,
+        "final_answer": 40
+      },
+      "schema_diagnostics": {
+        "final_answer": {
+          "calls": 40,
+          "generated": 40,
+          "schema_ok": 40,
+          "first": 40,
+          "first_schema_ok": 40,
+          "valid_object": 40
+        }
+      },
+      "geom": {},
+      "entity_matches": {},
+      "category": {
+        "rendered_2cam_occlusion_relpos": {
+          "n": 20,
+          "correct": 13
+        },
+        "rendered_3cam_occlusion_relpos": {
+          "n": 20,
+          "correct": 9
+        }
+      },
+      "avg_comm_tokens_heuristic": 215.1
+    },
+    "discrete_bearing/none/crdt_raw": {
+      "n": 40,
+      "correct": 16,
+      "missing": 0,
+      "order_checked": 40,
+      "order_invariant": 40,
+      "with_repair": 0,
+      "with_applied_poses": 0,
+      "applied_pose_edges": 0,
+      "violations_reduced": 0,
+      "violations_increased": 0,
+      "with_explicit_occlusion_op_r0": 3,
+      "occlusion_op_but_disconnected_no_repair": 0,
+      "round0_audit": {
+        "SKIPPED": 40
+      },
+      "final_audit": {
+        "SKIPPED": 40
+      },
+      "round0_failed_tests": {
+        "evidence_coverage": 40
+      },
+      "selected_round0_parse": {
+        "valid_json": 100
+      },
+      "roles": {
+        "patch_round0": 100,
+        "final_answer": 40
+      },
+      "schema_diagnostics": {
+        "patch_round0": {
+          "calls": 100,
+          "generated": 100,
+          "schema_ok": 100,
+          "first": 100,
+          "first_schema_ok": 100,
+          "valid_object": 100,
+          "local_frame_ops": 347,
+          "wrong_frame_label": 0
+        },
+        "final_answer": {
+          "calls": 40,
+          "generated": 40,
+          "schema_ok": 40,
+          "first": 40,
+          "first_schema_ok": 40,
+          "valid_object": 40
+        }
+      },
+      "geom": {
+        "pose_expected": 60,
+        "pose_evaluated": 0,
+        "yaw_abs_sum": 0,
+        "xy_evaluated": 0,
+        "xy_sq_sum": 0,
+        "bearing_evaluated": 25,
+        "bearing_hit": 25,
+        "entity_expected": 160,
+        "entity_matched": 84
+      },
+      "entity_matches": {
+        "blue_table": 40,
+        "red_target_cube": 40,
+        "green_landmark_pillar": 4
+      },
+      "category": {
+        "rendered_2cam_occlusion_relpos": {
+          "n": 20,
+          "correct": 10
+        },
+        "rendered_3cam_occlusion_relpos": {
+          "n": 20,
+          "correct": 6
+        }
+      },
+      "avg_comm_tokens_heuristic": 436.525
+    },
+    "discrete_bearing/none/crdt_audit_only": {
+      "n": 40,
+      "correct": 18,
+      "missing": 0,
+      "order_checked": 40,
+      "order_invariant": 40,
+      "with_repair": 0,
+      "with_applied_poses": 0,
+      "applied_pose_edges": 0,
+      "violations_reduced": 0,
+      "violations_increased": 0,
+      "with_explicit_occlusion_op_r0": 3,
+      "occlusion_op_but_disconnected_no_repair": 3,
+      "round0_audit": {
+        "DISCONNECTED_ABSTAIN": 40
+      },
+      "final_audit": {
+        "DISCONNECTED_ABSTAIN": 40
+      },
+      "round0_failed_tests": {
+        "evidence_coverage": 40
+      },
+      "selected_round0_parse": {
+        "valid_json": 100
+      },
+      "roles": {
+        "patch_round0": 100,
+        "final_answer": 40
+      },
+      "schema_diagnostics": {
+        "patch_round0": {
+          "calls": 100,
+          "generated": 0,
+          "schema_ok": 100,
+          "first": 100,
+          "first_schema_ok": 100,
+          "valid_object": 100,
+          "local_frame_ops": 347,
+          "wrong_frame_label": 0
+        },
+        "final_answer": {
+          "calls": 40,
+          "generated": 40,
+          "schema_ok": 40,
+          "first": 40,
+          "first_schema_ok": 40,
+          "valid_object": 40
+        }
+      },
+      "geom": {
+        "pose_expected": 60,
+        "pose_evaluated": 0,
+        "yaw_abs_sum": 0,
+        "xy_evaluated": 0,
+        "xy_sq_sum": 0,
+        "bearing_evaluated": 25,
+        "bearing_hit": 25,
+        "entity_expected": 160,
+        "entity_matched": 84
+      },
+      "entity_matches": {
+        "blue_table": 40,
+        "red_target_cube": 40,
+        "green_landmark_pillar": 4
+      },
+      "category": {
+        "rendered_2cam_occlusion_relpos": {
+          "n": 20,
+          "correct": 8
+        },
+        "rendered_3cam_occlusion_relpos": {
+          "n": 20,
+          "correct": 10
+        }
+      },
+      "avg_comm_tokens_heuristic": 436.525
+    },
+    "discrete_bearing/none/spatial_crdt_full": {
+      "n": 40,
+      "correct": 18,
+      "missing": 0,
+      "order_checked": 40,
+      "order_invariant": 40,
+      "with_repair": 0,
+      "with_applied_poses": 0,
+      "applied_pose_edges": 0,
+      "violations_reduced": 0,
+      "violations_increased": 0,
+      "with_explicit_occlusion_op_r0": 3,
+      "occlusion_op_but_disconnected_no_repair": 3,
+      "round0_audit": {
+        "DISCONNECTED_ABSTAIN": 40
+      },
+      "final_audit": {
+        "DISCONNECTED_ABSTAIN": 40
+      },
+      "round0_failed_tests": {
+        "evidence_coverage": 40
+      },
+      "selected_round0_parse": {
+        "valid_json": 100
+      },
+      "roles": {
+        "patch_round0": 100,
+        "final_answer": 40
+      },
+      "schema_diagnostics": {
+        "patch_round0": {
+          "calls": 100,
+          "generated": 0,
+          "schema_ok": 100,
+          "first": 100,
+          "first_schema_ok": 100,
+          "valid_object": 100,
+          "local_frame_ops": 347,
+          "wrong_frame_label": 0
+        },
+        "final_answer": {
+          "calls": 40,
+          "generated": 0,
+          "schema_ok": 40,
+          "first": 40,
+          "first_schema_ok": 40,
+          "valid_object": 40
+        }
+      },
+      "geom": {
+        "pose_expected": 60,
+        "pose_evaluated": 0,
+        "yaw_abs_sum": 0,
+        "xy_evaluated": 0,
+        "xy_sq_sum": 0,
+        "bearing_evaluated": 25,
+        "bearing_hit": 25,
+        "entity_expected": 160,
+        "entity_matched": 84
+      },
+      "entity_matches": {
+        "blue_table": 40,
+        "red_target_cube": 40,
+        "green_landmark_pillar": 4
+      },
+      "category": {
+        "rendered_2cam_occlusion_relpos": {
+          "n": 20,
+          "correct": 8
+        },
+        "rendered_3cam_occlusion_relpos": {
+          "n": 20,
+          "correct": 10
+        }
+      },
+      "avg_comm_tokens_heuristic": 436.525
+    },
+    "discrete_bearing/gt_oracle/crdt_raw": {
+      "n": 40,
+      "correct": 17,
+      "missing": 0,
+      "order_checked": 40,
+      "order_invariant": 40,
+      "with_repair": 0,
+      "with_applied_poses": 40,
+      "applied_pose_edges": 60,
+      "violations_reduced": 0,
+      "violations_increased": 0,
+      "with_explicit_occlusion_op_r0": 3,
+      "occlusion_op_but_disconnected_no_repair": 0,
+      "round0_audit": {
+        "SKIPPED": 40
+      },
+      "final_audit": {
+        "SKIPPED": 40
+      },
+      "round0_failed_tests": {},
+      "selected_round0_parse": {
+        "valid_json": 100
+      },
+      "roles": {
+        "patch_round0": 100,
+        "final_answer": 40
+      },
+      "schema_diagnostics": {
+        "patch_round0": {
+          "calls": 100,
+          "generated": 0,
+          "schema_ok": 100,
+          "first": 100,
+          "first_schema_ok": 100,
+          "valid_object": 100,
+          "local_frame_ops": 347,
+          "wrong_frame_label": 0
+        },
+        "final_answer": {
+          "calls": 40,
+          "generated": 40,
+          "schema_ok": 40,
+          "first": 40,
+          "first_schema_ok": 40,
+          "valid_object": 40
+        }
+      },
+      "geom": {
+        "pose_expected": 60,
+        "pose_evaluated": 60,
+        "yaw_abs_sum": 0.0,
+        "xy_evaluated": 0,
+        "xy_sq_sum": 0,
+        "bearing_evaluated": 25,
+        "bearing_hit": 25,
+        "entity_expected": 160,
+        "entity_matched": 84
+      },
+      "entity_matches": {
+        "blue_table": 40,
+        "red_target_cube": 40,
+        "green_landmark_pillar": 4
+      },
+      "category": {
+        "rendered_2cam_occlusion_relpos": {
+          "n": 20,
+          "correct": 7
+        },
+        "rendered_3cam_occlusion_relpos": {
+          "n": 20,
+          "correct": 10
+        }
+      },
+      "avg_comm_tokens_heuristic": 436.525
+    },
+    "discrete_bearing/gt_oracle/crdt_audit_only": {
+      "n": 40,
+      "correct": 15,
+      "missing": 0,
+      "order_checked": 40,
+      "order_invariant": 40,
+      "with_repair": 0,
+      "with_applied_poses": 40,
+      "applied_pose_edges": 60,
+      "violations_reduced": 0,
+      "violations_increased": 0,
+      "with_explicit_occlusion_op_r0": 3,
+      "occlusion_op_but_disconnected_no_repair": 0,
+      "round0_audit": {
+        "PASSED": 40
+      },
+      "final_audit": {
+        "PASSED": 40
+      },
+      "round0_failed_tests": {},
+      "selected_round0_parse": {
+        "valid_json": 100
+      },
+      "roles": {
+        "patch_round0": 100,
+        "final_answer": 40
+      },
+      "schema_diagnostics": {
+        "patch_round0": {
+          "calls": 100,
+          "generated": 0,
+          "schema_ok": 100,
+          "first": 100,
+          "first_schema_ok": 100,
+          "valid_object": 100,
+          "local_frame_ops": 347,
+          "wrong_frame_label": 0
+        },
+        "final_answer": {
+          "calls": 40,
+          "generated": 40,
+          "schema_ok": 40,
+          "first": 40,
+          "first_schema_ok": 40,
+          "valid_object": 40
+        }
+      },
+      "geom": {
+        "pose_expected": 60,
+        "pose_evaluated": 60,
+        "yaw_abs_sum": 0.0,
+        "xy_evaluated": 0,
+        "xy_sq_sum": 0,
+        "bearing_evaluated": 25,
+        "bearing_hit": 25,
+        "entity_expected": 160,
+        "entity_matched": 84
+      },
+      "entity_matches": {
+        "blue_table": 40,
+        "red_target_cube": 40,
+        "green_landmark_pillar": 4
+      },
+      "category": {
+        "rendered_2cam_occlusion_relpos": {
+          "n": 20,
+          "correct": 7
+        },
+        "rendered_3cam_occlusion_relpos": {
+          "n": 20,
+          "correct": 8
+        }
+      },
+      "avg_comm_tokens_heuristic": 436.525
+    },
+    "discrete_bearing/gt_oracle/spatial_crdt_full": {
+      "n": 40,
+      "correct": 15,
+      "missing": 0,
+      "order_checked": 40,
+      "order_invariant": 40,
+      "with_repair": 0,
+      "with_applied_poses": 40,
+      "applied_pose_edges": 60,
+      "violations_reduced": 0,
+      "violations_increased": 0,
+      "with_explicit_occlusion_op_r0": 3,
+      "occlusion_op_but_disconnected_no_repair": 0,
+      "round0_audit": {
+        "PASSED": 40
+      },
+      "final_audit": {
+        "PASSED": 40
+      },
+      "round0_failed_tests": {},
+      "selected_round0_parse": {
+        "valid_json": 100
+      },
+      "roles": {
+        "patch_round0": 100,
+        "final_answer": 40
+      },
+      "schema_diagnostics": {
+        "patch_round0": {
+          "calls": 100,
+          "generated": 0,
+          "schema_ok": 100,
+          "first": 100,
+          "first_schema_ok": 100,
+          "valid_object": 100,
+          "local_frame_ops": 347,
+          "wrong_frame_label": 0
+        },
+        "final_answer": {
+          "calls": 40,
+          "generated": 0,
+          "schema_ok": 40,
+          "first": 40,
+          "first_schema_ok": 40,
+          "valid_object": 40
+        }
+      },
+      "geom": {
+        "pose_expected": 60,
+        "pose_evaluated": 60,
+        "yaw_abs_sum": 0.0,
+        "xy_evaluated": 0,
+        "xy_sq_sum": 0,
+        "bearing_evaluated": 25,
+        "bearing_hit": 25,
+        "entity_expected": 160,
+        "entity_matched": 84
+      },
+      "entity_matches": {
+        "blue_table": 40,
+        "red_target_cube": 40,
+        "green_landmark_pillar": 4
+      },
+      "category": {
+        "rendered_2cam_occlusion_relpos": {
+          "n": 20,
+          "correct": 7
+        },
+        "rendered_3cam_occlusion_relpos": {
+          "n": 20,
+          "correct": 8
+        }
+      },
+      "avg_comm_tokens_heuristic": 436.525
+    },
+    "discrete_bearing/identity/crdt_raw": {
+      "n": 40,
+      "correct": 18,
+      "missing": 0,
+      "order_checked": 40,
+      "order_invariant": 40,
+      "with_repair": 0,
+      "with_applied_poses": 40,
+      "applied_pose_edges": 60,
+      "violations_reduced": 0,
+      "violations_increased": 0,
+      "with_explicit_occlusion_op_r0": 3,
+      "occlusion_op_but_disconnected_no_repair": 0,
+      "round0_audit": {
+        "SKIPPED": 40
+      },
+      "final_audit": {
+        "SKIPPED": 40
+      },
+      "round0_failed_tests": {
+        "relational_consistency": 10
+      },
+      "selected_round0_parse": {
+        "valid_json": 100
+      },
+      "roles": {
+        "patch_round0": 100,
+        "final_answer": 40
+      },
+      "schema_diagnostics": {
+        "patch_round0": {
+          "calls": 100,
+          "generated": 0,
+          "schema_ok": 100,
+          "first": 100,
+          "first_schema_ok": 100,
+          "valid_object": 100,
+          "local_frame_ops": 347,
+          "wrong_frame_label": 0
+        },
+        "final_answer": {
+          "calls": 40,
+          "generated": 40,
+          "schema_ok": 40,
+          "first": 40,
+          "first_schema_ok": 40,
+          "valid_object": 40
+        }
+      },
+      "geom": {
+        "pose_expected": 60,
+        "pose_evaluated": 60,
+        "yaw_abs_sum": 5400.0,
+        "xy_evaluated": 0,
+        "xy_sq_sum": 0,
+        "bearing_evaluated": 25,
+        "bearing_hit": 25,
+        "entity_expected": 160,
+        "entity_matched": 84
+      },
+      "entity_matches": {
+        "blue_table": 40,
+        "red_target_cube": 40,
+        "green_landmark_pillar": 4
+      },
+      "category": {
+        "rendered_2cam_occlusion_relpos": {
+          "n": 20,
+          "correct": 11
+        },
+        "rendered_3cam_occlusion_relpos": {
+          "n": 20,
+          "correct": 7
+        }
+      },
+      "avg_comm_tokens_heuristic": 436.525
+    },
+    "discrete_bearing/identity/crdt_audit_only": {
+      "n": 40,
+      "correct": 20,
+      "missing": 0,
+      "order_checked": 40,
+      "order_invariant": 40,
+      "with_repair": 0,
+      "with_applied_poses": 40,
+      "applied_pose_edges": 60,
+      "violations_reduced": 0,
+      "violations_increased": 0,
+      "with_explicit_occlusion_op_r0": 3,
+      "occlusion_op_but_disconnected_no_repair": 0,
+      "round0_audit": {
+        "PASSED": 30,
+        "FAILED_CONFLICT": 10
+      },
+      "final_audit": {
+        "PASSED": 30,
+        "FAILED_CONFLICT": 10
+      },
+      "round0_failed_tests": {
+        "relational_consistency": 10
+      },
+      "selected_round0_parse": {
+        "valid_json": 100
+      },
+      "roles": {
+        "patch_round0": 100,
+        "final_answer": 40
+      },
+      "schema_diagnostics": {
+        "patch_round0": {
+          "calls": 100,
+          "generated": 0,
+          "schema_ok": 100,
+          "first": 100,
+          "first_schema_ok": 100,
+          "valid_object": 100,
+          "local_frame_ops": 347,
+          "wrong_frame_label": 0
+        },
+        "final_answer": {
+          "calls": 40,
+          "generated": 40,
+          "schema_ok": 40,
+          "first": 40,
+          "first_schema_ok": 40,
+          "valid_object": 40
+        }
+      },
+      "geom": {
+        "pose_expected": 60,
+        "pose_evaluated": 60,
+        "yaw_abs_sum": 5400.0,
+        "xy_evaluated": 0,
+        "xy_sq_sum": 0,
+        "bearing_evaluated": 25,
+        "bearing_hit": 25,
+        "entity_expected": 160,
+        "entity_matched": 84
+      },
+      "entity_matches": {
+        "blue_table": 40,
+        "red_target_cube": 40,
+        "green_landmark_pillar": 4
+      },
+      "category": {
+        "rendered_2cam_occlusion_relpos": {
+          "n": 20,
+          "correct": 13
+        },
+        "rendered_3cam_occlusion_relpos": {
+          "n": 20,
+          "correct": 7
+        }
+      },
+      "avg_comm_tokens_heuristic": 436.525
+    },
+    "discrete_bearing/identity/spatial_crdt_full": {
+      "n": 40,
+      "correct": 21,
+      "missing": 0,
+      "order_checked": 40,
+      "order_invariant": 40,
+      "with_repair": 10,
+      "with_applied_poses": 40,
+      "applied_pose_edges": 60,
+      "violations_reduced": 0,
+      "violations_increased": 5,
+      "with_explicit_occlusion_op_r0": 3,
+      "occlusion_op_but_disconnected_no_repair": 0,
+      "round0_audit": {
+        "PASSED": 30,
+        "FAILED_CONFLICT": 10
+      },
+      "final_audit": {
+        "PASSED": 30,
+        "FAILED_CONFLICT": 10
+      },
+      "round0_failed_tests": {
+        "relational_consistency": 10
+      },
+      "selected_round0_parse": {
+        "valid_json": 100
+      },
+      "roles": {
+        "patch_round0": 100,
+        "final_answer": 40,
+        "patch_repair": 21
+      },
+      "schema_diagnostics": {
+        "patch_round0": {
+          "calls": 100,
+          "generated": 0,
+          "schema_ok": 100,
+          "first": 100,
+          "first_schema_ok": 100,
+          "valid_object": 100,
+          "local_frame_ops": 347,
+          "wrong_frame_label": 0
+        },
+        "final_answer": {
+          "calls": 40,
+          "generated": 10,
+          "schema_ok": 40,
+          "first": 40,
+          "first_schema_ok": 40,
+          "valid_object": 40
+        },
+        "patch_repair": {
+          "calls": 21,
+          "generated": 21,
+          "schema_ok": 21,
+          "first": 21,
+          "first_schema_ok": 21,
+          "valid_object": 21,
+          "op_assert_relation": 63,
+          "with_supersedes": 0,
+          "explicit_retract_relations": 0,
+          "local_frame_ops": 63,
+          "wrong_frame_label": 0,
+          "op_resolve_blind_spot": 1,
+          "op_report_occlusion": 2
+        }
+      },
+      "geom": {
+        "pose_expected": 60,
+        "pose_evaluated": 60,
+        "yaw_abs_sum": 5400.0,
+        "xy_evaluated": 0,
+        "xy_sq_sum": 0,
+        "bearing_evaluated": 25,
+        "bearing_hit": 25,
+        "entity_expected": 160,
+        "entity_matched": 84
+      },
+      "entity_matches": {
+        "blue_table": 40,
+        "red_target_cube": 40,
+        "green_landmark_pillar": 4
+      },
+      "category": {
+        "rendered_2cam_occlusion_relpos": {
+          "n": 20,
+          "correct": 13
+        },
+        "rendered_3cam_occlusion_relpos": {
+          "n": 20,
+          "correct": 8
+        }
+      },
+      "avg_comm_tokens_heuristic": 522.075
+    },
+    "discrete_bearing/vggt_raw/crdt_raw": {
+      "n": 40,
+      "correct": 20,
+      "missing": 0,
+      "order_checked": 40,
+      "order_invariant": 40,
+      "with_repair": 0,
+      "with_applied_poses": 40,
+      "applied_pose_edges": 60,
+      "violations_reduced": 0,
+      "violations_increased": 0,
+      "with_explicit_occlusion_op_r0": 3,
+      "occlusion_op_but_disconnected_no_repair": 0,
+      "round0_audit": {
+        "SKIPPED": 40
+      },
+      "final_audit": {
+        "SKIPPED": 40
+      },
+      "round0_failed_tests": {},
+      "selected_round0_parse": {
+        "valid_json": 100
+      },
+      "roles": {
+        "patch_round0": 100,
+        "final_answer": 40
+      },
+      "schema_diagnostics": {
+        "patch_round0": {
+          "calls": 100,
+          "generated": 0,
+          "schema_ok": 100,
+          "first": 100,
+          "first_schema_ok": 100,
+          "valid_object": 100,
+          "local_frame_ops": 347,
+          "wrong_frame_label": 0
+        },
+        "final_answer": {
+          "calls": 40,
+          "generated": 40,
+          "schema_ok": 40,
+          "first": 40,
+          "first_schema_ok": 40,
+          "valid_object": 40
+        }
+      },
+      "geom": {
+        "pose_expected": 60,
+        "pose_evaluated": 60,
+        "yaw_abs_sum": 4683.197972,
+        "xy_evaluated": 0,
+        "xy_sq_sum": 0,
+        "bearing_evaluated": 25,
+        "bearing_hit": 25,
+        "entity_expected": 160,
+        "entity_matched": 84
+      },
+      "entity_matches": {
+        "blue_table": 40,
+        "red_target_cube": 40,
+        "green_landmark_pillar": 4
+      },
+      "category": {
+        "rendered_2cam_occlusion_relpos": {
+          "n": 20,
+          "correct": 12
+        },
+        "rendered_3cam_occlusion_relpos": {
+          "n": 20,
+          "correct": 8
+        }
+      },
+      "avg_comm_tokens_heuristic": 436.525
+    },
+    "discrete_bearing/vggt_raw/crdt_audit_only": {
+      "n": 40,
+      "correct": 19,
+      "missing": 0,
+      "order_checked": 40,
+      "order_invariant": 40,
+      "with_repair": 0,
+      "with_applied_poses": 40,
+      "applied_pose_edges": 60,
+      "violations_reduced": 0,
+      "violations_increased": 0,
+      "with_explicit_occlusion_op_r0": 3,
+      "occlusion_op_but_disconnected_no_repair": 0,
+      "round0_audit": {
+        "PASSED": 40
+      },
+      "final_audit": {
+        "PASSED": 40
+      },
+      "round0_failed_tests": {},
+      "selected_round0_parse": {
+        "valid_json": 100
+      },
+      "roles": {
+        "patch_round0": 100,
+        "final_answer": 40
+      },
+      "schema_diagnostics": {
+        "patch_round0": {
+          "calls": 100,
+          "generated": 0,
+          "schema_ok": 100,
+          "first": 100,
+          "first_schema_ok": 100,
+          "valid_object": 100,
+          "local_frame_ops": 347,
+          "wrong_frame_label": 0
+        },
+        "final_answer": {
+          "calls": 40,
+          "generated": 40,
+          "schema_ok": 40,
+          "first": 40,
+          "first_schema_ok": 40,
+          "valid_object": 40
+        }
+      },
+      "geom": {
+        "pose_expected": 60,
+        "pose_evaluated": 60,
+        "yaw_abs_sum": 4683.197972,
+        "xy_evaluated": 0,
+        "xy_sq_sum": 0,
+        "bearing_evaluated": 25,
+        "bearing_hit": 25,
+        "entity_expected": 160,
+        "entity_matched": 84
+      },
+      "entity_matches": {
+        "blue_table": 40,
+        "red_target_cube": 40,
+        "green_landmark_pillar": 4
+      },
+      "category": {
+        "rendered_2cam_occlusion_relpos": {
+          "n": 20,
+          "correct": 9
+        },
+        "rendered_3cam_occlusion_relpos": {
+          "n": 20,
+          "correct": 10
+        }
+      },
+      "avg_comm_tokens_heuristic": 436.525
+    },
+    "discrete_bearing/vggt_raw/spatial_crdt_full": {
+      "n": 40,
+      "correct": 19,
+      "missing": 0,
+      "order_checked": 40,
+      "order_invariant": 40,
+      "with_repair": 0,
+      "with_applied_poses": 40,
+      "applied_pose_edges": 60,
+      "violations_reduced": 0,
+      "violations_increased": 0,
+      "with_explicit_occlusion_op_r0": 3,
+      "occlusion_op_but_disconnected_no_repair": 0,
+      "round0_audit": {
+        "PASSED": 40
+      },
+      "final_audit": {
+        "PASSED": 40
+      },
+      "round0_failed_tests": {},
+      "selected_round0_parse": {
+        "valid_json": 100
+      },
+      "roles": {
+        "patch_round0": 100,
+        "final_answer": 40
+      },
+      "schema_diagnostics": {
+        "patch_round0": {
+          "calls": 100,
+          "generated": 0,
+          "schema_ok": 100,
+          "first": 100,
+          "first_schema_ok": 100,
+          "valid_object": 100,
+          "local_frame_ops": 347,
+          "wrong_frame_label": 0
+        },
+        "final_answer": {
+          "calls": 40,
+          "generated": 0,
+          "schema_ok": 40,
+          "first": 40,
+          "first_schema_ok": 40,
+          "valid_object": 40
+        }
+      },
+      "geom": {
+        "pose_expected": 60,
+        "pose_evaluated": 60,
+        "yaw_abs_sum": 4683.197972,
+        "xy_evaluated": 0,
+        "xy_sq_sum": 0,
+        "bearing_evaluated": 25,
+        "bearing_hit": 25,
+        "entity_expected": 160,
+        "entity_matched": 84
+      },
+      "entity_matches": {
+        "blue_table": 40,
+        "red_target_cube": 40,
+        "green_landmark_pillar": 4
+      },
+      "category": {
+        "rendered_2cam_occlusion_relpos": {
+          "n": 20,
+          "correct": 9
+        },
+        "rendered_3cam_occlusion_relpos": {
+          "n": 20,
+          "correct": 10
+        }
+      },
+      "avg_comm_tokens_heuristic": 436.525
+    },
+    "discrete_bearing/vggt_gated/crdt_raw": {
+      "n": 40,
+      "correct": 16,
+      "missing": 0,
+      "order_checked": 40,
+      "order_invariant": 40,
+      "with_repair": 0,
+      "with_applied_poses": 0,
+      "applied_pose_edges": 0,
+      "violations_reduced": 0,
+      "violations_increased": 0,
+      "with_explicit_occlusion_op_r0": 3,
+      "occlusion_op_but_disconnected_no_repair": 0,
+      "round0_audit": {
+        "SKIPPED": 40
+      },
+      "final_audit": {
+        "SKIPPED": 40
+      },
+      "round0_failed_tests": {
+        "evidence_coverage": 40
+      },
+      "selected_round0_parse": {
+        "valid_json": 100
+      },
+      "roles": {
+        "patch_round0": 100,
+        "final_answer": 40
+      },
+      "schema_diagnostics": {
+        "patch_round0": {
+          "calls": 100,
+          "generated": 0,
+          "schema_ok": 100,
+          "first": 100,
+          "first_schema_ok": 100,
+          "valid_object": 100,
+          "local_frame_ops": 347,
+          "wrong_frame_label": 0
+        },
+        "final_answer": {
+          "calls": 40,
+          "generated": 0,
+          "schema_ok": 40,
+          "first": 40,
+          "first_schema_ok": 40,
+          "valid_object": 40
+        }
+      },
+      "geom": {
+        "pose_expected": 60,
+        "pose_evaluated": 0,
+        "yaw_abs_sum": 0,
+        "xy_evaluated": 0,
+        "xy_sq_sum": 0,
+        "bearing_evaluated": 25,
+        "bearing_hit": 25,
+        "entity_expected": 160,
+        "entity_matched": 84
+      },
+      "entity_matches": {
+        "blue_table": 40,
+        "red_target_cube": 40,
+        "green_landmark_pillar": 4
+      },
+      "category": {
+        "rendered_2cam_occlusion_relpos": {
+          "n": 20,
+          "correct": 10
+        },
+        "rendered_3cam_occlusion_relpos": {
+          "n": 20,
+          "correct": 6
+        }
+      },
+      "avg_comm_tokens_heuristic": 436.525
+    },
+    "discrete_bearing/vggt_gated/crdt_audit_only": {
+      "n": 40,
+      "correct": 18,
+      "missing": 0,
+      "order_checked": 40,
+      "order_invariant": 40,
+      "with_repair": 0,
+      "with_applied_poses": 0,
+      "applied_pose_edges": 0,
+      "violations_reduced": 0,
+      "violations_increased": 0,
+      "with_explicit_occlusion_op_r0": 3,
+      "occlusion_op_but_disconnected_no_repair": 3,
+      "round0_audit": {
+        "DISCONNECTED_ABSTAIN": 40
+      },
+      "final_audit": {
+        "DISCONNECTED_ABSTAIN": 40
+      },
+      "round0_failed_tests": {
+        "evidence_coverage": 40
+      },
+      "selected_round0_parse": {
+        "valid_json": 100
+      },
+      "roles": {
+        "patch_round0": 100,
+        "final_answer": 40
+      },
+      "schema_diagnostics": {
+        "patch_round0": {
+          "calls": 100,
+          "generated": 0,
+          "schema_ok": 100,
+          "first": 100,
+          "first_schema_ok": 100,
+          "valid_object": 100,
+          "local_frame_ops": 347,
+          "wrong_frame_label": 0
+        },
+        "final_answer": {
+          "calls": 40,
+          "generated": 0,
+          "schema_ok": 40,
+          "first": 40,
+          "first_schema_ok": 40,
+          "valid_object": 40
+        }
+      },
+      "geom": {
+        "pose_expected": 60,
+        "pose_evaluated": 0,
+        "yaw_abs_sum": 0,
+        "xy_evaluated": 0,
+        "xy_sq_sum": 0,
+        "bearing_evaluated": 25,
+        "bearing_hit": 25,
+        "entity_expected": 160,
+        "entity_matched": 84
+      },
+      "entity_matches": {
+        "blue_table": 40,
+        "red_target_cube": 40,
+        "green_landmark_pillar": 4
+      },
+      "category": {
+        "rendered_2cam_occlusion_relpos": {
+          "n": 20,
+          "correct": 8
+        },
+        "rendered_3cam_occlusion_relpos": {
+          "n": 20,
+          "correct": 10
+        }
+      },
+      "avg_comm_tokens_heuristic": 436.525
+    },
+    "discrete_bearing/vggt_gated/spatial_crdt_full": {
+      "n": 40,
+      "correct": 18,
+      "missing": 0,
+      "order_checked": 40,
+      "order_invariant": 40,
+      "with_repair": 0,
+      "with_applied_poses": 0,
+      "applied_pose_edges": 0,
+      "violations_reduced": 0,
+      "violations_increased": 0,
+      "with_explicit_occlusion_op_r0": 3,
+      "occlusion_op_but_disconnected_no_repair": 3,
+      "round0_audit": {
+        "DISCONNECTED_ABSTAIN": 40
+      },
+      "final_audit": {
+        "DISCONNECTED_ABSTAIN": 40
+      },
+      "round0_failed_tests": {
+        "evidence_coverage": 40
+      },
+      "selected_round0_parse": {
+        "valid_json": 100
+      },
+      "roles": {
+        "patch_round0": 100,
+        "final_answer": 40
+      },
+      "schema_diagnostics": {
+        "patch_round0": {
+          "calls": 100,
+          "generated": 0,
+          "schema_ok": 100,
+          "first": 100,
+          "first_schema_ok": 100,
+          "valid_object": 100,
+          "local_frame_ops": 347,
+          "wrong_frame_label": 0
+        },
+        "final_answer": {
+          "calls": 40,
+          "generated": 0,
+          "schema_ok": 40,
+          "first": 40,
+          "first_schema_ok": 40,
+          "valid_object": 40
+        }
+      },
+      "geom": {
+        "pose_expected": 60,
+        "pose_evaluated": 0,
+        "yaw_abs_sum": 0,
+        "xy_evaluated": 0,
+        "xy_sq_sum": 0,
+        "bearing_evaluated": 25,
+        "bearing_hit": 25,
+        "entity_expected": 160,
+        "entity_matched": 84
+      },
+      "entity_matches": {
+        "blue_table": 40,
+        "red_target_cube": 40,
+        "green_landmark_pillar": 4
+      },
+      "category": {
+        "rendered_2cam_occlusion_relpos": {
+          "n": 20,
+          "correct": 8
+        },
+        "rendered_3cam_occlusion_relpos": {
+          "n": 20,
+          "correct": 10
+        }
+      },
+      "avg_comm_tokens_heuristic": 436.525
+    }
+  },
+  "paired": {
+    "discrete_bearing/none/crdt_raw -> spatial_crdt_full": {
+      "n": 40,
+      "p_exact_unclustered": 0.79052734375,
+      "wrong_to_correct": 8,
+      "correct_to_wrong": 6,
+      "left_correct": 16,
+      "right_correct": 18
+    },
+    "discrete_bearing/none/crdt_audit_only -> spatial_crdt_full": {
+      "n": 40,
+      "p_exact_unclustered": 1.0,
+      "wrong_to_correct": 0,
+      "correct_to_wrong": 0,
+      "left_correct": 18,
+      "right_correct": 18
+    },
+    "discrete_bearing/none/crdt_audit_only -> spatial_crdt_full [actual repair only]": {
+      "n": 0,
+      "p_exact_unclustered": 1.0
+    },
+    "discrete_bearing/none/centralized_concat -> spatial_crdt_full": {
+      "n": 40,
+      "p_exact_unclustered": 1.0,
+      "wrong_to_correct": 6,
+      "correct_to_wrong": 6,
+      "left_correct": 18,
+      "right_correct": 18
+    },
+    "discrete_bearing/none/nl_debate -> spatial_crdt_full": {
+      "n": 40,
+      "p_exact_unclustered": 0.3876953125,
+      "wrong_to_correct": 4,
+      "correct_to_wrong": 8,
+      "left_correct": 22,
+      "right_correct": 18
+    },
+    "discrete_bearing/gt_oracle/crdt_raw -> spatial_crdt_full": {
+      "n": 40,
+      "p_exact_unclustered": 0.6875,
+      "wrong_to_correct": 2,
+      "correct_to_wrong": 4,
+      "left_correct": 17,
+      "right_correct": 15
+    },
+    "discrete_bearing/gt_oracle/crdt_audit_only -> spatial_crdt_full": {
+      "n": 40,
+      "p_exact_unclustered": 1.0,
+      "wrong_to_correct": 0,
+      "correct_to_wrong": 0,
+      "left_correct": 15,
+      "right_correct": 15
+    },
+    "discrete_bearing/gt_oracle/crdt_audit_only -> spatial_crdt_full [actual repair only]": {
+      "n": 0,
+      "p_exact_unclustered": 1.0
+    },
+    "discrete_bearing/none -> gt_oracle/spatial_crdt_full": {
+      "n": 40,
+      "p_exact_unclustered": 0.5078125,
+      "wrong_to_correct": 3,
+      "correct_to_wrong": 6,
+      "left_correct": 18,
+      "right_correct": 15
+    },
+    "discrete_bearing/none -> gt_oracle/spatial_crdt_full [edge applied only]": {
+      "n": 40,
+      "p_exact_unclustered": 0.5078125,
+      "wrong_to_correct": 3,
+      "correct_to_wrong": 6,
+      "left_correct": 18,
+      "right_correct": 15
+    },
+    "discrete_bearing/identity/crdt_raw -> spatial_crdt_full": {
+      "n": 40,
+      "p_exact_unclustered": 0.375,
+      "wrong_to_correct": 4,
+      "correct_to_wrong": 1,
+      "left_correct": 18,
+      "right_correct": 21
+    },
+    "discrete_bearing/identity/crdt_audit_only -> spatial_crdt_full": {
+      "n": 40,
+      "p_exact_unclustered": 1.0,
+      "wrong_to_correct": 1,
+      "correct_to_wrong": 0,
+      "left_correct": 20,
+      "right_correct": 21
+    },
+    "discrete_bearing/identity/crdt_audit_only -> spatial_crdt_full [actual repair only]": {
+      "n": 10,
+      "p_exact_unclustered": 1.0,
+      "wrong_to_correct": 1,
+      "correct_to_wrong": 0,
+      "left_correct": 0,
+      "right_correct": 1
+    },
+    "discrete_bearing/none -> identity/spatial_crdt_full": {
+      "n": 40,
+      "p_exact_unclustered": 0.5810546875,
+      "wrong_to_correct": 8,
+      "correct_to_wrong": 5,
+      "left_correct": 18,
+      "right_correct": 21
+    },
+    "discrete_bearing/none -> identity/spatial_crdt_full [edge applied only]": {
+      "n": 40,
+      "p_exact_unclustered": 0.5810546875,
+      "wrong_to_correct": 8,
+      "correct_to_wrong": 5,
+      "left_correct": 18,
+      "right_correct": 21
+    },
+    "discrete_bearing/vggt_raw/crdt_raw -> spatial_crdt_full": {
+      "n": 40,
+      "p_exact_unclustered": 1.0,
+      "wrong_to_correct": 3,
+      "correct_to_wrong": 4,
+      "left_correct": 20,
+      "right_correct": 19
+    },
+    "discrete_bearing/vggt_raw/crdt_audit_only -> spatial_crdt_full": {
+      "n": 40,
+      "p_exact_unclustered": 1.0,
+      "wrong_to_correct": 0,
+      "correct_to_wrong": 0,
+      "left_correct": 19,
+      "right_correct": 19
+    },
+    "discrete_bearing/vggt_raw/crdt_audit_only -> spatial_crdt_full [actual repair only]": {
+      "n": 0,
+      "p_exact_unclustered": 1.0
+    },
+    "discrete_bearing/none -> vggt_raw/spatial_crdt_full": {
+      "n": 40,
+      "p_exact_unclustered": 1.0,
+      "wrong_to_correct": 6,
+      "correct_to_wrong": 5,
+      "left_correct": 18,
+      "right_correct": 19
+    },
+    "discrete_bearing/none -> vggt_raw/spatial_crdt_full [edge applied only]": {
+      "n": 40,
+      "p_exact_unclustered": 1.0,
+      "wrong_to_correct": 6,
+      "correct_to_wrong": 5,
+      "left_correct": 18,
+      "right_correct": 19
+    },
+    "discrete_bearing/vggt_gated/crdt_raw -> spatial_crdt_full": {
+      "n": 40,
+      "p_exact_unclustered": 0.79052734375,
+      "wrong_to_correct": 8,
+      "correct_to_wrong": 6,
+      "left_correct": 16,
+      "right_correct": 18
+    },
+    "discrete_bearing/vggt_gated/crdt_audit_only -> spatial_crdt_full": {
+      "n": 40,
+      "p_exact_unclustered": 1.0,
+      "wrong_to_correct": 0,
+      "correct_to_wrong": 0,
+      "left_correct": 18,
+      "right_correct": 18
+    },
+    "discrete_bearing/vggt_gated/crdt_audit_only -> spatial_crdt_full [actual repair only]": {
+      "n": 0,
+      "p_exact_unclustered": 1.0
+    },
+    "discrete_bearing/none -> vggt_gated/spatial_crdt_full": {
+      "n": 40,
+      "p_exact_unclustered": 1.0,
+      "wrong_to_correct": 0,
+      "correct_to_wrong": 0,
+      "left_correct": 18,
+      "right_correct": 18
+    },
+    "discrete_bearing/none -> vggt_gated/spatial_crdt_full [edge applied only]": {
+      "n": 0,
+      "p_exact_unclustered": 1.0
+    },
+    "v2 discrete_bearing/single_view -> v3 discrete_bearing/none/single_view": {
+      "n": 40,
+      "p_exact_unclustered": 1.0,
+      "wrong_to_correct": 0,
+      "correct_to_wrong": 0,
+      "left_correct": 23,
+      "right_correct": 23
+    },
+    "v2 discrete_bearing/centralized_concat -> v3 discrete_bearing/none/centralized_concat": {
+      "n": 40,
+      "p_exact_unclustered": 1.0,
+      "wrong_to_correct": 0,
+      "correct_to_wrong": 0,
+      "left_correct": 18,
+      "right_correct": 18
+    },
+    "v2 discrete_bearing/nl_debate -> v3 discrete_bearing/none/nl_debate": {
+      "n": 40,
+      "p_exact_unclustered": 1.0,
+      "wrong_to_correct": 0,
+      "correct_to_wrong": 0,
+      "left_correct": 22,
+      "right_correct": 22
+    },
+    "v2 discrete_bearing/crdt_raw -> v3 discrete_bearing/none/crdt_raw": {
+      "n": 40,
+      "p_exact_unclustered": 0.2265625,
+      "wrong_to_correct": 3,
+      "correct_to_wrong": 8,
+      "left_correct": 21,
+      "right_correct": 16
+    },
+    "v2 discrete_bearing/crdt_audit_only -> v3 discrete_bearing/none/crdt_audit_only": {
+      "n": 40,
+      "p_exact_unclustered": 0.79052734375,
+      "wrong_to_correct": 6,
+      "correct_to_wrong": 8,
+      "left_correct": 20,
+      "right_correct": 18
+    },
+    "v2 discrete_bearing/spatial_crdt_full -> v3 discrete_bearing/none/spatial_crdt_full": {
+      "n": 40,
+      "p_exact_unclustered": 0.79052734375,
+      "wrong_to_correct": 6,
+      "correct_to_wrong": 8,
+      "left_correct": 20,
+      "right_correct": 18
+    },
+    "v2 discrete_bearing/crdt_raw -> v3 discrete_bearing/gt_oracle/crdt_raw": {
+      "n": 40,
+      "p_exact_unclustered": 0.34375,
+      "wrong_to_correct": 3,
+      "correct_to_wrong": 7,
+      "left_correct": 21,
+      "right_correct": 17
+    },
+    "v2 discrete_bearing/crdt_audit_only -> v3 discrete_bearing/gt_oracle/crdt_audit_only": {
+      "n": 40,
+      "p_exact_unclustered": 0.1796875,
+      "wrong_to_correct": 2,
+      "correct_to_wrong": 7,
+      "left_correct": 20,
+      "right_correct": 15
+    },
+    "v2 discrete_bearing/spatial_crdt_full -> v3 discrete_bearing/gt_oracle/spatial_crdt_full": {
+      "n": 40,
+      "p_exact_unclustered": 0.1796875,
+      "wrong_to_correct": 2,
+      "correct_to_wrong": 7,
+      "left_correct": 20,
+      "right_correct": 15
+    },
+    "v2 discrete_bearing/crdt_raw -> v3 discrete_bearing/identity/crdt_raw": {
+      "n": 40,
+      "p_exact_unclustered": 0.5078125,
+      "wrong_to_correct": 3,
+      "correct_to_wrong": 6,
+      "left_correct": 21,
+      "right_correct": 18
+    },
+    "v2 discrete_bearing/crdt_audit_only -> v3 discrete_bearing/identity/crdt_audit_only": {
+      "n": 40,
+      "p_exact_unclustered": 1.0,
+      "wrong_to_correct": 2,
+      "correct_to_wrong": 2,
+      "left_correct": 20,
+      "right_correct": 20
+    },
+    "v2 discrete_bearing/spatial_crdt_full -> v3 discrete_bearing/identity/spatial_crdt_full": {
+      "n": 40,
+      "p_exact_unclustered": 1.0,
+      "wrong_to_correct": 3,
+      "correct_to_wrong": 2,
+      "left_correct": 20,
+      "right_correct": 21
+    },
+    "v2 discrete_bearing/crdt_raw -> v3 discrete_bearing/vggt_raw/crdt_raw": {
+      "n": 40,
+      "p_exact_unclustered": 1.0,
+      "wrong_to_correct": 3,
+      "correct_to_wrong": 4,
+      "left_correct": 21,
+      "right_correct": 20
+    },
+    "v2 discrete_bearing/crdt_audit_only -> v3 discrete_bearing/vggt_raw/crdt_audit_only": {
+      "n": 40,
+      "p_exact_unclustered": 1.0,
+      "wrong_to_correct": 3,
+      "correct_to_wrong": 4,
+      "left_correct": 20,
+      "right_correct": 19
+    },
+    "v2 discrete_bearing/spatial_crdt_full -> v3 discrete_bearing/vggt_raw/spatial_crdt_full": {
+      "n": 40,
+      "p_exact_unclustered": 1.0,
+      "wrong_to_correct": 3,
+      "correct_to_wrong": 4,
+      "left_correct": 20,
+      "right_correct": 19
+    },
+    "v2 discrete_bearing/crdt_raw -> v3 discrete_bearing/vggt_gated/crdt_raw": {
+      "n": 40,
+      "p_exact_unclustered": 0.2265625,
+      "wrong_to_correct": 3,
+      "correct_to_wrong": 8,
+      "left_correct": 21,
+      "right_correct": 16
+    },
+    "v2 discrete_bearing/crdt_audit_only -> v3 discrete_bearing/vggt_gated/crdt_audit_only": {
+      "n": 40,
+      "p_exact_unclustered": 0.79052734375,
+      "wrong_to_correct": 6,
+      "correct_to_wrong": 8,
+      "left_correct": 20,
+      "right_correct": 18
+    },
+    "v2 discrete_bearing/spatial_crdt_full -> v3 discrete_bearing/vggt_gated/spatial_crdt_full": {
+      "n": 40,
+      "p_exact_unclustered": 0.79052734375,
+      "wrong_to_correct": 6,
+      "correct_to_wrong": 8,
+      "left_correct": 20,
+      "right_correct": 18
+    }
+  }
+}

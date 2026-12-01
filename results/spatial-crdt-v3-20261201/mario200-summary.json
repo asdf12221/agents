@@ -1,0 +1,1513 @@
+{
+  "configs": [
+    {
+      "source": "evaluation/spatial_crdt_v3_fixed",
+      "manifest": "datasets/spatial-crdt-v1-mario200/mario/samples.jsonl",
+      "output": "results/spatial-crdt-v3-20261201/mario200-grammar/shard-0",
+      "dataset": "mario",
+      "model": "Qwen3-VL-8B-Instruct",
+      "base_url": null,
+      "jobs": 8,
+      "hf_schema_batch": 4,
+      "start": 0,
+      "end": 50,
+      "schemas": [
+        "discrete_bearing"
+      ],
+      "modes": [
+        "single_view",
+        "centralized_concat",
+        "nl_debate",
+        "crdt_raw",
+        "crdt_audit_only",
+        "spatial_crdt_full"
+      ],
+      "poses": [
+        "none",
+        "vggt_gated"
+      ],
+      "pose_dir": "results/spatial-crdt-v3-20261201/pose-mario200/vg",
+      "select": null,
+      "sample_ids": [
+        "mario-1791",
+        "mario-416",
+        "mario-1863",
+        "mario-2187",
+        "mario-2211",
+        "mario-2057",
+        "mario-2758",
+        "mario-2512",
+        "mario-1228",
+        "mario-3242",
+        "mario-948",
+        "mario-2889",
+        "mario-1870",
+        "mario-1130",
+        "mario-2266",
+        "mario-1983",
+        "mario-2658",
+        "mario-2514",
+        "mario-687",
+        "mario-3254",
+        "mario-1770",
+        "mario-2860",
+        "mario-1063",
+        "mario-2245",
+        "mario-71",
+        "mario-210",
+        "mario-2602",
+        "mario-1390",
+        "mario-3080",
+        "mario-1638",
+        "mario-1117",
+        "mario-410",
+        "mario-836",
+        "mario-1452",
+        "mario-2561",
+        "mario-934",
+        "mario-1786",
+        "mario-2893",
+        "mario-1158",
+        "mario-2252",
+        "mario-2",
+        "mario-2835",
+        "mario-2475",
+        "mario-877",
+        "mario-1690",
+        "mario-2841",
+        "mario-48",
+        "mario-2279",
+        "mario-592",
+        "mario-1602"
+      ],
+      "manifest_sha256": "dc216c1cfa40fc7f6b9757c6bbedd7ba57809de7a72c359201dbad62c1b5ece7",
+      "source_sha256": {
+        "__init__.py": "b1115630c7094546a47b621258b94431fd66bc7b90baebf91412267a2818b595",
+        "coordinator.py": "5b95eda6cc0053ed654aac185768b859bc9ca6c2497d5242c2ff5a21f52b23cf",
+        "crdt_state.py": "b7876b80e8877514f0d93135902544e783debed7466406b626d7719644b196ac",
+        "datasets.py": "63f7d9077d6dd94487573c60dd4c685f1854d6179b71014841b6c193202020dc",
+        "evaluator.py": "4d8b6cfb66d754527720e6e7bcd7fb16c933c5ff8fc1c6407efa336be19f7d97",
+        "geo_tests.py": "dc517149613a720bc46bc30bfcad590c3b5e4510d5776c6759856d11d565d99f",
+        "landmark_matcher.py": "423d9d7b8f308e7f53f66e38f301ebd246c57521a5014b6477e0e47ae9263ab4",
+        "patches.py": "681fbc17abfdfc198d489fba12c738f771d6ec74218a0151206e78b7900a700c",
+        "pose_estimator.py": "29d56728ada8a8f13aec5962261034f79e5510ce54daa5429f0627e60e43aec5",
+        "render_gt_bench.py": "d008715a73eb1b4b7809a45ea9676b7e4adb774efa32ab4a6824ff9ca8692c6d",
+        "vlm_backend.py": "369eb8b6fe3402c0b3d6411b1ffc46fa4c6063f9775a31148b004395a36dc9b1"
+      },
+      "runner_sha256": "b43478380ec8c90a0ffdf7a4e9fc4cd52b59de4a76cc7398a4527d0d7fd7566e",
+      "pose_record_sha256": {
+        "mario-1791": "be18bf9d22e0c1e0f24872bbd525dc0c826999a556a3503b55d4e6628903a5ad",
+        "mario-416": "666aa918439a405298e3e42958d09d3f0199e65d46212a3cee330c2bc38ccb1b",
+        "mario-1863": "fe6712f4683deb8030569a51b8fe0a8e7e0fe51510fb83caa6d1b323a33019b9",
+        "mario-2187": "b37384cf7d720c711d5d9d41c5b674f5239abbf1094e7c09859be23775aace97",
+        "mario-2211": "cc86a6eae9e0c18b259ba77d76f49dd9fcf281cfa0ad3a3c6b8f6a2728c34fd5",
+        "mario-2057": "bb0a4332867133961c6327713215a9db65e5c36c98db8bfc7f4b87f97da9ec59",
+        "mario-2758": "c7388d3e84f9b35b3818dd0f9cbe53bfd2c4ef30f04bd1788a603a5ae12cff80",
+        "mario-2512": "2ceb86c757d0c92e8589767f9c41d113c81f4586901acd1f29c509c7209b8646",
+        "mario-1228": "38216fb6f61db650c6f8d9db7b405432f9705a476a2e874e92cccfd1476b8c8a",
+        "mario-3242": "68309e8239e43fc7aa4683da616ff98eb7ef3d0685feeaa2f706a6b01c81143a",
+        "mario-948": "1b806caec5fd34966cc08e3e7eb63ed893694b2d2098887d8a1f3836e6f4e2b2",
+        "mario-2889": "9a8ab856ce7f87902a1a0de1fdbfc74938906a9455f1e46119081ff04b9b692b",
+        "mario-1870": "a9b52d70424ccf2a40b64710533e2f3febfe71dcc365f4c8f8a2c354203281c7",
+        "mario-1130": "79de18301ea4b4b0f283ffa694cb38158193f39ccfb22245bd1565512ad45219",
+        "mario-2266": "f6a4184fb5eba9a07c20bb539f2474aca4588357ed643033a10a772587631f70",
+        "mario-1983": "7ceb3d28564d07ea4fd667c6eb6d168247b3898bbe40b1b9c88b550091e3c626",
+        "mario-2658": "bd2fba5c03b65be4b63ffe48a2ae55335b3a0b706111d12dd238befc80aa5de1",
+        "mario-2514": "25c02292c90e4187bb4e1c30102f74d05103ef11dd216f58cfd0a4c330a7f1c5",
+        "mario-687": "df930d214d8562a98a956d8eac141c2b1362db15c15100c4c9dad84b107c6d1b",
+        "mario-3254": "59bf18625b4864abdb3e32c8b7ae1443f2e11fbc147461822e3a7c9cea235f81",
+        "mario-1770": "3b04092ba88db6fda910a66514fa34c371a3ad46382e722dfda02acc16291826",
+        "mario-2860": "c00662e3d62cd6b16564baddd3521226688d2bbcdc37f2c6c02c9c975ef6c8cf",
+        "mario-1063": "8cceb401871812ee6f5dcd70d1fca6d53375a6912afa8ae0e444e4eceae980db",
+        "mario-2245": "af10839ae6c1abe856ed06a07b106e1d90202d898b29795f5247375c0f90b980",
+        "mario-71": "c1072055daeca2d7d02e48eab5d2166e8127efda6b4e09de769c4cc331a76b70",
+        "mario-210": "f971011b0aba74e5a026ec87480d6044f4f40a6f4afcb114f6051b3eace95c38",
+        "mario-2602": "6776837c47df714890175f020d15b8f37c513a04d0a173240a068d3b72625d95",
+        "mario-1390": "ff83d71c1af512c9409d29e280e5312c1574ad21849a4c7d2221d57d0988b9d9",
+        "mario-3080": "2001fb0811a2fbbe88c829bab4ec59e9ec8ebd34cc350aa134faed3ec95eecfc",
+        "mario-1638": "009eeedb0b4a9f048ac3c13c9f6bc63509e0d78bfedc1b47a274ae0ecb17b769",
+        "mario-1117": "516e5651320c06513a0926e930bad2c58f3b493c3b05bddc7c68ae4ec5b05eec",
+        "mario-410": "2a372713d9af2d28446383780261902863579ddb4bef31f80cd8c26da3608177",
+        "mario-836": "1ccb20493a6162f460ed3d897cabf545834cc4634563442edd2365e7824ada27",
+        "mario-1452": "1d8f48c6a390110954cfd2f7abd2e3e84ccf41e59501eef32d9a05a48a14118b",
+        "mario-2561": "684eb9800a9f717a983051356f94a5aca0d07fc932dcddba47fe4f8d8985bf40",
+        "mario-934": "de15f1b1b1e0d3091a01aaade902f2b987df800ba9e4cbc4defe04954b2909b7",
+        "mario-1786": "f3c5c7b245fef7e4fc8bb241316e88b83113d8921608f3266d1fc22ad7e419c6",
+        "mario-2893": "28b067a033849f032b4eb4fc4ee9019c59d90a35abf9a391490dbc3f8798e7a9",
+        "mario-1158": "cf2a9995ead85c7654e8d612195579a8306420e9fb1f096219e29903144ea496",
+        "mario-2252": "05f5c6b36213cd344c09086fe59ab04879ada9624afe90555f6eb027addaa6fb",
+        "mario-2": "f3d4a38e9560f6d56adb69d37e0976b15e6531279f1f5eaa653110d94fa4e209",
+        "mario-2835": "e9eab1250b59f2e27266bc815a0cbefa3ef09a10af43cc4cc00e798f5cb40c1a",
+        "mario-2475": "0ae3b4c87214d7c4d61d89dff23a4ccd48c21dc69cd71b63d04bc0ee3de1d3ec",
+        "mario-877": "6c62e5c2f1bf72ef73f4e3d16f0f3ed4dd6c0613e35ddc395207dbf310e5d8a0",
+        "mario-1690": "fe6c7b224ad156a1858fb6a5fe424e966870a4e9fe90e456d5006d110788f95a",
+        "mario-2841": "e878d816774ea47c51f3ffc44da9d71dce1e73161d758451d289eafb367ffcae",
+        "mario-48": "dc08cc3cc6d6914d29544c597ddd2a6571da3c464b2a58a5c8c88e415ad5dd7d",
+        "mario-2279": "2d6f33c1c6e36aa2c317315270b70c106c6fd4e7631c635f03426b289dc963d2",
+        "mario-592": "07013d8b4f77d96a8ef9088089c94d3e19cbdec86a4342eacc54151999099357",
+        "mario-1602": "905a18b9292c40ce5507d92ef8da956c248340d8db81b43f7928f604ee355498"
+      },
+      "geometry_runner_sha256": "7d88a55300a1cf2c895eacc47211e697ea5d503c43722fb633ebfd6de56a48fe",
+      "model_config_sha256": {
+        "chat_template.json": "5c72a170d2a4a1a3bc5adad2e689ae28138a9700e5b8c96c0266331e86c0acce",
+        "config.json": "5cd452860dc1e9c29dd71cc3cef7f39b338b7a40793f7a260655c2d3568f3661",
+        "configuration.json": "f888421726665e8a84b738eed42a64875aed79de8be7daade851ac8bf4c0cef9",
+        "generation_config.json": "8469742d1fce0de951c8909b26a2c0c0d8490837ce476efb114da9e0cefc4d44",
+        "model.safetensors.index.json": "520b2e05079402e9468a8701d03d1154d14b2599593afb6effa7fb60c1bff070",
+        "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+        "tokenizer.json": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+        "tokenizer_config.json": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
+        "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      "backend_sha256": "a380ca0f395f1a5db24406c2a3228e36927c7259b0d17fc1f7d3d7563ca614ba",
+      "versions": {
+        "torch": "2.14.1",
+        "transformers": "5.20.2",
+        "xgrammar": "0.1.29"
+      }
+    },
+    {
+      "source": "evaluation/spatial_crdt_v3_fixed",
+      "manifest": "datasets/spatial-crdt-v1-mario200/mario/samples.jsonl",
+      "output": "results/spatial-crdt-v3-20261201/mario200-grammar/shard-1",
+      "dataset": "mario",
+      "model": "Qwen3-VL-8B-Instruct",
+      "base_url": null,
+      "jobs": 8,
+      "hf_schema_batch": 4,
+      "start": 50,
+      "end": 100,
+      "schemas": [
+        "discrete_bearing"
+      ],
+      "modes": [
+        "single_view",
+        "centralized_concat",
+        "nl_debate",
+        "crdt_raw",
+        "crdt_audit_only",
+        "spatial_crdt_full"
+      ],
+      "poses": [
+        "none",
+        "vggt_gated"
+      ],
+      "pose_dir": "results/spatial-crdt-v3-20261201/pose-mario200/vg",
+      "select": null,
+      "sample_ids": [
+        "mario-2633",
+        "mario-703",
+        "mario-1848",
+        "mario-2873",
+        "mario-1146",
+        "mario-467",
+        "mario-3161",
+        "mario-2689",
+        "mario-2541",
+        "mario-530",
+        "mario-3079",
+        "mario-499",
+        "mario-1045",
+        "mario-2222",
+        "mario-132",
+        "mario-396",
+        "mario-2562",
+        "mario-1269",
+        "mario-3091",
+        "mario-1660",
+        "mario-1113",
+        "mario-2231",
+        "mario-714",
+        "mario-553",
+        "mario-2596",
+        "mario-2432",
+        "mario-1804",
+        "mario-2934",
+        "mario-2199",
+        "mario-401",
+        "mario-3127",
+        "mario-1621",
+        "mario-517",
+        "mario-1716",
+        "mario-496",
+        "mario-2111",
+        "mario-1962",
+        "mario-1446",
+        "mario-2468",
+        "mario-3039",
+        "mario-2970",
+        "mario-2134",
+        "mario-1932",
+        "mario-784",
+        "mario-1412",
+        "mario-1672",
+        "mario-1651",
+        "mario-1169",
+        "mario-3147",
+        "mario-304"
+      ],
+      "manifest_sha256": "dc216c1cfa40fc7f6b9757c6bbedd7ba57809de7a72c359201dbad62c1b5ece7",
+      "source_sha256": {
+        "__init__.py": "b1115630c7094546a47b621258b94431fd66bc7b90baebf91412267a2818b595",
+        "coordinator.py": "5b95eda6cc0053ed654aac185768b859bc9ca6c2497d5242c2ff5a21f52b23cf",
+        "crdt_state.py": "b7876b80e8877514f0d93135902544e783debed7466406b626d7719644b196ac",
+        "datasets.py": "63f7d9077d6dd94487573c60dd4c685f1854d6179b71014841b6c193202020dc",
+        "evaluator.py": "4d8b6cfb66d754527720e6e7bcd7fb16c933c5ff8fc1c6407efa336be19f7d97",
+        "geo_tests.py": "dc517149613a720bc46bc30bfcad590c3b5e4510d5776c6759856d11d565d99f",
+        "landmark_matcher.py": "423d9d7b8f308e7f53f66e38f301ebd246c57521a5014b6477e0e47ae9263ab4",
+        "patches.py": "681fbc17abfdfc198d489fba12c738f771d6ec74218a0151206e78b7900a700c",
+        "pose_estimator.py": "29d56728ada8a8f13aec5962261034f79e5510ce54daa5429f0627e60e43aec5",
+        "render_gt_bench.py": "d008715a73eb1b4b7809a45ea9676b7e4adb774efa32ab4a6824ff9ca8692c6d",
+        "vlm_backend.py": "369eb8b6fe3402c0b3d6411b1ffc46fa4c6063f9775a31148b004395a36dc9b1"
+      },
+      "runner_sha256": "b43478380ec8c90a0ffdf7a4e9fc4cd52b59de4a76cc7398a4527d0d7fd7566e",
+      "pose_record_sha256": {
+        "mario-2633": "ff87c9e694cd7c947c763794dd56d315bb1adffa26a5f7aaa102b24f82f07805",
+        "mario-703": "8024f106b88c73690c25709a5f8622ab565c03169f86b5eba350d497189bd1a3",
+        "mario-1848": "2ccc62e3095bedccfca47b6c453cf2a6632a0ba2820b62aae2c7f8509c609ec7",
+        "mario-2873": "4d84f69eaef9f3e0152dca2e8bd0bf756d1547f2fdbbb7220d337450b4dbbaa6",
+        "mario-1146": "ae74cd0eaecb0e0e8d8692b4e1722b0e8949588b209425deb71a8589caa8a49c",
+        "mario-467": "64f477a1eb070ddfdaefbeb0c428cb06a3e6615db9cdb657001e7df52b20fc44",
+        "mario-3161": "9164355d152ecc50353f54fe285cdca10a68ea454304cd8dcee4113f6f449259",
+        "mario-2689": "54639643a0bc51e65f2143af945106999ca1b92a52331d5c306fef7d4ab2ab84",
+        "mario-2541": "683c5f722e1dde12e7d4d0073a6594516645def49a06025359c840e9af0c1534",
+        "mario-530": "3da8595a135961440c30d1dafdd6649343995e9d018b4aebd889df47f7ecd8f2",
+        "mario-3079": "e9e75c98c85db2d5449d8c184dde4869af61dc47ed3cb96b7a96f1af1eb7379f",
+        "mario-499": "23136441359d5b182cbe5270a9e2f42d45bd1092e2d754837bf438a9bd280fb6",
+        "mario-1045": "ad858efe72eb3c3e38b5e631b38460e5dfaa7a73432d61fcf6f0bff894e9e4a1",
+        "mario-2222": "86a3167c9a311045e1ca2208e83bc5329515949fe463fc170f49013c7e3907f1",
+        "mario-132": "274554b29a9bc2d86b10d865f2d7288ea1dd20d6a9792157bb861feb966aa12b",
+        "mario-396": "f0829375b51b1f934428c1a89c866b10da1904679dee29dd10ca85905f4177e3",
+        "mario-2562": "9b0f397c2f51b41c8beb3eb56a1e7300603e1c61fcf1e6326e910f67f73c322a",
+        "mario-1269": "da79962e7fc4eb9365d61ce86335acba9beab99b0ce25ebf00f2db4bec9eea35",
+        "mario-3091": "7338706f0a7db96d796a076c903c6cb9db5a9c93481283f31a6690e33603db61",
+        "mario-1660": "0017733a44d002d682e06079c3a2d7541411e2b2d738780054f6c8d5a1de54b8",
+        "mario-1113": "15cff9ed0581dd399f7ec37d657cb4284fee649a61730796ba00ffde38edfdbc",
+        "mario-2231": "b2600beba9e4edc0cd4893e314f722fec121d79a7984cfb85bfeb7695b77358b",
+        "mario-714": "7a01d9c09569135dbc7e1243212e33422d430b57f957ba51442c199ec28549f1",
+        "mario-553": "0159579511094ff31af47eb693670e0d12eb904175d65265fb2f10189276b1ab",
+        "mario-2596": "3dc8adeb6a335812636412cda4097e11f1286d4124790c291b23b24720d1dc49",
+        "mario-2432": "504dd86da562ad4de6cc149f3efa0a3bd7b0f792bec75e3ac68916482adcc7c3",
+        "mario-1804": "d931028dad1aa3fca8be4feb85bdd40e0edd2f1e46f0e0cfabeaa3f29b96ee25",
+        "mario-2934": "51d1c822f7018ded35eb22a31be9e9622e647f6998f3befd43050a3947188513",
+        "mario-2199": "6ee9c74519b254841a6e1e193df77cbb5c497f81e8d207069ca79421989bb1b0",
+        "mario-401": "d7777ad5434d7eb9cb4e35f8d8dacf39e92c1da66e8dda5bca6b4810bbf715f3",
+        "mario-3127": "a7a050d6fdb089c70a5b342049d97894856ed6f034ab44301fc2a49e3fc43d8d",
+        "mario-1621": "d5cef6d414c65ce750500f9fadf5700489830133013095edc06d7549f999d43e",
+        "mario-517": "7efa79145074d64a8888c8dc895a1bfa0affbfdb5a48beef8d30f4f4c62eaa09",
+        "mario-1716": "10a042ec26365ba6084cfabc1a16dad53451de059ca853579324bc99f6c541f6",
+        "mario-496": "bf45d137eec6e72da5e4e2f342d2d56ef5bf8895c0fe150663943a7786186413",
+        "mario-2111": "1a9ea3724ea8aca8329377e21c4a49ca0328d5d1e4f58e235014d6dfcdf9fbd9",
+        "mario-1962": "5c0937900b75e9b3731e9ea0c8eb71dc84820cc3e0126076fe5b8f654a2e16f1",
+        "mario-1446": "1d2675563bb3667a03012f0d8e1275721ec4e67ccc50921dfddc3695a191e9e7",
+        "mario-2468": "0e7649e7037e95fcf3be9d9e90ba806400bde1b9650f9af1e700a87b77892918",
+        "mario-3039": "81f17532d5a15599e10fde665c507faa2374749c3dc3a6a14d2ac6c5beec842a",
+        "mario-2970": "431157998f87aa643f57b90c52fc3c789f3b875da6ad560a83068e6fd3a9e5d8",
+        "mario-2134": "470f86d7fb9cf5b4b74406483c8de68d26f8c1aab14266fa63f687405cdfc57e",
+        "mario-1932": "81d01a67989092673bd12a32d4faefd509604f248354c55e694068698552747f",
+        "mario-784": "b578746c87e412119cab9e1607b8ae553c2d8d476076998c4ff923b4d0dc3f13",
+        "mario-1412": "b523b4217c34495f46655c49699770555eec8c692aca75c2b65a33b1b961e0d9",
+        "mario-1672": "bf2a4b4150548cfa54485738026f6b768b41a91d6bb53386142dac0fd6a316c9",
+        "mario-1651": "2b6c1ec29aa2f710d22a6b94e8016f6c3c3927b9785962ad47def6bec9b8cfd5",
+        "mario-1169": "3e79040abe2e7626048b60f042aa78418667ccd9297c3d1436393b01a61d1943",
+        "mario-3147": "c1116b0a5885a61db89b432a3333a9f0b823e72e12ad74c487f55e23990cc05c",
+        "mario-304": "1d7440ae9d043564e75d9360dd8aa3d57b44e079f07cfcbb44abb4ad210c4cfe"
+      },
+      "geometry_runner_sha256": "7d88a55300a1cf2c895eacc47211e697ea5d503c43722fb633ebfd6de56a48fe",
+      "model_config_sha256": {
+        "chat_template.json": "5c72a170d2a4a1a3bc5adad2e689ae28138a9700e5b8c96c0266331e86c0acce",
+        "config.json": "5cd452860dc1e9c29dd71cc3cef7f39b338b7a40793f7a260655c2d3568f3661",
+        "configuration.json": "f888421726665e8a84b738eed42a64875aed79de8be7daade851ac8bf4c0cef9",
+        "generation_config.json": "8469742d1fce0de951c8909b26a2c0c0d8490837ce476efb114da9e0cefc4d44",
+        "model.safetensors.index.json": "520b2e05079402e9468a8701d03d1154d14b2599593afb6effa7fb60c1bff070",
+        "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+        "tokenizer.json": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+        "tokenizer_config.json": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
+        "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      "backend_sha256": "a380ca0f395f1a5db24406c2a3228e36927c7259b0d17fc1f7d3d7563ca614ba",
+      "versions": {
+        "torch": "2.14.1",
+        "transformers": "5.20.2",
+        "xgrammar": "0.1.29"
+      }
+    },
+    {
+      "source": "evaluation/spatial_crdt_v3_fixed",
+      "manifest": "datasets/spatial-crdt-v1-mario200/mario/samples.jsonl",
+      "output": "results/spatial-crdt-v3-20261201/mario200-grammar/shard-2",
+      "dataset": "mario",
+      "model": "Qwen3-VL-8B-Instruct",
+      "base_url": null,
+      "jobs": 8,
+      "hf_schema_batch": 4,
+      "start": 100,
+      "end": 150,
+      "schemas": [
+        "discrete_bearing"
+      ],
+      "modes": [
+        "single_view",
+        "centralized_concat",
+        "nl_debate",
+        "crdt_raw",
+        "crdt_audit_only",
+        "spatial_crdt_full"
+      ],
+      "poses": [
+        "none",
+        "vggt_gated"
+      ],
+      "pose_dir": "results/spatial-crdt-v3-20261201/pose-mario200/vg",
+      "select": null,
+      "sample_ids": [
+        "mario-2389",
+        "mario-1856",
+        "mario-477",
+        "mario-1022",
+        "mario-249",
+        "mario-2777",
+        "mario-2465",
+        "mario-1850",
+        "mario-2904",
+        "mario-2180",
+        "mario-850",
+        "mario-1599",
+        "mario-368",
+        "mario-1799",
+        "mario-2915",
+        "mario-1088",
+        "mario-3128",
+        "mario-2814",
+        "mario-579",
+        "mario-1700",
+        "mario-1644",
+        "mario-1161",
+        "mario-69",
+        "mario-2748",
+        "mario-898",
+        "mario-19",
+        "mario-480",
+        "mario-179",
+        "mario-85",
+        "mario-2741",
+        "mario-1313",
+        "mario-1707",
+        "mario-434",
+        "mario-1089",
+        "mario-133",
+        "mario-2671",
+        "mario-622",
+        "mario-1834",
+        "mario-1053",
+        "mario-130",
+        "mario-2819",
+        "mario-720",
+        "mario-1812",
+        "mario-2108",
+        "mario-1947",
+        "mario-1547",
+        "mario-764",
+        "mario-725",
+        "mario-2124",
+        "mario-1894"
+      ],
+      "manifest_sha256": "dc216c1cfa40fc7f6b9757c6bbedd7ba57809de7a72c359201dbad62c1b5ece7",
+      "source_sha256": {
+        "__init__.py": "b1115630c7094546a47b621258b94431fd66bc7b90baebf91412267a2818b595",
+        "coordinator.py": "5b95eda6cc0053ed654aac185768b859bc9ca6c2497d5242c2ff5a21f52b23cf",
+        "crdt_state.py": "b7876b80e8877514f0d93135902544e783debed7466406b626d7719644b196ac",
+        "datasets.py": "63f7d9077d6dd94487573c60dd4c685f1854d6179b71014841b6c193202020dc",
+        "evaluator.py": "4d8b6cfb66d754527720e6e7bcd7fb16c933c5ff8fc1c6407efa336be19f7d97",
+        "geo_tests.py": "dc517149613a720bc46bc30bfcad590c3b5e4510d5776c6759856d11d565d99f",
+        "landmark_matcher.py": "423d9d7b8f308e7f53f66e38f301ebd246c57521a5014b6477e0e47ae9263ab4",
+        "patches.py": "681fbc17abfdfc198d489fba12c738f771d6ec74218a0151206e78b7900a700c",
+        "pose_estimator.py": "29d56728ada8a8f13aec5962261034f79e5510ce54daa5429f0627e60e43aec5",
+        "render_gt_bench.py": "d008715a73eb1b4b7809a45ea9676b7e4adb774efa32ab4a6824ff9ca8692c6d",
+        "vlm_backend.py": "369eb8b6fe3402c0b3d6411b1ffc46fa4c6063f9775a31148b004395a36dc9b1"
+      },
+      "runner_sha256": "b43478380ec8c90a0ffdf7a4e9fc4cd52b59de4a76cc7398a4527d0d7fd7566e",
+      "pose_record_sha256": {
+        "mario-2389": "060aba27c8041e1d4e8860d8d03911bc3bea8c7f555f74ab908743d5bde5b95c",
+        "mario-1856": "2a13fbec14c95913296de05693625d17dac2981db1830ce216a7e35e753df26e",
+        "mario-477": "f7ba8ab97599707bc49de4217c6f841d7c6675e82359f2bc0db748389533c705",
+        "mario-1022": "62fa09c86ecf8ceb370764a5c841ab625c2a177d52e46a16e0b1e69cedf84d82",
+        "mario-249": "adc82f724f7e0bdbecd8dac965dbdfb2cd6c1c6b7889925675d383bdca181b0f",
+        "mario-2777": "4635ae6f07ffee8399c3ca0f6c91dfed59be82e9f6ab446ab1fe89deff0c1914",
+        "mario-2465": "579a01d2e152725b967432176c6b9f52f4ab6e8df22366fff0997cf5d91dece5",
+        "mario-1850": "aaf9910081ebe3bfa0260ad3ca320124bdf4a7f208593c6a8185a328c4f7915e",
+        "mario-2904": "21c6ee894bf3994a19d478c649c0658f32bc02d68126ae7de4add1748d828141",
+        "mario-2180": "97db6f0356e58031373be7bd7672dad1d9e4fe681eb9c607e669e85fbe802368",
+        "mario-850": "b5e15315fd07cac8956a0c700e63236f2d00026b02cfd2450c29c8eef0d86162",
+        "mario-1599": "ae39c91fa59b8738f247eeed14762a27c7f47b509defd5fc907981a24dd17965",
+        "mario-368": "6bf32f97fe27d6aa1f970add9ac6ea6796c69d4b0a968decfa965192a057c81d",
+        "mario-1799": "b87b3baac30c8149ae43d47ce84e3064f33caca9fe6107b102eb52b5d6502268",
+        "mario-2915": "4c6824d3c87301ca9478d8442fc09170f5af7f022296ed04a07d950dbd0fb08f",
+        "mario-1088": "d84b4a1e4b768abfa021b4a1534901a6275435e5d86561e91a6f285da1651060",
+        "mario-3128": "09317a19172ee5009b27967252fe6e12328eb100dc51d4bc486bb83173284423",
+        "mario-2814": "2e911ccdc6f128c5d71b9296ffc56515358ced84b503fe514d5ff5656be0b48c",
+        "mario-579": "bf4dae80184c1d74708039fddab68748f4978fa6f1dc9957b1dc918e4a077507",
+        "mario-1700": "2c8d5ad2b8450f88306cc1649b60838d3ea7458a0fd5b0773ada8b82ecc9e43a",
+        "mario-1644": "93cb12bdc3627c0a7b8c0577a04914a5b259dd31f3a6bac6d7346dc6c4ec2e01",
+        "mario-1161": "14aff8d4243c3684aa18fc835fbea4dae218a418811222bd01727aeef3c2ab44",
+        "mario-69": "4630a888f199db0c151cf8cbd047c7a473525a65b0abb0c88992d6aa8b2e457b",
+        "mario-2748": "77e5d1dbbeaa164058997fda25665267177380648cb77c2d5e1134f429b1b397",
+        "mario-898": "ee2629cc5fdec6e3fe2e99ab53cd34bf12664d14b7db901e2b9806a3195f27e0",
+        "mario-19": "12471729d89ae60eb75709aebb786f6e362dbfe511c690472c759ccbc86668fc",
+        "mario-480": "ce1e1d09ea888e89c1f1596a1ad5f2ddc95bdf2e5c80555ba6de261069848513",
+        "mario-179": "ae384537bf3fa85823cc7a459310e772fab434f6c8b2fda807cc47afdb6b8a74",
+        "mario-85": "fbc71b8125ec1a73b0a4a58c25cb0d7a4ed778a0a0c849caaf87a0b6b11ada4e",
+        "mario-2741": "00d5dbb694459ebed7eb6786da7d7b30cd0e181c9d1427c0f92496c20c1092be",
+        "mario-1313": "be946a190e73e12da2576bb9baa51b33668bb9f37f3b4bb52ecd4bcbe8305527",
+        "mario-1707": "2fafa91eb411368822e49b16b50400f61b8ae5fb2f5ed2ba91e295fd3e7cc5a3",
+        "mario-434": "730622691b47ae067c8e7627bd5fca0a8c0c9c05c64418e766da9e0263f87fc1",
+        "mario-1089": "7e26ac6b669f505cb823437d4fb9572ec8dac7c9f7ba45e9ce857e884c171565",
+        "mario-133": "3053ded0af445edea1eda0caaf3f9213840fef8fe459bbf926a23c7fee402052",
+        "mario-2671": "995b713658e5851ce1a5ca4d46dae0c1c15c2bc5eff4388d97c81e1b0c312c49",
+        "mario-622": "64b463f06adf10d3db804a429d7e69fb50fb8cc673e251f3c01b54aa92707775",
+        "mario-1834": "6616ab733acae7da4cf3c8b7a6513f5b2073b3ef1c1f8447c0a121117e5c1278",
+        "mario-1053": "9ea63b06b965520247374097eae12dc4eab2b1f0bac4b6206a617f35decd0638",
+        "mario-130": "30d7659e19eca100ad5a953b75d05008fb9a8e325a0db71f3b915728f7c6ff98",
+        "mario-2819": "48d2621f39a6888d31979057c3c083b1f94f54f7b44f00022d1a4855e8b7f3a2",
+        "mario-720": "7b076148800572946c5e60029f8e5c90ca81222b669ea44d4b51870ed5a3534f",
+        "mario-1812": "fcfa63485214fae146bb1290c021dbcc1a6c0a0ea813c320909fd73b4b6728e8",
+        "mario-2108": "86a28283acb0e2e32b096a09402828a3e9990d6d0458d3df5b0e068414cb2e25",
+        "mario-1947": "74faa4a1537edc97f13a8520db7b12dcb5934b2c53849dd2c78c6be6ef3f9a23",
+        "mario-1547": "888150c1aac550ea0f8719373aa589c4b38f74144bc84283f8a1a7f21cdc8e41",
+        "mario-764": "482c99236bcf293bebbd489a9c8276df6e37f44a82a48ed71cc1974df6de4569",
+        "mario-725": "93502d40680f0b6c489707bf5a2dd4863ba8b59be0a67066c5c6aebc6233c832",
+        "mario-2124": "1850fafaa65b8b709aaf903f667d5c3a7e486fb6b1993184521f1bbaa08b9324",
+        "mario-1894": "4c15511a60fe0f3d60b5a1ccb53e160276b9842a1324f18236bbfc6d59cf624e"
+      },
+      "geometry_runner_sha256": "7d88a55300a1cf2c895eacc47211e697ea5d503c43722fb633ebfd6de56a48fe",
+      "model_config_sha256": {
+        "chat_template.json": "5c72a170d2a4a1a3bc5adad2e689ae28138a9700e5b8c96c0266331e86c0acce",
+        "config.json": "5cd452860dc1e9c29dd71cc3cef7f39b338b7a40793f7a260655c2d3568f3661",
+        "configuration.json": "f888421726665e8a84b738eed42a64875aed79de8be7daade851ac8bf4c0cef9",
+        "generation_config.json": "8469742d1fce0de951c8909b26a2c0c0d8490837ce476efb114da9e0cefc4d44",
+        "model.safetensors.index.json": "520b2e05079402e9468a8701d03d1154d14b2599593afb6effa7fb60c1bff070",
+        "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+        "tokenizer.json": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+        "tokenizer_config.json": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
+        "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      "backend_sha256": "a380ca0f395f1a5db24406c2a3228e36927c7259b0d17fc1f7d3d7563ca614ba",
+      "versions": {
+        "torch": "2.14.1",
+        "transformers": "5.20.2",
+        "xgrammar": "0.1.29"
+      }
+    },
+    {
+      "source": "evaluation/spatial_crdt_v3_fixed",
+      "manifest": "datasets/spatial-crdt-v1-mario200/mario/samples.jsonl",
+      "output": "results/spatial-crdt-v3-20261201/mario200-grammar/shard-3",
+      "dataset": "mario",
+      "model": "Qwen3-VL-8B-Instruct",
+      "base_url": null,
+      "jobs": 8,
+      "hf_schema_batch": 4,
+      "start": 150,
+      "end": 200,
+      "schemas": [
+        "discrete_bearing"
+      ],
+      "modes": [
+        "single_view",
+        "centralized_concat",
+        "nl_debate",
+        "crdt_raw",
+        "crdt_audit_only",
+        "spatial_crdt_full"
+      ],
+      "poses": [
+        "none",
+        "vggt_gated"
+      ],
+      "pose_dir": "results/spatial-crdt-v3-20261201/pose-mario200/vg",
+      "select": null,
+      "sample_ids": [
+        "mario-710",
+        "mario-2437",
+        "mario-1108",
+        "mario-1885",
+        "mario-353",
+        "mario-520",
+        "mario-1027",
+        "mario-1989",
+        "mario-46",
+        "mario-772",
+        "mario-2195",
+        "mario-2040",
+        "mario-2794",
+        "mario-2445",
+        "mario-2168",
+        "mario-1981",
+        "mario-1619",
+        "mario-2452",
+        "mario-860",
+        "mario-382",
+        "mario-2811",
+        "mario-770",
+        "mario-1173",
+        "mario-1896",
+        "mario-1543",
+        "mario-1266",
+        "mario-178",
+        "mario-3144",
+        "mario-2796",
+        "mario-1294",
+        "mario-582",
+        "mario-1890",
+        "mario-2713",
+        "mario-1353",
+        "mario-2167",
+        "mario-1999",
+        "mario-1504",
+        "mario-515",
+        "mario-881",
+        "mario-3131",
+        "mario-2802",
+        "mario-608",
+        "mario-1002",
+        "mario-3125",
+        "mario-283",
+        "mario-2360",
+        "mario-192",
+        "mario-2082",
+        "mario-798",
+        "mario-994"
+      ],
+      "manifest_sha256": "dc216c1cfa40fc7f6b9757c6bbedd7ba57809de7a72c359201dbad62c1b5ece7",
+      "source_sha256": {
+        "__init__.py": "b1115630c7094546a47b621258b94431fd66bc7b90baebf91412267a2818b595",
+        "coordinator.py": "5b95eda6cc0053ed654aac185768b859bc9ca6c2497d5242c2ff5a21f52b23cf",
+        "crdt_state.py": "b7876b80e8877514f0d93135902544e783debed7466406b626d7719644b196ac",
+        "datasets.py": "63f7d9077d6dd94487573c60dd4c685f1854d6179b71014841b6c193202020dc",
+        "evaluator.py": "4d8b6cfb66d754527720e6e7bcd7fb16c933c5ff8fc1c6407efa336be19f7d97",
+        "geo_tests.py": "dc517149613a720bc46bc30bfcad590c3b5e4510d5776c6759856d11d565d99f",
+        "landmark_matcher.py": "423d9d7b8f308e7f53f66e38f301ebd246c57521a5014b6477e0e47ae9263ab4",
+        "patches.py": "681fbc17abfdfc198d489fba12c738f771d6ec74218a0151206e78b7900a700c",
+        "pose_estimator.py": "29d56728ada8a8f13aec5962261034f79e5510ce54daa5429f0627e60e43aec5",
+        "render_gt_bench.py": "d008715a73eb1b4b7809a45ea9676b7e4adb774efa32ab4a6824ff9ca8692c6d",
+        "vlm_backend.py": "369eb8b6fe3402c0b3d6411b1ffc46fa4c6063f9775a31148b004395a36dc9b1"
+      },
+      "runner_sha256": "b43478380ec8c90a0ffdf7a4e9fc4cd52b59de4a76cc7398a4527d0d7fd7566e",
+      "pose_record_sha256": {
+        "mario-710": "5d5433f9b46e827cef6acf421bee4a1be4be129b5bf5d3dd3f96d8b05c5ccae2",
+        "mario-2437": "39a525af1a062efb9a5e31c1b90553e3c7387d3e80111e934995ea00c16d6370",
+        "mario-1108": "91ba2ac0f3e32cdc7477ffce9e26ad7833bd921be6b023dd8704525e6d2c4135",
+        "mario-1885": "8518d258e31bcd8670d4b929977699552dbfb1b5132663b3b7b905e230098778",
+        "mario-353": "a120d602949bd7c39aebc2b84ed8f2d6e378f58172ec83c4416fb7b0804f2b7a",
+        "mario-520": "b819756e943bf5f48116d01235565cbe83e61cefcc071a441ffffa1852190017",
+        "mario-1027": "4c20d0f14f550fed693547d0269173876945fba4c97ed65e8a08fec232546a1f",
+        "mario-1989": "f72d8eeb75e8174630d83b8144e2fcf1433e86389655a78ad682ad1cf465137d",
+        "mario-46": "0918f399af4e8e91c3e4507823faf4312886551deee02e0ccf8d8b7e08711ad3",
+        "mario-772": "32f8763b7923bc1eb746151a60c3c5a6d5ffee43b9c8c1250e994117e5d38f37",
+        "mario-2195": "3bb724bbb7b363817402c9ccf13cdd9c91bfad3adbfe9d582bdefe2789354a1f",
+        "mario-2040": "a282f5faf20eed47023db94ac8cd8a7eaddfffbcacf0f4cfff76103a38b82207",
+        "mario-2794": "343bbbc2dca6d831fd620dc0c0832f3b55f7b2b9946dce40e976b5ace8e5d1ea",
+        "mario-2445": "8e9416bc0dbb091b7f490014d6faafd9ea615933b20b1d87bdbccaf69ee00907",
+        "mario-2168": "243a83ce3e93290007bea9eb0b073e12a066af2e9383951fbe51a9fa8132ef8d",
+        "mario-1981": "01b01b644c77fe10e5a44f9d5ca004edfaa9136439e0fcfd7c4687bcd45ebaf0",
+        "mario-1619": "655d6d9e002fd367a8c151bd37e0a1ec273b8c4b8482170a47d40a928ce4f474",
+        "mario-2452": "fdfbc63659fb715a557bda0b36c137c3fdb2602835aaec52cf2ae9cd7f32bd28",
+        "mario-860": "e2d955d585019fe44533f5a81637d7c1d017574334643e2c4a3736a49cfd94a2",
+        "mario-382": "ccef711983c1894765f4c570ed587b55c95589ae8cb830501cac36d8ef2383c8",
+        "mario-2811": "5160450565fd06ec45382a6646cdcd2ca20c556adc5bb6715c114303ad66e163",
+        "mario-770": "0ff501a5d26d4babc7b03663d744a8fc5dbab0285fbd7cc66657a976a9ec818b",
+        "mario-1173": "7de5f732346896cf42d536f956e39a12242bd0da1646fab54d3330d886a3aba7",
+        "mario-1896": "9fba1f1c120ae7c1c297065f484dca8a4fe5726495dfb5825a9af52b813aae4c",
+        "mario-1543": "a0615fe83d57391c577fa660893736f7ee52c427a77ee6727796f55298121cc5",
+        "mario-1266": "1c285cb2ef2f9e6032ee78382e8e25b60215474a035236709bfa41f42db77022",
+        "mario-178": "1028f5a09f9cc3fdfddc689c408140ebfbcd0b99c444300bf49612474737b107",
+        "mario-3144": "fa8dbabca2ee4fb442a0477fd0636861c022d2ddb5105442693bd17b00f897b3",
+        "mario-2796": "f574a81029374bc7c3b0b0e9a07af20c022ea4d0964ea8026a140571c593df3d",
+        "mario-1294": "f39aa55f6c0ab82e237a8a3ade900fe986fd5265847e229dc92451b9ab1f852a",
+        "mario-582": "983b15f609618664976156c38ad5749e849c41fb1a8c91ad484bffabc84d74af",
+        "mario-1890": "a941c02444b230a7571ef7bc4d3a0cdcde35ed043cbefbb20b4f4c1454c32b16",
+        "mario-2713": "e830caf77ce982b239815268c85cbd9964ff64efa8fdd57a8e8ca4cd3e8e7401",
+        "mario-1353": "636d32c5e54712f17c281d26087029ff6819bab8385ca36f3b16afbf61365f69",
+        "mario-2167": "c4f8b28d326dee400f5d06b9dd355c6745486369635ff1a64fc14e1b8c7b55f8",
+        "mario-1999": "e7c03440d3803fb02c76e3618b88c7115a6660ce459060531d485d2d89b5c1c6",
+        "mario-1504": "906a117970e4e75c0de9ccc3e3db6958bcd1c17c99ad530aa09d75177579690d",
+        "mario-515": "a53b0eec7d83c13e07f7a77590ddd81d640deeaba03e07a6f9867abd0e97094e",
+        "mario-881": "46ad5f48ebbfcb28ab12c11a058382653d1515494fb5860ce67605ec8ecd6413",
+        "mario-3131": "f2082a522d4baaf1951ad2a09078b0ee6c6b5401d04ed7812e8df4035b49ade6",
+        "mario-2802": "2ecd7dc7b53e787f5186306fc4e91bf1cbae741e25603b6be02e2fd1215f81bb",
+        "mario-608": "3a8b939c8a67e766e9d5f6f406d8388a2acb509e63ec266c0e52c1b4f73aa958",
+        "mario-1002": "ddedba5a2aec2e3d557ab70d8ec76fff2fe5f5ac361ddd6a82ee9755a47083d9",
+        "mario-3125": "fe868724c27b805af37a18b7099de6f0c02834933b2c35f55deaef80744e8ab1",
+        "mario-283": "43d5ec555a889f2c64b20f8115894910dfa1b5745bb3418bdf7e1985b4e79d18",
+        "mario-2360": "68731c5ca0c5e7200cb1d339de49373886533ac99ad15ba727af0c582f04ae9d",
+        "mario-192": "998b9fe33c6245d6354d9c0428a69845a1b63d8ceb39bba137e523c4df47b6fc",
+        "mario-2082": "ec84da57aed6ff4c775742c79d372f4b46965a4d50d5d337d7a5ce52de4ef6ed",
+        "mario-798": "c42d6fa7a5dbf735ff6bde6699736fc86a9324610e1cf6e89143233a2d0d12e0",
+        "mario-994": "06a6027f7dca841b216018a7021aca35fa2bb4cfc6f82cde4b5824eff5324905"
+      },
+      "geometry_runner_sha256": "7d88a55300a1cf2c895eacc47211e697ea5d503c43722fb633ebfd6de56a48fe",
+      "model_config_sha256": {
+        "chat_template.json": "5c72a170d2a4a1a3bc5adad2e689ae28138a9700e5b8c96c0266331e86c0acce",
+        "config.json": "5cd452860dc1e9c29dd71cc3cef7f39b338b7a40793f7a260655c2d3568f3661",
+        "configuration.json": "f888421726665e8a84b738eed42a64875aed79de8be7daade851ac8bf4c0cef9",
+        "generation_config.json": "8469742d1fce0de951c8909b26a2c0c0d8490837ce476efb114da9e0cefc4d44",
+        "model.safetensors.index.json": "520b2e05079402e9468a8701d03d1154d14b2599593afb6effa7fb60c1bff070",
+        "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+        "tokenizer.json": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+        "tokenizer_config.json": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
+        "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      "backend_sha256": "a380ca0f395f1a5db24406c2a3228e36927c7259b0d17fc1f7d3d7563ca614ba",
+      "versions": {
+        "torch": "2.14.1",
+        "transformers": "5.20.2",
+        "xgrammar": "0.1.29"
+      }
+    }
+  ],
+  "expected": 200,
+  "partial": false,
+  "groups": {
+    "discrete_bearing/none/single_view": {
+      "n": 200,
+      "correct": 51,
+      "missing": 0,
+      "order_checked": 0,
+      "order_invariant": 0,
+      "with_repair": 0,
+      "with_applied_poses": 0,
+      "applied_pose_edges": 0,
+      "violations_reduced": 0,
+      "violations_increased": 0,
+      "with_explicit_occlusion_op_r0": 0,
+      "occlusion_op_but_disconnected_no_repair": 0,
+      "round0_audit": {
+        "SKIPPED": 200
+      },
+      "final_audit": {
+        "SKIPPED": 200
+      },
+      "round0_failed_tests": {},
+      "selected_round0_parse": {},
+      "roles": {
+        "final_answer": 200
+      },
+      "schema_diagnostics": {
+        "final_answer": {
+          "calls": 200,
+          "generated": 200,
+          "schema_ok": 200,
+          "first": 200,
+          "first_schema_ok": 200,
+          "valid_object": 200
+        }
+      },
+      "geom": {},
+      "entity_matches": {},
+      "category": {
+        "occlusion_visibility": {
+          "n": 24,
+          "correct": 4
+        },
+        "navigation": {
+          "n": 53,
+          "correct": 18
+        },
+        "distance_awareness": {
+          "n": 44,
+          "correct": 15
+        },
+        "relative_agents": {
+          "n": 36,
+          "correct": 9
+        },
+        "egocentric_motion": {
+          "n": 43,
+          "correct": 5
+        }
+      },
+      "avg_comm_tokens_heuristic": 0
+    },
+    "discrete_bearing/none/centralized_concat": {
+      "n": 200,
+      "correct": 76,
+      "missing": 0,
+      "order_checked": 0,
+      "order_invariant": 0,
+      "with_repair": 0,
+      "with_applied_poses": 0,
+      "applied_pose_edges": 0,
+      "violations_reduced": 0,
+      "violations_increased": 0,
+      "with_explicit_occlusion_op_r0": 0,
+      "occlusion_op_but_disconnected_no_repair": 0,
+      "round0_audit": {
+        "SKIPPED": 200
+      },
+      "final_audit": {
+        "SKIPPED": 200
+      },
+      "round0_failed_tests": {},
+      "selected_round0_parse": {},
+      "roles": {
+        "final_answer": 200
+      },
+      "schema_diagnostics": {
+        "final_answer": {
+          "calls": 200,
+          "generated": 200,
+          "schema_ok": 200,
+          "first": 200,
+          "first_schema_ok": 200,
+          "valid_object": 200
+        }
+      },
+      "geom": {},
+      "entity_matches": {},
+      "category": {
+        "occlusion_visibility": {
+          "n": 24,
+          "correct": 10
+        },
+        "navigation": {
+          "n": 53,
+          "correct": 22
+        },
+        "distance_awareness": {
+          "n": 44,
+          "correct": 16
+        },
+        "relative_agents": {
+          "n": 36,
+          "correct": 12
+        },
+        "egocentric_motion": {
+          "n": 43,
+          "correct": 16
+        }
+      },
+      "avg_comm_tokens_heuristic": 619.52
+    },
+    "discrete_bearing/none/nl_debate": {
+      "n": 200,
+      "correct": 71,
+      "missing": 0,
+      "order_checked": 0,
+      "order_invariant": 0,
+      "with_repair": 0,
+      "with_applied_poses": 0,
+      "applied_pose_edges": 0,
+      "violations_reduced": 0,
+      "violations_increased": 0,
+      "with_explicit_occlusion_op_r0": 0,
+      "occlusion_op_but_disconnected_no_repair": 0,
+      "round0_audit": {
+        "SKIPPED": 200
+      },
+      "final_audit": {
+        "SKIPPED": 200
+      },
+      "round0_failed_tests": {},
+      "selected_round0_parse": {},
+      "roles": {
+        "nl_debate_turn": 884,
+        "final_answer": 200
+      },
+      "schema_diagnostics": {
+        "final_answer": {
+          "calls": 200,
+          "generated": 200,
+          "schema_ok": 200,
+          "first": 200,
+          "first_schema_ok": 200,
+          "valid_object": 200
+        }
+      },
+      "geom": {},
+      "entity_matches": {},
+      "category": {
+        "occlusion_visibility": {
+          "n": 24,
+          "correct": 11
+        },
+        "navigation": {
+          "n": 53,
+          "correct": 21
+        },
+        "distance_awareness": {
+          "n": 44,
+          "correct": 16
+        },
+        "relative_agents": {
+          "n": 36,
+          "correct": 11
+        },
+        "egocentric_motion": {
+          "n": 43,
+          "correct": 12
+        }
+      },
+      "avg_comm_tokens_heuristic": 232.115
+    },
+    "discrete_bearing/none/crdt_raw": {
+      "n": 200,
+      "correct": 67,
+      "missing": 0,
+      "order_checked": 200,
+      "order_invariant": 200,
+      "with_repair": 0,
+      "with_applied_poses": 0,
+      "applied_pose_edges": 0,
+      "violations_reduced": 0,
+      "violations_increased": 0,
+      "with_explicit_occlusion_op_r0": 63,
+      "occlusion_op_but_disconnected_no_repair": 0,
+      "round0_audit": {
+        "SKIPPED": 200
+      },
+      "final_audit": {
+        "SKIPPED": 200
+      },
+      "round0_failed_tests": {
+        "evidence_coverage": 200,
+        "relational_consistency": 9
+      },
+      "selected_round0_parse": {
+        "valid_json": 442
+      },
+      "roles": {
+        "patch_round0": 442,
+        "final_answer": 200
+      },
+      "schema_diagnostics": {
+        "patch_round0": {
+          "calls": 442,
+          "generated": 442,
+          "schema_ok": 442,
+          "first": 442,
+          "first_schema_ok": 442,
+          "valid_object": 442,
+          "local_frame_ops": 3201,
+          "wrong_frame_label": 4
+        },
+        "final_answer": {
+          "calls": 200,
+          "generated": 200,
+          "schema_ok": 200,
+          "first": 200,
+          "first_schema_ok": 200,
+          "valid_object": 200
+        }
+      },
+      "geom": {},
+      "entity_matches": {},
+      "category": {
+        "occlusion_visibility": {
+          "n": 24,
+          "correct": 7
+        },
+        "navigation": {
+          "n": 53,
+          "correct": 17
+        },
+        "distance_awareness": {
+          "n": 44,
+          "correct": 18
+        },
+        "relative_agents": {
+          "n": 36,
+          "correct": 11
+        },
+        "egocentric_motion": {
+          "n": 43,
+          "correct": 14
+        }
+      },
+      "avg_comm_tokens_heuristic": 734.37
+    },
+    "discrete_bearing/none/crdt_audit_only": {
+      "n": 200,
+      "correct": 71,
+      "missing": 0,
+      "order_checked": 200,
+      "order_invariant": 200,
+      "with_repair": 0,
+      "with_applied_poses": 0,
+      "applied_pose_edges": 0,
+      "violations_reduced": 0,
+      "violations_increased": 0,
+      "with_explicit_occlusion_op_r0": 63,
+      "occlusion_op_but_disconnected_no_repair": 62,
+      "round0_audit": {
+        "DISCONNECTED_ABSTAIN": 191,
+        "FAILED_CONFLICT": 9
+      },
+      "final_audit": {
+        "DISCONNECTED_ABSTAIN": 191,
+        "FAILED_CONFLICT": 9
+      },
+      "round0_failed_tests": {
+        "evidence_coverage": 200,
+        "relational_consistency": 9
+      },
+      "selected_round0_parse": {
+        "valid_json": 442
+      },
+      "roles": {
+        "patch_round0": 442,
+        "final_answer": 200
+      },
+      "schema_diagnostics": {
+        "patch_round0": {
+          "calls": 442,
+          "generated": 0,
+          "schema_ok": 442,
+          "first": 442,
+          "first_schema_ok": 442,
+          "valid_object": 442,
+          "local_frame_ops": 3201,
+          "wrong_frame_label": 4
+        },
+        "final_answer": {
+          "calls": 200,
+          "generated": 200,
+          "schema_ok": 200,
+          "first": 200,
+          "first_schema_ok": 200,
+          "valid_object": 200
+        }
+      },
+      "geom": {},
+      "entity_matches": {},
+      "category": {
+        "occlusion_visibility": {
+          "n": 24,
+          "correct": 10
+        },
+        "navigation": {
+          "n": 53,
+          "correct": 17
+        },
+        "distance_awareness": {
+          "n": 44,
+          "correct": 19
+        },
+        "relative_agents": {
+          "n": 36,
+          "correct": 13
+        },
+        "egocentric_motion": {
+          "n": 43,
+          "correct": 12
+        }
+      },
+      "avg_comm_tokens_heuristic": 734.37
+    },
+    "discrete_bearing/none/spatial_crdt_full": {
+      "n": 200,
+      "correct": 71,
+      "missing": 0,
+      "order_checked": 200,
+      "order_invariant": 200,
+      "with_repair": 9,
+      "with_applied_poses": 0,
+      "applied_pose_edges": 0,
+      "violations_reduced": 0,
+      "violations_increased": 1,
+      "with_explicit_occlusion_op_r0": 63,
+      "occlusion_op_but_disconnected_no_repair": 62,
+      "round0_audit": {
+        "DISCONNECTED_ABSTAIN": 191,
+        "FAILED_CONFLICT": 9
+      },
+      "final_audit": {
+        "DISCONNECTED_ABSTAIN": 191,
+        "FAILED_CONFLICT": 9
+      },
+      "round0_failed_tests": {
+        "evidence_coverage": 200,
+        "relational_consistency": 9
+      },
+      "selected_round0_parse": {
+        "valid_json": 442
+      },
+      "roles": {
+        "patch_round0": 442,
+        "final_answer": 200,
+        "patch_repair": 10
+      },
+      "schema_diagnostics": {
+        "patch_round0": {
+          "calls": 442,
+          "generated": 0,
+          "schema_ok": 442,
+          "first": 442,
+          "first_schema_ok": 442,
+          "valid_object": 442,
+          "local_frame_ops": 3201,
+          "wrong_frame_label": 4
+        },
+        "final_answer": {
+          "calls": 200,
+          "generated": 9,
+          "schema_ok": 200,
+          "first": 200,
+          "first_schema_ok": 200,
+          "valid_object": 200
+        },
+        "patch_repair": {
+          "calls": 10,
+          "generated": 10,
+          "schema_ok": 10,
+          "first": 10,
+          "first_schema_ok": 10,
+          "valid_object": 10,
+          "op_assert_relation": 46,
+          "with_supersedes": 0,
+          "explicit_retract_relations": 0,
+          "local_frame_ops": 46,
+          "wrong_frame_label": 0,
+          "op_report_occlusion": 4,
+          "op_link_alias": 1,
+          "op_resolve_blind_spot": 2
+        }
+      },
+      "geom": {},
+      "entity_matches": {},
+      "category": {
+        "occlusion_visibility": {
+          "n": 24,
+          "correct": 10
+        },
+        "navigation": {
+          "n": 53,
+          "correct": 17
+        },
+        "distance_awareness": {
+          "n": 44,
+          "correct": 19
+        },
+        "relative_agents": {
+          "n": 36,
+          "correct": 13
+        },
+        "egocentric_motion": {
+          "n": 43,
+          "correct": 12
+        }
+      },
+      "avg_comm_tokens_heuristic": 746.88
+    },
+    "discrete_bearing/vggt_gated/crdt_raw": {
+      "n": 200,
+      "correct": 67,
+      "missing": 0,
+      "order_checked": 200,
+      "order_invariant": 200,
+      "with_repair": 0,
+      "with_applied_poses": 21,
+      "applied_pose_edges": 22,
+      "violations_reduced": 0,
+      "violations_increased": 0,
+      "with_explicit_occlusion_op_r0": 63,
+      "occlusion_op_but_disconnected_no_repair": 0,
+      "round0_audit": {
+        "SKIPPED": 200
+      },
+      "final_audit": {
+        "SKIPPED": 200
+      },
+      "round0_failed_tests": {
+        "evidence_coverage": 185,
+        "relational_consistency": 9
+      },
+      "selected_round0_parse": {
+        "valid_json": 442
+      },
+      "roles": {
+        "patch_round0": 442,
+        "final_answer": 200
+      },
+      "schema_diagnostics": {
+        "patch_round0": {
+          "calls": 442,
+          "generated": 0,
+          "schema_ok": 442,
+          "first": 442,
+          "first_schema_ok": 442,
+          "valid_object": 442,
+          "local_frame_ops": 3201,
+          "wrong_frame_label": 4
+        },
+        "final_answer": {
+          "calls": 200,
+          "generated": 20,
+          "schema_ok": 200,
+          "first": 200,
+          "first_schema_ok": 200,
+          "valid_object": 200
+        }
+      },
+      "geom": {},
+      "entity_matches": {},
+      "category": {
+        "occlusion_visibility": {
+          "n": 24,
+          "correct": 7
+        },
+        "navigation": {
+          "n": 53,
+          "correct": 17
+        },
+        "distance_awareness": {
+          "n": 44,
+          "correct": 18
+        },
+        "relative_agents": {
+          "n": 36,
+          "correct": 11
+        },
+        "egocentric_motion": {
+          "n": 43,
+          "correct": 14
+        }
+      },
+      "avg_comm_tokens_heuristic": 734.37
+    },
+    "discrete_bearing/vggt_gated/crdt_audit_only": {
+      "n": 200,
+      "correct": 69,
+      "missing": 0,
+      "order_checked": 200,
+      "order_invariant": 200,
+      "with_repair": 0,
+      "with_applied_poses": 21,
+      "applied_pose_edges": 22,
+      "violations_reduced": 0,
+      "violations_increased": 0,
+      "with_explicit_occlusion_op_r0": 63,
+      "occlusion_op_but_disconnected_no_repair": 57,
+      "round0_audit": {
+        "DISCONNECTED_ABSTAIN": 176,
+        "PASSED": 15,
+        "FAILED_CONFLICT": 9
+      },
+      "final_audit": {
+        "DISCONNECTED_ABSTAIN": 176,
+        "PASSED": 15,
+        "FAILED_CONFLICT": 9
+      },
+      "round0_failed_tests": {
+        "evidence_coverage": 185,
+        "relational_consistency": 9
+      },
+      "selected_round0_parse": {
+        "valid_json": 442
+      },
+      "roles": {
+        "patch_round0": 442,
+        "final_answer": 200
+      },
+      "schema_diagnostics": {
+        "patch_round0": {
+          "calls": 442,
+          "generated": 0,
+          "schema_ok": 442,
+          "first": 442,
+          "first_schema_ok": 442,
+          "valid_object": 442,
+          "local_frame_ops": 3201,
+          "wrong_frame_label": 4
+        },
+        "final_answer": {
+          "calls": 200,
+          "generated": 20,
+          "schema_ok": 200,
+          "first": 200,
+          "first_schema_ok": 200,
+          "valid_object": 200
+        }
+      },
+      "geom": {},
+      "entity_matches": {},
+      "category": {
+        "occlusion_visibility": {
+          "n": 24,
+          "correct": 10
+        },
+        "navigation": {
+          "n": 53,
+          "correct": 16
+        },
+        "distance_awareness": {
+          "n": 44,
+          "correct": 19
+        },
+        "relative_agents": {
+          "n": 36,
+          "correct": 13
+        },
+        "egocentric_motion": {
+          "n": 43,
+          "correct": 11
+        }
+      },
+      "avg_comm_tokens_heuristic": 734.37
+    },
+    "discrete_bearing/vggt_gated/spatial_crdt_full": {
+      "n": 200,
+      "correct": 69,
+      "missing": 0,
+      "order_checked": 200,
+      "order_invariant": 200,
+      "with_repair": 9,
+      "with_applied_poses": 21,
+      "applied_pose_edges": 22,
+      "violations_reduced": 0,
+      "violations_increased": 1,
+      "with_explicit_occlusion_op_r0": 63,
+      "occlusion_op_but_disconnected_no_repair": 57,
+      "round0_audit": {
+        "DISCONNECTED_ABSTAIN": 176,
+        "PASSED": 15,
+        "FAILED_CONFLICT": 9
+      },
+      "final_audit": {
+        "DISCONNECTED_ABSTAIN": 176,
+        "PASSED": 15,
+        "FAILED_CONFLICT": 9
+      },
+      "round0_failed_tests": {
+        "evidence_coverage": 185,
+        "relational_consistency": 9
+      },
+      "selected_round0_parse": {
+        "valid_json": 442
+      },
+      "roles": {
+        "patch_round0": 442,
+        "final_answer": 200,
+        "patch_repair": 10
+      },
+      "schema_diagnostics": {
+        "patch_round0": {
+          "calls": 442,
+          "generated": 0,
+          "schema_ok": 442,
+          "first": 442,
+          "first_schema_ok": 442,
+          "valid_object": 442,
+          "local_frame_ops": 3201,
+          "wrong_frame_label": 4
+        },
+        "final_answer": {
+          "calls": 200,
+          "generated": 0,
+          "schema_ok": 200,
+          "first": 200,
+          "first_schema_ok": 200,
+          "valid_object": 200
+        },
+        "patch_repair": {
+          "calls": 10,
+          "generated": 0,
+          "schema_ok": 10,
+          "first": 10,
+          "first_schema_ok": 10,
+          "valid_object": 10,
+          "op_assert_relation": 46,
+          "with_supersedes": 0,
+          "explicit_retract_relations": 0,
+          "local_frame_ops": 46,
+          "wrong_frame_label": 0,
+          "op_report_occlusion": 4,
+          "op_link_alias": 1,
+          "op_resolve_blind_spot": 2
+        }
+      },
+      "geom": {},
+      "entity_matches": {},
+      "category": {
+        "occlusion_visibility": {
+          "n": 24,
+          "correct": 10
+        },
+        "navigation": {
+          "n": 53,
+          "correct": 16
+        },
+        "distance_awareness": {
+          "n": 44,
+          "correct": 19
+        },
+        "relative_agents": {
+          "n": 36,
+          "correct": 13
+        },
+        "egocentric_motion": {
+          "n": 43,
+          "correct": 11
+        }
+      },
+      "avg_comm_tokens_heuristic": 746.88
+    }
+  },
+  "paired": {
+    "discrete_bearing/none/crdt_raw -> spatial_crdt_full": {
+      "n": 200,
+      "p_exact_unclustered": 0.480682373046875,
+      "wrong_to_correct": 11,
+      "correct_to_wrong": 7,
+      "left_correct": 67,
+      "right_correct": 71
+    },
+    "discrete_bearing/none/crdt_audit_only -> spatial_crdt_full": {
+      "n": 200,
+      "p_exact_unclustered": 1.0,
+      "wrong_to_correct": 0,
+      "correct_to_wrong": 0,
+      "left_correct": 71,
+      "right_correct": 71
+    },
+    "discrete_bearing/none/crdt_audit_only -> spatial_crdt_full [actual repair only]": {
+      "n": 9,
+      "p_exact_unclustered": 1.0,
+      "wrong_to_correct": 0,
+      "correct_to_wrong": 0,
+      "left_correct": 2,
+      "right_correct": 2
+    },
+    "discrete_bearing/none/centralized_concat -> spatial_crdt_full": {
+      "n": 200,
+      "p_exact_unclustered": 0.6646454904132143,
+      "wrong_to_correct": 40,
+      "correct_to_wrong": 45,
+      "left_correct": 76,
+      "right_correct": 71
+    },
+    "discrete_bearing/none/nl_debate -> spatial_crdt_full": {
+      "n": 200,
+      "p_exact_unclustered": 1.0,
+      "wrong_to_correct": 37,
+      "correct_to_wrong": 37,
+      "left_correct": 71,
+      "right_correct": 71
+    },
+    "discrete_bearing/vggt_gated/crdt_raw -> spatial_crdt_full": {
+      "n": 200,
+      "p_exact_unclustered": 0.8145294189453125,
+      "wrong_to_correct": 10,
+      "correct_to_wrong": 8,
+      "left_correct": 67,
+      "right_correct": 69
+    },
+    "discrete_bearing/vggt_gated/crdt_audit_only -> spatial_crdt_full": {
+      "n": 200,
+      "p_exact_unclustered": 1.0,
+      "wrong_to_correct": 0,
+      "correct_to_wrong": 0,
+      "left_correct": 69,
+      "right_correct": 69
+    },
+    "discrete_bearing/vggt_gated/crdt_audit_only -> spatial_crdt_full [actual repair only]": {
+      "n": 9,
+      "p_exact_unclustered": 1.0,
+      "wrong_to_correct": 0,
+      "correct_to_wrong": 0,
+      "left_correct": 2,
+      "right_correct": 2
+    },
+    "discrete_bearing/none -> vggt_gated/spatial_crdt_full": {
+      "n": 200,
+      "p_exact_unclustered": 0.5,
+      "wrong_to_correct": 0,
+      "correct_to_wrong": 2,
+      "left_correct": 71,
+      "right_correct": 69
+    },
+    "discrete_bearing/none -> vggt_gated/spatial_crdt_full [edge applied only]": {
+      "n": 21,
+      "p_exact_unclustered": 0.5,
+      "wrong_to_correct": 0,
+      "correct_to_wrong": 2,
+      "left_correct": 6,
+      "right_correct": 4
+    },
+    "v2 discrete_bearing/single_view -> v3 discrete_bearing/none/single_view": {
+      "n": 200,
+      "p_exact_unclustered": 0.5,
+      "wrong_to_correct": 2,
+      "correct_to_wrong": 0,
+      "left_correct": 49,
+      "right_correct": 51
+    },
+    "v2 discrete_bearing/centralized_concat -> v3 discrete_bearing/none/centralized_concat": {
+      "n": 200,
+      "p_exact_unclustered": 0.4239501953125,
+      "wrong_to_correct": 9,
+      "correct_to_wrong": 5,
+      "left_correct": 72,
+      "right_correct": 76
+    },
+    "v2 discrete_bearing/nl_debate -> v3 discrete_bearing/none/nl_debate": {
+      "n": 200,
+      "p_exact_unclustered": 0.803619384765625,
+      "wrong_to_correct": 7,
+      "correct_to_wrong": 9,
+      "left_correct": 73,
+      "right_correct": 71
+    },
+    "v2 discrete_bearing/crdt_raw -> v3 discrete_bearing/none/crdt_raw": {
+      "n": 200,
+      "p_exact_unclustered": 0.4349928051221534,
+      "wrong_to_correct": 26,
+      "correct_to_wrong": 33,
+      "left_correct": 74,
+      "right_correct": 67
+    },
+    "v2 discrete_bearing/crdt_audit_only -> v3 discrete_bearing/none/crdt_audit_only": {
+      "n": 200,
+      "p_exact_unclustered": 0.7877061896700435,
+      "wrong_to_correct": 29,
+      "correct_to_wrong": 26,
+      "left_correct": 68,
+      "right_correct": 71
+    },
+    "v2 discrete_bearing/spatial_crdt_full -> v3 discrete_bearing/none/spatial_crdt_full": {
+      "n": 200,
+      "p_exact_unclustered": 0.5966417603730826,
+      "wrong_to_correct": 31,
+      "correct_to_wrong": 26,
+      "left_correct": 66,
+      "right_correct": 71
+    },
+    "v2 discrete_bearing/crdt_raw -> v3 discrete_bearing/vggt_gated/crdt_raw": {
+      "n": 200,
+      "p_exact_unclustered": 0.4349928051221534,
+      "wrong_to_correct": 26,
+      "correct_to_wrong": 33,
+      "left_correct": 74,
+      "right_correct": 67
+    },
+    "v2 discrete_bearing/crdt_audit_only -> v3 discrete_bearing/vggt_gated/crdt_audit_only": {
+      "n": 200,
+      "p_exact_unclustered": 1.0,
+      "wrong_to_correct": 29,
+      "correct_to_wrong": 28,
+      "left_correct": 68,
+      "right_correct": 69
+    },
+    "v2 discrete_bearing/spatial_crdt_full -> v3 discrete_bearing/vggt_gated/spatial_crdt_full": {
+      "n": 200,
+      "p_exact_unclustered": 0.7948436539828609,
+      "wrong_to_correct": 31,
+      "correct_to_wrong": 28,
+      "left_correct": 66,
+      "right_correct": 69
+    }
+  }
+}
