@@ -1,0 +1,3093 @@
+{
+  "version": "question-evidence-abcd-v1",
+  "model": "Qwen3-VL-8B-Instruct",
+  "tokenizer_sha256": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+  "fixture": "datasets/commcp-relevance/objects.tsv",
+  "fixture_sha256": "547948c6c332543c71d64e56b8cc9eca84eb5c19e635f703e33aeb92a191dc9e",
+  "thresholds": {
+    "A": 1.0,
+    "B": 1.0
+  },
+  "strata_sizes": {
+    "A": 25,
+    "B": 35
+  },
+  "quantiles": {
+    "A": 0.6,
+    "B": 0.82
+  },
+  "scores": [
+    {
+      "id": "000",
+      "group": "kitchen_prep",
+      "split": "calibration",
+      "goal": "cutting board",
+      "observed": "chopping board",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 2.1724398668876432e-10,
+        "C": 4.420228560345768e-14,
+        "D": 3.266131668507727e-13
+      }
+    },
+    {
+      "id": "001",
+      "group": "kitchen_prep",
+      "split": "calibration",
+      "goal": "cutting board",
+      "observed": "chef's knife",
+      "gold": "B",
+      "pred": "B",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0815941892117209e-11,
+        "B": 1.0,
+        "C": 2.940077695190446e-11,
+        "D": 1.6918980105806725e-10
+      }
+    },
+    {
+      "id": "002",
+      "group": "kitchen_prep",
+      "split": "calibration",
+      "goal": "cutting board",
+      "observed": "shower mat",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9241418242454529,
+      "probabilities": {
+        "A": 6.734891100758714e-14,
+        "B": 2.445809554885159e-09,
+        "C": 0.9241418242454529,
+        "D": 0.07585817575454712
+      }
+    },
+    {
+      "id": "003",
+      "group": "kitchen_prep",
+      "split": "calibration",
+      "goal": "cutting board",
+      "observed": "wall",
+      "gold": "D",
+      "pred": "D",
+      "prob": 0.9859362840652466,
+      "probabilities": {
+        "A": 5.309207392299731e-13,
+        "B": 0.014063624665141106,
+        "C": 1.109525129550093e-07,
+        "D": 0.9859362840652466
+      }
+    },
+    {
+      "id": "004",
+      "group": "kitchen_prep",
+      "split": "calibration",
+      "goal": "colander",
+      "observed": "pasta strainer",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 3.3982678893096363e-09,
+        "C": 2.6810039512872516e-14,
+        "D": 1.5428111533547645e-13
+      }
+    },
+    {
+      "id": "005",
+      "group": "kitchen_prep",
+      "split": "calibration",
+      "goal": "colander",
+      "observed": "kitchen sink",
+      "gold": "B",
+      "pred": "B",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.6918980105806725e-10,
+        "B": 1.0,
+        "C": 8.878265418850451e-13,
+        "D": 4.8473686869998645e-11
+      }
+    },
+    {
+      "id": "006",
+      "group": "kitchen_prep",
+      "split": "calibration",
+      "goal": "colander",
+      "observed": "treadmill",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9999251365661621,
+      "probabilities": {
+        "A": 1.2663218794417043e-14,
+        "B": 2.939857732253692e-11,
+        "C": 0.9999251365661621,
+        "D": 7.48462334740907e-05
+      }
+    },
+    {
+      "id": "007",
+      "group": "kitchen_prep",
+      "split": "calibration",
+      "goal": "colander",
+      "observed": "door",
+      "gold": "D",
+      "pred": "D",
+      "prob": 0.9003763198852539,
+      "probabilities": {
+        "A": 4.6001028507214325e-12,
+        "B": 0.09489896148443222,
+        "C": 0.004724741447716951,
+        "D": 0.9003763198852539
+      }
+    },
+    {
+      "id": "008",
+      "group": "kitchen_prep",
+      "split": "calibration",
+      "goal": "oven mitt",
+      "observed": "oven glove",
+      "gold": "A",
+      "pred": "A",
+      "prob": 0.9859364032745361,
+      "probabilities": {
+        "A": 0.9859364032745361,
+        "B": 0.014063626527786255,
+        "C": 5.2410264572699816e-08,
+        "D": 7.092957776677622e-09
+      }
+    },
+    {
+      "id": "009",
+      "group": "kitchen_prep",
+      "split": "calibration",
+      "goal": "oven mitt",
+      "observed": "baking tray",
+      "gold": "B",
+      "pred": "B",
+      "prob": 0.9999997615814209,
+      "probabilities": {
+        "A": 2.41336204492848e-12,
+        "B": 0.9999997615814209,
+        "C": 7.194131512733293e-09,
+        "D": 1.855391076333035e-07
+      }
+    },
+    {
+      "id": "010",
+      "group": "kitchen_prep",
+      "split": "calibration",
+      "goal": "oven mitt",
+      "observed": "printer",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9975274205207825,
+      "probabilities": {
+        "A": 2.0828052282005627e-14,
+        "B": 1.0236506087224484e-10,
+        "C": 0.9975274205207825,
+        "D": 0.0024726232513785362
+      }
+    },
+    {
+      "id": "011",
+      "group": "kitchen_prep",
+      "split": "calibration",
+      "goal": "oven mitt",
+      "observed": "ceiling",
+      "gold": "D",
+      "pred": "D",
+      "prob": 0.9999545812606812,
+      "probabilities": {
+        "A": 5.6754273725307183e-14,
+        "B": 2.5108850110200365e-08,
+        "C": 4.539786823443137e-05,
+        "D": 0.9999545812606812
+      }
+    },
+    {
+      "id": "012",
+      "group": "dining",
+      "split": "calibration",
+      "goal": "dining chair",
+      "observed": "dining chairs",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 6.224144116773189e-11,
+        "C": 2.6810039512872516e-14,
+        "D": 4.1937956471276017e-13
+      }
+    },
+    {
+      "id": "013",
+      "group": "dining",
+      "split": "calibration",
+      "goal": "dining chair",
+      "observed": "dining table",
+      "gold": "B",
+      "pred": "B",
+      "prob": 0.9999998807907104,
+      "probabilities": {
+        "A": 1.1253516163378663e-07,
+        "B": 0.9999998807907104,
+        "C": 1.6261108128426405e-14,
+        "D": 5.384939456148929e-13
+      }
+    },
+    {
+      "id": "014",
+      "group": "dining",
+      "split": "calibration",
+      "goal": "dining chair",
+      "observed": "washing machine",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9525731801986694,
+      "probabilities": {
+        "A": 8.457197615829859e-13,
+        "B": 1.0170662108066608e-06,
+        "C": 0.9525731801986694,
+        "D": 0.04742582514882088
+      }
+    },
+    {
+      "id": "015",
+      "group": "dining",
+      "split": "calibration",
+      "goal": "dining chair",
+      "observed": "light switch",
+      "gold": "D",
+      "pred": "B",
+      "prob": 0.7770972847938538,
+      "probabilities": {
+        "A": 1.1374981902581571e-12,
+        "B": 0.7770972847938538,
+        "C": 0.0002606870839372277,
+        "D": 0.22264209389686584
+      }
+    },
+    {
+      "id": "016",
+      "group": "dining",
+      "split": "calibration",
+      "goal": "napkin",
+      "observed": "holder with folded napkins",
+      "gold": "A",
+      "pred": "A",
+      "prob": 0.999995231628418,
+      "probabilities": {
+        "A": 0.999995231628418,
+        "B": 4.7850949158601e-06,
+        "C": 7.287689874312109e-14,
+        "D": 6.914367082361261e-13
+      }
+    },
+    {
+      "id": "017",
+      "group": "dining",
+      "split": "calibration",
+      "goal": "napkin",
+      "observed": "place setting",
+      "gold": "B",
+      "pred": "B",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 5.905304023556823e-10,
+        "B": 1.0,
+        "C": 1.4637784257268138e-12,
+        "D": 1.3176514046531196e-10
+      }
+    },
+    {
+      "id": "018",
+      "group": "dining",
+      "split": "calibration",
+      "goal": "napkin",
+      "observed": "garden hose",
+      "gold": "C",
+      "pred": "D",
+      "prob": 0.4658355414867401,
+      "probabilities": {
+        "A": 5.038450125866012e-12,
+        "B": 0.17137134075164795,
+        "C": 0.36279308795928955,
+        "D": 0.4658355414867401
+      }
+    },
+    {
+      "id": "019",
+      "group": "dining",
+      "split": "calibration",
+      "goal": "napkin",
+      "observed": "baseboard",
+      "gold": "D",
+      "pred": "D",
+      "prob": 0.5621764659881592,
+      "probabilities": {
+        "A": 1.3567356873384062e-12,
+        "B": 0.43782344460487366,
+        "C": 1.3393120923410606e-07,
+        "D": 0.5621764659881592
+      }
+    },
+    {
+      "id": "020",
+      "group": "dining",
+      "split": "calibration",
+      "goal": "tablecloth",
+      "observed": "dining table cover",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 3.3982678893096363e-09,
+        "C": 7.287724433256357e-14,
+        "D": 1.4637784257268138e-12
+      }
+    },
+    {
+      "id": "021",
+      "group": "dining",
+      "split": "calibration",
+      "goal": "tablecloth",
+      "observed": "dinner plates",
+      "gold": "B",
+      "pred": "B",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0261879540562902e-10,
+        "B": 1.0,
+        "C": 6.5602007333354084e-12,
+        "D": 3.581747953784742e-10
+      }
+    },
+    {
+      "id": "022",
+      "group": "dining",
+      "split": "calibration",
+      "goal": "tablecloth",
+      "observed": "desk lamp",
+      "gold": "C",
+      "pred": "B",
+      "prob": 0.9981644749641418,
+      "probabilities": {
+        "A": 4.1860978117029546e-13,
+        "B": 0.9981644749641418,
+        "C": 0.0003348468744661659,
+        "D": 0.0015006795292720199
+      }
+    },
+    {
+      "id": "023",
+      "group": "dining",
+      "split": "calibration",
+      "goal": "tablecloth",
+      "observed": "window",
+      "gold": "D",
+      "pred": "B",
+      "prob": 0.9968270659446716,
+      "probabilities": {
+        "A": 5.367854056213817e-13,
+        "B": 0.9968270659446716,
+        "C": 1.849504513984357e-07,
+        "D": 0.0031726823654025793
+      }
+    },
+    {
+      "id": "024",
+      "group": "living_tv",
+      "split": "calibration",
+      "goal": "television",
+      "observed": "flat-screen TV",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 1.3176514046531196e-10,
+        "C": 2.6810039512872516e-14,
+        "D": 3.266131668507727e-13
+      }
+    },
+    {
+      "id": "025",
+      "group": "living_tv",
+      "split": "calibration",
+      "goal": "television",
+      "observed": "remote control",
+      "gold": "B",
+      "pred": "B",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.783247334519178e-11,
+        "B": 1.0,
+        "C": 5.6756852093598625e-14,
+        "D": 3.098819161342914e-12
+      }
+    },
+    {
+      "id": "026",
+      "group": "living_tv",
+      "split": "calibration",
+      "goal": "television",
+      "observed": "hand mixer",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.999995231628418,
+      "probabilities": {
+        "A": 4.658863745498785e-15,
+        "B": 6.560169508312841e-12,
+        "C": 0.999995231628418,
+        "D": 4.7850949158601e-06
+      }
+    },
+    {
+      "id": "027",
+      "group": "living_tv",
+      "split": "calibration",
+      "goal": "television",
+      "observed": "wall",
+      "gold": "D",
+      "pred": "B",
+      "prob": 0.998498797416687,
+      "probabilities": {
+        "A": 6.904019998928146e-13,
+        "B": 0.998498797416687,
+        "C": 2.7852806172568023e-10,
+        "D": 0.0015011822106316686
+      }
+    },
+    {
+      "id": "028",
+      "group": "living_tv",
+      "split": "calibration",
+      "goal": "sofa",
+      "observed": "leather couch",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 9.736200734522527e-10,
+        "C": 7.287724433256357e-14,
+        "D": 5.384939998250016e-13
+      }
+    },
+    {
+      "id": "029",
+      "group": "living_tv",
+      "split": "calibration",
+      "goal": "sofa",
+      "observed": "coffee table",
+      "gold": "B",
+      "pred": "B",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.9810088085995409e-13,
+        "B": 1.0,
+        "C": 1.5428111533547645e-13,
+        "D": 1.4637784257268138e-12
+      }
+    },
+    {
+      "id": "030",
+      "group": "living_tv",
+      "split": "calibration",
+      "goal": "sofa",
+      "observed": "shower curtain",
+      "gold": "C",
+      "pred": "D",
+      "prob": 0.903904914855957,
+      "probabilities": {
+        "A": 4.867473611669393e-13,
+        "B": 0.0008242545882239938,
+        "C": 0.09527087211608887,
+        "D": 0.903904914855957
+      }
+    },
+    {
+      "id": "031",
+      "group": "living_tv",
+      "split": "calibration",
+      "goal": "sofa",
+      "observed": "doorway",
+      "gold": "D",
+      "pred": "B",
+      "prob": 0.9999995231628418,
+      "probabilities": {
+        "A": 2.543664606204088e-13,
+        "B": 0.9999995231628418,
+        "C": 6.224141341215628e-11,
+        "D": 5.043474402555148e-07
+      }
+    },
+    {
+      "id": "032",
+      "group": "living_tv",
+      "split": "calibration",
+      "goal": "TV remote",
+      "observed": "remote control for the TV",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 7.99195987166712e-11,
+        "C": 5.6756852093598625e-14,
+        "D": 6.914400150527522e-13
+      }
+    },
+    {
+      "id": "033",
+      "group": "living_tv",
+      "split": "calibration",
+      "goal": "TV remote",
+      "observed": "television",
+      "gold": "B",
+      "pred": "A",
+      "prob": 0.8175744414329529,
+      "probabilities": {
+        "A": 0.8175744414329529,
+        "B": 0.18242551386356354,
+        "C": 4.402589133100515e-13,
+        "D": 1.872028747296195e-11
+      }
+    },
+    {
+      "id": "034",
+      "group": "living_tv",
+      "split": "calibration",
+      "goal": "TV remote",
+      "observed": "weeding fork",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9998766183853149,
+      "probabilities": {
+        "A": 5.981390072639075e-15,
+        "B": 1.1398512342331024e-12,
+        "C": 0.9998766183853149,
+        "D": 0.00012339458044152707
+      }
+    },
+    {
+      "id": "035",
+      "group": "living_tv",
+      "split": "calibration",
+      "goal": "TV remote",
+      "observed": "ceiling",
+      "gold": "D",
+      "pred": "D",
+      "prob": 0.9933070540428162,
+      "probabilities": {
+        "A": 1.1323618908862243e-12,
+        "B": 0.0066928500309586525,
+        "C": 6.779919914379207e-08,
+        "D": 0.9933070540428162
+      }
+    },
+    {
+      "id": "036",
+      "group": "garage",
+      "split": "calibration",
+      "goal": "bicycle",
+      "observed": "bike",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 1.0261879540562902e-10,
+        "C": 4.420228560345768e-14,
+        "D": 6.914400150527522e-13
+      }
+    },
+    {
+      "id": "037",
+      "group": "garage",
+      "split": "calibration",
+      "goal": "bicycle",
+      "observed": "bicycle pump",
+      "gold": "B",
+      "pred": "B",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 6.224144116773189e-11,
+        "B": 1.0,
+        "C": 8.878265418850451e-13,
+        "D": 2.2897348947448215e-11
+      }
+    },
+    {
+      "id": "038",
+      "group": "garage",
+      "split": "calibration",
+      "goal": "bicycle",
+      "observed": "hair conditioner",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9968273043632507,
+      "probabilities": {
+        "A": 4.406204744057847e-14,
+        "B": 1.4591343541411894e-12,
+        "C": 0.9968273043632507,
+        "D": 0.0031726830638945103
+      }
+    },
+    {
+      "id": "039",
+      "group": "garage",
+      "split": "calibration",
+      "goal": "bicycle",
+      "observed": "wall",
+      "gold": "D",
+      "pred": "D",
+      "prob": 0.8807969689369202,
+      "probabilities": {
+        "A": 1.6554831507378798e-12,
+        "B": 0.11920290440320969,
+        "C": 1.6342231390353845e-07,
+        "D": 0.8807969689369202
+      }
+    },
+    {
+      "id": "040",
+      "group": "garage",
+      "split": "calibration",
+      "goal": "car jack",
+      "observed": "hydraulic vehicle jack",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 2.061153470123145e-09,
+        "C": 9.357622912219837e-14,
+        "D": 4.1937956471276017e-13
+      }
+    },
+    {
+      "id": "041",
+      "group": "garage",
+      "split": "calibration",
+      "goal": "car jack",
+      "observed": "spare tire",
+      "gold": "B",
+      "pred": "B",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.6918980105806725e-10,
+        "B": 1.0,
+        "C": 1.3176514046531196e-10,
+        "D": 1.3176514046531196e-10
+      }
+    },
+    {
+      "id": "042",
+      "group": "garage",
+      "split": "calibration",
+      "goal": "car jack",
+      "observed": "bath towel",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9399133324623108,
+      "probabilities": {
+        "A": 5.3346521265099783e-14,
+        "B": 7.126949586044873e-10,
+        "C": 0.9399133324623108,
+        "D": 0.06008664518594742
+      }
+    },
+    {
+      "id": "043",
+      "group": "garage",
+      "split": "calibration",
+      "goal": "car jack",
+      "observed": "floor",
+      "gold": "D",
+      "pred": "D",
+      "prob": 0.9859362840652466,
+      "probabilities": {
+        "A": 1.8530953681261675e-12,
+        "B": 0.014063624665141106,
+        "C": 8.640990500907719e-08,
+        "D": 0.9859362840652466
+      }
+    },
+    {
+      "id": "044",
+      "group": "garage",
+      "split": "calibration",
+      "goal": "toolbox",
+      "observed": "box for tools",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 7.582560135332983e-10,
+        "C": 1.2015425275829078e-13,
+        "D": 1.1399918552548738e-12
+      }
+    },
+    {
+      "id": "045",
+      "group": "garage",
+      "split": "calibration",
+      "goal": "toolbox",
+      "observed": "socket wrench",
+      "gold": "B",
+      "pred": "B",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 2.510999053129126e-08,
+        "B": 1.0,
+        "C": 1.3887944613766301e-11,
+        "D": 2.2897348947448215e-11
+      }
+    },
+    {
+      "id": "046",
+      "group": "garage",
+      "split": "calibration",
+      "goal": "toolbox",
+      "observed": "toothpaste",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9999724626541138,
+      "probabilities": {
+        "A": 7.680993021523877e-15,
+        "B": 1.542768733944766e-13,
+        "C": 0.9999724626541138,
+        "D": 2.7535692424862646e-05
+      }
+    },
+    {
+      "id": "047",
+      "group": "garage",
+      "split": "calibration",
+      "goal": "toolbox",
+      "observed": "window",
+      "gold": "D",
+      "pred": "B",
+      "prob": 0.8175702691078186,
+      "probabilities": {
+        "A": 5.363425415599865e-12,
+        "B": 0.8175702691078186,
+        "C": 5.023325684305746e-06,
+        "D": 0.18242458999156952
+      }
+    },
+    {
+      "id": "048",
+      "group": "laundry",
+      "split": "calibration",
+      "goal": "washing machine",
+      "observed": "clothes washer",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 1.6918980105806725e-10,
+        "C": 3.4424770840998584e-14,
+        "D": 1.9810088085995409e-13
+      }
+    },
+    {
+      "id": "049",
+      "group": "laundry",
+      "split": "calibration",
+      "goal": "washing machine",
+      "observed": "laundry detergent",
+      "gold": "B",
+      "pred": "B",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.1399918552548738e-12,
+        "B": 1.0,
+        "C": 3.266131668507727e-13,
+        "D": 8.423464183116014e-12
+      }
+    },
+    {
+      "id": "050",
+      "group": "laundry",
+      "split": "calibration",
+      "goal": "washing machine",
+      "observed": "golf club",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9999985694885254,
+      "probabilities": {
+        "A": 1.2664148836593128e-14,
+        "B": 3.978956920891452e-12,
+        "C": 0.9999985694885254,
+        "D": 1.370957193103095e-06
+      }
+    },
+    {
+      "id": "051",
+      "group": "laundry",
+      "split": "calibration",
+      "goal": "washing machine",
+      "observed": "wall",
+      "gold": "D",
+      "pred": "B",
+      "prob": 0.7310585379600525,
+      "probabilities": {
+        "A": 1.0701077610836274e-12,
+        "B": 0.7310585379600525,
+        "C": 8.67117311287302e-09,
+        "D": 0.2689414322376251
+      }
+    },
+    {
+      "id": "052",
+      "group": "laundry",
+      "split": "calibration",
+      "goal": "dryer",
+      "observed": "tumble dryer",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 3.775134718719819e-11,
+        "C": 5.982128261852607e-15,
+        "D": 3.4424770840998584e-14
+      }
+    },
+    {
+      "id": "053",
+      "group": "laundry",
+      "split": "calibration",
+      "goal": "dryer",
+      "observed": "lint screen",
+      "gold": "B",
+      "pred": "B",
+      "prob": 0.9980732202529907,
+      "probabilities": {
+        "A": 0.0019267346942797303,
+        "B": 0.9980732202529907,
+        "C": 5.6647496751976306e-14,
+        "D": 2.4087127691724275e-12
+      }
+    },
+    {
+      "id": "054",
+      "group": "laundry",
+      "split": "calibration",
+      "goal": "dryer",
+      "observed": "chess piece",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9999251365661621,
+      "probabilities": {
+        "A": 2.6808032044787523e-14,
+        "B": 8.422833611132496e-12,
+        "C": 0.9999251365661621,
+        "D": 7.48462334740907e-05
+      }
+    },
+    {
+      "id": "055",
+      "group": "laundry",
+      "split": "calibration",
+      "goal": "dryer",
+      "observed": "door",
+      "gold": "D",
+      "pred": "B",
+      "prob": 0.9995692372322083,
+      "probabilities": {
+        "A": 2.0602655137480497e-09,
+        "B": 0.9995692372322083,
+        "C": 2.3813434779640374e-07,
+        "D": 0.00043055700371041894
+      }
+    },
+    {
+      "id": "056",
+      "group": "laundry",
+      "split": "calibration",
+      "goal": "ironing board",
+      "observed": "folding board for ironing",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 6.224144116773189e-11,
+        "C": 9.86286180222444e-15,
+        "D": 9.357622912219837e-14
+      }
+    },
+    {
+      "id": "057",
+      "group": "laundry",
+      "split": "calibration",
+      "goal": "ironing board",
+      "observed": "steam iron",
+      "gold": "B",
+      "pred": "B",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.5229980832032197e-08,
+        "B": 1.0,
+        "C": 2.789468100949932e-10,
+        "D": 3.581747953784742e-10
+      }
+    },
+    {
+      "id": "058",
+      "group": "laundry",
+      "split": "calibration",
+      "goal": "ironing board",
+      "observed": "pizza cutter",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9999994039535522,
+      "probabilities": {
+        "A": 9.86285587299381e-15,
+        "B": 2.5436640641030017e-13,
+        "C": 0.9999994039535522,
+        "D": 6.475948453044111e-07
+      }
+    },
+    {
+      "id": "059",
+      "group": "laundry",
+      "split": "calibration",
+      "goal": "ironing board",
+      "observed": "ceiling",
+      "gold": "D",
+      "pred": "D",
+      "prob": 0.9999833106994629,
+      "probabilities": {
+        "A": 1.542785403553168e-13,
+        "B": 3.7265908758854493e-06,
+        "C": 1.300708026974462e-05,
+        "D": 0.9999833106994629
+      }
+    },
+    {
+      "id": "060",
+      "group": "office",
+      "split": "calibration",
+      "goal": "computer keyboard",
+      "observed": "desktop keyboard",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 2.789468100949932e-10,
+        "C": 2.6810039512872516e-14,
+        "D": 1.9810088085995409e-13
+      }
+    },
+    {
+      "id": "061",
+      "group": "office",
+      "split": "calibration",
+      "goal": "computer keyboard",
+      "observed": "computer monitor",
+      "gold": "B",
+      "pred": "B",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.3887944613766301e-11,
+        "B": 1.0,
+        "C": 1.9810088085995409e-13,
+        "D": 8.423464183116014e-12
+      }
+    },
+    {
+      "id": "062",
+      "group": "office",
+      "split": "calibration",
+      "goal": "computer keyboard",
+      "observed": "bathtub",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9399133324623108,
+      "probabilities": {
+        "A": 4.154631892965173e-14,
+        "B": 1.5902375249954304e-10,
+        "C": 0.9399133324623108,
+        "D": 0.06008664518594742
+      }
+    },
+    {
+      "id": "063",
+      "group": "office",
+      "split": "calibration",
+      "goal": "computer keyboard",
+      "observed": "light switch",
+      "gold": "D",
+      "pred": "D",
+      "prob": 0.6984180212020874,
+      "probabilities": {
+        "A": 4.829141643861168e-13,
+        "B": 0.044648367911577225,
+        "C": 0.25693365931510925,
+        "D": 0.6984180212020874
+      }
+    },
+    {
+      "id": "064",
+      "group": "office",
+      "split": "calibration",
+      "goal": "printer",
+      "observed": "inkjet printer",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 7.99195987166712e-11,
+        "C": 2.0879678940140776e-14,
+        "D": 1.9810088085995409e-13
+      }
+    },
+    {
+      "id": "065",
+      "group": "office",
+      "split": "calibration",
+      "goal": "printer",
+      "observed": "printer paper",
+      "gold": "B",
+      "pred": "B",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 5.1090889331695255e-12,
+        "B": 1.0,
+        "C": 7.287724433256357e-14,
+        "D": 2.2897348947448215e-11
+      }
+    },
+    {
+      "id": "066",
+      "group": "office",
+      "split": "calibration",
+      "goal": "printer",
+      "observed": "grill tongs",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9859364032745361,
+      "probabilities": {
+        "A": 1.1846444235730919e-13,
+        "B": 5.822254345311251e-10,
+        "C": 0.9859364032745361,
+        "D": 0.014063626527786255
+      }
+    },
+    {
+      "id": "067",
+      "group": "office",
+      "split": "calibration",
+      "goal": "printer",
+      "observed": "wall",
+      "gold": "D",
+      "pred": "D",
+      "prob": 0.9525741338729858,
+      "probabilities": {
+        "A": 3.994901198040024e-13,
+        "B": 0.04742587357759476,
+        "C": 1.4507685719422625e-08,
+        "D": 0.9525741338729858
+      }
+    },
+    {
+      "id": "068",
+      "group": "office",
+      "split": "calibration",
+      "goal": "desk chair",
+      "observed": "office chair",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 9.736200734522527e-10,
+        "C": 5.6756852093598625e-14,
+        "D": 1.1399918552548738e-12
+      }
+    },
+    {
+      "id": "069",
+      "group": "office",
+      "split": "calibration",
+      "goal": "desk chair",
+      "observed": "office desk",
+      "gold": "B",
+      "pred": "B",
+      "prob": 0.9999982118606567,
+      "probabilities": {
+        "A": 1.760343138812459e-06,
+        "B": 0.9999982118606567,
+        "C": 7.287711558355559e-14,
+        "D": 1.139989795270746e-12
+      }
+    },
+    {
+      "id": "070",
+      "group": "office",
+      "split": "calibration",
+      "goal": "desk chair",
+      "observed": "shampoo",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9997387528419495,
+      "probabilities": {
+        "A": 2.087422404796046e-14,
+        "B": 1.139694024918092e-12,
+        "C": 0.9997387528419495,
+        "D": 0.00026119028916582465
+      }
+    },
+    {
+      "id": "071",
+      "group": "office",
+      "split": "calibration",
+      "goal": "desk chair",
+      "observed": "baseboard",
+      "gold": "D",
+      "pred": "B",
+      "prob": 0.9626730680465698,
+      "probabilities": {
+        "A": 5.183936504886411e-13,
+        "B": 0.9626730680465698,
+        "C": 4.20058787753419e-09,
+        "D": 0.037326883524656296
+      }
+    },
+    {
+      "id": "072",
+      "group": "exercise",
+      "split": "calibration",
+      "goal": "exercise bike",
+      "observed": "stationary bike",
+      "gold": "A",
+      "pred": "A",
+      "prob": 0.9999982118606567,
+      "probabilities": {
+        "A": 0.9999982118606567,
+        "B": 1.760343138812459e-06,
+        "C": 5.109079825871277e-12,
+        "D": 1.0261861499438751e-10
+      }
+    },
+    {
+      "id": "073",
+      "group": "exercise",
+      "split": "calibration",
+      "goal": "exercise bike",
+      "observed": "heart-rate monitor designed for exercise",
+      "gold": "B",
+      "pred": "B",
+      "prob": 0.9999994039535522,
+      "probabilities": {
+        "A": 6.475948453044111e-07,
+        "B": 0.9999994039535522,
+        "C": 3.978960390338404e-12,
+        "D": 1.691897039135526e-10
+      }
+    },
+    {
+      "id": "074",
+      "group": "exercise",
+      "split": "calibration",
+      "goal": "exercise bike",
+      "observed": "butter dish",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9997387528419495,
+      "probabilities": {
+        "A": 9.860285127998893e-15,
+        "B": 3.0980096960009362e-12,
+        "C": 0.9997387528419495,
+        "D": 0.00026119028916582465
+      }
+    },
+    {
+      "id": "075",
+      "group": "exercise",
+      "split": "calibration",
+      "goal": "exercise bike",
+      "observed": "floor",
+      "gold": "D",
+      "pred": "D",
+      "prob": 0.977022647857666,
+      "probabilities": {
+        "A": 8.229915013369116e-12,
+        "B": 0.022977370768785477,
+        "C": 1.4880035870135089e-08,
+        "D": 0.977022647857666
+      }
+    },
+    {
+      "id": "076",
+      "group": "exercise",
+      "split": "calibration",
+      "goal": "weight bench",
+      "observed": "bench for weight training",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 1.2501528701136522e-09,
+        "C": 5.6756852093598625e-14,
+        "D": 8.878265418850451e-13
+      }
+    },
+    {
+      "id": "077",
+      "group": "exercise",
+      "split": "calibration",
+      "goal": "weight bench",
+      "observed": "dumbbell rack",
+      "gold": "B",
+      "pred": "B",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.879528650772233e-12,
+        "B": 1.0,
+        "C": 4.5990555808117506e-10,
+        "D": 4.363462480228009e-09
+      }
+    },
+    {
+      "id": "078",
+      "group": "exercise",
+      "split": "calibration",
+      "goal": "weight bench",
+      "observed": "foot cream",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9998766183853149,
+      "probabilities": {
+        "A": 2.825408838640596e-15,
+        "B": 2.6806732696246435e-14,
+        "C": 0.9998766183853149,
+        "D": 0.00012339458044152707
+      }
+    },
+    {
+      "id": "079",
+      "group": "exercise",
+      "split": "calibration",
+      "goal": "weight bench",
+      "observed": "window",
+      "gold": "D",
+      "pred": "D",
+      "prob": 0.9816903471946716,
+      "probabilities": {
+        "A": 1.845115206455805e-12,
+        "B": 0.017980286851525307,
+        "C": 0.0003293204354122281,
+        "D": 0.9816903471946716
+      }
+    },
+    {
+      "id": "080",
+      "group": "exercise",
+      "split": "calibration",
+      "goal": "yoga mat",
+      "observed": "foldable exercise mat",
+      "gold": "A",
+      "pred": "A",
+      "prob": 0.999841570854187,
+      "probabilities": {
+        "A": 0.999841570854187,
+        "B": 0.00015843621804378927,
+        "C": 1.782964921537289e-11,
+        "D": 1.31744268272449e-10
+      }
+    },
+    {
+      "id": "081",
+      "group": "exercise",
+      "split": "calibration",
+      "goal": "yoga mat",
+      "observed": "yoga blocks",
+      "gold": "B",
+      "pred": "B",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.5428111533547645e-13,
+        "B": 1.0,
+        "C": 4.1937956471276017e-13,
+        "D": 3.978962558742749e-12
+      }
+    },
+    {
+      "id": "082",
+      "group": "exercise",
+      "split": "calibration",
+      "goal": "yoga mat",
+      "observed": "toilet brush",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9914224743843079,
+      "probabilities": {
+        "A": 7.225214079375347e-14,
+        "B": 2.7655414069904793e-10,
+        "C": 0.9914224743843079,
+        "D": 0.008577484637498856
+      }
+    },
+    {
+      "id": "083",
+      "group": "exercise",
+      "split": "calibration",
+      "goal": "yoga mat",
+      "observed": "ceiling",
+      "gold": "D",
+      "pred": "D",
+      "prob": 0.9997962117195129,
+      "probabilities": {
+        "A": 5.383842243550374e-13,
+        "B": 0.00020342689822427928,
+        "C": 3.9270628349186154e-07,
+        "D": 0.9997962117195129
+      }
+    },
+    {
+      "id": "084",
+      "group": "foyer",
+      "split": "calibration",
+      "goal": "doormat",
+      "observed": "entry mat",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 1.5229980832032197e-08,
+        "C": 7.287724433256357e-14,
+        "D": 1.4637784257268138e-12
+      }
+    },
+    {
+      "id": "085",
+      "group": "foyer",
+      "split": "calibration",
+      "goal": "doormat",
+      "observed": "shoe rack",
+      "gold": "B",
+      "pred": "B",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 4.1937956471276017e-13,
+        "B": 1.0,
+        "C": 3.098819161342914e-12,
+        "D": 1.6052279505629485e-09
+      }
+    },
+    {
+      "id": "086",
+      "group": "foyer",
+      "split": "calibration",
+      "goal": "doormat",
+      "observed": "blender",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9999645948410034,
+      "probabilities": {
+        "A": 1.2663718543855923e-14,
+        "B": 4.847196949375743e-11,
+        "C": 0.9999645948410034,
+        "D": 3.535625000949949e-05
+      }
+    },
+    {
+      "id": "087",
+      "group": "foyer",
+      "split": "calibration",
+      "goal": "doormat",
+      "observed": "wall",
+      "gold": "D",
+      "pred": "B",
+      "prob": 0.9859364032745361,
+      "probabilities": {
+        "A": 1.853095584966602e-12,
+        "B": 0.9859364032745361,
+        "C": 3.3504758967239923e-09,
+        "D": 0.014063626527786255
+      }
+    },
+    {
+      "id": "088",
+      "group": "foyer",
+      "split": "calibration",
+      "goal": "coat rack",
+      "observed": "stand for hanging coats",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 3.581747953784742e-10,
+        "C": 1.266416662428502e-14,
+        "D": 1.5428111533547645e-13
+      }
+    },
+    {
+      "id": "089",
+      "group": "foyer",
+      "split": "calibration",
+      "goal": "coat rack",
+      "observed": "outdoor jackets",
+      "gold": "B",
+      "pred": "B",
+      "prob": 0.9999998807907104,
+      "probabilities": {
+        "A": 8.764247638737288e-08,
+        "B": 0.9999998807907104,
+        "C": 3.098818727662045e-12,
+        "D": 1.0261878152784121e-10
+      }
+    },
+    {
+      "id": "090",
+      "group": "foyer",
+      "split": "calibration",
+      "goal": "coat rack",
+      "observed": "dishwasher",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9770021438598633,
+      "probabilities": {
+        "A": 1.1137745456815673e-12,
+        "B": 2.0952211343683302e-05,
+        "C": 0.9770021438598633,
+        "D": 0.022976888343691826
+      }
+    },
+    {
+      "id": "091",
+      "group": "foyer",
+      "split": "calibration",
+      "goal": "coat rack",
+      "observed": "doorway",
+      "gold": "D",
+      "pred": "B",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.3887944613766301e-11,
+        "B": 1.0,
+        "C": 1.0815941892117209e-11,
+        "D": 2.061153470123145e-09
+      }
+    },
+    {
+      "id": "092",
+      "group": "foyer",
+      "split": "calibration",
+      "goal": "umbrella stand",
+      "observed": "holder full of umbrellas",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 1.6918980105806725e-10,
+        "C": 9.86286180222444e-15,
+        "D": 9.357622912219837e-14
+      }
+    },
+    {
+      "id": "093",
+      "group": "foyer",
+      "split": "calibration",
+      "goal": "umbrella stand",
+      "observed": "wet umbrella",
+      "gold": "B",
+      "pred": "B",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 5.315785500670245e-08,
+        "B": 1.0,
+        "C": 9.357622912219837e-14,
+        "D": 3.098819161342914e-12
+      }
+    },
+    {
+      "id": "094",
+      "group": "foyer",
+      "split": "calibration",
+      "goal": "umbrella stand",
+      "observed": "frying pan",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9999039173126221,
+      "probabilities": {
+        "A": 2.6807464532712863e-14,
+        "B": 1.0814902792755099e-11,
+        "C": 0.9999039173126221,
+        "D": 9.610241977497935e-05
+      }
+    },
+    {
+      "id": "095",
+      "group": "foyer",
+      "split": "calibration",
+      "goal": "umbrella stand",
+      "observed": "light switch",
+      "gold": "D",
+      "pred": "B",
+      "prob": 0.92403644323349,
+      "probabilities": {
+        "A": 1.352584602480611e-12,
+        "B": 0.92403644323349,
+        "C": 0.00011403515236452222,
+        "D": 0.07584953308105469
+      }
+    },
+    {
+      "id": "096",
+      "group": "bathroom",
+      "split": "test",
+      "goal": "toothbrush",
+      "observed": "electric toothbrush",
+      "gold": "A",
+      "pred": "A",
+      "prob": 0.9999997615814209,
+      "probabilities": {
+        "A": 0.9999997615814209,
+        "B": 1.855391076333035e-07,
+        "C": 5.384938914047843e-13,
+        "D": 3.978961691381011e-12
+      }
+    },
+    {
+      "id": "097",
+      "group": "bathroom",
+      "split": "test",
+      "goal": "toothbrush",
+      "observed": "toothpaste",
+      "gold": "B",
+      "pred": "B",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 8.878265418850451e-13,
+        "B": 1.0,
+        "C": 1.4637784257268138e-12,
+        "D": 2.940077695190446e-11
+      }
+    },
+    {
+      "id": "098",
+      "group": "bathroom",
+      "split": "test",
+      "goal": "toothbrush",
+      "observed": "vehicle jack",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9980732202529907,
+      "probabilities": {
+        "A": 4.4117118134677155e-14,
+        "B": 2.5061609676413354e-08,
+        "C": 0.9980732202529907,
+        "D": 0.0019267346942797303
+      }
+    },
+    {
+      "id": "099",
+      "group": "bathroom",
+      "split": "test",
+      "goal": "toothbrush",
+      "observed": "wall",
+      "gold": "D",
+      "pred": "D",
+      "prob": 0.7772998213768005,
+      "probabilities": {
+        "A": 1.137794719552332e-12,
+        "B": 0.22270013391971588,
+        "C": 6.812448560822304e-08,
+        "D": 0.7772998213768005
+      }
+    },
+    {
+      "id": "100",
+      "group": "bathroom",
+      "split": "test",
+      "goal": "shampoo",
+      "observed": "bottle of shampoo",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 8.423464183116014e-12,
+        "C": 2.825757392698391e-15,
+        "D": 1.266416662428502e-14
+      }
+    },
+    {
+      "id": "101",
+      "group": "bathroom",
+      "split": "test",
+      "goal": "shampoo",
+      "observed": "shower caddy",
+      "gold": "B",
+      "pred": "B",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 2.940077695190446e-11,
+        "B": 1.0,
+        "C": 3.266131668507727e-13,
+        "D": 2.940077695190446e-11
+      }
+    },
+    {
+      "id": "102",
+      "group": "bathroom",
+      "split": "test",
+      "goal": "shampoo",
+      "observed": "socket wrench",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9999724626541138,
+      "probabilities": {
+        "A": 3.6282440302236405e-15,
+        "B": 1.201509459416647e-13,
+        "C": 0.9999724626541138,
+        "D": 2.7535692424862646e-05
+      }
+    },
+    {
+      "id": "103",
+      "group": "bathroom",
+      "split": "test",
+      "goal": "shampoo",
+      "observed": "light switch",
+      "gold": "D",
+      "pred": "B",
+      "prob": 0.6224417090415955,
+      "probabilities": {
+        "A": 1.1698970785178897e-12,
+        "B": 0.6224417090415955,
+        "C": 2.8258811653358862e-05,
+        "D": 0.3775300085544586
+      }
+    },
+    {
+      "id": "104",
+      "group": "bathroom",
+      "split": "test",
+      "goal": "bath mat",
+      "observed": "non-slip floor mat beside the tub",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 3.3982678893096363e-09,
+        "C": 2.6810039512872516e-14,
+        "D": 1.9810088085995409e-13
+      }
+    },
+    {
+      "id": "105",
+      "group": "bathroom",
+      "split": "test",
+      "goal": "bath mat",
+      "observed": "bathtub",
+      "gold": "B",
+      "pred": "B",
+      "prob": 0.9998766183853149,
+      "probabilities": {
+        "A": 0.00012339458044152707,
+        "B": 0.9998766183853149,
+        "C": 1.5426208758734933e-13,
+        "D": 3.0984368716568955e-12
+      }
+    },
+    {
+      "id": "106",
+      "group": "bathroom",
+      "split": "test",
+      "goal": "bath mat",
+      "observed": "paper shredder",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9933071732521057,
+      "probabilities": {
+        "A": 1.1935007290190397e-13,
+        "B": 4.334258285609849e-09,
+        "C": 0.9933071732521057,
+        "D": 0.006692850962281227
+      }
+    },
+    {
+      "id": "107",
+      "group": "bathroom",
+      "split": "test",
+      "goal": "bath mat",
+      "observed": "ceiling",
+      "gold": "D",
+      "pred": "D",
+      "prob": 0.9998764991760254,
+      "probabilities": {
+        "A": 7.286824545453194e-14,
+        "B": 5.3151289591824025e-08,
+        "C": 0.00012339456588961184,
+        "D": 0.9998764991760254
+      }
+    },
+    {
+      "id": "108",
+      "group": "bedroom",
+      "split": "test",
+      "goal": "bed with dark quilt",
+      "observed": "bed under a dark quilt",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 5.905304023556823e-10,
+        "C": 5.6756852093598625e-14,
+        "D": 1.1399918552548738e-12
+      }
+    },
+    {
+      "id": "109",
+      "group": "bedroom",
+      "split": "test",
+      "goal": "bed with dark quilt",
+      "observed": "bedside table",
+      "gold": "B",
+      "pred": "B",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.9810088085995409e-13,
+        "B": 1.0,
+        "C": 5.384939998250016e-13,
+        "D": 3.775134718719819e-11
+      }
+    },
+    {
+      "id": "110",
+      "group": "bedroom",
+      "split": "test",
+      "goal": "bed with dark quilt",
+      "observed": "pizza oven",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9995694756507874,
+      "probabilities": {
+        "A": 7.284587023219727e-14,
+        "B": 7.579295524529073e-10,
+        "C": 0.9995694756507874,
+        "D": 0.0004305570910219103
+      }
+    },
+    {
+      "id": "111",
+      "group": "bedroom",
+      "split": "test",
+      "goal": "bed with dark quilt",
+      "observed": "window",
+      "gold": "D",
+      "pred": "B",
+      "prob": 0.9975274205207825,
+      "probabilities": {
+        "A": 1.4601591420346227e-12,
+        "B": 0.9975274205207825,
+        "C": 1.950732908539976e-08,
+        "D": 0.0024726232513785362
+      }
+    },
+    {
+      "id": "112",
+      "group": "bedroom",
+      "split": "test",
+      "goal": "bedside lamp",
+      "observed": "nightstand lamp",
+      "gold": "A",
+      "pred": "B",
+      "prob": 0.9998766183853149,
+      "probabilities": {
+        "A": 0.00012339458044152707,
+        "B": 0.9998766183853149,
+        "C": 2.646247443394145e-09,
+        "D": 3.397848669095538e-09
+      }
+    },
+    {
+      "id": "113",
+      "group": "bedroom",
+      "split": "test",
+      "goal": "bedside lamp",
+      "observed": "nightstand",
+      "gold": "B",
+      "pred": "B",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 8.423464183116014e-12,
+        "B": 1.0,
+        "C": 9.357622912219837e-14,
+        "D": 2.4133626954497833e-12
+      }
+    },
+    {
+      "id": "114",
+      "group": "bedroom",
+      "split": "test",
+      "goal": "bedside lamp",
+      "observed": "helmet stand",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9979986548423767,
+      "probabilities": {
+        "A": 5.6643261587240035e-14,
+        "B": 7.47020312701352e-05,
+        "C": 0.9979986548423767,
+        "D": 0.0019265906885266304
+      }
+    },
+    {
+      "id": "115",
+      "group": "bedroom",
+      "split": "test",
+      "goal": "bedside lamp",
+      "observed": "floor",
+      "gold": "D",
+      "pred": "D",
+      "prob": 0.8175744414329529,
+      "probabilities": {
+        "A": 9.320282176247807e-13,
+        "B": 0.18242551386356354,
+        "C": 5.580438866559234e-08,
+        "D": 0.8175744414329529
+      }
+    },
+    {
+      "id": "116",
+      "group": "bedroom",
+      "split": "test",
+      "goal": "pillow",
+      "observed": "bed pillows",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 2.061153470123145e-09,
+        "C": 2.6810039512872516e-14,
+        "D": 1.9810088085995409e-13
+      }
+    },
+    {
+      "id": "117",
+      "group": "bedroom",
+      "split": "test",
+      "goal": "pillow",
+      "observed": "bed sheet",
+      "gold": "B",
+      "pred": "B",
+      "prob": 0.9999963045120239,
+      "probabilities": {
+        "A": 5.384919940509825e-13,
+        "B": 0.9999963045120239,
+        "C": 6.224121218423306e-11,
+        "D": 3.7266393064783188e-06
+      }
+    },
+    {
+      "id": "118",
+      "group": "bedroom",
+      "split": "test",
+      "goal": "pillow",
+      "observed": "screwdriver",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9990890026092529,
+      "probabilities": {
+        "A": 1.265262918851047e-14,
+        "B": 1.3875292408094264e-11,
+        "C": 0.9990890026092529,
+        "D": 0.0009110512328334153
+      }
+    },
+    {
+      "id": "119",
+      "group": "bedroom",
+      "split": "test",
+      "goal": "pillow",
+      "observed": "baseboard",
+      "gold": "D",
+      "pred": "B",
+      "prob": 0.8807969689369202,
+      "probabilities": {
+        "A": 1.6554831507378798e-12,
+        "B": 0.8807969689369202,
+        "C": 9.91206405842604e-08,
+        "D": 0.11920290440320969
+      }
+    },
+    {
+      "id": "120",
+      "group": "patio",
+      "split": "test",
+      "goal": "outdoor grill",
+      "observed": "barbecue grill",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 1.6918980105806725e-10,
+        "C": 2.0879678940140776e-14,
+        "D": 1.2015425275829078e-13
+      }
+    },
+    {
+      "id": "121",
+      "group": "patio",
+      "split": "test",
+      "goal": "outdoor grill",
+      "observed": "barbecue tongs",
+      "gold": "B",
+      "pred": "B",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 5.315785500670245e-08,
+        "B": 1.0,
+        "C": 9.86286180222444e-15,
+        "D": 4.1937956471276017e-13
+      }
+    },
+    {
+      "id": "122",
+      "group": "patio",
+      "split": "test",
+      "goal": "outdoor grill",
+      "observed": "hairdryer",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9999898672103882,
+      "probabilities": {
+        "A": 3.4424421863424315e-14,
+        "B": 2.413338192480685e-12,
+        "C": 0.9999898672103882,
+        "D": 1.012999018712435e-05
+      }
+    },
+    {
+      "id": "123",
+      "group": "patio",
+      "split": "test",
+      "goal": "outdoor grill",
+      "observed": "wall",
+      "gold": "D",
+      "pred": "D",
+      "prob": 0.9241412878036499,
+      "probabilities": {
+        "A": 6.38988265511814e-13,
+        "B": 0.07585813850164413,
+        "C": 5.984695121696859e-07,
+        "D": 0.9241412878036499
+      }
+    },
+    {
+      "id": "124",
+      "group": "patio",
+      "split": "test",
+      "goal": "patio chair",
+      "observed": "outdoor garden chair",
+      "gold": "A",
+      "pred": "A",
+      "prob": 0.9999982118606567,
+      "probabilities": {
+        "A": 0.9999982118606567,
+        "B": 1.760343138812459e-06,
+        "C": 8.87824969791895e-13,
+        "D": 5.109079825871277e-12
+      }
+    },
+    {
+      "id": "125",
+      "group": "patio",
+      "split": "test",
+      "goal": "patio chair",
+      "observed": "patio table",
+      "gold": "B",
+      "pred": "B",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 5.1090889331695255e-12,
+        "B": 1.0,
+        "C": 4.1937956471276017e-13,
+        "D": 5.1090889331695255e-12
+      }
+    },
+    {
+      "id": "126",
+      "group": "patio",
+      "split": "test",
+      "goal": "patio chair",
+      "observed": "ream of printer paper",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.7310585379600525,
+      "probabilities": {
+        "A": 3.065910155961027e-13,
+        "B": 2.7598444363174934e-11,
+        "C": 0.7310585379600525,
+        "D": 0.2689414322376251
+      }
+    },
+    {
+      "id": "127",
+      "group": "patio",
+      "split": "test",
+      "goal": "patio chair",
+      "observed": "floor",
+      "gold": "D",
+      "pred": "B",
+      "prob": 0.622459352016449,
+      "probabilities": {
+        "A": 4.083457964126902e-12,
+        "B": 0.622459352016449,
+        "C": 1.2172616692396332e-08,
+        "D": 0.3775406777858734
+      }
+    },
+    {
+      "id": "128",
+      "group": "patio",
+      "split": "test",
+      "goal": "watering can",
+      "observed": "garden watering jug",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 1.5229980832032197e-08,
+        "C": 9.357622912219837e-14,
+        "D": 4.1937956471276017e-13
+      }
+    },
+    {
+      "id": "129",
+      "group": "patio",
+      "split": "test",
+      "goal": "watering can",
+      "observed": "potted plants",
+      "gold": "B",
+      "pred": "B",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 6.224144116773189e-11,
+        "B": 1.0,
+        "C": 2.4133626954497833e-12,
+        "D": 2.789468100949932e-10
+      }
+    },
+    {
+      "id": "130",
+      "group": "patio",
+      "split": "test",
+      "goal": "watering can",
+      "observed": "pillowcase",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9626730680465698,
+      "probabilities": {
+        "A": 4.255235012550103e-14,
+        "B": 2.685345834585462e-10,
+        "C": 0.9626730680465698,
+        "D": 0.037326883524656296
+      }
+    },
+    {
+      "id": "131",
+      "group": "patio",
+      "split": "test",
+      "goal": "watering can",
+      "observed": "window",
+      "gold": "D",
+      "pred": "B",
+      "prob": 0.9525737166404724,
+      "probabilities": {
+        "A": 2.298905857345268e-12,
+        "B": 0.9525737166404724,
+        "C": 4.804283548764943e-07,
+        "D": 0.047425851225852966
+      }
+    },
+    {
+      "id": "132",
+      "group": "pantry",
+      "split": "test",
+      "goal": "cereal box",
+      "observed": "box of breakfast cereal",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 2.2897348947448215e-11,
+        "C": 9.86286180222444e-15,
+        "D": 9.357622912219837e-14
+      }
+    },
+    {
+      "id": "133",
+      "group": "pantry",
+      "split": "test",
+      "goal": "cereal box",
+      "observed": "dry pasta",
+      "gold": "B",
+      "pred": "C",
+      "prob": 0.9996646642684937,
+      "probabilities": {
+        "A": 6.912081584181662e-13,
+        "B": 9.234351949771735e-09,
+        "C": 0.9996646642684937,
+        "D": 0.00033535013790242374
+      }
+    },
+    {
+      "id": "134",
+      "group": "pantry",
+      "split": "test",
+      "goal": "cereal box",
+      "observed": "toilet brush",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9859364032745361,
+      "probabilities": {
+        "A": 4.1348155910454765e-13,
+        "B": 3.1788431442691945e-08,
+        "C": 0.9859364032745361,
+        "D": 0.014063626527786255
+      }
+    },
+    {
+      "id": "135",
+      "group": "pantry",
+      "split": "test",
+      "goal": "cereal box",
+      "observed": "light switch",
+      "gold": "D",
+      "pred": "B",
+      "prob": 0.9046028256416321,
+      "probabilities": {
+        "A": 2.183134749367266e-12,
+        "B": 0.9046028256416321,
+        "C": 5.273351780488156e-05,
+        "D": 0.0953444316983223
+      }
+    },
+    {
+      "id": "136",
+      "group": "pantry",
+      "split": "test",
+      "goal": "flour jar",
+      "observed": "container of flour",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 2.940077695190446e-11,
+        "C": 1.266416662428502e-14,
+        "D": 9.357622912219837e-14
+      }
+    },
+    {
+      "id": "137",
+      "group": "pantry",
+      "split": "test",
+      "goal": "flour jar",
+      "observed": "baking ingredients",
+      "gold": "B",
+      "pred": "B",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 3.775134718719819e-11,
+        "B": 1.0,
+        "C": 1.1399918552548738e-12,
+        "D": 1.6052279505629485e-09
+      }
+    },
+    {
+      "id": "138",
+      "group": "pantry",
+      "split": "test",
+      "goal": "flour jar",
+      "observed": "bicycle helmet",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9990890026092529,
+      "probabilities": {
+        "A": 2.6785616164871386e-14,
+        "B": 2.059275860943899e-09,
+        "C": 0.9990890026092529,
+        "D": 0.0009110512328334153
+      }
+    },
+    {
+      "id": "139",
+      "group": "pantry",
+      "split": "test",
+      "goal": "flour jar",
+      "observed": "ceiling",
+      "gold": "D",
+      "pred": "D",
+      "prob": 0.9999895095825195,
+      "probabilities": {
+        "A": 7.287647861477925e-14,
+        "B": 1.0129986549145542e-05,
+        "C": 3.058991069337935e-07,
+        "D": 0.9999895095825195
+      }
+    },
+    {
+      "id": "140",
+      "group": "pantry",
+      "split": "test",
+      "goal": "canned soup",
+      "observed": "tins of soup",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 3.581747953784742e-10,
+        "C": 2.6810039512872516e-14,
+        "D": 1.2015425275829078e-13
+      }
+    },
+    {
+      "id": "141",
+      "group": "pantry",
+      "split": "test",
+      "goal": "canned soup",
+      "observed": "canned beans",
+      "gold": "B",
+      "pred": "B",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 2.061153470123145e-09,
+        "B": 1.0,
+        "C": 4.139937814784389e-08,
+        "D": 9.736200734522527e-10
+      }
+    },
+    {
+      "id": "142",
+      "group": "pantry",
+      "split": "test",
+      "goal": "canned soup",
+      "observed": "bath sponge",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.8807970285415649,
+      "probabilities": {
+        "A": 1.0583150837888827e-13,
+        "B": 2.456955194851673e-10,
+        "C": 0.8807970285415649,
+        "D": 0.11920291930437088
+      }
+    },
+    {
+      "id": "143",
+      "group": "pantry",
+      "split": "test",
+      "goal": "canned soup",
+      "observed": "wall",
+      "gold": "D",
+      "pred": "D",
+      "prob": 0.9999723434448242,
+      "probabilities": {
+        "A": 7.287523178228089e-14,
+        "B": 2.753568878688384e-05,
+        "C": 6.825414544664454e-08,
+        "D": 0.9999723434448242
+      }
+    },
+    {
+      "id": "144",
+      "group": "nursery",
+      "split": "test",
+      "goal": "baby crib",
+      "observed": "infant cot",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 4.363462480228009e-09,
+        "C": 2.0879678940140776e-14,
+        "D": 7.287724433256357e-14
+      }
+    },
+    {
+      "id": "145",
+      "group": "nursery",
+      "split": "test",
+      "goal": "baby crib",
+      "observed": "baby monitor",
+      "gold": "B",
+      "pred": "B",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 2.940077695190446e-11,
+        "B": 1.0,
+        "C": 5.6756852093598625e-14,
+        "D": 2.4133626954497833e-12
+      }
+    },
+    {
+      "id": "146",
+      "group": "nursery",
+      "split": "test",
+      "goal": "baby crib",
+      "observed": "cordless drill",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9997387528419495,
+      "probabilities": {
+        "A": 5.6742025628889886e-14,
+        "B": 5.107754063454761e-12,
+        "C": 0.9997387528419495,
+        "D": 0.00026119028916582465
+      }
+    },
+    {
+      "id": "147",
+      "group": "nursery",
+      "split": "test",
+      "goal": "baby crib",
+      "observed": "ceiling",
+      "gold": "D",
+      "pred": "D",
+      "prob": 0.8807969689369202,
+      "probabilities": {
+        "A": 4.50007002147923e-12,
+        "B": 0.11920290440320969,
+        "C": 9.91206405842604e-08,
+        "D": 0.8807969689369202
+      }
+    },
+    {
+      "id": "148",
+      "group": "nursery",
+      "split": "test",
+      "goal": "changing table",
+      "observed": "diaper-changing station",
+      "gold": "A",
+      "pred": "A",
+      "prob": 0.9999997615814209,
+      "probabilities": {
+        "A": 0.9999997615814209,
+        "B": 2.3823690753488336e-07,
+        "C": 3.4424764064735006e-14,
+        "D": 1.9810084020237262e-13
+      }
+    },
+    {
+      "id": "149",
+      "group": "nursery",
+      "split": "test",
+      "goal": "changing table",
+      "observed": "diapers",
+      "gold": "B",
+      "pred": "B",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 5.905304023556823e-10,
+        "B": 1.0,
+        "C": 5.905304023556823e-10,
+        "D": 1.2501528701136522e-09
+      }
+    },
+    {
+      "id": "150",
+      "group": "nursery",
+      "split": "test",
+      "goal": "changing table",
+      "observed": "welding mask",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9999971389770508,
+      "probabilities": {
+        "A": 1.6261064082713148e-14,
+        "B": 3.2661224527892607e-13,
+        "C": 0.9999971389770508,
+        "D": 2.9023121896898374e-06
+      }
+    },
+    {
+      "id": "151",
+      "group": "nursery",
+      "split": "test",
+      "goal": "changing table",
+      "observed": "baseboard",
+      "gold": "D",
+      "pred": "D",
+      "prob": 0.7772997617721558,
+      "probabilities": {
+        "A": 8.861153998063198e-13,
+        "B": 0.2227001190185547,
+        "C": 1.4421954119825386e-07,
+        "D": 0.7772997617721558
+      }
+    },
+    {
+      "id": "152",
+      "group": "nursery",
+      "split": "test",
+      "goal": "plush giraffe toy",
+      "observed": "stuffed giraffe",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 5.602796449011294e-09,
+        "C": 3.266131668507727e-13,
+        "D": 3.098819161342914e-12
+      }
+    },
+    {
+      "id": "153",
+      "group": "nursery",
+      "split": "test",
+      "goal": "plush giraffe toy",
+      "observed": "toy storage bin",
+      "gold": "B",
+      "pred": "B",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 5.384939998250016e-13,
+        "B": 1.0,
+        "C": 3.098819161342914e-12,
+        "D": 2.646573848963385e-09
+      }
+    },
+    {
+      "id": "154",
+      "group": "nursery",
+      "split": "test",
+      "goal": "plush giraffe toy",
+      "observed": "toaster",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9046505093574524,
+      "probabilities": {
+        "A": 8.465378056746534e-14,
+        "B": 9.283414315053307e-11,
+        "C": 0.9046505093574524,
+        "D": 0.09534946084022522
+      }
+    },
+    {
+      "id": "155",
+      "group": "nursery",
+      "split": "test",
+      "goal": "plush giraffe toy",
+      "observed": "window",
+      "gold": "D",
+      "pred": "B",
+      "prob": 0.7310584187507629,
+      "probabilities": {
+        "A": 3.735042657104781e-12,
+        "B": 0.7310584187507629,
+        "C": 1.7416513742318784e-07,
+        "D": 0.26894140243530273
+      }
+    },
+    {
+      "id": "156",
+      "group": "cleaning",
+      "split": "test",
+      "goal": "mop",
+      "observed": "floor mop",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 1.3176514046531196e-10,
+        "C": 2.6810039512872516e-14,
+        "D": 2.5436656904062604e-13
+      }
+    },
+    {
+      "id": "157",
+      "group": "cleaning",
+      "split": "test",
+      "goal": "mop",
+      "observed": "mop bucket",
+      "gold": "B",
+      "pred": "B",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 2.4133626954497833e-12,
+        "B": 1.0,
+        "C": 2.6810039512872516e-14,
+        "D": 1.879528650772233e-12
+      }
+    },
+    {
+      "id": "158",
+      "group": "cleaning",
+      "split": "test",
+      "goal": "mop",
+      "observed": "playing cards",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9997965693473816,
+      "probabilities": {
+        "A": 4.419329350168963e-14,
+        "B": 1.7828846038403512e-11,
+        "C": 0.9997965693473816,
+        "D": 0.00020342697098385543
+      }
+    },
+    {
+      "id": "159",
+      "group": "cleaning",
+      "split": "test",
+      "goal": "mop",
+      "observed": "doorway",
+      "gold": "D",
+      "pred": "B",
+      "prob": 0.999841570854187,
+      "probabilities": {
+        "A": 1.8792309288556686e-12,
+        "B": 0.999841570854187,
+        "C": 7.192993756177657e-09,
+        "D": 0.00015843621804378927
+      }
+    },
+    {
+      "id": "160",
+      "group": "cleaning",
+      "split": "test",
+      "goal": "vacuum cleaner",
+      "observed": "upright vacuum",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 2.789468100949932e-10,
+        "C": 7.68120477976069e-15,
+        "D": 4.420228560345768e-14
+      }
+    },
+    {
+      "id": "161",
+      "group": "cleaning",
+      "split": "test",
+      "goal": "vacuum cleaner",
+      "observed": "vacuum dust bags",
+      "gold": "B",
+      "pred": "B",
+      "prob": 0.9999998807907104,
+      "probabilities": {
+        "A": 8.764247638737288e-08,
+        "B": 0.9999998807907104,
+        "C": 3.4424767452866795e-14,
+        "D": 3.098818727662045e-12
+      }
+    },
+    {
+      "id": "162",
+      "group": "cleaning",
+      "split": "test",
+      "goal": "vacuum cleaner",
+      "observed": "cookbook",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9990890026092529,
+      "probabilities": {
+        "A": 1.265262918851047e-14,
+        "B": 1.3875292408094264e-11,
+        "C": 0.9990890026092529,
+        "D": 0.0009110512328334153
+      }
+    },
+    {
+      "id": "163",
+      "group": "cleaning",
+      "split": "test",
+      "goal": "vacuum cleaner",
+      "observed": "wall",
+      "gold": "D",
+      "pred": "D",
+      "prob": 0.6224592924118042,
+      "probabilities": {
+        "A": 7.095985040880826e-13,
+        "B": 0.377540647983551,
+        "C": 8.994413747132057e-08,
+        "D": 0.6224592924118042
+      }
+    },
+    {
+      "id": "164",
+      "group": "cleaning",
+      "split": "test",
+      "goal": "broom",
+      "observed": "sweeping brush",
+      "gold": "A",
+      "pred": "A",
+      "prob": 0.9525741338729858,
+      "probabilities": {
+        "A": 0.9525741338729858,
+        "B": 0.04742587357759476,
+        "C": 3.596095643487729e-11,
+        "D": 4.3809414429496485e-10
+      }
+    },
+    {
+      "id": "165",
+      "group": "cleaning",
+      "split": "test",
+      "goal": "broom",
+      "observed": "dustpan",
+      "gold": "B",
+      "pred": "B",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 2.5436656904062604e-13,
+        "B": 1.0,
+        "C": 7.99195987166712e-11,
+        "D": 9.736200734522527e-10
+      }
+    },
+    {
+      "id": "166",
+      "group": "cleaning",
+      "split": "test",
+      "goal": "broom",
+      "observed": "coffee grinder",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9992903470993042,
+      "probabilities": {
+        "A": 5.671657737102258e-14,
+        "B": 9.230895159362262e-09,
+        "C": 0.9992903470993042,
+        "D": 0.0007096704212017357
+      }
+    },
+    {
+      "id": "167",
+      "group": "cleaning",
+      "split": "test",
+      "goal": "broom",
+      "observed": "light switch",
+      "gold": "D",
+      "pred": "B",
+      "prob": 0.9241331815719604,
+      "probabilities": {
+        "A": 2.2302684872521628e-12,
+        "B": 0.9241331815719604,
+        "C": 9.361554475617595e-06,
+        "D": 0.07585746794939041
+      }
+    },
+    {
+      "id": "168",
+      "group": "game_room",
+      "split": "test",
+      "goal": "pool table",
+      "observed": "billiards table",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 4.363462480228009e-09,
+        "C": 1.2015425275829078e-13,
+        "D": 4.1937956471276017e-13
+      }
+    },
+    {
+      "id": "169",
+      "group": "game_room",
+      "split": "test",
+      "goal": "pool table",
+      "observed": "pool cues",
+      "gold": "B",
+      "pred": "B",
+      "prob": 0.9914224743843079,
+      "probabilities": {
+        "A": 0.008577484637498856,
+        "B": 0.9914224743843079,
+        "C": 2.0700582293773327e-14,
+        "D": 4.157823174297248e-13
+      }
+    },
+    {
+      "id": "170",
+      "group": "game_room",
+      "split": "test",
+      "goal": "pool table",
+      "observed": "bathrobe",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.731043815612793,
+      "probabilities": {
+        "A": 1.070086185460395e-12,
+        "B": 2.0130351913394406e-05,
+        "C": 0.731043815612793,
+        "D": 0.26893600821495056
+      }
+    },
+    {
+      "id": "171",
+      "group": "game_room",
+      "split": "test",
+      "goal": "pool table",
+      "observed": "ceiling",
+      "gold": "D",
+      "pred": "D",
+      "prob": 0.7772998213768005,
+      "probabilities": {
+        "A": 1.3861178697893717e-11,
+        "B": 0.22270013391971588,
+        "C": 1.951799077914984e-08,
+        "D": 0.7772998213768005
+      }
+    },
+    {
+      "id": "172",
+      "group": "game_room",
+      "split": "test",
+      "goal": "table tennis paddle",
+      "observed": "ping-pong paddle",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 1.0261879540562902e-10,
+        "C": 4.420228560345768e-14,
+        "D": 3.266131668507727e-13
+      }
+    },
+    {
+      "id": "173",
+      "group": "game_room",
+      "split": "test",
+      "goal": "table tennis paddle",
+      "observed": "table tennis table",
+      "gold": "B",
+      "pred": "B",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 7.194133289090132e-09,
+        "B": 1.0,
+        "C": 4.420228560345768e-14,
+        "D": 3.978962558742749e-12
+      }
+    },
+    {
+      "id": "174",
+      "group": "game_room",
+      "split": "test",
+      "goal": "table tennis paddle",
+      "observed": "shower caddy",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9820137619972229,
+      "probabilities": {
+        "A": 4.3407253702901216e-14,
+        "B": 1.920394865351227e-08,
+        "C": 0.9820137619972229,
+        "D": 0.01798621006309986
+      }
+    },
+    {
+      "id": "175",
+      "group": "game_room",
+      "split": "test",
+      "goal": "table tennis paddle",
+      "observed": "floor",
+      "gold": "D",
+      "pred": "D",
+      "prob": 0.9994471669197083,
+      "probabilities": {
+        "A": 1.979913628880059e-13,
+        "B": 0.000552778597921133,
+        "C": 8.759403158364876e-08,
+        "D": 0.9994471669197083
+      }
+    },
+    {
+      "id": "176",
+      "group": "game_room",
+      "split": "test",
+      "goal": "dartboard",
+      "observed": "dart board",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 3.978962558742749e-12,
+        "C": 2.493721959682363e-15,
+        "D": 1.62611098224923e-14
+      }
+    },
+    {
+      "id": "177",
+      "group": "game_room",
+      "split": "test",
+      "goal": "dartboard",
+      "observed": "set of darts",
+      "gold": "B",
+      "pred": "B",
+      "prob": 0.9999994039535522,
+      "probabilities": {
+        "A": 6.475948453044111e-07,
+        "B": 0.9999994039535522,
+        "C": 9.357617491208975e-14,
+        "D": 1.8795275665700606e-12
+      }
+    },
+    {
+      "id": "178",
+      "group": "game_room",
+      "split": "test",
+      "goal": "dartboard",
+      "observed": "tea kettle",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9399133324623108,
+      "probabilities": {
+        "A": 1.3758248013084895e-12,
+        "B": 4.996377711563582e-08,
+        "C": 0.9399133324623108,
+        "D": 0.06008664518594742
+      }
+    },
+    {
+      "id": "179",
+      "group": "game_room",
+      "split": "test",
+      "goal": "dartboard",
+      "observed": "window",
+      "gold": "D",
+      "pred": "B",
+      "prob": 0.562167763710022,
+      "probabilities": {
+        "A": 1.6528169458074338e-11,
+        "B": 0.562167763710022,
+        "C": 1.5480105503229424e-05,
+        "D": 0.43781670928001404
+      }
+    },
+    {
+      "id": "180",
+      "group": "kitchen_heat",
+      "split": "test",
+      "goal": "microwave",
+      "observed": "microwave oven",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 1.783247334519178e-11,
+        "C": 7.68120477976069e-15,
+        "D": 3.4424770840998584e-14
+      }
+    },
+    {
+      "id": "181",
+      "group": "kitchen_heat",
+      "split": "test",
+      "goal": "microwave",
+      "observed": "kitchen counter",
+      "gold": "B",
+      "pred": "B",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0815941892117209e-11,
+        "B": 1.0,
+        "C": 1.5428111533547645e-13,
+        "D": 1.783247334519178e-11
+      }
+    },
+    {
+      "id": "182",
+      "group": "kitchen_heat",
+      "split": "test",
+      "goal": "microwave",
+      "observed": "bicycle pedal",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.9914224743843079,
+      "probabilities": {
+        "A": 5.627001821309832e-14,
+        "B": 5.554738446988949e-09,
+        "C": 0.9914224743843079,
+        "D": 0.008577484637498856
+      }
+    },
+    {
+      "id": "183",
+      "group": "kitchen_heat",
+      "split": "test",
+      "goal": "microwave",
+      "observed": "wall",
+      "gold": "D",
+      "pred": "B",
+      "prob": 0.7310585379600525,
+      "probabilities": {
+        "A": 3.73504309078565e-12,
+        "B": 0.7310585379600525,
+        "C": 1.1134007493751596e-08,
+        "D": 0.2689414322376251
+      }
+    },
+    {
+      "id": "184",
+      "group": "kitchen_heat",
+      "split": "test",
+      "goal": "frying pan",
+      "observed": "skillet",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 9.736200734522527e-10,
+        "C": 2.6810039512872516e-14,
+        "D": 5.6756852093598625e-14
+      }
+    },
+    {
+      "id": "185",
+      "group": "kitchen_heat",
+      "split": "test",
+      "goal": "frying pan",
+      "observed": "stove",
+      "gold": "B",
+      "pred": "B",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.6918980105806725e-10,
+        "B": 1.0,
+        "C": 3.266131668507727e-13,
+        "D": 2.940077695190446e-11
+      }
+    },
+    {
+      "id": "186",
+      "group": "kitchen_heat",
+      "split": "test",
+      "goal": "frying pan",
+      "observed": "shower curtain",
+      "gold": "C",
+      "pred": "D",
+      "prob": 0.7772998809814453,
+      "probabilities": {
+        "A": 7.273679271738165e-14,
+        "B": 7.180268823958613e-09,
+        "C": 0.22270014882087708,
+        "D": 0.7772998809814453
+      }
+    },
+    {
+      "id": "187",
+      "group": "kitchen_heat",
+      "split": "test",
+      "goal": "frying pan",
+      "observed": "doorway",
+      "gold": "D",
+      "pred": "D",
+      "prob": 0.6224562525749207,
+      "probabilities": {
+        "A": 4.3039118276244626e-13,
+        "B": 0.3775388300418854,
+        "C": 4.910759344056714e-06,
+        "D": 0.6224562525749207
+      }
+    },
+    {
+      "id": "188",
+      "group": "kitchen_heat",
+      "split": "test",
+      "goal": "kettle on the stove",
+      "observed": "stovetop tea kettle",
+      "gold": "A",
+      "pred": "A",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 1.0,
+        "B": 3.775134718719819e-11,
+        "C": 7.68120477976069e-15,
+        "D": 5.6756852093598625e-14
+      }
+    },
+    {
+      "id": "189",
+      "group": "kitchen_heat",
+      "split": "test",
+      "goal": "kettle on the stove",
+      "observed": "stove burner",
+      "gold": "B",
+      "pred": "B",
+      "prob": 1.0,
+      "probabilities": {
+        "A": 3.224186784223093e-08,
+        "B": 1.0,
+        "C": 6.914400150527522e-13,
+        "D": 6.224144116773189e-11
+      }
+    },
+    {
+      "id": "190",
+      "group": "kitchen_heat",
+      "split": "test",
+      "goal": "kettle on the stove",
+      "observed": "guitar stand",
+      "gold": "C",
+      "pred": "C",
+      "prob": 0.999987006187439,
+      "probabilities": {
+        "A": 5.98205033482146e-15,
+        "B": 4.847305543065339e-11,
+        "C": 0.999987006187439,
+        "D": 1.3007128472963814e-05
+      }
+    },
+    {
+      "id": "191",
+      "group": "kitchen_heat",
+      "split": "test",
+      "goal": "kettle on the stove",
+      "observed": "floor",
+      "gold": "D",
+      "pred": "D",
+      "prob": 0.999923825263977,
+      "probabilities": {
+        "A": 3.4422148426993884e-14,
+        "B": 7.48461316106841e-05,
+        "C": 1.3708546475754702e-06,
+        "D": 0.999923825263977
+      }
+    }
+  ]
+}
