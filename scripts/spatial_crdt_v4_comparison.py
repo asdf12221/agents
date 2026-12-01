@@ -1,10 +1,30 @@
 """Matched compact-Patch controls for the frozen SpatialCRDT v4 archive."""
 from dataclasses import replace
 import json
+import math
 
 
-GATE_VERSION = "question-evidence-abcd-v1"
+LEGACY_GATE_VERSION = "question-evidence-abcd-v1"
+GATE_VERSION = "question-evidence-abcd-logodds-v2"
+GATE_SCORE = "candidate_one_vs_rest_log_odds"
 GATE_SYSTEM = "Classify the relevance of a proposed local observation to the task. Output exactly A, B, C, or D."
+
+
+def load_gate_calibration(calibration, model, tokenizer_sha256, *, legacy=False):
+    version = LEGACY_GATE_VERSION if legacy else GATE_VERSION
+    thresholds = calibration.get("thresholds", {})
+    if (calibration.get("version") != version or calibration.get("model") != model
+        or calibration.get("tokenizer_sha256") != tokenizer_sha256
+        or (not legacy and calibration.get("score_type") != GATE_SCORE)
+        or set(thresholds) != {"A", "B"}
+        or not all(type(v) in (int, float) and math.isfinite(v) for v in thresholds.values())):
+        raise ValueError("Calibration is incompatible with this gate score or model")
+    return thresholds
+
+
+def allow_strict_repair(audit_status):
+    """Only an audited geometry conflict can authorize strict Round-1."""
+    return audit_status == "FAILED_CONFLICT"
 
 
 def gate_prompt(question, label):
@@ -68,9 +88,9 @@ def filter_patch(patch, question, score, thresholds):
     labels = {o.args["entity_id"]: o.args["label"] for o in patch.ops if o.op=="add_entity"}
     evidence = {}
     for key, label in labels.items():
-        prob = score(GATE_SYSTEM, gate_prompt(question, label))
-        winner = max(prob, key=prob.get)
-        evidence[key] = (winner, prob[winner], winner in thresholds and prob[winner] >= thresholds[winner])
+        values = score(GATE_SYSTEM, gate_prompt(question, label))
+        winner = max(values, key=values.get)
+        evidence[key] = (winner, values[winner], winner in thresholds and values[winner] >= thresholds[winner])
     kept = {o.args["entity_id"] for o in patch.ops if o.op == "add_entity"
             and evidence[o.args["entity_id"]][2] and o.args.get("bearing_sector") in rev_bearing
             and isinstance(o.args.get("depth_rank"), int)}
@@ -118,12 +138,12 @@ def run_control(co, sample, mode, collected, thresholds):
         co.backend.calls.append(event)
         reports.append(patch)
         local = apply_patch(base, patch)
-        if mode == "lww_overwrite":
+        if mode in ("lww_overwrite", "lww_reverse", "crdt_raw_reverse"):
             arrivals.append(local)
         else:
             state = merge_states(state, local)
     diag = {}
-    if mode == "lww_overwrite":
+    if mode in ("lww_overwrite", "lww_reverse"):
         identities = match_lww_identities(state, arrivals)
         rev, _ = last_write(state, identities, arrivals[::-1])
         state, diag = last_write(state, identities, arrivals)
@@ -131,6 +151,20 @@ def run_control(co, sample, mode, collected, thresholds):
             [o.dot for o in v] != [o.dot for o in rev.canonical_entities().get(k, ())]
             for k,v in state.canonical_entities().items())
         diag["relation_slots_changed_under_reverse"] = len(set(state.active_relations())-set(rev.active_relations()))
+        if mode == "lww_reverse":
+            state = rev
+    elif mode == "crdt_raw_reverse":
+        forward = state.copy()
+        for local in arrivals:
+            forward = merge_states(forward, local)
+        for local in reversed(arrivals):
+            state = merge_states(state, local)
+        for candidate in (forward, state):
+            match_shared_landmarks(candidate)
+        diag["state_hash_equal"] = forward.state_hash() == state.state_hash()
+        diag["scene_code_equal"] = forward.to_python_scene_code(
+            verified_only=co.verified_only, expected_agents=ids) == state.to_python_scene_code(
+            verified_only=co.verified_only, expected_agents=ids)
     else:
         match_shared_landmarks(state)
     scene = state.to_python_scene_code(verified_only=co.verified_only, expected_agents=ids)

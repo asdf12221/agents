@@ -14,7 +14,8 @@ from urllib.error import HTTPError
 
 MODES = ("single_view", "centralized_concat", "nl_debate", "crdt_raw", "crdt_audit_only", "spatial_crdt_full",
          "lww_overwrite", "commcp_gate")
-CONTROLS = {"lww_overwrite", "commcp_gate"}
+EXTRA_MODES = ("lww_reverse", "crdt_raw_reverse", "spatial_crdt_strict")
+CONTROLS = {"lww_overwrite", "lww_reverse", "crdt_raw_reverse", "commcp_gate"}
 VARIANTS = ("default", "no_anchor", "no_queries", "verbose", "no_dots")
 SCHEMAS = ("continuous_xy", "discrete_bearing")
 
@@ -26,6 +27,9 @@ def main():
     p.add_argument("--dataset", choices=("mario", "rendered_gt", "vsibench_multiview", "egoteam"), required=True)
     p.add_argument("--model", required=True)
     p.add_argument("--calibration", type=Path)
+    p.add_argument("--legacy-gate", action="store_true")
+    p.add_argument("--round0-replay", type=Path,
+                   help="Reuse only archived crdt_raw Patch attempts; verify reconstructed Raw and LWW prompts")
     p.add_argument("--base-url")
     p.add_argument("--jobs", type=int, default=1)
     p.add_argument("--hf-schema-batch", type=int, default=0,
@@ -33,13 +37,17 @@ def main():
     p.add_argument("--start", type=int, default=0)
     p.add_argument("--end", type=int)
     p.add_argument("--schemas", nargs="+", choices=SCHEMAS, default=SCHEMAS)
-    p.add_argument("--modes", nargs="+", choices=MODES, default=MODES)
+    p.add_argument("--modes", nargs="+", choices=MODES+EXTRA_MODES, default=MODES)
     p.add_argument("--poses", nargs="+", choices=("none", "gt_oracle", "identity", "vggt_raw", "vggt_gated"), default=["none"])
     p.add_argument("--pose-dir", type=Path)
     p.add_argument("--select", type=Path, help="Optional explicit sample IDs, one per line")
     p.add_argument("--variants", nargs="+", choices=VARIANTS, default=["default"])
     args = p.parse_args()
-    from spatial_crdt_v4_comparison import GATE_VERSION, run_control
+    from spatial_crdt_v4_comparison import allow_strict_repair, load_gate_calibration, run_control
+    if "spatial_crdt_strict" in args.modes and (
+            "crdt_audit_only" not in args.modes or
+            args.modes.index("crdt_audit_only") >= args.modes.index("spatial_crdt_strict")):
+        p.error("Run crdt_audit_only before spatial_crdt_strict")
     use_controls = bool(CONTROLS.intersection(args.modes))
     if use_controls and (args.modes[0] in CONTROLS or "crdt_raw" not in args.modes or
         any(args.modes.index(x) < args.modes.index("crdt_raw") for x in CONTROLS.intersection(args.modes)) or
@@ -50,10 +58,11 @@ def main():
         if not args.calibration or not args.hf_schema_batch:
             p.error("commcp_gate requires --calibration and the batched HF backend")
         calibration = json.loads(args.calibration.read_text())
-        if (calibration["version"] != GATE_VERSION or calibration["model"] != Path(args.model).name
-            or calibration["tokenizer_sha256"] != sha256((Path(args.model)/"tokenizer.json").read_bytes()).hexdigest()):
-            p.error("Calibration is incompatible with this gate or model")
-        thresholds = calibration["thresholds"]
+        try:
+            thresholds = load_gate_calibration(calibration, Path(args.model).name,
+                sha256((Path(args.model)/"tokenizer.json").read_bytes()).hexdigest(), legacy=args.legacy_gate)
+        except ValueError as err:
+            p.error(str(err))
     if args.variants[0] != "default" or len(set(args.variants)) != len(args.variants):
         p.error("Variants must be unique, starting with default")
     if "gt_oracle" in args.poses and args.dataset != "rendered_gt":
@@ -74,6 +83,22 @@ def main():
     archive = (args.source / "spatial_crdt").resolve()
     if Path(v3.__file__).resolve().parent != archive:
         raise ValueError("Imported a different SpatialCRDT package")
+    replay = {}
+    if args.round0_replay:
+        ref = json.loads((args.round0_replay / "config.json").read_text())
+        if (ref["manifest_sha256"] != sha256(args.manifest.read_bytes()).hexdigest()
+            or ref["model"] != args.model or ref["schemas"] != args.schemas
+            or ref["poses"] != args.poses or args.poses != ["none"] or args.variants != ["default"]
+            or ref["source_sha256"] != {x.name: sha256(x.read_bytes()).hexdigest() for x in archive.glob("*.py")}):
+            p.error("Archived benchmark, source, or model is incompatible with Round-0 replay")
+        for line in (args.round0_replay / "traces.jsonl").read_text().splitlines():
+            tr = json.loads(line)
+            if tr["mode"] in {"crdt_raw", "lww_overwrite"}:
+                replay.setdefault(tr["sample_id"], {})[tr["mode"]] = tr
+
+    def event_key(e):
+        return (e["role"], e["agent"], e["system_prompt"], e["user_prompt"], tuple(e["images"]),
+                e["max_tokens"], e["schema_name"])
 
     # Observational hook: return exactly the archive's decision, and preserve both
     # sides of the filter for analysis. Worker state is local to the sample.
@@ -119,9 +144,13 @@ def main():
             self.calls.append(event)
             if key not in self.cache:
                 self.http_attempts = []
-                raw = (self.uncached(system_prompt, user_prompt, image_paths, temperature, max_tokens, json_schema)
-                       if hasattr(self, "uncached")
-                       else super().generate(system_prompt, user_prompt, image_paths, temperature, max_tokens, json_schema, None))
+                if self.replay_events is not None and role == "patch_round0":
+                    raw = self.replay_events[event_key(event)]
+                    event.update(cache_hit=True, replayed_round0=True)
+                else:
+                    raw = (self.uncached(system_prompt, user_prompt, image_paths, temperature, max_tokens, json_schema)
+                           if hasattr(self, "uncached")
+                           else super().generate(system_prompt, user_prompt, image_paths, temperature, max_tokens, json_schema, None))
                 self.cache[key] = raw, self.http_attempts
             event["raw"], event["http_attempts"] = self.cache[key]
             event["seconds"] = perf_counter() - now
@@ -151,7 +180,7 @@ def main():
         def generate_score(self, system, prompt):
             key = (system, prompt)
             if key not in self.scores:
-                self.scores[key] = decoder.score_abcd(system, prompt)
+                self.scores[key] = decoder.score_abcd(system, prompt, legacy=args.legacy_gate)
             return self.scores[key]
 
     if args.dataset == "vsibench_multiview":
@@ -187,6 +216,9 @@ def main():
     config["control_code_sha256"] = {k: sha256(Path(__file__).with_name(k).read_bytes()).hexdigest()
                 for k in ("spatial_crdt_v4_comparison.py","spatial_crdt_comparison_decoder.py")}
     config["calibration_sha256"] = sha256(args.calibration.read_bytes()).hexdigest() if args.calibration else None
+    if args.round0_replay:
+        config["round0_replay_sha256"] = {name: sha256((args.round0_replay / name).read_bytes()).hexdigest()
+                                         for name in ("config.json", "traces.jsonl")}
     model_dir = Path(args.model)
     config["model_config_sha256"] = {p.name: sha256(p.read_bytes()).hexdigest() for p in
                                      sorted(model_dir.glob("*.json")) if p.is_file()}
@@ -212,6 +244,9 @@ def main():
             model=args.model, base_url=args.base_url, api_key="EMPTY", timeout_s=240)
         backend.cache = {}
         backend.scores = {}
+        history = replay[sample.sample_id] if args.round0_replay else None
+        backend.replay_events = ({event_key(e): e["raw"] for e in history["crdt_raw"]["calls"]
+                                  if e["role"] == "patch_round0"} if history else None)
         rows = []
         class Estimator:
             def __init__(self, name):
@@ -229,10 +264,9 @@ def main():
         class ObservedCoordinator(v3.SpatialCRDTCoordinator):
             def _emit_patch_with_retry(self, *args, **kwargs):
                 patch = super()._emit_patch_with_retry(*args, **kwargs)
-                event = backend.calls[-1]
-                if event["role"] not in ("patch_round0", "patch_repair"):
-                    raise RuntimeError("Patch result cannot be attributed to a generation")
-                event["accepted"] = event["raw"] == patch.raw_text
+                event = next(e for e in reversed(backend.calls) if not e.get("selected")
+                             and e["role"] in ("patch_round0", "patch_repair") and e["raw"] == patch.raw_text)
+                event["accepted"] = True
                 event["selected"] = True
                 event["parsed_ops"] = [x.to_dict() for x in patch.ops]
                 event["parse_status"] = patch.parse_status
@@ -248,6 +282,7 @@ def main():
                         compact_patch=variant != "verbose", final_include_anchor_image=variant != "no_anchor",
                         dispatch_occlusion_when_disconnected=variant != "no_queries",
                         max_repair_rounds=1, max_patch_tokens=512)
+                    audit_only = None
                     for mode in args.modes:
                         if pose != args.poses[0] and mode != "spatial_crdt_full":
                             continue
@@ -260,11 +295,28 @@ def main():
                             if mode in CONTROLS:
                                 trace, diagnosis = run_control(co, sample, mode, backend.round0_patches, thresholds)
                                 tr = dict(asdict(trace), control=diagnosis)
+                            elif mode == "spatial_crdt_strict":
+                                allowed = allow_strict_repair(audit_only["audit_status_round0"])
+                                if allowed:
+                                    tr = asdict(co.run_sample(sample, "spatial_crdt_full"))
+                                else:
+                                    tr = dict(audit_only)
+                                    backend.calls = [dict(e, cache_hit=True) for e in audit_only["calls"]]
+                                tr.update(mode=mode, repair_allowed=allowed)
                             else:
                                 tr = asdict(co.run_sample(sample, mode))
                         finally:
                             current_backend.reset(token)
                         tr.update(variant=variant, category=sample.category, options=list(sample.options), calls=backend.calls)
+                        if history and mode in ("crdt_raw", "lww_overwrite", "crdt_raw_reverse"):
+                            reference = history["crdt_raw" if mode == "crdt_raw_reverse" else mode]
+                            actual, expected = ([event_key(e) for e in t["calls"] if e["role"] == "final_answer"]
+                                                for t in (tr, reference))
+                            if actual != expected or tr["comm_tokens"] != reference["comm_tokens"]:
+                                raise RuntimeError(f"Round-0 replay mismatch: {sample.sample_id}/{mode}")
+                            tr["archived_final_prompt_verified"] = True
+                        if mode == "crdt_audit_only":
+                            audit_only = tr
                         rows.append(tr)
         print(sample.sample_id, flush=True)
         return rows

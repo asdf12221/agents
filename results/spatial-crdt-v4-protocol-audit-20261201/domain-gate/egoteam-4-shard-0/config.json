@@ -1,0 +1,84 @@
+{
+  "source": "evaluation/spatial_crdt_v4_step2",
+  "manifest": "datasets/spatial-crdt-v4-egoteam-audit-expansion/agents-4.jsonl",
+  "output": "results/spatial-crdt-v4-protocol-audit-20261201/domain-gate/egoteam-4-shard-0",
+  "dataset": "egoteam",
+  "model": "/home/jingyue/icml2027/projects/image-token-selector/models/Qwen3-VL-8B-Instruct",
+  "calibration": "results/spatial-crdt-v4-protocol-audit-20261201/commcp-egoteam-dev-calibration.json",
+  "legacy_gate": false,
+  "round0_replay": "results/spatial-crdt-v4-protocol-audit-20261201/expansion/egoteam-4-shard-0",
+  "base_url": null,
+  "jobs": 6,
+  "hf_schema_batch": 2,
+  "start": 0,
+  "end": 8,
+  "schemas": [
+    "discrete_bearing"
+  ],
+  "modes": [
+    "crdt_raw",
+    "commcp_gate"
+  ],
+  "poses": [
+    "none"
+  ],
+  "pose_dir": null,
+  "select": null,
+  "variants": [
+    "default"
+  ],
+  "sample_ids": [
+    "wPLokgvCnuk__explore_110__QA-02__0001",
+    "wPLokgvCnuk__explore_110__QA-04__0003",
+    "erXNfWVjqZ8__explore_100__QA-02__0001",
+    "erXNfWVjqZ8__explore_100__QA-04__0003",
+    "LVgQNuK8vtv__explore_114__QA-02__0001",
+    "LVgQNuK8vtv__explore_114__QA-04__0003",
+    "bB6nKqfsb1z__explore_106__QA-02__0001",
+    "bB6nKqfsb1z__explore_106__QA-04__0003"
+  ],
+  "manifest_sha256": "a39cc10e7e2f9218034fdddebca8368902b134343c73cd9b6f7504acd2f05fb4",
+  "source_sha256": {
+    "__init__.py": "b1115630c7094546a47b621258b94431fd66bc7b90baebf91412267a2818b595",
+    "coordinator.py": "7813e242e6fcfbd0bb8a01e546e154974817345030a42c5b3da9113d28d84e66",
+    "crdt_state.py": "ce44209389ce4ae0276908ec271f5dd774f17aa3ef60812eca8ff29bddd8e924",
+    "datasets.py": "63f7d9077d6dd94487573c60dd4c685f1854d6179b71014841b6c193202020dc",
+    "evaluator.py": "651269a3701a1145fe1ebdefcab0629b4d415aa12d36cc21d7ee8197d4308f6f",
+    "geo_tests.py": "da0d13db5de201c13fffab15c648fce77a765586c27a73003bc1374193ada88b",
+    "landmark_matcher.py": "423d9d7b8f308e7f53f66e38f301ebd246c57521a5014b6477e0e47ae9263ab4",
+    "patches.py": "86e6b1d8caea67d4dd78a76f2c1b86b376b8fefe1eeeee7adeed80ed737463c5",
+    "pose_estimator.py": "29d56728ada8a8f13aec5962261034f79e5510ce54daa5429f0627e60e43aec5",
+    "render_gt_bench.py": "d008715a73eb1b4b7809a45ea9676b7e4adb774efa32ab4a6824ff9ca8692c6d",
+    "vlm_backend.py": "369eb8b6fe3402c0b3d6411b1ffc46fa4c6063f9775a31148b004395a36dc9b1"
+  },
+  "runner_sha256": "8d6fe6b3c6d90b34c527f82d9a78467a87043ca67dd0e32f2afea8486821615f",
+  "pose_record_sha256": {},
+  "geometry_runner_sha256": "7d88a55300a1cf2c895eacc47211e697ea5d503c43722fb633ebfd6de56a48fe",
+  "control_code_sha256": {
+    "spatial_crdt_v4_comparison.py": "ab1d3dbb6fd35d50e13d54e625f341761ffc4d25a0c504be820d732eecaa4ca8",
+    "spatial_crdt_comparison_decoder.py": "2e02ac089792aaa127eb9986df416caef214463e0c5f8b1d932cb752a4a83d50"
+  },
+  "calibration_sha256": "b04419da172fa9d40d97c077cdebae526f1357f374ddce772b43ab220ebdafa7",
+  "round0_replay_sha256": {
+    "config.json": "1221c381458654cf86607f9d1013e8c6dc6a66a7474e64bf0404f2e1536adf62",
+    "traces.jsonl": "78db24394aff50b31fdb2df181d143ed3cae3286c8fbf7a56bad44209c9ebbf3"
+  },
+  "model_config_sha256": {
+    "chat_template.json": "5c72a170d2a4a1a3bc5adad2e689ae28138a9700e5b8c96c0266331e86c0acce",
+    "config.json": "5cd452860dc1e9c29dd71cc3cef7f39b338b7a40793f7a260655c2d3568f3661",
+    "configuration.json": "f888421726665e8a84b738eed42a64875aed79de8be7daade851ac8bf4c0cef9",
+    "generation_config.json": "8469742d1fce0de951c8909b26a2c0c0d8490837ce476efb114da9e0cefc4d44",
+    "model.safetensors.index.json": "520b2e05079402e9468a8701d03d1154d14b2599593afb6effa7fb60c1bff070",
+    "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+    "tokenizer.json": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+    "tokenizer_config.json": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
+    "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "backend_sha256": "a380ca0f395f1a5db24406c2a3228e36927c7259b0d17fc1f7d3d7563ca614ba",
+  "versions": {
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "xgrammar": "0.1.29"
+  }
+}

@@ -2,6 +2,8 @@
 
 从项目根目录运行。使用冻结的 Qwen3-VL-8B-Instruct BF16、xgrammar 0.1.29、匹配的 torch/transformers（见各分片 config.json）。汇总需要 jsonschema、tokenizers，画图需 matplotlib。评测不依赖 vLLM 或训练，也不需要下载 Habitat 环境。
 
+本文复现历史 v1 gate（其 A/B 门槛饱和至 1.0）。新实验见 [log-odds 门控与顺序审计](spatial-crdt-v4-protocol-audit.md)。
+
 数据准备见 [EgoTeam 来源清单](../datasets/spatial-crdt-v4-egoteam-clips/SOURCES.md)、[EgoTeam 抽帧步骤](spatial-crdt-egoteam-clips.md)和 [Rendered-GT 来源清单](../datasets/spatial-crdt-v2-rendered40/SOURCES.md)。启动器默认读取这两处本地 manifest。代码与报告分发包不包含作者题目、视频、权重或图像；取得合法副本后按这些路径准备。模型位置可用 SPATIAL_FAIR_MODEL 设置。
 
 ~~~bash
@@ -21,10 +23,10 @@ mkdir -p "$out"
 cp results/spatial-crdt-v4-fair-baselines-20261201/commcp-qwen-calibration.json "$out/"
 # CUDA_VISIBLE_DEVICES=0 PYTHONPATH="$task/grammar-env" "$py" scripts/calibrate_spatial_crdt_commcp_qwen.py \
 #   --source evaluation/spatial_crdt_v4_step2 --model "$model" \
-#   --fixture datasets/commcp-relevance/objects.tsv --out "$out/commcp-qwen-calibration.json"
+#   --fixture datasets/commcp-relevance/objects.tsv --out "$out/commcp-qwen-calibration.json" --legacy
 
 SPATIAL_FAIR_TMP="$task" SPATIAL_FAIR_BASE="$out" SPATIAL_FAIR_MODEL="$model" \
-  SPATIAL_FAIR_PY="$py" SPATIAL_FAIR_GPUS="0 1 2 3" bash scripts/launch_spatial_crdt_v4_fair.sh
+  SPATIAL_FAIR_PY="$py" SPATIAL_FAIR_GPUS="0 1 2 3" SPATIAL_FAIR_LEGACY_GATE=1 bash scripts/launch_spatial_crdt_v4_fair.sh
 "$py" scripts/summarize_spatial_crdt_v4_fair.py --root "$out"
 MPLCONFIGDIR="$task/matplotlib" "$py" scripts/report_spatial_crdt_v4_fair.py "$out"
 ~~~

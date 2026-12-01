@@ -1,0 +1,381 @@
+{
+  "version": "question-evidence-abcd-logodds-v2",
+  "score_type": "candidate_one_vs_rest_log_odds",
+  "model": "Qwen3-VL-8B-Instruct",
+  "tokenizer_sha256": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+  "domain": "EgoTeam Habitat four-robot development Patches",
+  "thresholds": {
+    "A": 16.898945617675782,
+    "B": 9.372831954956055
+  },
+  "quantiles": {
+    "A": 0.6,
+    "B": 0.82
+  },
+  "strata_sizes": {
+    "A": 14,
+    "B": 10
+  },
+  "strata_unique_scores": {
+    "A": 14,
+    "B": 10
+  },
+  "dev_sample_ids": [
+    "SgkmkWjjmDJ__explore_109__QA-02__0001",
+    "SgkmkWjjmDJ__explore_109__QA-04__0003",
+    "nGhNxKrgBPb__explore_108__QA-02__0001",
+    "nGhNxKrgBPb__explore_108__QA-04__0003",
+    "H8rQCnvBgo6__explore_111__QA-02__0001",
+    "H8rQCnvBgo6__explore_111__QA-04__0003",
+    "U3oQjwTuMX8__explore_102__QA-02__0001",
+    "U3oQjwTuMX8__explore_102__QA-04__0003",
+    "nS8T59Aw3sf__explore_106__QA-02__0001",
+    "nS8T59Aw3sf__explore_106__QA-04__0003",
+    "XiJhRLvpKpX__explore_109__QA-02__0001",
+    "XiJhRLvpKpX__explore_109__QA-04__0003",
+    "6YtDG3FhNvx__explore_100__QA-02__0001",
+    "6YtDG3FhNvx__explore_100__QA-04__0003",
+    "GGBvSFddQgs__explore_113__QA-02__0001",
+    "GGBvSFddQgs__explore_113__QA-04__0003"
+  ],
+  "dev_manifest_sha256": "e4dcfa80cd75e0a918e34c865cb82f1b523e86625b1c63042a9d613857522f01",
+  "dev_traces_sha256": "bee1cae30354f47243873a56fa83b42bf789086645d9d33b434f3a4c91dd6e13",
+  "dev_abcd_scores": [
+    {
+      "sample_id": "6YtDG3FhNvx__explore_100__QA-02__0001",
+      "label": "agent 0",
+      "winner": "A",
+      "score": 16.499412536621094
+    },
+    {
+      "sample_id": "6YtDG3FhNvx__explore_100__QA-02__0001",
+      "label": "agent 1",
+      "winner": "B",
+      "score": 0.75
+    },
+    {
+      "sample_id": "6YtDG3FhNvx__explore_100__QA-02__0001",
+      "label": "doorway",
+      "winner": "D",
+      "score": 0.4619598388671875
+    },
+    {
+      "sample_id": "6YtDG3FhNvx__explore_100__QA-04__0003",
+      "label": "bed",
+      "winner": "C",
+      "score": 3.4995689392089844
+    },
+    {
+      "sample_id": "6YtDG3FhNvx__explore_100__QA-04__0003",
+      "label": "door frame",
+      "winner": "B",
+      "score": 6.499996185302734
+    },
+    {
+      "sample_id": "6YtDG3FhNvx__explore_100__QA-04__0003",
+      "label": "wardrobe",
+      "winner": "C",
+      "score": 2.4514122009277344
+    },
+    {
+      "sample_id": "GGBvSFddQgs__explore_113__QA-02__0001",
+      "label": "robot 1",
+      "winner": "A",
+      "score": 17.499446868896484
+    },
+    {
+      "sample_id": "GGBvSFddQgs__explore_113__QA-02__0001",
+      "label": "robot 2",
+      "winner": "A",
+      "score": 4.25
+    },
+    {
+      "sample_id": "GGBvSFddQgs__explore_113__QA-04__0003",
+      "label": "wall",
+      "winner": "B",
+      "score": 8.49908447265625
+    },
+    {
+      "sample_id": "H8rQCnvBgo6__explore_111__QA-02__0001",
+      "label": "framed picture",
+      "winner": "D",
+      "score": 2.25
+    },
+    {
+      "sample_id": "H8rQCnvBgo6__explore_111__QA-02__0001",
+      "label": "robot 0",
+      "winner": "A",
+      "score": 16.998828887939453
+    },
+    {
+      "sample_id": "H8rQCnvBgo6__explore_111__QA-02__0001",
+      "label": "robot 1",
+      "winner": "A",
+      "score": 17.499324798583984
+    },
+    {
+      "sample_id": "H8rQCnvBgo6__explore_111__QA-02__0001",
+      "label": "white wall",
+      "winner": "D",
+      "score": 6.421108245849609
+    },
+    {
+      "sample_id": "H8rQCnvBgo6__explore_111__QA-02__0001",
+      "label": "wooden floor",
+      "winner": "D",
+      "score": 11.246822357177734
+    },
+    {
+      "sample_id": "H8rQCnvBgo6__explore_111__QA-04__0003",
+      "label": "bed",
+      "winner": "A",
+      "score": 3.4999961853027344
+    },
+    {
+      "sample_id": "H8rQCnvBgo6__explore_111__QA-04__0003",
+      "label": "door",
+      "winner": "C",
+      "score": 1.9702491760253906
+    },
+    {
+      "sample_id": "H8rQCnvBgo6__explore_111__QA-04__0003",
+      "label": "dresser",
+      "winner": "C",
+      "score": 0.4240608215332031
+    },
+    {
+      "sample_id": "SgkmkWjjmDJ__explore_109__QA-02__0001",
+      "label": "robot 1",
+      "winner": "A",
+      "score": 18.49856948852539
+    },
+    {
+      "sample_id": "SgkmkWjjmDJ__explore_109__QA-02__0001",
+      "label": "robot 2",
+      "winner": "A",
+      "score": 6.5
+    },
+    {
+      "sample_id": "SgkmkWjjmDJ__explore_109__QA-02__0001",
+      "label": "wall",
+      "winner": "D",
+      "score": 6.171108245849609
+    },
+    {
+      "sample_id": "SgkmkWjjmDJ__explore_109__QA-04__0003",
+      "label": "ceiling",
+      "winner": "B",
+      "score": 10.798419952392578
+    },
+    {
+      "sample_id": "U3oQjwTuMX8__explore_102__QA-02__0001",
+      "label": "agent 0",
+      "winner": "A",
+      "score": 17.998065948486328
+    },
+    {
+      "sample_id": "U3oQjwTuMX8__explore_102__QA-02__0001",
+      "label": "agent 1",
+      "winner": "A",
+      "score": 1.0
+    },
+    {
+      "sample_id": "U3oQjwTuMX8__explore_102__QA-02__0001",
+      "label": "art piece",
+      "winner": "D",
+      "score": 0.9997406005859375
+    },
+    {
+      "sample_id": "U3oQjwTuMX8__explore_102__QA-02__0001",
+      "label": "doorway",
+      "winner": "D",
+      "score": 0.2432861328125
+    },
+    {
+      "sample_id": "U3oQjwTuMX8__explore_102__QA-02__0001",
+      "label": "wooden slat wall",
+      "winner": "D",
+      "score": 5.936737060546875
+    },
+    {
+      "sample_id": "U3oQjwTuMX8__explore_102__QA-04__0003",
+      "label": "painting",
+      "winner": "A",
+      "score": 0.75
+    },
+    {
+      "sample_id": "XiJhRLvpKpX__explore_109__QA-02__0001",
+      "label": "blue switch",
+      "winner": "C",
+      "score": -0.193145751953125
+    },
+    {
+      "sample_id": "XiJhRLvpKpX__explore_109__QA-02__0001",
+      "label": "blue table",
+      "winner": "D",
+      "score": 0.47675323486328125
+    },
+    {
+      "sample_id": "XiJhRLvpKpX__explore_109__QA-02__0001",
+      "label": "door",
+      "winner": "D",
+      "score": 1.686737060546875
+    },
+    {
+      "sample_id": "XiJhRLvpKpX__explore_109__QA-02__0001",
+      "label": "green door",
+      "winner": "B",
+      "score": -0.061969757080078125
+    },
+    {
+      "sample_id": "XiJhRLvpKpX__explore_109__QA-02__0001",
+      "label": "robot 1",
+      "winner": "A",
+      "score": 18.248931884765625
+    },
+    {
+      "sample_id": "XiJhRLvpKpX__explore_109__QA-02__0001",
+      "label": "robot 2",
+      "winner": "A",
+      "score": 6.25
+    },
+    {
+      "sample_id": "XiJhRLvpKpX__explore_109__QA-02__0001",
+      "label": "statue",
+      "winner": "D",
+      "score": 0.749664306640625
+    },
+    {
+      "sample_id": "XiJhRLvpKpX__explore_109__QA-02__0001",
+      "label": "wall art",
+      "winner": "D",
+      "score": 2.9999237060546875
+    },
+    {
+      "sample_id": "XiJhRLvpKpX__explore_109__QA-02__0001",
+      "label": "white door",
+      "winner": "D",
+      "score": 0.4619598388671875
+    },
+    {
+      "sample_id": "XiJhRLvpKpX__explore_109__QA-04__0003",
+      "label": "ceiling",
+      "winner": "B",
+      "score": 12.122840881347656
+    },
+    {
+      "sample_id": "nGhNxKrgBPb__explore_108__QA-02__0001",
+      "label": "bed",
+      "winner": "D",
+      "score": 2.4913864135742188
+    },
+    {
+      "sample_id": "nGhNxKrgBPb__explore_108__QA-02__0001",
+      "label": "closet door",
+      "winner": "D",
+      "score": 2.7759246826171875
+    },
+    {
+      "sample_id": "nGhNxKrgBPb__explore_108__QA-02__0001",
+      "label": "doorway",
+      "winner": "D",
+      "score": 0.9818496704101562
+    },
+    {
+      "sample_id": "nGhNxKrgBPb__explore_108__QA-02__0001",
+      "label": "robe",
+      "winner": "C",
+      "score": 3.7499961853027344
+    },
+    {
+      "sample_id": "nGhNxKrgBPb__explore_108__QA-04__0003",
+      "label": "decorative plant",
+      "winner": "A",
+      "score": 5.249992370605469
+    },
+    {
+      "sample_id": "nGhNxKrgBPb__explore_108__QA-04__0003",
+      "label": "door",
+      "winner": "D",
+      "score": 0.24806976318359375
+    },
+    {
+      "sample_id": "nGhNxKrgBPb__explore_108__QA-04__0003",
+      "label": "lamp",
+      "winner": "C",
+      "score": 1.7494468688964844
+    },
+    {
+      "sample_id": "nGhNxKrgBPb__explore_108__QA-04__0003",
+      "label": "mirror",
+      "winner": "C",
+      "score": 0.8997917175292969
+    },
+    {
+      "sample_id": "nGhNxKrgBPb__explore_108__QA-04__0003",
+      "label": "wooden table",
+      "winner": "D",
+      "score": 0.5897750854492188
+    },
+    {
+      "sample_id": "nS8T59Aw3sf__explore_106__QA-02__0001",
+      "label": "door",
+      "winner": "D",
+      "score": 0.5897750854492188
+    },
+    {
+      "sample_id": "nS8T59Aw3sf__explore_106__QA-02__0001",
+      "label": "mirror",
+      "winner": "C",
+      "score": -0.078887939453125
+    },
+    {
+      "sample_id": "nS8T59Aw3sf__explore_106__QA-02__0001",
+      "label": "room",
+      "winner": "D",
+      "score": 8.749446868896484
+    },
+    {
+      "sample_id": "nS8T59Aw3sf__explore_106__QA-04__0003",
+      "label": "blue table",
+      "winner": "C",
+      "score": 0.921112060546875
+    },
+    {
+      "sample_id": "nS8T59Aw3sf__explore_106__QA-04__0003",
+      "label": "blue vase",
+      "winner": "C",
+      "score": 1.9858360290527344
+    },
+    {
+      "sample_id": "nS8T59Aw3sf__explore_106__QA-04__0003",
+      "label": "frame large",
+      "winner": "B",
+      "score": 2.7484779357910156
+    },
+    {
+      "sample_id": "nS8T59Aw3sf__explore_106__QA-04__0003",
+      "label": "frame small",
+      "winner": "B",
+      "score": 3.2484703063964844
+    },
+    {
+      "sample_id": "nS8T59Aw3sf__explore_106__QA-04__0003",
+      "label": "wall",
+      "winner": "B",
+      "score": 6.999942779541016
+    },
+    {
+      "sample_id": "nS8T59Aw3sf__explore_106__QA-04__0003",
+      "label": "window",
+      "winner": "C",
+      "score": 2.9968223571777344
+    },
+    {
+      "sample_id": "nS8T59Aw3sf__explore_106__QA-04__0003",
+      "label": "window frame",
+      "winner": "B",
+      "score": 0.4240608215332031
+    }
+  ]
+}

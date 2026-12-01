@@ -17,7 +17,7 @@ QA_SHA256 = "b9dfe890e32ee05e5633b14640309da3673c5bb830f518dbbf980e9305e82657"
 TYPES = ("QA-02", "QA-04")
 
 
-def select(z, rows, scenes):
+def select(z, rows, scenes, excluded_scenes=()):
     grouped = defaultdict(dict)
     for member in z.infolist():
         p = Path(member.filename)
@@ -33,7 +33,7 @@ def select(z, rows, scenes):
                 and {md.get("r1"), md.get("r2")} == {1, 2}
                 and set(grouped.get(key, ())) == {1, 2, 3, 4}):
             candidates[key][row["qa_type"]].append(row)
-    selected, seen = [], set()
+    selected, seen = [], set(excluded_scenes)
     keys = sorted(candidates, key=lambda k: (sum(m.compress_size for m in grouped[k].values()), k))
     for key in keys:
         if key[0] in seen or set(candidates[key]) != set(TYPES):
@@ -52,7 +52,9 @@ def prepare(args):
         raise ValueError("Unexpected QA archive SHA-256")
     args.cache.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(args.qa) as qa, next(members(args.cache, (4,)))[1] as z:
-        selected = select(z, json.load(qa.open("qa_docs/qa_habitat_four.json")), args.scenes)
+        excluded = {json.loads(line)["scene_id"] for line in args.exclude_manifest.read_text().splitlines()
+                    if line.strip()} if args.exclude_manifest else set()
+        selected = select(z, json.load(qa.open("qa_docs/qa_habitat_four.json")), args.scenes, excluded)
         for key, chosen, views in selected:
             print(key, [r["id"] for r in chosen], sum(m.compress_size for m in views.values()), flush=True)
         args.output.mkdir(parents=True, exist_ok=True)
@@ -103,6 +105,7 @@ if __name__ == "__main__":
     parser.add_argument("--cache", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--scenes", type=int, default=8)
+    parser.add_argument("--exclude-manifest", type=Path, help="Hold out all scene IDs in an earlier JSONL")
     parser.add_argument("--workers", type=int, default=8)
     args = parser.parse_args()
     if min(args.scenes, args.workers) < 1:

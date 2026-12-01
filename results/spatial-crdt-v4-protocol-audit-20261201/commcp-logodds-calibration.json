@@ -1,0 +1,3098 @@
+{
+  "version": "question-evidence-abcd-logodds-v2",
+  "score_type": "candidate_one_vs_rest_log_odds",
+  "model": "Qwen3-VL-8B-Instruct",
+  "tokenizer_sha256": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+  "fixture": "datasets/commcp-relevance/objects.tsv",
+  "fixture_sha256": "547948c6c332543c71d64e56b8cc9eca84eb5c19e635f703e33aeb92a191dc9e",
+  "thresholds": {
+    "A": 22.098834991455078,
+    "B": 23.069610290527343
+  },
+  "strata_sizes": {
+    "A": 25,
+    "B": 35
+  },
+  "strata_unique_scores": {
+    "A": 25,
+    "B": 35
+  },
+  "quantiles": {
+    "A": 0.6,
+    "B": 0.82
+  },
+  "scores": [
+    {
+      "id": "000",
+      "group": "kitchen_prep",
+      "split": "calibration",
+      "goal": "cutting board",
+      "observed": "chopping board",
+      "gold": "A",
+      "pred": "A",
+      "score": 22.248294830322266,
+      "choice_scores": {
+        "A": 22.248294830322266,
+        "B": -22.25,
+        "C": -30.75,
+        "D": -28.75
+      }
+    },
+    {
+      "id": "001",
+      "group": "kitchen_prep",
+      "split": "calibration",
+      "goal": "cutting board",
+      "observed": "chef's knife",
+      "gold": "B",
+      "pred": "B",
+      "score": 22.2867431640625,
+      "choice_scores": {
+        "A": -25.25,
+        "B": 22.2867431640625,
+        "C": -24.25,
+        "D": -22.5
+      }
+    },
+    {
+      "id": "002",
+      "group": "kitchen_prep",
+      "split": "calibration",
+      "goal": "cutting board",
+      "observed": "shower mat",
+      "gold": "C",
+      "pred": "C",
+      "score": 2.5,
+      "choice_scores": {
+        "A": -30.328887939453125,
+        "B": -19.828887939453125,
+        "C": 2.5,
+        "D": -2.5
+      }
+    },
+    {
+      "id": "003",
+      "group": "kitchen_prep",
+      "split": "calibration",
+      "goal": "cutting board",
+      "observed": "wall",
+      "gold": "D",
+      "pred": "D",
+      "score": 4.249992370605469,
+      "choice_scores": {
+        "A": -28.26416015625,
+        "B": -4.25,
+        "C": -16.01416015625,
+        "D": 4.249992370605469
+      }
+    },
+    {
+      "id": "004",
+      "group": "kitchen_prep",
+      "split": "calibration",
+      "goal": "colander",
+      "observed": "pasta strainer",
+      "gold": "A",
+      "pred": "A",
+      "score": 19.49994659423828,
+      "choice_scores": {
+        "A": 19.49994659423828,
+        "B": -19.5,
+        "C": -31.25,
+        "D": -29.5
+      }
+    },
+    {
+      "id": "005",
+      "group": "kitchen_prep",
+      "split": "calibration",
+      "goal": "colander",
+      "observed": "kitchen sink",
+      "gold": "B",
+      "pred": "B",
+      "score": 22.243999481201172,
+      "choice_scores": {
+        "A": -22.5,
+        "B": 22.243999481201172,
+        "C": -27.75,
+        "D": -23.75
+      }
+    },
+    {
+      "id": "006",
+      "group": "kitchen_prep",
+      "split": "calibration",
+      "goal": "colander",
+      "observed": "treadmill",
+      "gold": "C",
+      "pred": "C",
+      "score": 9.5,
+      "choice_scores": {
+        "A": -32.00007629394531,
+        "B": -24.250076293945312,
+        "C": 9.5,
+        "D": -9.5
+      }
+    },
+    {
+      "id": "007",
+      "group": "kitchen_prep",
+      "split": "calibration",
+      "goal": "colander",
+      "observed": "door",
+      "gold": "D",
+      "pred": "D",
+      "score": 2.2014122009277344,
+      "choice_scores": {
+        "A": -26.104942321777344,
+        "B": -2.2552337646484375,
+        "C": -5.350208282470703,
+        "D": 2.2014122009277344
+      }
+    },
+    {
+      "id": "008",
+      "group": "kitchen_prep",
+      "split": "calibration",
+      "goal": "oven mitt",
+      "observed": "oven glove",
+      "gold": "A",
+      "pred": "A",
+      "score": 4.249996185302734,
+      "choice_scores": {
+        "A": 4.249996185302734,
+        "B": -4.25,
+        "C": -16.764163970947266,
+        "D": -18.764163970947266
+      }
+    },
+    {
+      "id": "009",
+      "group": "kitchen_prep",
+      "split": "calibration",
+      "goal": "oven mitt",
+      "observed": "baking tray",
+      "gold": "B",
+      "pred": "B",
+      "score": 15.461944580078125,
+      "choice_scores": {
+        "A": -26.75,
+        "B": 15.461944580078125,
+        "C": -18.75,
+        "D": -15.5
+      }
+    },
+    {
+      "id": "010",
+      "group": "kitchen_prep",
+      "split": "calibration",
+      "goal": "oven mitt",
+      "observed": "printer",
+      "gold": "C",
+      "pred": "C",
+      "score": 6.0,
+      "choice_scores": {
+        "A": -31.502471923828125,
+        "B": -23.002471923828125,
+        "C": 6.0,
+        "D": -6.0
+      }
+    },
+    {
+      "id": "011",
+      "group": "kitchen_prep",
+      "split": "calibration",
+      "goal": "oven mitt",
+      "observed": "ceiling",
+      "gold": "D",
+      "pred": "D",
+      "score": 9.999446868896484,
+      "choice_scores": {
+        "A": -30.500045776367188,
+        "B": -17.500045776367188,
+        "C": -10.0,
+        "D": 9.999446868896484
+      }
+    },
+    {
+      "id": "012",
+      "group": "dining",
+      "split": "calibration",
+      "goal": "dining chair",
+      "observed": "dining chairs",
+      "gold": "A",
+      "pred": "A",
+      "score": 23.492855072021484,
+      "choice_scores": {
+        "A": 23.492855072021484,
+        "B": -23.5,
+        "C": -31.25,
+        "D": -28.5
+      }
+    },
+    {
+      "id": "013",
+      "group": "dining",
+      "split": "calibration",
+      "goal": "dining chair",
+      "observed": "dining table",
+      "gold": "B",
+      "pred": "B",
+      "score": 15.999996185302734,
+      "choice_scores": {
+        "A": -16.0,
+        "B": 15.999996185302734,
+        "C": -31.75,
+        "D": -28.25
+      }
+    },
+    {
+      "id": "014",
+      "group": "dining",
+      "split": "calibration",
+      "goal": "dining chair",
+      "observed": "washing machine",
+      "gold": "C",
+      "pred": "C",
+      "score": 2.9999771118164062,
+      "choice_scores": {
+        "A": -27.79859161376953,
+        "B": -13.798583984375,
+        "C": 2.9999771118164062,
+        "D": -3.0
+      }
+    },
+    {
+      "id": "015",
+      "group": "dining",
+      "split": "calibration",
+      "goal": "dining chair",
+      "observed": "light switch",
+      "gold": "D",
+      "pred": "B",
+      "score": 1.2488288879394531,
+      "choice_scores": {
+        "A": -27.50218963623047,
+        "B": 1.2488288879394531,
+        "C": -8.251930236816406,
+        "D": -1.250335693359375
+      }
+    },
+    {
+      "id": "016",
+      "group": "dining",
+      "split": "calibration",
+      "goal": "napkin",
+      "observed": "holder with folded napkins",
+      "gold": "A",
+      "pred": "A",
+      "score": 12.25,
+      "choice_scores": {
+        "A": 12.25,
+        "B": -12.25,
+        "C": -30.25000762939453,
+        "D": -28.00000762939453
+      }
+    },
+    {
+      "id": "017",
+      "group": "dining",
+      "split": "calibration",
+      "goal": "napkin",
+      "observed": "place setting",
+      "gold": "B",
+      "pred": "B",
+      "score": 21.04656219482422,
+      "choice_scores": {
+        "A": -21.25,
+        "B": 21.04656219482422,
+        "C": -27.25,
+        "D": -22.75
+      }
+    },
+    {
+      "id": "018",
+      "group": "dining",
+      "split": "calibration",
+      "goal": "napkin",
+      "observed": "garden hose",
+      "gold": "C",
+      "pred": "D",
+      "score": -0.136871337890625,
+      "choice_scores": {
+        "A": -26.01392364501953,
+        "B": -1.5759391784667969,
+        "C": -0.563262939453125,
+        "D": -0.136871337890625
+      }
+    },
+    {
+      "id": "019",
+      "group": "dining",
+      "split": "calibration",
+      "goal": "napkin",
+      "observed": "baseboard",
+      "gold": "D",
+      "pred": "D",
+      "score": 0.25,
+      "choice_scores": {
+        "A": -27.325939178466797,
+        "B": -0.25,
+        "C": -15.825939178466797,
+        "D": 0.25
+      }
+    },
+    {
+      "id": "020",
+      "group": "dining",
+      "split": "calibration",
+      "goal": "tablecloth",
+      "observed": "dining table cover",
+      "gold": "A",
+      "pred": "A",
+      "score": 19.49954605102539,
+      "choice_scores": {
+        "A": 19.49954605102539,
+        "B": -19.5,
+        "C": -30.25,
+        "D": -27.25
+      }
+    },
+    {
+      "id": "021",
+      "group": "dining",
+      "split": "calibration",
+      "goal": "tablecloth",
+      "observed": "dinner plates",
+      "gold": "B",
+      "pred": "B",
+      "score": 21.483936309814453,
+      "choice_scores": {
+        "A": -23.0,
+        "B": 21.483936309814453,
+        "C": -25.75,
+        "D": -21.75
+      }
+    },
+    {
+      "id": "022",
+      "group": "dining",
+      "split": "calibration",
+      "goal": "tablecloth",
+      "observed": "desk lamp",
+      "gold": "C",
+      "pred": "B",
+      "score": 6.298587799072266,
+      "choice_scores": {
+        "A": -28.50183868408203,
+        "B": 6.298587799072266,
+        "C": -8.001502990722656,
+        "D": -6.500335693359375
+      }
+    },
+    {
+      "id": "023",
+      "group": "dining",
+      "split": "calibration",
+      "goal": "tablecloth",
+      "observed": "window",
+      "gold": "D",
+      "pred": "B",
+      "score": 5.749942779541016,
+      "choice_scores": {
+        "A": -28.25318145751953,
+        "B": 5.749942779541016,
+        "C": -15.503181457519531,
+        "D": -5.75
+      }
+    },
+    {
+      "id": "024",
+      "group": "living_tv",
+      "split": "calibration",
+      "goal": "television",
+      "observed": "flat-screen TV",
+      "gold": "A",
+      "pred": "A",
+      "score": 22.74732208251953,
+      "choice_scores": {
+        "A": 22.74732208251953,
+        "B": -22.75,
+        "C": -31.25,
+        "D": -28.75
+      }
+    },
+    {
+      "id": "025",
+      "group": "living_tv",
+      "split": "calibration",
+      "goal": "television",
+      "observed": "remote control",
+      "gold": "B",
+      "pred": "B",
+      "score": 24.587066650390625,
+      "choice_scores": {
+        "A": -24.75,
+        "B": 24.587066650390625,
+        "C": -30.5,
+        "D": -26.5
+      }
+    },
+    {
+      "id": "026",
+      "group": "living_tv",
+      "split": "calibration",
+      "goal": "television",
+      "observed": "hand mixer",
+      "gold": "C",
+      "pred": "C",
+      "score": 12.25,
+      "choice_scores": {
+        "A": -33.00000762939453,
+        "B": -25.75000762939453,
+        "C": 12.25,
+        "D": -12.25
+      }
+    },
+    {
+      "id": "027",
+      "group": "living_tv",
+      "split": "calibration",
+      "goal": "television",
+      "observed": "wall",
+      "gold": "D",
+      "pred": "B",
+      "score": 6.5,
+      "choice_scores": {
+        "A": -28.001502990722656,
+        "B": 6.5,
+        "C": -22.001502990722656,
+        "D": -6.5
+      }
+    },
+    {
+      "id": "028",
+      "group": "living_tv",
+      "split": "calibration",
+      "goal": "sofa",
+      "observed": "leather couch",
+      "gold": "A",
+      "pred": "A",
+      "score": 20.749370574951172,
+      "choice_scores": {
+        "A": 20.749370574951172,
+        "B": -20.75,
+        "C": -30.25,
+        "D": -28.25
+      }
+    },
+    {
+      "id": "029",
+      "group": "living_tv",
+      "split": "calibration",
+      "goal": "sofa",
+      "observed": "coffee table",
+      "gold": "B",
+      "pred": "B",
+      "score": 27.034297943115234,
+      "choice_scores": {
+        "A": -29.25,
+        "B": 27.034297943115234,
+        "C": -29.5,
+        "D": -27.25
+      }
+    },
+    {
+      "id": "030",
+      "group": "living_tv",
+      "split": "calibration",
+      "goal": "sofa",
+      "observed": "shower curtain",
+      "gold": "C",
+      "pred": "D",
+      "score": 2.2413864135742188,
+      "choice_scores": {
+        "A": -28.351032257080078,
+        "B": -7.100208282470703,
+        "C": -2.2509117126464844,
+        "D": 2.2413864135742188
+      }
+    },
+    {
+      "id": "031",
+      "group": "living_tv",
+      "split": "calibration",
+      "goal": "sofa",
+      "observed": "doorway",
+      "gold": "D",
+      "pred": "B",
+      "score": 14.4998779296875,
+      "choice_scores": {
+        "A": -29.0,
+        "B": 14.4998779296875,
+        "C": -23.5,
+        "D": -14.5
+      }
+    },
+    {
+      "id": "032",
+      "group": "living_tv",
+      "split": "calibration",
+      "goal": "TV remote",
+      "observed": "remote control for the TV",
+      "gold": "A",
+      "pred": "A",
+      "score": 23.240680694580078,
+      "choice_scores": {
+        "A": 23.240680694580078,
+        "B": -23.25,
+        "C": -30.5,
+        "D": -28.0
+      }
+    },
+    {
+      "id": "033",
+      "group": "living_tv",
+      "split": "calibration",
+      "goal": "TV remote",
+      "observed": "television",
+      "gold": "B",
+      "pred": "A",
+      "score": 1.5,
+      "choice_scores": {
+        "A": 1.5,
+        "B": -1.5,
+        "C": -28.451416015625,
+        "D": -24.701416015625
+      }
+    },
+    {
+      "id": "034",
+      "group": "living_tv",
+      "split": "calibration",
+      "goal": "TV remote",
+      "observed": "weeding fork",
+      "gold": "C",
+      "pred": "C",
+      "score": 9.0,
+      "choice_scores": {
+        "A": -32.7501220703125,
+        "B": -27.5001220703125,
+        "C": 9.0,
+        "D": -9.0
+      }
+    },
+    {
+      "id": "035",
+      "group": "living_tv",
+      "split": "calibration",
+      "goal": "TV remote",
+      "observed": "ceiling",
+      "gold": "D",
+      "pred": "D",
+      "score": 4.999988555908203,
+      "choice_scores": {
+        "A": -27.5067138671875,
+        "B": -5.0,
+        "C": -16.5067138671875,
+        "D": 4.999988555908203
+      }
+    },
+    {
+      "id": "036",
+      "group": "garage",
+      "split": "calibration",
+      "goal": "bicycle",
+      "observed": "bike",
+      "gold": "A",
+      "pred": "A",
+      "score": 22.992855072021484,
+      "choice_scores": {
+        "A": 22.992855072021484,
+        "B": -23.0,
+        "C": -30.75,
+        "D": -28.0
+      }
+    },
+    {
+      "id": "037",
+      "group": "garage",
+      "split": "calibration",
+      "goal": "bicycle",
+      "observed": "bicycle pump",
+      "gold": "B",
+      "pred": "B",
+      "score": 23.17636489868164,
+      "choice_scores": {
+        "A": -23.5,
+        "B": 23.17636489868164,
+        "C": -27.75,
+        "D": -24.5
+      }
+    },
+    {
+      "id": "038",
+      "group": "garage",
+      "split": "calibration",
+      "goal": "bicycle",
+      "observed": "hair conditioner",
+      "gold": "C",
+      "pred": "C",
+      "score": 5.75,
+      "choice_scores": {
+        "A": -30.75318145751953,
+        "B": -27.25318145751953,
+        "C": 5.75,
+        "D": -5.75
+      }
+    },
+    {
+      "id": "039",
+      "group": "garage",
+      "split": "calibration",
+      "goal": "bicycle",
+      "observed": "wall",
+      "gold": "D",
+      "pred": "D",
+      "score": 2.0,
+      "choice_scores": {
+        "A": -27.12692642211914,
+        "B": -2.0,
+        "C": -15.62692642211914,
+        "D": 2.0
+      }
+    },
+    {
+      "id": "040",
+      "group": "garage",
+      "split": "calibration",
+      "goal": "car jack",
+      "observed": "hydraulic vehicle jack",
+      "gold": "A",
+      "pred": "A",
+      "score": 19.999752044677734,
+      "choice_scores": {
+        "A": 19.999752044677734,
+        "B": -20.0,
+        "C": -30.0,
+        "D": -28.5
+      }
+    },
+    {
+      "id": "041",
+      "group": "garage",
+      "split": "calibration",
+      "goal": "car jack",
+      "observed": "spare tire",
+      "gold": "B",
+      "pred": "B",
+      "score": 21.560928344726562,
+      "choice_scores": {
+        "A": -22.5,
+        "B": 21.560928344726562,
+        "C": -22.75,
+        "D": -22.75
+      }
+    },
+    {
+      "id": "042",
+      "group": "garage",
+      "split": "calibration",
+      "goal": "car jack",
+      "observed": "bath towel",
+      "gold": "C",
+      "pred": "C",
+      "score": 2.75,
+      "choice_scores": {
+        "A": -30.561965942382812,
+        "B": -21.061965942382812,
+        "C": 2.75,
+        "D": -2.75
+      }
+    },
+    {
+      "id": "043",
+      "group": "garage",
+      "split": "calibration",
+      "goal": "car jack",
+      "observed": "floor",
+      "gold": "D",
+      "pred": "D",
+      "score": 4.249992370605469,
+      "choice_scores": {
+        "A": -27.01416015625,
+        "B": -4.25,
+        "C": -16.26416015625,
+        "D": 4.249992370605469
+      }
+    },
+    {
+      "id": "044",
+      "group": "garage",
+      "split": "calibration",
+      "goal": "toolbox",
+      "observed": "box for tools",
+      "gold": "A",
+      "pred": "A",
+      "score": 20.998340606689453,
+      "choice_scores": {
+        "A": 20.998340606689453,
+        "B": -21.0,
+        "C": -29.75,
+        "D": -27.5
+      }
+    },
+    {
+      "id": "045",
+      "group": "garage",
+      "split": "calibration",
+      "goal": "toolbox",
+      "observed": "socket wrench",
+      "gold": "B",
+      "pred": "B",
+      "score": 17.49853515625,
+      "choice_scores": {
+        "A": -17.5,
+        "B": 17.49853515625,
+        "C": -25.0,
+        "D": -24.5
+      }
+    },
+    {
+      "id": "046",
+      "group": "garage",
+      "split": "calibration",
+      "goal": "toolbox",
+      "observed": "toothpaste",
+      "gold": "C",
+      "pred": "C",
+      "score": 10.5,
+      "choice_scores": {
+        "A": -32.500030517578125,
+        "B": -29.500030517578125,
+        "C": 10.5,
+        "D": -10.5
+      }
+    },
+    {
+      "id": "047",
+      "group": "garage",
+      "split": "calibration",
+      "goal": "toolbox",
+      "observed": "window",
+      "gold": "D",
+      "pred": "B",
+      "score": 1.4999732971191406,
+      "choice_scores": {
+        "A": -25.951419830322266,
+        "B": 1.4999732971191406,
+        "C": -12.201412200927734,
+        "D": -1.5000076293945312
+      }
+    },
+    {
+      "id": "048",
+      "group": "laundry",
+      "split": "calibration",
+      "goal": "washing machine",
+      "observed": "clothes washer",
+      "gold": "A",
+      "pred": "A",
+      "score": 22.498626708984375,
+      "choice_scores": {
+        "A": 22.498626708984375,
+        "B": -22.5,
+        "C": -31.0,
+        "D": -29.25
+      }
+    },
+    {
+      "id": "049",
+      "group": "laundry",
+      "split": "calibration",
+      "goal": "washing machine",
+      "observed": "laundry detergent",
+      "gold": "B",
+      "pred": "B",
+      "score": 25.339488983154297,
+      "choice_scores": {
+        "A": -27.5,
+        "B": 25.339488983154297,
+        "C": -28.75,
+        "D": -25.5
+      }
+    },
+    {
+      "id": "050",
+      "group": "laundry",
+      "split": "calibration",
+      "goal": "washing machine",
+      "observed": "golf club",
+      "gold": "C",
+      "pred": "C",
+      "score": 13.499996185302734,
+      "choice_scores": {
+        "A": -32.0,
+        "B": -26.25,
+        "C": 13.499996185302734,
+        "D": -13.5
+      }
+    },
+    {
+      "id": "051",
+      "group": "laundry",
+      "split": "calibration",
+      "goal": "washing machine",
+      "observed": "wall",
+      "gold": "D",
+      "pred": "B",
+      "score": 1.0,
+      "choice_scores": {
+        "A": -27.563262939453125,
+        "B": 1.0,
+        "C": -18.563262939453125,
+        "D": -1.0
+      }
+    },
+    {
+      "id": "052",
+      "group": "laundry",
+      "split": "calibration",
+      "goal": "dryer",
+      "observed": "tumble dryer",
+      "gold": "A",
+      "pred": "A",
+      "score": 23.998931884765625,
+      "choice_scores": {
+        "A": 23.998931884765625,
+        "B": -24.0,
+        "C": -32.75,
+        "D": -31.0
+      }
+    },
+    {
+      "id": "053",
+      "group": "laundry",
+      "split": "calibration",
+      "goal": "dryer",
+      "observed": "lint screen",
+      "gold": "B",
+      "pred": "B",
+      "score": 6.25,
+      "choice_scores": {
+        "A": -6.25,
+        "B": 6.25,
+        "C": -30.501930236816406,
+        "D": -26.751930236816406
+      }
+    },
+    {
+      "id": "054",
+      "group": "laundry",
+      "split": "calibration",
+      "goal": "dryer",
+      "observed": "chess piece",
+      "gold": "C",
+      "pred": "C",
+      "score": 9.5,
+      "choice_scores": {
+        "A": -31.250076293945312,
+        "B": -25.500076293945312,
+        "C": 9.5,
+        "D": -9.5
+      }
+    },
+    {
+      "id": "055",
+      "group": "laundry",
+      "split": "calibration",
+      "goal": "dryer",
+      "observed": "door",
+      "gold": "D",
+      "pred": "B",
+      "score": 7.749443054199219,
+      "choice_scores": {
+        "A": -20.000431060791016,
+        "B": 7.749443054199219,
+        "C": -15.250431060791016,
+        "D": -7.75
+      }
+    },
+    {
+      "id": "056",
+      "group": "laundry",
+      "split": "calibration",
+      "goal": "ironing board",
+      "observed": "folding board for ironing",
+      "gold": "A",
+      "pred": "A",
+      "score": 23.498340606689453,
+      "choice_scores": {
+        "A": 23.498340606689453,
+        "B": -23.5,
+        "C": -32.25,
+        "D": -30.0
+      }
+    },
+    {
+      "id": "057",
+      "group": "laundry",
+      "split": "calibration",
+      "goal": "ironing board",
+      "observed": "steam iron",
+      "gold": "B",
+      "pred": "B",
+      "score": 17.95901870727539,
+      "choice_scores": {
+        "A": -18.0,
+        "B": 17.95901870727539,
+        "C": -22.0,
+        "D": -21.75
+      }
+    },
+    {
+      "id": "058",
+      "group": "laundry",
+      "split": "calibration",
+      "goal": "ironing board",
+      "observed": "pizza cutter",
+      "gold": "C",
+      "pred": "C",
+      "score": 14.25,
+      "choice_scores": {
+        "A": -32.25,
+        "B": -29.0,
+        "C": 14.25,
+        "D": -14.25
+      }
+    },
+    {
+      "id": "059",
+      "group": "laundry",
+      "split": "calibration",
+      "goal": "ironing board",
+      "observed": "ceiling",
+      "gold": "D",
+      "pred": "D",
+      "score": 10.998069763183594,
+      "choice_scores": {
+        "A": -29.500015258789062,
+        "B": -12.500015258789062,
+        "C": -11.25,
+        "D": 10.998069763183594
+      }
+    },
+    {
+      "id": "060",
+      "group": "office",
+      "split": "calibration",
+      "goal": "computer keyboard",
+      "observed": "desktop keyboard",
+      "gold": "A",
+      "pred": "A",
+      "score": 21.999195098876953,
+      "choice_scores": {
+        "A": 21.999195098876953,
+        "B": -22.0,
+        "C": -31.25,
+        "D": -29.25
+      }
+    },
+    {
+      "id": "061",
+      "group": "office",
+      "split": "calibration",
+      "goal": "computer keyboard",
+      "observed": "computer monitor",
+      "gold": "B",
+      "pred": "B",
+      "score": 24.51708221435547,
+      "choice_scores": {
+        "A": -25.0,
+        "B": 24.51708221435547,
+        "C": -29.25,
+        "D": -25.5
+      }
+    },
+    {
+      "id": "062",
+      "group": "office",
+      "split": "calibration",
+      "goal": "computer keyboard",
+      "observed": "bathtub",
+      "gold": "C",
+      "pred": "C",
+      "score": 2.75,
+      "choice_scores": {
+        "A": -30.811965942382812,
+        "B": -22.561965942382812,
+        "C": 2.75,
+        "D": -2.75
+      }
+    },
+    {
+      "id": "063",
+      "group": "office",
+      "split": "calibration",
+      "goal": "computer keyboard",
+      "observed": "light switch",
+      "gold": "D",
+      "pred": "D",
+      "score": 0.8397750854492188,
+      "choice_scores": {
+        "A": -28.358936309814453,
+        "B": -3.063262939453125,
+        "C": -1.0619659423828125,
+        "D": 0.8397750854492188
+      }
+    },
+    {
+      "id": "064",
+      "group": "office",
+      "split": "calibration",
+      "goal": "printer",
+      "observed": "inkjet printer",
+      "gold": "A",
+      "pred": "A",
+      "score": 23.247264862060547,
+      "choice_scores": {
+        "A": 23.247264862060547,
+        "B": -23.25,
+        "C": -31.5,
+        "D": -29.25
+      }
+    },
+    {
+      "id": "065",
+      "group": "office",
+      "split": "calibration",
+      "goal": "printer",
+      "observed": "printer paper",
+      "gold": "B",
+      "pred": "B",
+      "score": 24.29598617553711,
+      "choice_scores": {
+        "A": -26.0,
+        "B": 24.29598617553711,
+        "C": -30.25,
+        "D": -24.5
+      }
+    },
+    {
+      "id": "066",
+      "group": "office",
+      "split": "calibration",
+      "goal": "printer",
+      "observed": "grill tongs",
+      "gold": "C",
+      "pred": "C",
+      "score": 4.25,
+      "choice_scores": {
+        "A": -29.76416015625,
+        "B": -21.26416015625,
+        "C": 4.25,
+        "D": -4.25
+      }
+    },
+    {
+      "id": "067",
+      "group": "office",
+      "split": "calibration",
+      "goal": "printer",
+      "observed": "wall",
+      "gold": "D",
+      "pred": "D",
+      "score": 3.0,
+      "choice_scores": {
+        "A": -28.548583984375,
+        "B": -3.0,
+        "C": -18.048583984375,
+        "D": 3.0
+      }
+    },
+    {
+      "id": "068",
+      "group": "office",
+      "split": "calibration",
+      "goal": "desk chair",
+      "observed": "office chair",
+      "gold": "A",
+      "pred": "A",
+      "score": 20.74877166748047,
+      "choice_scores": {
+        "A": 20.74877166748047,
+        "B": -20.75,
+        "C": -30.5,
+        "D": -27.5
+      }
+    },
+    {
+      "id": "069",
+      "group": "office",
+      "split": "calibration",
+      "goal": "desk chair",
+      "observed": "office desk",
+      "gold": "B",
+      "pred": "B",
+      "score": 13.25,
+      "choice_scores": {
+        "A": -13.25,
+        "B": 13.25,
+        "C": -30.25,
+        "D": -27.5
+      }
+    },
+    {
+      "id": "070",
+      "group": "office",
+      "split": "calibration",
+      "goal": "desk chair",
+      "observed": "shampoo",
+      "gold": "C",
+      "pred": "C",
+      "score": 8.25,
+      "choice_scores": {
+        "A": -31.500259399414062,
+        "B": -27.500259399414062,
+        "C": 8.25,
+        "D": -8.25
+      }
+    },
+    {
+      "id": "071",
+      "group": "office",
+      "split": "calibration",
+      "goal": "desk chair",
+      "observed": "baseboard",
+      "gold": "D",
+      "pred": "B",
+      "score": 3.25,
+      "choice_scores": {
+        "A": -28.288040161132812,
+        "B": 3.25,
+        "C": -19.288040161132812,
+        "D": -3.25
+      }
+    },
+    {
+      "id": "072",
+      "group": "exercise",
+      "split": "calibration",
+      "goal": "exercise bike",
+      "observed": "stationary bike",
+      "gold": "A",
+      "pred": "A",
+      "score": 13.24993896484375,
+      "choice_scores": {
+        "A": 13.24993896484375,
+        "B": -13.25,
+        "C": -26.0,
+        "D": -23.0
+      }
+    },
+    {
+      "id": "073",
+      "group": "exercise",
+      "split": "calibration",
+      "goal": "exercise bike",
+      "observed": "heart-rate monitor designed for exercise",
+      "gold": "B",
+      "pred": "B",
+      "score": 14.249732971191406,
+      "choice_scores": {
+        "A": -14.25,
+        "B": 14.249732971191406,
+        "C": -26.25,
+        "D": -22.5
+      }
+    },
+    {
+      "id": "074",
+      "group": "exercise",
+      "split": "calibration",
+      "goal": "exercise bike",
+      "observed": "butter dish",
+      "gold": "C",
+      "pred": "C",
+      "score": 8.25,
+      "choice_scores": {
+        "A": -32.25025939941406,
+        "B": -26.500259399414062,
+        "C": 8.25,
+        "D": -8.25
+      }
+    },
+    {
+      "id": "075",
+      "group": "exercise",
+      "split": "calibration",
+      "goal": "exercise bike",
+      "observed": "floor",
+      "gold": "D",
+      "pred": "D",
+      "score": 3.75,
+      "choice_scores": {
+        "A": -25.52324676513672,
+        "B": -3.75,
+        "C": -18.02324676513672,
+        "D": 3.75
+      }
+    },
+    {
+      "id": "076",
+      "group": "exercise",
+      "split": "calibration",
+      "goal": "weight bench",
+      "observed": "bench for weight training",
+      "gold": "A",
+      "pred": "A",
+      "score": 20.499244689941406,
+      "choice_scores": {
+        "A": 20.499244689941406,
+        "B": -20.5,
+        "C": -30.5,
+        "D": -27.75
+      }
+    },
+    {
+      "id": "077",
+      "group": "exercise",
+      "split": "calibration",
+      "goal": "weight bench",
+      "observed": "dumbbell rack",
+      "gold": "B",
+      "pred": "B",
+      "score": 19.149402618408203,
+      "choice_scores": {
+        "A": -27.0,
+        "B": 19.149402618408203,
+        "C": -21.5,
+        "D": -19.25
+      }
+    },
+    {
+      "id": "078",
+      "group": "exercise",
+      "split": "calibration",
+      "goal": "weight bench",
+      "observed": "foot cream",
+      "gold": "C",
+      "pred": "C",
+      "score": 9.0,
+      "choice_scores": {
+        "A": -33.5001220703125,
+        "B": -31.2501220703125,
+        "C": 9.0,
+        "D": -9.0
+      }
+    },
+    {
+      "id": "079",
+      "group": "exercise",
+      "split": "calibration",
+      "goal": "weight bench",
+      "observed": "window",
+      "gold": "D",
+      "pred": "D",
+      "score": 3.9818496704101562,
+      "choice_scores": {
+        "A": -27.018478393554688,
+        "B": -4.000335693359375,
+        "C": -8.018150329589844,
+        "D": 3.9818496704101562
+      }
+    },
+    {
+      "id": "080",
+      "group": "exercise",
+      "split": "calibration",
+      "goal": "yoga mat",
+      "observed": "foldable exercise mat",
+      "gold": "A",
+      "pred": "A",
+      "score": 8.75,
+      "choice_scores": {
+        "A": 8.75,
+        "B": -8.75,
+        "C": -24.750160217285156,
+        "D": -22.750160217285156
+      }
+    },
+    {
+      "id": "081",
+      "group": "exercise",
+      "split": "calibration",
+      "goal": "yoga mat",
+      "observed": "yoga blocks",
+      "gold": "B",
+      "pred": "B",
+      "score": 26.115318298339844,
+      "choice_scores": {
+        "A": -29.5,
+        "B": 26.115318298339844,
+        "C": -28.5,
+        "D": -26.25
+      }
+    },
+    {
+      "id": "082",
+      "group": "exercise",
+      "split": "calibration",
+      "goal": "yoga mat",
+      "observed": "toilet brush",
+      "gold": "C",
+      "pred": "C",
+      "score": 4.75,
+      "choice_scores": {
+        "A": -30.25861358642578,
+        "B": -22.00861358642578,
+        "C": 4.75,
+        "D": -4.75
+      }
+    },
+    {
+      "id": "083",
+      "group": "exercise",
+      "split": "calibration",
+      "goal": "yoga mat",
+      "observed": "ceiling",
+      "gold": "D",
+      "pred": "D",
+      "score": 8.498069763183594,
+      "choice_scores": {
+        "A": -28.250205993652344,
+        "B": -8.5,
+        "C": -14.750205993652344,
+        "D": 8.498069763183594
+      }
+    },
+    {
+      "id": "084",
+      "group": "foyer",
+      "split": "calibration",
+      "goal": "doormat",
+      "observed": "entry mat",
+      "gold": "A",
+      "pred": "A",
+      "score": 17.999900817871094,
+      "choice_scores": {
+        "A": 17.999900817871094,
+        "B": -18.0,
+        "C": -30.25,
+        "D": -27.25
+      }
+    },
+    {
+      "id": "085",
+      "group": "foyer",
+      "split": "calibration",
+      "goal": "doormat",
+      "observed": "shoe rack",
+      "gold": "B",
+      "pred": "B",
+      "score": 20.24781036376953,
+      "choice_scores": {
+        "A": -28.5,
+        "B": 20.24781036376953,
+        "C": -26.5,
+        "D": -20.25
+      }
+    },
+    {
+      "id": "086",
+      "group": "foyer",
+      "split": "calibration",
+      "goal": "doormat",
+      "observed": "blender",
+      "gold": "C",
+      "pred": "C",
+      "score": 10.25,
+      "choice_scores": {
+        "A": -32.000038146972656,
+        "B": -23.750038146972656,
+        "C": 10.25,
+        "D": -10.25
+      }
+    },
+    {
+      "id": "087",
+      "group": "foyer",
+      "split": "calibration",
+      "goal": "doormat",
+      "observed": "wall",
+      "gold": "D",
+      "pred": "B",
+      "score": 4.25,
+      "choice_scores": {
+        "A": -27.01416015625,
+        "B": 4.25,
+        "C": -19.51416015625,
+        "D": -4.25
+      }
+    },
+    {
+      "id": "088",
+      "group": "foyer",
+      "split": "calibration",
+      "goal": "coat rack",
+      "observed": "stand for hanging coats",
+      "gold": "A",
+      "pred": "A",
+      "score": 21.749534606933594,
+      "choice_scores": {
+        "A": 21.749534606933594,
+        "B": -21.75,
+        "C": -32.0,
+        "D": -29.5
+      }
+    },
+    {
+      "id": "089",
+      "group": "foyer",
+      "split": "calibration",
+      "goal": "coat rack",
+      "observed": "outdoor jackets",
+      "gold": "B",
+      "pred": "B",
+      "score": 16.248794555664062,
+      "choice_scores": {
+        "A": -16.25,
+        "B": 16.248794555664062,
+        "C": -26.5,
+        "D": -23.0
+      }
+    },
+    {
+      "id": "090",
+      "group": "foyer",
+      "split": "calibration",
+      "goal": "coat rack",
+      "observed": "dishwasher",
+      "gold": "C",
+      "pred": "C",
+      "score": 3.7490882873535156,
+      "choice_scores": {
+        "A": -27.523269653320312,
+        "B": -10.773246765136719,
+        "C": 3.7490882873535156,
+        "D": -3.7500228881835938
+      }
+    },
+    {
+      "id": "091",
+      "group": "foyer",
+      "split": "calibration",
+      "goal": "coat rack",
+      "observed": "doorway",
+      "gold": "D",
+      "pred": "B",
+      "score": 19.988086700439453,
+      "choice_scores": {
+        "A": -25.0,
+        "B": 19.988086700439453,
+        "C": -25.25,
+        "D": -20.0
+      }
+    },
+    {
+      "id": "092",
+      "group": "foyer",
+      "split": "calibration",
+      "goal": "umbrella stand",
+      "observed": "holder full of umbrellas",
+      "gold": "A",
+      "pred": "A",
+      "score": 22.4993896484375,
+      "choice_scores": {
+        "A": 22.4993896484375,
+        "B": -22.5,
+        "C": -32.25,
+        "D": -30.0
+      }
+    },
+    {
+      "id": "093",
+      "group": "foyer",
+      "split": "calibration",
+      "goal": "umbrella stand",
+      "observed": "wet umbrella",
+      "gold": "B",
+      "pred": "B",
+      "score": 16.74993896484375,
+      "choice_scores": {
+        "A": -16.75,
+        "B": 16.74993896484375,
+        "C": -30.0,
+        "D": -26.5
+      }
+    },
+    {
+      "id": "094",
+      "group": "foyer",
+      "split": "calibration",
+      "goal": "umbrella stand",
+      "observed": "frying pan",
+      "gold": "C",
+      "pred": "C",
+      "score": 9.25,
+      "choice_scores": {
+        "A": -31.250099182128906,
+        "B": -25.250099182128906,
+        "C": 9.25,
+        "D": -9.25
+      }
+    },
+    {
+      "id": "095",
+      "group": "foyer",
+      "split": "calibration",
+      "goal": "umbrella stand",
+      "observed": "light switch",
+      "gold": "D",
+      "pred": "B",
+      "score": 2.4984970092773438,
+      "choice_scores": {
+        "A": -27.329002380371094,
+        "B": 2.4984970092773438,
+        "C": -9.078887939453125,
+        "D": -2.5001220703125
+      }
+    },
+    {
+      "id": "096",
+      "group": "bathroom",
+      "split": "test",
+      "goal": "toothbrush",
+      "observed": "electric toothbrush",
+      "gold": "A",
+      "pred": "A",
+      "score": 15.499977111816406,
+      "choice_scores": {
+        "A": 15.499977111816406,
+        "B": -15.5,
+        "C": -28.25,
+        "D": -26.25
+      }
+    },
+    {
+      "id": "097",
+      "group": "bathroom",
+      "split": "test",
+      "goal": "toothbrush",
+      "observed": "toothpaste",
+      "gold": "B",
+      "pred": "B",
+      "score": 24.173053741455078,
+      "choice_scores": {
+        "A": -27.75,
+        "B": 24.173053741455078,
+        "C": -27.25,
+        "D": -24.25
+      }
+    },
+    {
+      "id": "098",
+      "group": "bathroom",
+      "split": "test",
+      "goal": "toothbrush",
+      "observed": "vehicle jack",
+      "gold": "C",
+      "pred": "C",
+      "score": 6.249988555908203,
+      "choice_scores": {
+        "A": -30.751930236816406,
+        "B": -17.501930236816406,
+        "C": 6.249988555908203,
+        "D": -6.25
+      }
+    },
+    {
+      "id": "099",
+      "group": "bathroom",
+      "split": "test",
+      "goal": "toothbrush",
+      "observed": "wall",
+      "gold": "D",
+      "pred": "D",
+      "score": 1.25,
+      "choice_scores": {
+        "A": -27.501930236816406,
+        "B": -1.25,
+        "C": -16.501930236816406,
+        "D": 1.25
+      }
+    },
+    {
+      "id": "100",
+      "group": "bathroom",
+      "split": "test",
+      "goal": "shampoo",
+      "observed": "bottle of shampoo",
+      "gold": "A",
+      "pred": "A",
+      "score": 25.49816131591797,
+      "choice_scores": {
+        "A": 25.49816131591797,
+        "B": -25.5,
+        "C": -33.5,
+        "D": -32.0
+      }
+    },
+    {
+      "id": "101",
+      "group": "bathroom",
+      "split": "test",
+      "goal": "shampoo",
+      "observed": "shower caddy",
+      "gold": "B",
+      "pred": "B",
+      "score": 23.551315307617188,
+      "choice_scores": {
+        "A": -24.25,
+        "B": 23.551315307617188,
+        "C": -28.75,
+        "D": -24.25
+      }
+    },
+    {
+      "id": "102",
+      "group": "bathroom",
+      "split": "test",
+      "goal": "shampoo",
+      "observed": "socket wrench",
+      "gold": "C",
+      "pred": "C",
+      "score": 10.5,
+      "choice_scores": {
+        "A": -33.250030517578125,
+        "B": -29.750030517578125,
+        "C": 10.5,
+        "D": -10.5
+      }
+    },
+    {
+      "id": "103",
+      "group": "bathroom",
+      "split": "test",
+      "goal": "shampoo",
+      "observed": "light switch",
+      "gold": "D",
+      "pred": "B",
+      "score": 0.4999237060546875,
+      "choice_scores": {
+        "A": -27.474105834960938,
+        "B": 0.4999237060546875,
+        "C": -10.474075317382812,
+        "D": -0.5000457763671875
+      }
+    },
+    {
+      "id": "104",
+      "group": "bathroom",
+      "split": "test",
+      "goal": "bath mat",
+      "observed": "non-slip floor mat beside the tub",
+      "gold": "A",
+      "pred": "A",
+      "score": 19.499935150146484,
+      "choice_scores": {
+        "A": 19.499935150146484,
+        "B": -19.5,
+        "C": -31.25,
+        "D": -29.25
+      }
+    },
+    {
+      "id": "105",
+      "group": "bathroom",
+      "split": "test",
+      "goal": "bath mat",
+      "observed": "bathtub",
+      "gold": "B",
+      "pred": "B",
+      "score": 9.0,
+      "choice_scores": {
+        "A": -9.0,
+        "B": 9.0,
+        "C": -29.5001220703125,
+        "D": -26.5001220703125
+      }
+    },
+    {
+      "id": "106",
+      "group": "bathroom",
+      "split": "test",
+      "goal": "bath mat",
+      "observed": "paper shredder",
+      "gold": "C",
+      "pred": "C",
+      "score": 5.0,
+      "choice_scores": {
+        "A": -29.7567138671875,
+        "B": -19.2567138671875,
+        "C": 5.0,
+        "D": -5.0
+      }
+    },
+    {
+      "id": "107",
+      "group": "bathroom",
+      "split": "test",
+      "goal": "bath mat",
+      "observed": "ceiling",
+      "gold": "D",
+      "pred": "D",
+      "score": 8.999568939208984,
+      "choice_scores": {
+        "A": -30.2501220703125,
+        "B": -16.7501220703125,
+        "C": -9.0,
+        "D": 8.999568939208984
+      }
+    },
+    {
+      "id": "108",
+      "group": "bedroom",
+      "split": "test",
+      "goal": "bed with dark quilt",
+      "observed": "bed under a dark quilt",
+      "gold": "A",
+      "pred": "A",
+      "score": 21.247974395751953,
+      "choice_scores": {
+        "A": 21.247974395751953,
+        "B": -21.25,
+        "C": -30.5,
+        "D": -27.5
+      }
+    },
+    {
+      "id": "109",
+      "group": "bedroom",
+      "split": "test",
+      "goal": "bed with dark quilt",
+      "observed": "bedside table",
+      "gold": "B",
+      "pred": "B",
+      "score": 23.980674743652344,
+      "choice_scores": {
+        "A": -29.25,
+        "B": 23.980674743652344,
+        "C": -28.25,
+        "D": -24.0
+      }
+    },
+    {
+      "id": "110",
+      "group": "bedroom",
+      "split": "test",
+      "goal": "bed with dark quilt",
+      "observed": "pizza oven",
+      "gold": "C",
+      "pred": "C",
+      "score": 7.75,
+      "choice_scores": {
+        "A": -30.25042724609375,
+        "B": -21.00042724609375,
+        "C": 7.75,
+        "D": -7.75
+      }
+    },
+    {
+      "id": "111",
+      "group": "bedroom",
+      "split": "test",
+      "goal": "bed with dark quilt",
+      "observed": "window",
+      "gold": "D",
+      "pred": "B",
+      "score": 5.999992370605469,
+      "choice_scores": {
+        "A": -27.252471923828125,
+        "B": 5.999992370605469,
+        "C": -17.752471923828125,
+        "D": -6.0
+      }
+    },
+    {
+      "id": "112",
+      "group": "bedroom",
+      "split": "test",
+      "goal": "bedside lamp",
+      "observed": "nightstand lamp",
+      "gold": "A",
+      "pred": "B",
+      "score": 8.999950408935547,
+      "choice_scores": {
+        "A": -9.0,
+        "B": 8.999950408935547,
+        "C": -19.7501220703125,
+        "D": -19.5001220703125
+      }
+    },
+    {
+      "id": "113",
+      "group": "bedroom",
+      "split": "test",
+      "goal": "bedside lamp",
+      "observed": "nightstand",
+      "gold": "B",
+      "pred": "B",
+      "score": 25.239471435546875,
+      "choice_scores": {
+        "A": -25.5,
+        "B": 25.239471435546875,
+        "C": -30.0,
+        "D": -26.75
+      }
+    },
+    {
+      "id": "114",
+      "group": "bedroom",
+      "split": "test",
+      "goal": "bedside lamp",
+      "observed": "helmet stand",
+      "gold": "C",
+      "pred": "C",
+      "score": 6.2119598388671875,
+      "choice_scores": {
+        "A": -30.50200653076172,
+        "B": -9.501930236816406,
+        "C": 6.2119598388671875,
+        "D": -6.2500762939453125
+      }
+    },
+    {
+      "id": "115",
+      "group": "bedroom",
+      "split": "test",
+      "goal": "bedside lamp",
+      "observed": "floor",
+      "gold": "D",
+      "pred": "D",
+      "score": 1.5,
+      "choice_scores": {
+        "A": -27.701416015625,
+        "B": -1.5,
+        "C": -16.701416015625,
+        "D": 1.5
+      }
+    },
+    {
+      "id": "116",
+      "group": "bedroom",
+      "split": "test",
+      "goal": "pillow",
+      "observed": "bed pillows",
+      "gold": "A",
+      "pred": "A",
+      "score": 19.999889373779297,
+      "choice_scores": {
+        "A": 19.999889373779297,
+        "B": -20.0,
+        "C": -31.25,
+        "D": -29.25
+      }
+    },
+    {
+      "id": "117",
+      "group": "bedroom",
+      "split": "test",
+      "goal": "pillow",
+      "observed": "bed sheet",
+      "gold": "B",
+      "pred": "B",
+      "score": 12.499984741210938,
+      "choice_scores": {
+        "A": -28.25,
+        "B": 12.499984741210938,
+        "C": -23.5,
+        "D": -12.5
+      }
+    },
+    {
+      "id": "118",
+      "group": "bedroom",
+      "split": "test",
+      "goal": "pillow",
+      "observed": "screwdriver",
+      "gold": "C",
+      "pred": "C",
+      "score": 7.0,
+      "choice_scores": {
+        "A": -32.00090789794922,
+        "B": -25.00090789794922,
+        "C": 7.0,
+        "D": -7.0
+      }
+    },
+    {
+      "id": "119",
+      "group": "bedroom",
+      "split": "test",
+      "goal": "pillow",
+      "observed": "baseboard",
+      "gold": "D",
+      "pred": "B",
+      "score": 2.0,
+      "choice_scores": {
+        "A": -27.12692642211914,
+        "B": 2.0,
+        "C": -16.12692642211914,
+        "D": -2.0
+      }
+    },
+    {
+      "id": "120",
+      "group": "patio",
+      "split": "test",
+      "goal": "outdoor grill",
+      "observed": "barbecue grill",
+      "gold": "A",
+      "pred": "A",
+      "score": 22.499168395996094,
+      "choice_scores": {
+        "A": 22.499168395996094,
+        "B": -22.5,
+        "C": -31.5,
+        "D": -29.75
+      }
+    },
+    {
+      "id": "121",
+      "group": "patio",
+      "split": "test",
+      "goal": "outdoor grill",
+      "observed": "barbecue tongs",
+      "gold": "B",
+      "pred": "B",
+      "score": 16.74999237060547,
+      "choice_scores": {
+        "A": -16.75,
+        "B": 16.74999237060547,
+        "C": -32.25,
+        "D": -28.5
+      }
+    },
+    {
+      "id": "122",
+      "group": "patio",
+      "split": "test",
+      "goal": "outdoor grill",
+      "observed": "hairdryer",
+      "gold": "C",
+      "pred": "C",
+      "score": 11.5,
+      "choice_scores": {
+        "A": -31.00000762939453,
+        "B": -26.75000762939453,
+        "C": 11.5,
+        "D": -11.5
+      }
+    },
+    {
+      "id": "123",
+      "group": "patio",
+      "split": "test",
+      "goal": "outdoor grill",
+      "observed": "wall",
+      "gold": "D",
+      "pred": "D",
+      "score": 2.4999923706054688,
+      "choice_scores": {
+        "A": -28.078887939453125,
+        "B": -2.5,
+        "C": -14.328887939453125,
+        "D": 2.4999923706054688
+      }
+    },
+    {
+      "id": "124",
+      "group": "patio",
+      "split": "test",
+      "goal": "patio chair",
+      "observed": "outdoor garden chair",
+      "gold": "A",
+      "pred": "A",
+      "score": 13.249996185302734,
+      "choice_scores": {
+        "A": 13.249996185302734,
+        "B": -13.25,
+        "C": -27.75,
+        "D": -26.0
+      }
+    },
+    {
+      "id": "125",
+      "group": "patio",
+      "split": "test",
+      "goal": "patio chair",
+      "observed": "patio table",
+      "gold": "B",
+      "pred": "B",
+      "score": 25.266632080078125,
+      "choice_scores": {
+        "A": -26.0,
+        "B": 25.266632080078125,
+        "C": -28.5,
+        "D": -26.0
+      }
+    },
+    {
+      "id": "126",
+      "group": "patio",
+      "split": "test",
+      "goal": "patio chair",
+      "observed": "ream of printer paper",
+      "gold": "C",
+      "pred": "C",
+      "score": 1.0,
+      "choice_scores": {
+        "A": -28.813262939453125,
+        "B": -24.313262939453125,
+        "C": 1.0,
+        "D": -1.0
+      }
+    },
+    {
+      "id": "127",
+      "group": "patio",
+      "split": "test",
+      "goal": "patio chair",
+      "observed": "floor",
+      "gold": "D",
+      "pred": "B",
+      "score": 0.5,
+      "choice_scores": {
+        "A": -26.224075317382812,
+        "B": 0.5,
+        "C": -18.224075317382812,
+        "D": -0.5
+      }
+    },
+    {
+      "id": "128",
+      "group": "patio",
+      "split": "test",
+      "goal": "watering can",
+      "observed": "garden watering jug",
+      "gold": "A",
+      "pred": "A",
+      "score": 17.99996566772461,
+      "choice_scores": {
+        "A": 17.99996566772461,
+        "B": -18.0,
+        "C": -30.0,
+        "D": -28.5
+      }
+    },
+    {
+      "id": "129",
+      "group": "patio",
+      "split": "test",
+      "goal": "watering can",
+      "observed": "potted plants",
+      "gold": "B",
+      "pred": "B",
+      "score": 21.79153823852539,
+      "choice_scores": {
+        "A": -23.5,
+        "B": 21.79153823852539,
+        "C": -26.75,
+        "D": -22.0
+      }
+    },
+    {
+      "id": "130",
+      "group": "patio",
+      "split": "test",
+      "goal": "watering can",
+      "observed": "pillowcase",
+      "gold": "C",
+      "pred": "C",
+      "score": 3.25,
+      "choice_scores": {
+        "A": -30.788040161132812,
+        "B": -22.038040161132812,
+        "C": 3.25,
+        "D": -3.25
+      }
+    },
+    {
+      "id": "131",
+      "group": "patio",
+      "split": "test",
+      "goal": "watering can",
+      "observed": "window",
+      "gold": "D",
+      "pred": "B",
+      "score": 2.999988555908203,
+      "choice_scores": {
+        "A": -26.798587799072266,
+        "B": 2.999988555908203,
+        "C": -14.548587799072266,
+        "D": -3.0
+      }
+    },
+    {
+      "id": "132",
+      "group": "pantry",
+      "split": "test",
+      "goal": "cereal box",
+      "observed": "box of breakfast cereal",
+      "gold": "A",
+      "pred": "A",
+      "score": 24.49549102783203,
+      "choice_scores": {
+        "A": 24.49549102783203,
+        "B": -24.5,
+        "C": -32.25,
+        "D": -30.0
+      }
+    },
+    {
+      "id": "133",
+      "group": "pantry",
+      "split": "test",
+      "goal": "cereal box",
+      "observed": "dry pasta",
+      "gold": "B",
+      "pred": "C",
+      "score": 7.999973297119141,
+      "choice_scores": {
+        "A": -28.000335693359375,
+        "B": -18.500335693359375,
+        "C": 7.999973297119141,
+        "D": -8.0
+      }
+    },
+    {
+      "id": "134",
+      "group": "pantry",
+      "split": "test",
+      "goal": "cereal box",
+      "observed": "toilet brush",
+      "gold": "C",
+      "pred": "C",
+      "score": 4.249996185302734,
+      "choice_scores": {
+        "A": -28.51416015625,
+        "B": -17.26416015625,
+        "C": 4.249996185302734,
+        "D": -4.25
+      }
+    },
+    {
+      "id": "135",
+      "group": "pantry",
+      "split": "test",
+      "goal": "cereal box",
+      "observed": "light switch",
+      "gold": "D",
+      "pred": "B",
+      "score": 2.2494468688964844,
+      "choice_scores": {
+        "A": -26.850257873535156,
+        "B": 2.2494468688964844,
+        "C": -9.850208282470703,
+        "D": -2.2500572204589844
+      }
+    },
+    {
+      "id": "136",
+      "group": "pantry",
+      "split": "test",
+      "goal": "flour jar",
+      "observed": "container of flour",
+      "gold": "A",
+      "pred": "A",
+      "score": 24.24639129638672,
+      "choice_scores": {
+        "A": 24.24639129638672,
+        "B": -24.25,
+        "C": -32.0,
+        "D": -30.0
+      }
+    },
+    {
+      "id": "137",
+      "group": "pantry",
+      "split": "test",
+      "goal": "flour jar",
+      "observed": "baking ingredients",
+      "gold": "B",
+      "pred": "B",
+      "score": 20.226062774658203,
+      "choice_scores": {
+        "A": -24.0,
+        "B": 20.226062774658203,
+        "C": -27.5,
+        "D": -20.25
+      }
+    },
+    {
+      "id": "138",
+      "group": "pantry",
+      "split": "test",
+      "goal": "flour jar",
+      "observed": "bicycle helmet",
+      "gold": "C",
+      "pred": "C",
+      "score": 6.999996185302734,
+      "choice_scores": {
+        "A": -31.25090789794922,
+        "B": -20.00090789794922,
+        "C": 6.999996185302734,
+        "D": -7.0
+      }
+    },
+    {
+      "id": "139",
+      "group": "pantry",
+      "split": "test",
+      "goal": "flour jar",
+      "observed": "ceiling",
+      "gold": "D",
+      "pred": "D",
+      "score": 11.47024917602539,
+      "choice_scores": {
+        "A": -30.25000762939453,
+        "B": -11.5,
+        "C": -15.000007629394531,
+        "D": 11.47024917602539
+      }
+    },
+    {
+      "id": "140",
+      "group": "pantry",
+      "split": "test",
+      "goal": "canned soup",
+      "observed": "tins of soup",
+      "gold": "A",
+      "pred": "A",
+      "score": 21.749588012695312,
+      "choice_scores": {
+        "A": 21.749588012695312,
+        "B": -21.75,
+        "C": -31.25,
+        "D": -29.75
+      }
+    },
+    {
+      "id": "141",
+      "group": "pantry",
+      "split": "test",
+      "goal": "canned soup",
+      "observed": "canned beans",
+      "gold": "B",
+      "pred": "B",
+      "score": 16.929256439208984,
+      "choice_scores": {
+        "A": -20.0,
+        "B": 16.929256439208984,
+        "C": -17.0,
+        "D": -20.75
+      }
+    },
+    {
+      "id": "142",
+      "group": "pantry",
+      "split": "test",
+      "goal": "canned soup",
+      "observed": "bath sponge",
+      "gold": "C",
+      "pred": "C",
+      "score": 2.0,
+      "choice_scores": {
+        "A": -29.876930236816406,
+        "B": -22.126930236816406,
+        "C": 2.0,
+        "D": -2.0
+      }
+    },
+    {
+      "id": "143",
+      "group": "pantry",
+      "split": "test",
+      "goal": "canned soup",
+      "observed": "wall",
+      "gold": "D",
+      "pred": "D",
+      "score": 10.49752426147461,
+      "choice_scores": {
+        "A": -30.250030517578125,
+        "B": -10.5,
+        "C": -16.500030517578125,
+        "D": 10.49752426147461
+      }
+    },
+    {
+      "id": "144",
+      "group": "nursery",
+      "split": "test",
+      "goal": "baby crib",
+      "observed": "infant cot",
+      "gold": "A",
+      "pred": "A",
+      "score": 19.249977111816406,
+      "choice_scores": {
+        "A": 19.249977111816406,
+        "B": -19.25,
+        "C": -31.5,
+        "D": -30.25
+      }
+    },
+    {
+      "id": "145",
+      "group": "nursery",
+      "split": "test",
+      "goal": "baby crib",
+      "observed": "baby monitor",
+      "gold": "B",
+      "pred": "B",
+      "score": 24.169326782226562,
+      "choice_scores": {
+        "A": -24.25,
+        "B": 24.169326782226562,
+        "C": -30.5,
+        "D": -26.75
+      }
+    },
+    {
+      "id": "146",
+      "group": "nursery",
+      "split": "test",
+      "goal": "baby crib",
+      "observed": "cordless drill",
+      "gold": "C",
+      "pred": "C",
+      "score": 8.25,
+      "choice_scores": {
+        "A": -30.500259399414062,
+        "B": -26.000259399414062,
+        "C": 8.25,
+        "D": -8.25
+      }
+    },
+    {
+      "id": "147",
+      "group": "nursery",
+      "split": "test",
+      "goal": "baby crib",
+      "observed": "ceiling",
+      "gold": "D",
+      "pred": "D",
+      "score": 2.0,
+      "choice_scores": {
+        "A": -26.12692642211914,
+        "B": -2.0,
+        "C": -16.12692642211914,
+        "D": 2.0
+      }
+    },
+    {
+      "id": "148",
+      "group": "nursery",
+      "split": "test",
+      "goal": "changing table",
+      "observed": "diaper-changing station",
+      "gold": "A",
+      "pred": "A",
+      "score": 15.25,
+      "choice_scores": {
+        "A": 15.25,
+        "B": -15.25,
+        "C": -31.0,
+        "D": -29.25
+      }
+    },
+    {
+      "id": "149",
+      "group": "nursery",
+      "split": "test",
+      "goal": "changing table",
+      "observed": "diapers",
+      "gold": "B",
+      "pred": "B",
+      "score": 19.834877014160156,
+      "choice_scores": {
+        "A": -21.25,
+        "B": 19.834877014160156,
+        "C": -21.25,
+        "D": -20.5
+      }
+    },
+    {
+      "id": "150",
+      "group": "nursery",
+      "split": "test",
+      "goal": "changing table",
+      "observed": "welding mask",
+      "gold": "C",
+      "pred": "C",
+      "score": 12.75,
+      "choice_scores": {
+        "A": -31.75,
+        "B": -28.75,
+        "C": 12.75,
+        "D": -12.75
+      }
+    },
+    {
+      "id": "151",
+      "group": "nursery",
+      "split": "test",
+      "goal": "changing table",
+      "observed": "baseboard",
+      "gold": "D",
+      "pred": "D",
+      "score": 1.25,
+      "choice_scores": {
+        "A": -27.751930236816406,
+        "B": -1.25,
+        "C": -15.751930236816406,
+        "D": 1.25
+      }
+    },
+    {
+      "id": "152",
+      "group": "nursery",
+      "split": "test",
+      "goal": "plush giraffe toy",
+      "observed": "stuffed giraffe",
+      "gold": "A",
+      "pred": "A",
+      "score": 18.9993896484375,
+      "choice_scores": {
+        "A": 18.9993896484375,
+        "B": -19.0,
+        "C": -28.75,
+        "D": -26.5
+      }
+    },
+    {
+      "id": "153",
+      "group": "nursery",
+      "split": "test",
+      "goal": "plush giraffe toy",
+      "observed": "toy storage bin",
+      "gold": "B",
+      "pred": "B",
+      "score": 19.748626708984375,
+      "choice_scores": {
+        "A": -28.25,
+        "B": 19.748626708984375,
+        "C": -26.5,
+        "D": -19.75
+      }
+    },
+    {
+      "id": "154",
+      "group": "nursery",
+      "split": "test",
+      "goal": "plush giraffe toy",
+      "observed": "toaster",
+      "gold": "C",
+      "pred": "C",
+      "score": 2.25,
+      "choice_scores": {
+        "A": -30.100204467773438,
+        "B": -23.100204467773438,
+        "C": 2.25,
+        "D": -2.25
+      }
+    },
+    {
+      "id": "155",
+      "group": "nursery",
+      "split": "test",
+      "goal": "plush giraffe toy",
+      "observed": "window",
+      "gold": "D",
+      "pred": "B",
+      "score": 1.0,
+      "choice_scores": {
+        "A": -26.313262939453125,
+        "B": 1.0,
+        "C": -15.563262939453125,
+        "D": -1.0
+      }
+    },
+    {
+      "id": "156",
+      "group": "cleaning",
+      "split": "test",
+      "goal": "mop",
+      "observed": "floor mop",
+      "gold": "A",
+      "pred": "A",
+      "score": 22.747867584228516,
+      "choice_scores": {
+        "A": 22.747867584228516,
+        "B": -22.75,
+        "C": -31.25,
+        "D": -29.0
+      }
+    },
+    {
+      "id": "157",
+      "group": "cleaning",
+      "split": "test",
+      "goal": "mop",
+      "observed": "mop bucket",
+      "gold": "B",
+      "pred": "B",
+      "score": 26.167835235595703,
+      "choice_scores": {
+        "A": -26.75,
+        "B": 26.167835235595703,
+        "C": -31.25,
+        "D": -27.0
+      }
+    },
+    {
+      "id": "158",
+      "group": "cleaning",
+      "split": "test",
+      "goal": "mop",
+      "observed": "playing cards",
+      "gold": "C",
+      "pred": "C",
+      "score": 8.5,
+      "choice_scores": {
+        "A": -30.750205993652344,
+        "B": -24.750205993652344,
+        "C": 8.5,
+        "D": -8.5
+      }
+    },
+    {
+      "id": "159",
+      "group": "cleaning",
+      "split": "test",
+      "goal": "mop",
+      "observed": "doorway",
+      "gold": "D",
+      "pred": "B",
+      "score": 8.749954223632812,
+      "choice_scores": {
+        "A": -27.000160217285156,
+        "B": 8.749954223632812,
+        "C": -18.750160217285156,
+        "D": -8.75
+      }
+    },
+    {
+      "id": "160",
+      "group": "cleaning",
+      "split": "test",
+      "goal": "vacuum cleaner",
+      "observed": "upright vacuum",
+      "gold": "A",
+      "pred": "A",
+      "score": 21.999813079833984,
+      "choice_scores": {
+        "A": 21.999813079833984,
+        "B": -22.0,
+        "C": -32.5,
+        "D": -30.75
+      }
+    },
+    {
+      "id": "161",
+      "group": "cleaning",
+      "split": "test",
+      "goal": "vacuum cleaner",
+      "observed": "vacuum dust bags",
+      "gold": "B",
+      "pred": "B",
+      "score": 16.24996566772461,
+      "choice_scores": {
+        "A": -16.25,
+        "B": 16.24996566772461,
+        "C": -31.0,
+        "D": -26.5
+      }
+    },
+    {
+      "id": "162",
+      "group": "cleaning",
+      "split": "test",
+      "goal": "vacuum cleaner",
+      "observed": "cookbook",
+      "gold": "C",
+      "pred": "C",
+      "score": 7.0,
+      "choice_scores": {
+        "A": -32.00090789794922,
+        "B": -25.00090789794922,
+        "C": 7.0,
+        "D": -7.0
+      }
+    },
+    {
+      "id": "163",
+      "group": "cleaning",
+      "split": "test",
+      "goal": "vacuum cleaner",
+      "observed": "wall",
+      "gold": "D",
+      "pred": "D",
+      "score": 0.5,
+      "choice_scores": {
+        "A": -27.974075317382812,
+        "B": -0.5,
+        "C": -16.224075317382812,
+        "D": 0.5
+      }
+    },
+    {
+      "id": "164",
+      "group": "cleaning",
+      "split": "test",
+      "goal": "broom",
+      "observed": "sweeping brush",
+      "gold": "A",
+      "pred": "A",
+      "score": 3.0,
+      "choice_scores": {
+        "A": 3.0,
+        "B": -3.0,
+        "C": -24.048583984375,
+        "D": -21.548583984375
+      }
+    },
+    {
+      "id": "165",
+      "group": "cleaning",
+      "split": "test",
+      "goal": "broom",
+      "observed": "dustpan",
+      "gold": "B",
+      "pred": "B",
+      "score": 20.670867919921875,
+      "choice_scores": {
+        "A": -29.0,
+        "B": 20.670867919921875,
+        "C": -23.25,
+        "D": -20.75
+      }
+    },
+    {
+      "id": "166",
+      "group": "cleaning",
+      "split": "test",
+      "goal": "broom",
+      "observed": "coffee grinder",
+      "gold": "C",
+      "pred": "C",
+      "score": 7.249988555908203,
+      "choice_scores": {
+        "A": -30.500709533691406,
+        "B": -18.500709533691406,
+        "C": 7.249988555908203,
+        "D": -7.25
+      }
+    },
+    {
+      "id": "167",
+      "group": "cleaning",
+      "split": "test",
+      "goal": "broom",
+      "observed": "light switch",
+      "gold": "D",
+      "pred": "B",
+      "score": 2.4998779296875,
+      "choice_scores": {
+        "A": -26.828899383544922,
+        "B": 2.4998779296875,
+        "C": -11.578887939453125,
+        "D": -2.500011444091797
+      }
+    },
+    {
+      "id": "168",
+      "group": "game_room",
+      "split": "test",
+      "goal": "pool table",
+      "observed": "billiards table",
+      "gold": "A",
+      "pred": "A",
+      "score": 19.2498779296875,
+      "choice_scores": {
+        "A": 19.2498779296875,
+        "B": -19.25,
+        "C": -29.75,
+        "D": -28.5
+      }
+    },
+    {
+      "id": "169",
+      "group": "game_room",
+      "split": "test",
+      "goal": "pool table",
+      "observed": "pool cues",
+      "gold": "B",
+      "pred": "B",
+      "score": 4.75,
+      "choice_scores": {
+        "A": -4.75,
+        "B": 4.75,
+        "C": -31.50861358642578,
+        "D": -28.50861358642578
+      }
+    },
+    {
+      "id": "170",
+      "group": "game_room",
+      "split": "test",
+      "goal": "pool table",
+      "observed": "bathrobe",
+      "gold": "C",
+      "pred": "C",
+      "score": 0.9999237060546875,
+      "choice_scores": {
+        "A": -27.563278198242188,
+        "B": -10.813262939453125,
+        "C": 0.9999237060546875,
+        "D": -1.0000267028808594
+      }
+    },
+    {
+      "id": "171",
+      "group": "game_room",
+      "split": "test",
+      "goal": "pool table",
+      "observed": "ceiling",
+      "gold": "D",
+      "pred": "D",
+      "score": 1.25,
+      "choice_scores": {
+        "A": -25.001930236816406,
+        "B": -1.25,
+        "C": -17.751930236816406,
+        "D": 1.25
+      }
+    },
+    {
+      "id": "172",
+      "group": "game_room",
+      "split": "test",
+      "goal": "table tennis paddle",
+      "observed": "ping-pong paddle",
+      "gold": "A",
+      "pred": "A",
+      "score": 22.99639129638672,
+      "choice_scores": {
+        "A": 22.99639129638672,
+        "B": -23.0,
+        "C": -30.75,
+        "D": -28.75
+      }
+    },
+    {
+      "id": "173",
+      "group": "game_room",
+      "split": "test",
+      "goal": "table tennis paddle",
+      "observed": "table tennis table",
+      "gold": "B",
+      "pred": "B",
+      "score": 18.749439239501953,
+      "choice_scores": {
+        "A": -18.75,
+        "B": 18.749439239501953,
+        "C": -30.75,
+        "D": -26.25
+      }
+    },
+    {
+      "id": "174",
+      "group": "game_room",
+      "split": "test",
+      "goal": "table tennis paddle",
+      "observed": "shower caddy",
+      "gold": "C",
+      "pred": "C",
+      "score": 4.0,
+      "choice_scores": {
+        "A": -30.768150329589844,
+        "B": -17.768150329589844,
+        "C": 4.0,
+        "D": -4.0
+      }
+    },
+    {
+      "id": "175",
+      "group": "game_room",
+      "split": "test",
+      "goal": "table tennis paddle",
+      "observed": "floor",
+      "gold": "D",
+      "pred": "D",
+      "score": 7.499839782714844,
+      "choice_scores": {
+        "A": -29.25054931640625,
+        "B": -7.5,
+        "C": -16.25054931640625,
+        "D": 7.499839782714844
+      }
+    },
+    {
+      "id": "176",
+      "group": "game_room",
+      "split": "test",
+      "goal": "dartboard",
+      "observed": "dart board",
+      "gold": "A",
+      "pred": "A",
+      "score": 26.245296478271484,
+      "choice_scores": {
+        "A": 26.245296478271484,
+        "B": -26.25,
+        "C": -33.625,
+        "D": -31.75
+      }
+    },
+    {
+      "id": "177",
+      "group": "game_room",
+      "split": "test",
+      "goal": "dartboard",
+      "observed": "set of darts",
+      "gold": "B",
+      "pred": "B",
+      "score": 14.249996185302734,
+      "choice_scores": {
+        "A": -14.25,
+        "B": 14.249996185302734,
+        "C": -30.0,
+        "D": -27.0
+      }
+    },
+    {
+      "id": "178",
+      "group": "game_room",
+      "split": "test",
+      "goal": "dartboard",
+      "observed": "tea kettle",
+      "gold": "C",
+      "pred": "C",
+      "score": 2.75,
+      "choice_scores": {
+        "A": -27.311965942382812,
+        "B": -16.811965942382812,
+        "C": 2.75,
+        "D": -2.75
+      }
+    },
+    {
+      "id": "179",
+      "group": "game_room",
+      "split": "test",
+      "goal": "dartboard",
+      "observed": "window",
+      "gold": "D",
+      "pred": "B",
+      "score": 0.24996566772460938,
+      "choice_scores": {
+        "A": -24.82595443725586,
+        "B": 0.24996566772460938,
+        "C": -11.075939178466797,
+        "D": -0.2500267028808594
+      }
+    },
+    {
+      "id": "180",
+      "group": "kitchen_heat",
+      "split": "test",
+      "goal": "microwave",
+      "observed": "microwave oven",
+      "gold": "A",
+      "pred": "A",
+      "score": 24.747642517089844,
+      "choice_scores": {
+        "A": 24.747642517089844,
+        "B": -24.75,
+        "C": -32.5,
+        "D": -31.0
+      }
+    },
+    {
+      "id": "181",
+      "group": "kitchen_heat",
+      "split": "test",
+      "goal": "microwave",
+      "observed": "kitchen counter",
+      "gold": "B",
+      "pred": "B",
+      "score": 24.270553588867188,
+      "choice_scores": {
+        "A": -25.25,
+        "B": 24.270553588867188,
+        "C": -29.5,
+        "D": -24.75
+      }
+    },
+    {
+      "id": "182",
+      "group": "kitchen_heat",
+      "split": "test",
+      "goal": "microwave",
+      "observed": "bicycle pedal",
+      "gold": "C",
+      "pred": "C",
+      "score": 4.75,
+      "choice_scores": {
+        "A": -30.50861358642578,
+        "B": -19.00861358642578,
+        "C": 4.75,
+        "D": -4.75
+      }
+    },
+    {
+      "id": "183",
+      "group": "kitchen_heat",
+      "split": "test",
+      "goal": "microwave",
+      "observed": "wall",
+      "gold": "D",
+      "pred": "B",
+      "score": 1.0,
+      "choice_scores": {
+        "A": -26.313262939453125,
+        "B": 1.0,
+        "C": -18.313262939453125,
+        "D": -1.0
+      }
+    },
+    {
+      "id": "184",
+      "group": "kitchen_heat",
+      "split": "test",
+      "goal": "frying pan",
+      "observed": "skillet",
+      "gold": "A",
+      "pred": "A",
+      "score": 20.749916076660156,
+      "choice_scores": {
+        "A": 20.749916076660156,
+        "B": -20.75,
+        "C": -31.25,
+        "D": -30.5
+      }
+    },
+    {
+      "id": "185",
+      "group": "kitchen_heat",
+      "split": "test",
+      "goal": "frying pan",
+      "observed": "stove",
+      "gold": "B",
+      "pred": "B",
+      "score": 22.338130950927734,
+      "choice_scores": {
+        "A": -22.5,
+        "B": 22.338130950927734,
+        "C": -28.75,
+        "D": -24.25
+      }
+    },
+    {
+      "id": "186",
+      "group": "kitchen_heat",
+      "split": "test",
+      "goal": "frying pan",
+      "observed": "shower curtain",
+      "gold": "C",
+      "pred": "D",
+      "score": 1.25,
+      "choice_scores": {
+        "A": -30.251930236816406,
+        "B": -18.751930236816406,
+        "C": -1.25,
+        "D": 1.25
+      }
+    },
+    {
+      "id": "187",
+      "group": "kitchen_heat",
+      "split": "test",
+      "goal": "frying pan",
+      "observed": "doorway",
+      "gold": "D",
+      "pred": "D",
+      "score": 0.4999885559082031,
+      "choice_scores": {
+        "A": -28.474082946777344,
+        "B": -0.5000076293945312,
+        "C": -12.224075317382812,
+        "D": 0.4999885559082031
+      }
+    },
+    {
+      "id": "188",
+      "group": "kitchen_heat",
+      "split": "test",
+      "goal": "kettle on the stove",
+      "observed": "stovetop tea kettle",
+      "gold": "A",
+      "pred": "A",
+      "score": 23.998294830322266,
+      "choice_scores": {
+        "A": 23.998294830322266,
+        "B": -24.0,
+        "C": -32.5,
+        "D": -30.5
+      }
+    },
+    {
+      "id": "189",
+      "group": "kitchen_heat",
+      "split": "test",
+      "goal": "kettle on the stove",
+      "observed": "stove burner",
+      "gold": "B",
+      "pred": "B",
+      "score": 17.248050689697266,
+      "choice_scores": {
+        "A": -17.25,
+        "B": 17.248050689697266,
+        "C": -28.0,
+        "D": -23.5
+      }
+    },
+    {
+      "id": "190",
+      "group": "kitchen_heat",
+      "split": "test",
+      "goal": "kettle on the stove",
+      "observed": "guitar stand",
+      "gold": "C",
+      "pred": "C",
+      "score": 11.249996185302734,
+      "choice_scores": {
+        "A": -32.75001525878906,
+        "B": -23.750015258789062,
+        "C": 11.249996185302734,
+        "D": -11.25
+      }
+    },
+    {
+      "id": "191",
+      "group": "kitchen_heat",
+      "split": "test",
+      "goal": "kettle on the stove",
+      "observed": "floor",
+      "gold": "D",
+      "pred": "D",
+      "score": 9.481849670410156,
+      "choice_scores": {
+        "A": -31.000076293945312,
+        "B": -9.5,
+        "C": -13.500076293945312,
+        "D": 9.481849670410156
+      }
+    }
+  ]
+}
