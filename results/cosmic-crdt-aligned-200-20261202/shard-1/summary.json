@@ -1,0 +1,210 @@
+{
+  "modes": {
+    "single_view": {
+      "n": 50,
+      "acc": 0.26,
+      "avg_comm_tokens": 0.0,
+      "avg_comm_words": 0.0,
+      "by_task": {
+        "anchor_recognition": {
+          "n": 10,
+          "acc": 0.2
+        },
+        "cognitive_mapping": {
+          "n": 10,
+          "acc": 0.5
+        },
+        "global_counting": {
+          "n": 10,
+          "acc": 0.0
+        },
+        "relative_direction": {
+          "n": 10,
+          "acc": 0.1
+        },
+        "relative_distance": {
+          "n": 10,
+          "acc": 0.5
+        }
+      }
+    },
+    "both_views": {
+      "n": 50,
+      "acc": 0.34,
+      "avg_comm_tokens": 0.0,
+      "avg_comm_words": 0.0,
+      "by_task": {
+        "anchor_recognition": {
+          "n": 10,
+          "acc": 0.5
+        },
+        "cognitive_mapping": {
+          "n": 10,
+          "acc": 0.5
+        },
+        "global_counting": {
+          "n": 10,
+          "acc": 0.0
+        },
+        "relative_direction": {
+          "n": 10,
+          "acc": 0.2
+        },
+        "relative_distance": {
+          "n": 10,
+          "acc": 0.5
+        }
+      }
+    },
+    "nl_author_matched": {
+      "n": 50,
+      "acc": 0.32,
+      "avg_comm_tokens": 0.0,
+      "avg_comm_words": 0.0,
+      "by_task": {
+        "anchor_recognition": {
+          "n": 10,
+          "acc": 0.5
+        },
+        "cognitive_mapping": {
+          "n": 10,
+          "acc": 0.4
+        },
+        "global_counting": {
+          "n": 10,
+          "acc": 0.0
+        },
+        "relative_direction": {
+          "n": 10,
+          "acc": 0.2
+        },
+        "relative_distance": {
+          "n": 10,
+          "acc": 0.5
+        }
+      }
+    },
+    "board_lww_r0": {
+      "n": 50,
+      "acc": 0.3,
+      "avg_comm_tokens": 225.8,
+      "avg_comm_words": 57.2,
+      "by_task": {
+        "anchor_recognition": {
+          "n": 10,
+          "acc": 0.1
+        },
+        "cognitive_mapping": {
+          "n": 10,
+          "acc": 0.4
+        },
+        "global_counting": {
+          "n": 10,
+          "acc": 0.1
+        },
+        "relative_direction": {
+          "n": 10,
+          "acc": 0.2
+        },
+        "relative_distance": {
+          "n": 10,
+          "acc": 0.7
+        }
+      },
+      "order_state_identical_rate": 0.8,
+      "answer_flip_rate": 0.04
+    },
+    "board_crdt_r0": {
+      "n": 50,
+      "acc": 0.28,
+      "avg_comm_tokens": 225.8,
+      "avg_comm_words": 57.2,
+      "by_task": {
+        "anchor_recognition": {
+          "n": 10,
+          "acc": 0.1
+        },
+        "cognitive_mapping": {
+          "n": 10,
+          "acc": 0.4
+        },
+        "global_counting": {
+          "n": 10,
+          "acc": 0.2
+        },
+        "relative_direction": {
+          "n": 10,
+          "acc": 0.1
+        },
+        "relative_distance": {
+          "n": 10,
+          "acc": 0.6
+        }
+      },
+      "order_state_identical_rate": 1.0,
+      "answer_flip_rate": 0.0
+    },
+    "board_lww_aligned": {
+      "n": 50,
+      "acc": 0.38,
+      "avg_comm_tokens": 239.9,
+      "avg_comm_words": 64.3,
+      "by_task": {
+        "anchor_recognition": {
+          "n": 10,
+          "acc": 0.3
+        },
+        "cognitive_mapping": {
+          "n": 10,
+          "acc": 0.4
+        },
+        "global_counting": {
+          "n": 10,
+          "acc": 0.4
+        },
+        "relative_direction": {
+          "n": 10,
+          "acc": 0.1
+        },
+        "relative_distance": {
+          "n": 10,
+          "acc": 0.7
+        }
+      },
+      "order_state_identical_rate": 0.8,
+      "answer_flip_rate": 0.04
+    },
+    "board_crdt_aligned": {
+      "n": 50,
+      "acc": 0.36,
+      "avg_comm_tokens": 239.7,
+      "avg_comm_words": 64.7,
+      "by_task": {
+        "anchor_recognition": {
+          "n": 10,
+          "acc": 0.3
+        },
+        "cognitive_mapping": {
+          "n": 10,
+          "acc": 0.5
+        },
+        "global_counting": {
+          "n": 10,
+          "acc": 0.3
+        },
+        "relative_direction": {
+          "n": 10,
+          "acc": 0.1
+        },
+        "relative_distance": {
+          "n": 10,
+          "acc": 0.6
+        }
+      },
+      "order_state_identical_rate": 1.0,
+      "answer_flip_rate": 0.0
+    }
+  },
+  "peak_reserved_mib": 18408.0,
+  "wall_seconds": 603.95
+}

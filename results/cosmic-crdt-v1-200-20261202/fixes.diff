@@ -1,0 +1,319 @@
+--- a/cosmic_crdt_v1/cosmic_loader.py
++++ b/cosmic_crdt_v1/cosmic_loader.py
+@@ -27,6 +27,15 @@
+     options: Dict[str, str] = field(default_factory=dict)
+     answerer_image_b64: str = ""  # data:image/jpeg;base64,... or file path
+     helper_image_b64: str = ""
++    map_image_b64: str = ""
++    scene_id: str = ""
++    answerer_role: int = 0
++    row_index: int = -1
++
++    def images(self, agent):
++        images = ((self.answerer_image_b64, self.map_image_b64) if agent == "answerer"
++                  else (self.helper_image_b64,))
++        return [image for image in images if image]
+ 
+ 
+ def _image_obj_to_data_url(img_obj: Any) -> str:
+@@ -44,7 +53,8 @@
+         return img_obj
+     if isinstance(img_obj, dict) and img_obj.get("bytes"):
+         raw = img_obj["bytes"]
+-        return f"data:image/jpeg;base64,{base64.b64encode(raw).decode('ascii')}"
++        mime = "png" if raw.startswith(b"\x89PNG\r\n\x1a\n") else "jpeg"
++        return f"data:image/{mime};base64,{base64.b64encode(raw).decode('ascii')}"
+     if isinstance(img_obj, (bytes, bytearray)):
+         return f"data:image/jpeg;base64,{base64.b64encode(bytes(img_obj)).decode('ascii')}"
+     # PIL Image fallback
+@@ -80,6 +90,70 @@
+     return "", ""
+ 
+ 
++def official_sample(row, task, i):
++    from string import ascii_uppercase
++    if bool(row["user_1_question"]) == bool(row["user_2_question"]):
++        raise ValueError(f"Expected exactly one answerer in {task}:{i}")
++    a = 1 if row["user_1_question"] else 2
++    h = 3 - a
++    choices = row[f"options_user_{a}"]
++    idx = row[f"user_{a}_gt_answer_idx"]
++    expected = 2 if task == "cognitive_mapping" else 4
++    if (not isinstance(choices, list) or len(choices) != expected
++            or idx is None or int(idx) != idx or not 0 <= idx < len(choices)):
++        raise ValueError(f"Invalid official options or answer index in {task}:{i}")
++    answerer = _image_obj_to_data_url(row[f"user_{a}_image"])
++    helper = _image_obj_to_data_url(row[f"user_{h}_image"])
++    map_image = _image_obj_to_data_url(row.get("global_map_image")) if task == "cognitive_mapping" else ""
++    if not answerer or not helper or (task == "cognitive_mapping" and not map_image):
++        raise ValueError(f"Missing private view or candidate map in {task}:{i}")
++    if not row["sample_id"] or not row["scene_id"]:
++        raise ValueError(f"Missing ID in {task}:{i}")
++    return CosmicSample(sample_id=row["sample_id"], task=task, question=row[f"user_{a}_question"],
++                        answer=ascii_uppercase[int(idx)], options=dict(zip(ascii_uppercase, choices)),
++                        answerer_image_b64=answerer, helper_image_b64=helper, map_image_b64=map_image,
++                        scene_id=row["scene_id"], answerer_role=a, row_index=i)
++
++
++def sample_plan(data_dir, per_task=40, seed=42, tasks=None):
++    import pyarrow.parquet as pq
++
++    rng = random.Random(seed)
++    for task in tasks or COSMIC_TASKS:
++        file = Path(data_dir) / task / "test-00000.parquet"
++        n = pq.ParquetFile(file).metadata.num_rows
++        if per_task > n:
++            raise ValueError(f"{task} has only {n} rows")
++        indices = list(range(n))
++        rng.shuffle(indices)
++        for i in sorted(indices[:per_task] if per_task > 0 else indices):
++            yield task, i
++
++
++def load_official_subset(data_dir, plan):
++    import pyarrow.parquet as pq
++
++    task_rows = {}
++    for task, idx in plan:
++        task_rows.setdefault(task, set()).add(idx)
++    out = {}
++    for task, indices in task_rows.items():
++        file = pq.ParquetFile(Path(data_dir) / task / "test-00000.parquet")
++        columns = ["sample_id", "scene_id", "user_1_image", "user_2_image",
++                   "user_1_question", "user_2_question", "options_user_1", "options_user_2",
++                   "user_1_gt_answer_idx", "user_2_gt_answer_idx"]
++        if task == "cognitive_mapping":
++            columns.append("global_map_image")
++        offset = 0
++        for batch in file.iter_batches(batch_size=8, columns=columns):
++            for j in range(batch.num_rows):
++                if offset + j in indices:
++                    r = batch.slice(j, 1).to_pylist()[0]
++                    out[(task, offset+j)] = official_sample(r, task, offset+j)
++            offset += batch.num_rows
++    return [out[key] for key in plan]
++
++
+ def load_cosmic_pilot(
+     data_dir: str,
+     per_task: int = 20,
+@@ -87,47 +161,7 @@
+     tasks: Optional[List[str]] = None,
+ ) -> List[CosmicSample]:
+     """Load deterministic stratified pilot subset from downloaded mair-lab/Cosmic parquet files."""
+-    try:
+-        import pyarrow.parquet as pq
+-    except ImportError as exc:
+-        raise RuntimeError("Reading COSMIC parquet files requires `pyarrow` (`pip install pyarrow`).") from exc
+-
+-    root = Path(data_dir)
+-    selected_tasks = tasks or list(COSMIC_TASKS)
+-    rng = random.Random(seed)
+-    samples: List[CosmicSample] = []
+-
+-    for task in selected_tasks:
+-        pq_path = root / task / "test-00000.parquet"
+-        if not pq_path.exists():
+-            matches = sorted((root / task).glob("*.parquet")) if (root / task).exists() else []
+-            if not matches:
+-                raise FileNotFoundError(f"Missing COSMIC parquet file for task '{task}' under {root}")
+-            pq_path = matches[0]
+-
+-        table = pq.read_table(pq_path)
+-        rows = table.to_pylist()
+-        idxs = list(range(len(rows)))
+-        rng.shuffle(idxs)
+-        chosen = sorted(idxs[:per_task]) if per_task > 0 else idxs
+-
+-        for i in chosen:
+-            r = rows[i]
+-            v_ans, v_hlp = _extract_views(r)
+-            sid = str(r.get("id") or r.get("question_id") or f"{task}_{i:04d}")
+-            ans = str(r.get("answer") or r.get("ground_truth") or "").strip()
+-            samples.append(
+-                CosmicSample(
+-                    sample_id=sid,
+-                    task=task,
+-                    question=str(r.get("question") or r.get("prompt") or ""),
+-                    answer=ans,
+-                    options=_extract_options(r),
+-                    answerer_image_b64=v_ans,
+-                    helper_image_b64=v_hlp,
+-                )
+-            )
+-    return samples
++    return load_official_subset(data_dir, list(sample_plan(data_dir, per_task, seed, tasks)))
+ 
+ 
+ def build_mock_cosmic_samples() -> List[CosmicSample]:
+--- a/cosmic_crdt_v1/runner.py
++++ b/cosmic_crdt_v1/runner.py
+@@ -158,23 +158,22 @@
+ 
+ def extract_answer(raw_text: str, options: Dict[str, str]) -> str:
+     cleaned = raw_text.strip()
+-    m = re.search(r"\{.*\}", cleaned, flags=re.DOTALL)
+-    if m:
+-        try:
+-            obj = json.loads(m.group(0))
+-            if isinstance(obj, dict) and "answer" in obj:
+-                ans = str(obj["answer"]).strip()
+-                if options:
+-                    letter = ans.upper()[:1]
+-                    return letter if letter in options else ans
+-                return ans
+-        except Exception:
+-            pass
+-    if options:
+-        for ch in cleaned.upper():
+-            if ch in options:
+-                return ch
+-    return cleaned[:64]
++    cleaned = re.sub(r"^```(?:json)?\s*(.*?)\s*```$", r"\1", cleaned, flags=re.DOTALL)
++    try:
++        obj = json.loads(cleaned)
++    except json.JSONDecodeError:
++        ans = cleaned
++    else:
++        ans = obj.get("answer", "") if isinstance(obj, dict) else obj
++    if not isinstance(ans, str):
++        return ""
++    ans = ans.strip()
++    if not options:
++        return ans[:64]
++    if ans.upper() in options:
++        return ans.upper()
++    matches = [k for k, text in options.items() if ans.casefold() == text.strip().casefold()]
++    return matches[0] if len(matches) == 1 else ""
+ 
+ 
+ def is_correct(pred: str, gt: str, options: Dict[str, str]) -> bool:
+@@ -213,7 +212,9 @@
+     mode: str,
+ ) -> str:
+     opt_block = f"\nOptions:\n{format_options(sample.options)}" if sample.options else ""
+-    prompt = f"{context_block}\nQuestion: {sample.question}{opt_block}"
++    map_note = ("\nThe last image is the candidate top-down map to judge."
++                if sample.map_image_b64 else "")
++    prompt = f"{context_block}{map_note}\nQuestion: {sample.question}{opt_block}"
+     raw = backend.generate(
+         system_prompt=FINAL_MCQ_SYSTEM_PROMPT,
+         user_prompt=prompt,
+@@ -237,11 +238,14 @@
+         f"Emit compact JSON ops with the visual observations, links, or 1 question needed to solve this."
+     )
+ 
++    a_note = ("The second attached image is the candidate map, not another agent's view.\n"
++              if sample.map_image_b64 else "")
++
+     # Round 0: parallel private-view observation
+     raw_a0 = backend.generate(
+         BOARD_ROUND0_SYSTEM_PROMPT,
+-        f"You are the answerer.\n{r0_prompt}",
+-        images=[sample.answerer_image_b64] if sample.answerer_image_b64 else (),
++        f"You are the answerer.\n{a_note}{r0_prompt}",
++        images=sample.images("answerer"),
+         max_tokens=256,
+         json_schema=get_board_json_schema(0),
+         metadata={"role": "board_r0", "agent": "answerer", "sample_id": sample.sample_id},
+@@ -249,7 +253,7 @@
+     raw_h0 = backend.generate(
+         BOARD_ROUND0_SYSTEM_PROMPT,
+         f"You are the helper.\n{r0_prompt}",
+-        images=[sample.helper_image_b64] if sample.helper_image_b64 else (),
++        images=sample.images("helper"),
+         max_tokens=256,
+         json_schema=get_board_json_schema(0),
+         metadata={"role": "board_r0", "agent": "helper", "sample_id": sample.sample_id},
+@@ -286,7 +290,7 @@
+         raw_h1 = backend.generate(
+             BOARD_ROUND1_SYSTEM_PROMPT,
+             f"You are the helper.\n{r1_prompt}",
+-            images=[sample.helper_image_b64] if sample.helper_image_b64 else (),
++            images=sample.images("helper"),
+             max_tokens=256,
+             json_schema=get_board_json_schema(1),
+             metadata={"role": "board_r1", "agent": "helper", "sample_id": sample.sample_id},
+@@ -307,7 +311,7 @@
+     text_fwd = board_fwd.render_board()
+     text_rev = board_rev.render_board()
+ 
+-    ans_imgs = [sample.answerer_image_b64] if sample.answerer_image_b64 else ()
++    ans_imgs = sample.images("answerer")
+     pred_fwd = _ask_final(backend, sample, f"You see your own image.\n{text_fwd}", ans_imgs, "board_crdt" if use_crdt else "board_lww")
+     if text_rev == text_fwd:
+         pred_rev = pred_fwd
+@@ -329,12 +333,16 @@
+         "comm_words": comm_words,
+         "rounds_used": rounds_used,
+         "lww_overwrites": 0 if use_crdt else board_fwd.overwrite_count,
++        "patch_parse": [patch_a0.parse_ok, patch_h0.parse_ok],
++        "patch_ops": [len(patch_a0.ops), len(patch_h0.ops)],
++        "board_forward": text_fwd,
++        "board_reverse": text_rev,
+     }
+ 
+ 
+ def run_sample(backend: BaseBackend, sample: CosmicSample, mode: str, nl_turns: int = 2) -> Dict[str, Any]:
+-    ans_imgs = [sample.answerer_image_b64] if sample.answerer_image_b64 else ()
+-    hlp_imgs = [sample.helper_image_b64] if sample.helper_image_b64 else ()
++    ans_imgs = sample.images("answerer")
++    hlp_imgs = sample.images("helper")
+ 
+     if mode == "single_view":
+         pred = _ask_final(backend, sample, "You see only your own image.", ans_imgs, mode)
+@@ -344,7 +352,7 @@
+             "comm_tokens": 0, "comm_words": 0, "rounds_used": 0,
+         }
+     if mode == "both_views":
+-        both = [x for x in (sample.answerer_image_b64, sample.helper_image_b64) if x]
++        both = [x for x in (sample.answerer_image_b64, sample.helper_image_b64, sample.map_image_b64) if x]
+         pred = _ask_final(backend, sample, "Both egocentric views of the room are attached.", both, mode)
+         return {
+             "sample_id": sample.sample_id, "task": sample.task, "mode": mode,
+@@ -360,7 +368,10 @@
+                 hist = "\n".join(transcript) if transcript else "(none)"
+                 msg = backend.generate(
+                     "You are collaborating with a partner who sees a different view of the same room. Reply concisely.",
+-                    f"You are {ag}. Question: {sample.question}{opt_block}\nHistory:\n{hist}",
++                    (f"You are {ag}. "
++                     + ("The second attached image is the candidate map to judge. "
++                        if ag == "answerer" and sample.map_image_b64 else "")
++                     + f"Question: {sample.question}{opt_block}\nHistory:\n{hist}"),
+                     images=imgs,
+                     max_tokens=256,
+                     metadata={"role": "nl_turn", "agent": ag, "turn": turn, "sample_id": sample.sample_id},
+--- /dev/null
++++ b/cosmic_crdt_v1/test_official_loader.py
+@@ -0,0 +1,31 @@
++"""Check the role, map visibility and grading contracts for official COSMIC."""
++import unittest
++
++from cosmic_loader import official_sample
++from runner import extract_answer
++
++
++class TestOfficialCosmic(unittest.TestCase):
++    def test_agent_two_is_answerer_and_owns_candidate_map(self):
++        one, two, candidate = (b"\x89PNG\r\n\x1a\n"+bytes([i]) for i in range(3))
++        row = dict(sample_id="map_001", scene_id="scene",
++                   user_1_question=None, user_2_question="Is the map correct?",
++                   user_1_image={"bytes":one}, user_2_image={"bytes":two},
++                   global_map_image={"bytes":candidate},
++                   options_user_2=["Yes","No"], user_2_gt_answer_idx=0.0)
++        s = official_sample(row, "cognitive_mapping", 3)
++        self.assertEqual(s.answerer_role, 2)
++        self.assertEqual(s.answer, "A")
++        self.assertEqual(s.options, {"A":"Yes","B":"No"})
++        self.assertEqual(len(s.images("answerer")), 2)
++        self.assertEqual(len(s.images("helper")), 1)
++        self.assertEqual(s.images("answerer")[1], s.map_image_b64)
++        self.assertNotEqual(s.images("answerer")[0], s.images("helper")[0])
++        with self.assertRaisesRegex(ValueError, "candidate map"):
++            official_sample(dict(row, global_map_image=None), "cognitive_mapping", 3)
++
++    def test_malformed_output_cannot_get_credit_by_containing_an_option(self):
++        opts = {"A":"Red lamp", "B":"Black chair"}
++        self.assertEqual(extract_answer('{"rationale":"Both","answer":"Black chair"}', opts), "B")
++        self.assertEqual(extract_answer("I cannot answer", opts), "")
++        self.assertEqual(extract_answer('{"answer":"Because I cannot tell"}', opts), "")

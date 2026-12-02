@@ -1,0 +1,150 @@
+{
+  "modes": {
+    "single_view": {
+      "n": 50,
+      "acc": 0.16,
+      "avg_comm_tokens": 0.0,
+      "avg_comm_words": 0.0,
+      "by_task": {
+        "anchor_recognition": {
+          "n": 10,
+          "acc": 0.2
+        },
+        "cognitive_mapping": {
+          "n": 10,
+          "acc": 0.2
+        },
+        "global_counting": {
+          "n": 10,
+          "acc": 0.0
+        },
+        "relative_direction": {
+          "n": 10,
+          "acc": 0.2
+        },
+        "relative_distance": {
+          "n": 10,
+          "acc": 0.2
+        }
+      }
+    },
+    "nl_dialogue": {
+      "n": 50,
+      "acc": 0.18,
+      "avg_comm_tokens": 16.4,
+      "avg_comm_words": 13.5,
+      "by_task": {
+        "anchor_recognition": {
+          "n": 10,
+          "acc": 0.2
+        },
+        "cognitive_mapping": {
+          "n": 10,
+          "acc": 0.6
+        },
+        "global_counting": {
+          "n": 10,
+          "acc": 0.0
+        },
+        "relative_direction": {
+          "n": 10,
+          "acc": 0.0
+        },
+        "relative_distance": {
+          "n": 10,
+          "acc": 0.1
+        }
+      }
+    },
+    "board_lww": {
+      "n": 50,
+      "acc": 0.22,
+      "avg_comm_tokens": 197.6,
+      "avg_comm_words": 47.6,
+      "by_task": {
+        "anchor_recognition": {
+          "n": 10,
+          "acc": 0.3
+        },
+        "cognitive_mapping": {
+          "n": 10,
+          "acc": 0.3
+        },
+        "global_counting": {
+          "n": 10,
+          "acc": 0.2
+        },
+        "relative_direction": {
+          "n": 10,
+          "acc": 0.1
+        },
+        "relative_distance": {
+          "n": 10,
+          "acc": 0.2
+        }
+      },
+      "order_state_identical_rate": 0.46,
+      "answer_flip_rate": 0.32
+    },
+    "board_crdt": {
+      "n": 50,
+      "acc": 0.34,
+      "avg_comm_tokens": 203.4,
+      "avg_comm_words": 50.0,
+      "by_task": {
+        "anchor_recognition": {
+          "n": 10,
+          "acc": 0.8
+        },
+        "cognitive_mapping": {
+          "n": 10,
+          "acc": 0.3
+        },
+        "global_counting": {
+          "n": 10,
+          "acc": 0.3
+        },
+        "relative_direction": {
+          "n": 10,
+          "acc": 0.1
+        },
+        "relative_distance": {
+          "n": 10,
+          "acc": 0.2
+        }
+      },
+      "order_state_identical_rate": 1.0,
+      "answer_flip_rate": 0.0
+    },
+    "both_views": {
+      "n": 50,
+      "acc": 0.28,
+      "avg_comm_tokens": 0.0,
+      "avg_comm_words": 0.0,
+      "by_task": {
+        "anchor_recognition": {
+          "n": 10,
+          "acc": 0.6
+        },
+        "cognitive_mapping": {
+          "n": 10,
+          "acc": 0.3
+        },
+        "global_counting": {
+          "n": 10,
+          "acc": 0.0
+        },
+        "relative_direction": {
+          "n": 10,
+          "acc": 0.0
+        },
+        "relative_distance": {
+          "n": 10,
+          "acc": 0.5
+        }
+      }
+    }
+  },
+  "peak_reserved_mib": 18496.0,
+  "wall_seconds": 372.95
+}
