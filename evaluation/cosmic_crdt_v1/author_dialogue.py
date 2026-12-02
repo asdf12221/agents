@@ -21,7 +21,7 @@ def image_bytes(data_url):
     return {"bytes": base64.b64decode(data_url.split(",", 1)[1])}
 
 
-def run_author_dialogue(backend, sample, native=False):
+def run_author_dialogue(backend, sample, native=False, one_exchange=False):
     main = authors()
     task_file = f"{sample.task}/test-00000.parquet"
     answerer_desc, helper_desc = main.get_two_agent_task_descriptions(task_file)
@@ -34,7 +34,7 @@ def run_author_dialogue(backend, sample, native=False):
     }
     if sample.map_image_b64:
         question["global_map_image"] = image_bytes(sample.map_image_b64)
-    turns, limit, temperature = (10, 8192, 1.0) if native else (2, 256, 0.0)
+    turns, limit, temperature = (10, 8192, 1.0) if native else (1 if one_exchange else 2, 256, 0.0)
     # Keep author prompts, message handling, early stop and native answer parser.
     conv = main.TwoAgentConv(
         question=question, terminate=True, confidence=False, sg_communication=False,
@@ -46,7 +46,7 @@ def run_author_dialogue(backend, sample, native=False):
         max_completion_tokens=limit, temperature=temperature, enable_logging=False)
     conv.initialize_conversation([image_bytes(sample.answerer_image_b64)],
                                  [image_bytes(sample.helper_image_b64)])
-    mode = "nl_author_official" if native else "nl_author_matched"
+    mode = "nl_author_official" if native else "nl_author_one_exchange" if one_exchange else "nl_author_matched"
 
     def send(query, agent, turn, role="nl_turn"):
         return backend.generate_history(query, {"role": role, "agent": agent, "turn": turn,

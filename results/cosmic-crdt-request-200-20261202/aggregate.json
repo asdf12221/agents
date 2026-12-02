@@ -1,0 +1,337 @@
+{
+  "n": 200,
+  "per_task": {
+    "anchor_recognition": 40,
+    "global_counting": 40,
+    "cognitive_mapping": 40,
+    "relative_distance": 40,
+    "relative_direction": 40
+  },
+  "resources": {
+    "max_shard_seconds": 431.49,
+    "max_reserved_mib": 18304.0,
+    "model": "/home/jingyue/icml2027/projects/image-token-selector/models/Qwen3-VL-8B-Instruct"
+  },
+  "modes": {
+    "board_crdt_request": {
+      "flips": 0,
+      "reverse_correct": 80,
+      "states_match": 200,
+      "followup": 0,
+      "patch_valid": 357,
+      "patch_total": 400,
+      "cross_agent_overwrites": 0,
+      "messages": 400,
+      "correct": 80,
+      "by_task": {
+        "anchor_recognition": 21,
+        "global_counting": 12,
+        "relative_distance": 13,
+        "relative_direction": 11,
+        "cognitive_mapping": 23
+      },
+      "missing": 0,
+      "wire_bytes": 418.4,
+      "wire_tokens": 107.9,
+      "mean_comm_calls": 2.0
+    },
+    "board_lww_request": {
+      "flips": 34,
+      "reverse_correct": 76,
+      "states_match": 7,
+      "followup": 0,
+      "patch_valid": 357,
+      "patch_total": 400,
+      "cross_agent_overwrites": 368,
+      "messages": 400,
+      "correct": 74,
+      "by_task": {
+        "anchor_recognition": 18,
+        "global_counting": 10,
+        "relative_distance": 12,
+        "relative_direction": 11,
+        "cognitive_mapping": 23
+      },
+      "missing": 0,
+      "wire_bytes": 418.4,
+      "wire_tokens": 107.9,
+      "mean_comm_calls": 2.0
+    },
+    "nl_author_one_exchange": {
+      "option_only": 0,
+      "empty": 0,
+      "early_stop": 0,
+      "messages": 400,
+      "correct": 73,
+      "by_task": {
+        "anchor_recognition": 21,
+        "global_counting": 4,
+        "relative_distance": 11,
+        "relative_direction": 16,
+        "cognitive_mapping": 21
+      },
+      "missing": 1,
+      "wire_bytes": 282.4,
+      "wire_tokens": 69.3,
+      "mean_comm_calls": 2.0
+    },
+    "nl_author_matched": {
+      "option_only": 0,
+      "empty": 0,
+      "early_stop": 109,
+      "messages": 691,
+      "correct": 74,
+      "by_task": {
+        "anchor_recognition": 19,
+        "global_counting": 7,
+        "relative_distance": 10,
+        "relative_direction": 15,
+        "cognitive_mapping": 23
+      },
+      "missing": 4,
+      "wire_bytes": 593.3,
+      "wire_tokens": 143.2,
+      "mean_comm_calls": 3.46
+    },
+    "board_crdt_aligned": {
+      "flips": 0,
+      "reverse_correct": 67,
+      "states_match": 200,
+      "followup": 96,
+      "patch_valid": 372,
+      "patch_total": 400,
+      "cross_agent_overwrites": 0,
+      "messages": 496,
+      "correct": 67,
+      "by_task": {
+        "anchor_recognition": 11,
+        "global_counting": 13,
+        "relative_distance": 12,
+        "relative_direction": 12,
+        "cognitive_mapping": 19
+      },
+      "missing": 4,
+      "wire_bytes": 948.5,
+      "wire_tokens": 283.3,
+      "mean_comm_calls": 2.48
+    },
+    "board_lww_aligned": {
+      "flips": 8,
+      "reverse_correct": 68,
+      "states_match": 151,
+      "followup": 96,
+      "patch_valid": 372,
+      "patch_total": 400,
+      "cross_agent_overwrites": 74,
+      "messages": 496,
+      "correct": 68,
+      "by_task": {
+        "anchor_recognition": 10,
+        "global_counting": 13,
+        "relative_distance": 13,
+        "relative_direction": 14,
+        "cognitive_mapping": 18
+      },
+      "missing": 2,
+      "wire_bytes": 949.0,
+      "wire_tokens": 283.4,
+      "mean_comm_calls": 2.48
+    },
+    "single_view": {
+      "messages": 0,
+      "correct": 48,
+      "by_task": {
+        "anchor_recognition": 7,
+        "global_counting": 2,
+        "relative_distance": 15,
+        "relative_direction": 5,
+        "cognitive_mapping": 19
+      },
+      "missing": 6,
+      "wire_bytes": 0,
+      "wire_tokens": 0,
+      "mean_comm_calls": 0.0
+    }
+  },
+  "paired": {
+    "board_crdt_request vs board_lww_request": {
+      "delta_pp": 3.0,
+      "improved": 16,
+      "regressed": 10,
+      "scene_cluster_ci95_pp": [
+        -2.01,
+        7.96
+      ],
+      "mcnemar_nominal_p": 0.32693958282470703
+    },
+    "board_crdt_request vs board_crdt_aligned": {
+      "delta_pp": 6.5,
+      "improved": 33,
+      "regressed": 20,
+      "scene_cluster_ci95_pp": [
+        -0.5,
+        13.71
+      ],
+      "mcnemar_nominal_p": 0.09837064844049181
+    },
+    "board_crdt_request vs nl_author_one_exchange": {
+      "delta_pp": 3.5,
+      "improved": 41,
+      "regressed": 34,
+      "scene_cluster_ci95_pp": [
+        -4.62,
+        11.94
+      ],
+      "mcnemar_nominal_p": 0.48868297090314333
+    },
+    "board_crdt_request vs nl_author_matched": {
+      "delta_pp": 3.0,
+      "improved": 43,
+      "regressed": 37,
+      "scene_cluster_ci95_pp": [
+        -5.53,
+        11.56
+      ],
+      "mcnemar_nominal_p": 0.5764306261883931
+    }
+  },
+  "anchor_paired": {
+    "board_crdt_request vs board_lww_request": {
+      "delta_pp": 7.5,
+      "improved": 8,
+      "regressed": 5,
+      "scene_cluster_ci95_pp": [
+        -10.0,
+        25.0
+      ],
+      "mcnemar_nominal_p": 0.5810546875
+    },
+    "board_crdt_request vs board_crdt_aligned": {
+      "delta_pp": 25.0,
+      "improved": 13,
+      "regressed": 3,
+      "scene_cluster_ci95_pp": [
+        7.5,
+        42.5
+      ],
+      "mcnemar_nominal_p": 0.021270751953125
+    },
+    "board_crdt_request vs nl_author_one_exchange": {
+      "delta_pp": 0.0,
+      "improved": 7,
+      "regressed": 7,
+      "scene_cluster_ci95_pp": [
+        -17.5,
+        17.5
+      ],
+      "mcnemar_nominal_p": 1
+    },
+    "board_crdt_request vs nl_author_matched": {
+      "delta_pp": 5.0,
+      "improved": 7,
+      "regressed": 5,
+      "scene_cluster_ci95_pp": [
+        -12.5,
+        22.5
+      ],
+      "mcnemar_nominal_p": 0.7744140625
+    }
+  },
+  "diagnostics": {
+    "request_delivered": 200,
+    "model_ask_accepted": 189,
+    "reply_accepted": 200,
+    "same_as_accepted": 348,
+    "same_as_rejected": 23,
+    "answerer_obs": 578,
+    "helper_obs": 446,
+    "json_valid": 400,
+    "patch_valid": 357,
+    "with_link": 190,
+    "lww_overwrite_rows": 193,
+    "lww_missing_obs": 486,
+    "lww_broken_links": 325
+  },
+  "task_diagnostics": {
+    "anchor_recognition": {
+      "request_delivered": 40,
+      "model_ask_accepted": 40,
+      "reply_accepted": 40,
+      "same_as_accepted": 52,
+      "same_as_rejected": 6,
+      "answerer_obs": 120,
+      "helper_obs": 81,
+      "json_valid": 80,
+      "patch_valid": 73,
+      "with_link": 38,
+      "lww_overwrite_rows": 39,
+      "lww_missing_obs": 95,
+      "lww_broken_links": 50
+    },
+    "global_counting": {
+      "request_delivered": 40,
+      "model_ask_accepted": 40,
+      "reply_accepted": 40,
+      "same_as_accepted": 67,
+      "same_as_rejected": 7,
+      "answerer_obs": 105,
+      "helper_obs": 80,
+      "json_valid": 80,
+      "patch_valid": 69,
+      "with_link": 37,
+      "lww_overwrite_rows": 38,
+      "lww_missing_obs": 96,
+      "lww_broken_links": 62
+    },
+    "relative_distance": {
+      "request_delivered": 40,
+      "model_ask_accepted": 40,
+      "reply_accepted": 40,
+      "same_as_accepted": 52,
+      "same_as_rejected": 3,
+      "answerer_obs": 120,
+      "helper_obs": 83,
+      "json_valid": 80,
+      "patch_valid": 71,
+      "with_link": 38,
+      "lww_overwrite_rows": 38,
+      "lww_missing_obs": 84,
+      "lww_broken_links": 40
+    },
+    "relative_direction": {
+      "request_delivered": 40,
+      "model_ask_accepted": 29,
+      "reply_accepted": 40,
+      "same_as_accepted": 61,
+      "same_as_rejected": 4,
+      "answerer_obs": 113,
+      "helper_obs": 86,
+      "json_valid": 80,
+      "patch_valid": 65,
+      "with_link": 38,
+      "lww_overwrite_rows": 39,
+      "lww_missing_obs": 95,
+      "lww_broken_links": 57
+    },
+    "cognitive_mapping": {
+      "request_delivered": 40,
+      "model_ask_accepted": 40,
+      "reply_accepted": 40,
+      "same_as_accepted": 116,
+      "same_as_rejected": 3,
+      "answerer_obs": 120,
+      "helper_obs": 116,
+      "json_valid": 80,
+      "patch_valid": 79,
+      "with_link": 39,
+      "lww_overwrite_rows": 39,
+      "lww_missing_obs": 116,
+      "lww_broken_links": 116
+    }
+  },
+  "mean_token_breakdown": {
+    "answerer": 53.09,
+    "helper": 53.95,
+    "fallback": 0.88
+  }
+}

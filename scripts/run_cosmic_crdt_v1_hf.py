@@ -18,8 +18,9 @@ sys.path.insert(0, str(PACKAGE))
 from cosmic_loader import load_official_subset, sample_plan
 from runner import ALL_MODES, BaseBackend, run_board_mode, run_sample, summarize
 from author_dialogue import authors, run_author_dialogue
+from request_board import REQUEST_MODES, collect_request, score_request
 
-AUTHOR_MODES = ("nl_author_matched", "nl_author_official")
+AUTHOR_MODES = ("nl_author_matched", "nl_author_official", "nl_author_one_exchange")
 ALIGNED_BOARDS = ("board_lww_aligned", "board_crdt_aligned", "board_lww_r0", "board_crdt_r0")
 
 
@@ -75,11 +76,20 @@ class SampleBackend(BaseBackend):
 def sample_job(q, sample, modes, nl_turns):
     backend = SampleBackend(q)
     rows = []
+    exchange, exchange_calls = None, None
     for mode in modes:
         backend.calls.clear()
         t = time.monotonic()
         if mode in AUTHOR_MODES:
-            row = run_author_dialogue(backend, sample, native=mode == "nl_author_official")
+            row = run_author_dialogue(backend, sample, native=mode == "nl_author_official",
+                                      one_exchange=mode == "nl_author_one_exchange")
+        elif mode in REQUEST_MODES:
+            if exchange is None:
+                exchange = collect_request(backend, sample)
+                exchange_calls = list(backend.calls)
+            else:
+                backend.calls.extend(dict(call, reused=True) for call in exchange_calls)
+            row = score_request(backend, sample, exchange, mode)
         elif mode in ALIGNED_BOARDS:
             row = run_board_mode(backend, sample, use_crdt=mode.startswith("board_crdt"),
                                  mode=mode, restrict_helper=True, round0_only=mode.endswith("_r0"))
@@ -170,7 +180,7 @@ def main():
     p.add_argument("--batch", type=int, default=4)
     p.add_argument("--nl-turns", type=int, default=2)
     p.add_argument("--max-image-pixels", type=int, default=200704)
-    p.add_argument("--modes", nargs="+", choices=[*ALL_MODES, *AUTHOR_MODES, *ALIGNED_BOARDS], default=ALL_MODES)
+    p.add_argument("--modes", nargs="+", choices=[*ALL_MODES, *AUTHOR_MODES, *ALIGNED_BOARDS, *REQUEST_MODES], default=ALL_MODES)
     p.add_argument("--match-manifest", type=Path)
     a = p.parse_args()
     if not (1 <= a.shards <= 4 and 0 <= a.shard < a.shards and 1 <= a.batch <= 8):
@@ -184,7 +194,7 @@ def main():
     if torch.cuda.device_count() != 1 or "RTX 4090" not in torch.cuda.get_device_name(0):
         raise RuntimeError("Each shard must see exactly one RTX 4090")
     torch.manual_seed(a.seed + a.shard)
-    if any(mode in AUTHOR_MODES for mode in a.modes):
+    if any(mode in (*AUTHOR_MODES, *REQUEST_MODES) for mode in a.modes):
         authors()
     plan = list(sample_plan(a.data, a.per_task, a.seed))
     plan = plan[a.shard::a.shards]
@@ -201,7 +211,7 @@ def main():
         data_sources_sha256=hash_file(a.data/"sources.json"),
         model_index_sha256=hash_file(Path(a.model)/"model.safetensors.index.json"),
         decoding="greedy HF; JSON prompt without decoding constraints")
-    if any(mode in AUTHOR_MODES for mode in a.modes):
+    if any(mode in (*AUTHOR_MODES, *REQUEST_MODES) for mode in a.modes):
         vendor = ROOT / "third_party/cosmic"
         cfg["author_source"] = {str(f.relative_to(vendor)): hash_file(f) for f in [
             vendor / "main.py", *sorted((vendor / "src").glob("*.py")),

@@ -1,0 +1,94 @@
+{
+  "modes": {
+    "board_crdt_request": {
+      "n": 50,
+      "acc": 0.34,
+      "avg_comm_tokens": 107.2,
+      "avg_comm_words": 47.1,
+      "by_task": {
+        "anchor_recognition": {
+          "n": 10,
+          "acc": 0.7
+        },
+        "cognitive_mapping": {
+          "n": 10,
+          "acc": 0.4
+        },
+        "global_counting": {
+          "n": 10,
+          "acc": 0.2
+        },
+        "relative_direction": {
+          "n": 10,
+          "acc": 0.1
+        },
+        "relative_distance": {
+          "n": 10,
+          "acc": 0.3
+        }
+      },
+      "order_state_identical_rate": 1.0,
+      "answer_flip_rate": 0.0
+    },
+    "board_lww_request": {
+      "n": 50,
+      "acc": 0.28,
+      "avg_comm_tokens": 107.2,
+      "avg_comm_words": 47.1,
+      "by_task": {
+        "anchor_recognition": {
+          "n": 10,
+          "acc": 0.5
+        },
+        "cognitive_mapping": {
+          "n": 10,
+          "acc": 0.4
+        },
+        "global_counting": {
+          "n": 10,
+          "acc": 0.2
+        },
+        "relative_direction": {
+          "n": 10,
+          "acc": 0.1
+        },
+        "relative_distance": {
+          "n": 10,
+          "acc": 0.2
+        }
+      },
+      "order_state_identical_rate": 0.02,
+      "answer_flip_rate": 0.16
+    },
+    "nl_author_one_exchange": {
+      "n": 50,
+      "acc": 0.34,
+      "avg_comm_tokens": 0.0,
+      "avg_comm_words": 0.0,
+      "by_task": {
+        "anchor_recognition": {
+          "n": 10,
+          "acc": 0.7
+        },
+        "cognitive_mapping": {
+          "n": 10,
+          "acc": 0.5
+        },
+        "global_counting": {
+          "n": 10,
+          "acc": 0.1
+        },
+        "relative_direction": {
+          "n": 10,
+          "acc": 0.2
+        },
+        "relative_distance": {
+          "n": 10,
+          "acc": 0.2
+        }
+      }
+    }
+  },
+  "peak_reserved_mib": 18274.0,
+  "wall_seconds": 426.39
+}

@@ -1,0 +1,449 @@
+{
+  "data": "/home/jingyue/icml2027/projects/agent-s/datasets/cosmic",
+  "output": "results/cosmic-crdt-request-200-20261202/shard-1",
+  "model": "/home/jingyue/icml2027/projects/image-token-selector/models/Qwen3-VL-8B-Instruct",
+  "per_task": 40,
+  "seed": 42,
+  "shard": 1,
+  "shards": 4,
+  "batch": 4,
+  "nl_turns": 2,
+  "max_image_pixels": 200704,
+  "modes": [
+    "board_crdt_request",
+    "board_lww_request",
+    "nl_author_one_exchange"
+  ],
+  "match_manifest": "results/cosmic-crdt-v1-200-20261202/manifest-200.jsonl",
+  "plan": [
+    {
+      "task": "anchor_recognition",
+      "row_index": 9,
+      "sample_id": "anchor_003309",
+      "scene_id": "69ea4d4d",
+      "answer": "A",
+      "answerer_role": 2
+    },
+    {
+      "task": "anchor_recognition",
+      "row_index": 29,
+      "sample_id": "anchor_002709",
+      "scene_id": "3f22a311",
+      "answer": "B",
+      "answerer_role": 2
+    },
+    {
+      "task": "anchor_recognition",
+      "row_index": 61,
+      "sample_id": "anchor_002136",
+      "scene_id": "4ecb583e",
+      "answer": "C",
+      "answerer_role": 1
+    },
+    {
+      "task": "anchor_recognition",
+      "row_index": 79,
+      "sample_id": "anchor_005092",
+      "scene_id": "3bb411cd",
+      "answer": "A",
+      "answerer_role": 1
+    },
+    {
+      "task": "anchor_recognition",
+      "row_index": 98,
+      "sample_id": "anchor_006315",
+      "scene_id": "12c5d53e",
+      "answer": "C",
+      "answerer_role": 2
+    },
+    {
+      "task": "anchor_recognition",
+      "row_index": 113,
+      "sample_id": "anchor_004219",
+      "scene_id": "3a53442a",
+      "answer": "B",
+      "answerer_role": 2
+    },
+    {
+      "task": "anchor_recognition",
+      "row_index": 126,
+      "sample_id": "anchor_005914",
+      "scene_id": "55c6dbb5",
+      "answer": "C",
+      "answerer_role": 1
+    },
+    {
+      "task": "anchor_recognition",
+      "row_index": 176,
+      "sample_id": "anchor_001948",
+      "scene_id": "1202d726",
+      "answer": "A",
+      "answerer_role": 1
+    },
+    {
+      "task": "anchor_recognition",
+      "row_index": 199,
+      "sample_id": "anchor_000123",
+      "scene_id": "19b4bb03",
+      "answer": "B",
+      "answerer_role": 2
+    },
+    {
+      "task": "anchor_recognition",
+      "row_index": 222,
+      "sample_id": "anchor_000149",
+      "scene_id": "1ebba0bb",
+      "answer": "C",
+      "answerer_role": 2
+    },
+    {
+      "task": "global_counting",
+      "row_index": 21,
+      "sample_id": "counting_001611",
+      "scene_id": "7768ee54",
+      "answer": "A",
+      "answerer_role": 2
+    },
+    {
+      "task": "global_counting",
+      "row_index": 41,
+      "sample_id": "counting_002097",
+      "scene_id": "703b65a1",
+      "answer": "B",
+      "answerer_role": 2
+    },
+    {
+      "task": "global_counting",
+      "row_index": 59,
+      "sample_id": "counting_002861",
+      "scene_id": "289aca5e",
+      "answer": "A",
+      "answerer_role": 1
+    },
+    {
+      "task": "global_counting",
+      "row_index": 92,
+      "sample_id": "counting_003642",
+      "scene_id": "ae1b307",
+      "answer": "B",
+      "answerer_role": 1
+    },
+    {
+      "task": "global_counting",
+      "row_index": 115,
+      "sample_id": "counting_004376",
+      "scene_id": "6f09c94a",
+      "answer": "A",
+      "answerer_role": 1
+    },
+    {
+      "task": "global_counting",
+      "row_index": 153,
+      "sample_id": "counting_005869",
+      "scene_id": "2b936f71",
+      "answer": "B",
+      "answerer_role": 1
+    },
+    {
+      "task": "global_counting",
+      "row_index": 171,
+      "sample_id": "counting_005678",
+      "scene_id": "7b8e0fe1",
+      "answer": "B",
+      "answerer_role": 2
+    },
+    {
+      "task": "global_counting",
+      "row_index": 185,
+      "sample_id": "counting_006038",
+      "scene_id": "4bed327f",
+      "answer": "B",
+      "answerer_role": 2
+    },
+    {
+      "task": "global_counting",
+      "row_index": 207,
+      "sample_id": "counting_006702",
+      "scene_id": "48aec783",
+      "answer": "C",
+      "answerer_role": 1
+    },
+    {
+      "task": "global_counting",
+      "row_index": 223,
+      "sample_id": "counting_009018",
+      "scene_id": "3ce57f2b",
+      "answer": "B",
+      "answerer_role": 2
+    },
+    {
+      "task": "relative_distance",
+      "row_index": 4,
+      "sample_id": "relative_distance_009599",
+      "scene_id": "1de83ff",
+      "answer": "D",
+      "answerer_role": 2
+    },
+    {
+      "task": "relative_distance",
+      "row_index": 16,
+      "sample_id": "relative_distance_013382",
+      "scene_id": "777b7914",
+      "answer": "A",
+      "answerer_role": 2
+    },
+    {
+      "task": "relative_distance",
+      "row_index": 55,
+      "sample_id": "relative_distance_000404",
+      "scene_id": "288a1cee",
+      "answer": "C",
+      "answerer_role": 2
+    },
+    {
+      "task": "relative_distance",
+      "row_index": 68,
+      "sample_id": "relative_distance_014220",
+      "scene_id": "669062ae",
+      "answer": "D",
+      "answerer_role": 1
+    },
+    {
+      "task": "relative_distance",
+      "row_index": 115,
+      "sample_id": "relative_distance_001239",
+      "scene_id": "141528e2",
+      "answer": "B",
+      "answerer_role": 1
+    },
+    {
+      "task": "relative_distance",
+      "row_index": 127,
+      "sample_id": "relative_distance_008448",
+      "scene_id": "261dded2",
+      "answer": "C",
+      "answerer_role": 1
+    },
+    {
+      "task": "relative_distance",
+      "row_index": 156,
+      "sample_id": "relative_distance_012515",
+      "scene_id": "38efef66",
+      "answer": "C",
+      "answerer_role": 1
+    },
+    {
+      "task": "relative_distance",
+      "row_index": 174,
+      "sample_id": "relative_distance_003031",
+      "scene_id": "4e5ccf43",
+      "answer": "A",
+      "answerer_role": 1
+    },
+    {
+      "task": "relative_distance",
+      "row_index": 192,
+      "sample_id": "relative_distance_013522",
+      "scene_id": "6a6bc796",
+      "answer": "D",
+      "answerer_role": 2
+    },
+    {
+      "task": "relative_distance",
+      "row_index": 205,
+      "sample_id": "relative_distance_004877",
+      "scene_id": "73ea12aa",
+      "answer": "C",
+      "answerer_role": 2
+    },
+    {
+      "task": "relative_direction",
+      "row_index": 8,
+      "sample_id": "spatial_009878",
+      "scene_id": "284c9c0f",
+      "answer": "A",
+      "answerer_role": 1
+    },
+    {
+      "task": "relative_direction",
+      "row_index": 28,
+      "sample_id": "spatial_001952",
+      "scene_id": "5d4340ae",
+      "answer": "D",
+      "answerer_role": 2
+    },
+    {
+      "task": "relative_direction",
+      "row_index": 59,
+      "sample_id": "spatial_001183",
+      "scene_id": "25e14642",
+      "answer": "B",
+      "answerer_role": 2
+    },
+    {
+      "task": "relative_direction",
+      "row_index": 105,
+      "sample_id": "spatial_004726",
+      "scene_id": "7e64eedd",
+      "answer": "C",
+      "answerer_role": 2
+    },
+    {
+      "task": "relative_direction",
+      "row_index": 143,
+      "sample_id": "spatial_007578",
+      "scene_id": "4cdb2841",
+      "answer": "C",
+      "answerer_role": 1
+    },
+    {
+      "task": "relative_direction",
+      "row_index": 154,
+      "sample_id": "spatial_007399",
+      "scene_id": "21d94feb",
+      "answer": "C",
+      "answerer_role": 1
+    },
+    {
+      "task": "relative_direction",
+      "row_index": 184,
+      "sample_id": "spatial_007637",
+      "scene_id": "74719ef5",
+      "answer": "B",
+      "answerer_role": 2
+    },
+    {
+      "task": "relative_direction",
+      "row_index": 201,
+      "sample_id": "spatial_001541",
+      "scene_id": "4c68d4a9",
+      "answer": "B",
+      "answerer_role": 2
+    },
+    {
+      "task": "relative_direction",
+      "row_index": 221,
+      "sample_id": "spatial_004242",
+      "scene_id": "22e315f",
+      "answer": "A",
+      "answerer_role": 1
+    },
+    {
+      "task": "relative_direction",
+      "row_index": 231,
+      "sample_id": "spatial_006555",
+      "scene_id": "2f13b288",
+      "answer": "D",
+      "answerer_role": 2
+    },
+    {
+      "task": "cognitive_mapping",
+      "row_index": 11,
+      "sample_id": "map_000213",
+      "scene_id": "12c5d53e",
+      "answer": "A",
+      "answerer_role": 2
+    },
+    {
+      "task": "cognitive_mapping",
+      "row_index": 39,
+      "sample_id": "map_000533",
+      "scene_id": "17bc1671",
+      "answer": "A",
+      "answerer_role": 1
+    },
+    {
+      "task": "cognitive_mapping",
+      "row_index": 83,
+      "sample_id": "map_001778",
+      "scene_id": "3ce9bbb",
+      "answer": "B",
+      "answerer_role": 1
+    },
+    {
+      "task": "cognitive_mapping",
+      "row_index": 96,
+      "sample_id": "map_001860",
+      "scene_id": "63b4825b",
+      "answer": "B",
+      "answerer_role": 1
+    },
+    {
+      "task": "cognitive_mapping",
+      "row_index": 117,
+      "sample_id": "map_002088",
+      "scene_id": "41b0b01c",
+      "answer": "A",
+      "answerer_role": 1
+    },
+    {
+      "task": "cognitive_mapping",
+      "row_index": 130,
+      "sample_id": "map_002904",
+      "scene_id": "4bf2d791",
+      "answer": "A",
+      "answerer_role": 1
+    },
+    {
+      "task": "cognitive_mapping",
+      "row_index": 144,
+      "sample_id": "map_000169",
+      "scene_id": "772a5250",
+      "answer": "B",
+      "answerer_role": 2
+    },
+    {
+      "task": "cognitive_mapping",
+      "row_index": 175,
+      "sample_id": "map_000659",
+      "scene_id": "4f271501",
+      "answer": "B",
+      "answerer_role": 2
+    },
+    {
+      "task": "cognitive_mapping",
+      "row_index": 216,
+      "sample_id": "map_000904",
+      "scene_id": "3477be8d",
+      "answer": "A",
+      "answerer_role": 2
+    },
+    {
+      "task": "cognitive_mapping",
+      "row_index": 245,
+      "sample_id": "map_002165",
+      "scene_id": "5b4d16de",
+      "answer": "B",
+      "answerer_role": 2
+    }
+  ],
+  "code": {
+    "protocol.py": "f4dd64c44258763381d5ca4a28e6c3307af5a36373d2f3cf583ab86ebfc52cfb",
+    "request_board.py": "5a8f1e5e1b4d71de78fbbbc64a959d122f7c56a024f67651f9e4cf102e677297",
+    "cosmic_loader.py": "2cde49d717c9f5e167f5e10dce328cf3daafb2d9623e6d43988629c76f61e1a4",
+    "runner.py": "f99a5f985553b635ff87ad28966fc5d9a3373f5e7dc10374634897b7f0105f77",
+    "board.py": "64b15e70030ea78328f838b46a5c868cad55727e51f24f3c84ce8848c800288f",
+    "author_dialogue.py": "194ea3b7ab99e92d327642a52a703448732999b8cf844bb20baf9f3654bb1f78",
+    "run_cosmic_crdt_v1_hf.py": "fb0d3bf88fd8870ae4292a1aa3a2dfc484289d8fa28b9e7af99777362564d536"
+  },
+  "torch": "2.14.1+cu130",
+  "transformers": "5.20.2",
+  "data_sources_sha256": "c6eff6ae80085b1d9d72d280ee2b55c330e8ae0d379062e3ac6a7cd3ca16e038",
+  "model_index_sha256": "520b2e05079402e9468a8701d03d1154d14b2599593afb6effa7fb60c1bff070",
+  "decoding": "greedy HF; JSON prompt without decoding constraints",
+  "author_source": {
+    "main.py": "cbf05cf9e990b17238dd1dac9decdb33daebc7db6b8fa8ef8842b1b94420c955",
+    "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/agent.py": "0c7b8a1d8abf683a7f8cdeb738f15a52741be3d445b292e9298b62b777a7d85e",
+    "src/conv_utils.py": "f3566e1533192dee48568a4c331c3d187c59f3a433873b955c4c7fdf5f5fb5f9",
+    "src/conversation.py": "0ded54de28281d45fd8c728bdf3f4d967e3a1174bfe633ff522d8215de61e4a6",
+    "src/utils.py": "1296023f1b1ac1d3a40fd2d5ed2eb140446e6bc7287751ffc866fa999e729922",
+    "scripts/eval/qwen_8B_eval_anchor_recognition.sh": "b791bdb0e2e92763d55bdeedac2d0dde0992af7d02cd4bbb0d9c22075f54bb91",
+    "scripts/eval/qwen_8B_eval_cognitive_mapping.sh": "e915f63a453d0c5d6067c061cc3559bd4be31704a41a9fd02bfff219bb4222d3",
+    "scripts/eval/qwen_8B_eval_global_counting.sh": "9210926232f89d98683207f4036d3941bd0c29e9c19b9aef21ace0c31e32579b",
+    "scripts/eval/qwen_8B_eval_relative_direction.sh": "46710d119c0ac0351a8dcc8d55f17107a62fa4aadbc309e550e7dd1793c9589b",
+    "scripts/eval/qwen_8B_eval_relative_distance.sh": "27052c7fddfc46d269b1d91d119e67995bffb201bbae24acc54132661254142b"
+  },
+  "native_decoding": "HF sampling at temperature 1.0; other sampling values from model generation_config",
+  "match_manifest_sha256": "5ad279159e763723099d5aa09e035ea9e2c8a5b99c1e8fdb031b4b44af056517"
+}
