@@ -1,0 +1,97 @@
+{
+  "cases": 48,
+  "root_scenarios": 39,
+  "metrics": {
+    "fixed_schema": {
+      "any_valid": 39,
+      "oracle": 30,
+      "mbr": 30,
+      "whole_vote": 30,
+      "all_8_max_cap": 0
+    },
+    "shuffled_schema": {
+      "any_valid": 47,
+      "oracle": 36,
+      "mbr": 34,
+      "whole_vote": 34,
+      "all_8_max_cap": 0
+    },
+    "hot_fixed_schema": {
+      "any_valid": 41,
+      "oracle": 32,
+      "mbr": 32,
+      "whole_vote": 32,
+      "all_8_max_cap": 0
+    },
+    "fixed_first_key": {
+      "any_valid": 48,
+      "oracle": 36,
+      "mbr": 36,
+      "whole_vote": 36,
+      "all_8_max_cap": 0
+    },
+    "varied_first_key": {
+      "any_valid": 48,
+      "oracle": 37,
+      "mbr": 34,
+      "whole_vote": 35,
+      "all_8_max_cap": 0
+    }
+  },
+  "comparisons": {
+    "shuffled_schema_vs_fixed_schema": {
+      "oracle": {
+        "wins": 6,
+        "losses": 0,
+        "wins_where_reference_has_valid": 0,
+        "wins_by_tool": {
+          "get_flight_cost": 1,
+          "book_flight": 5
+        }
+      },
+      "mbr": {
+        "wins": 6,
+        "losses": 2,
+        "wins_where_reference_has_valid": 0,
+        "wins_by_tool": {
+          "get_flight_cost": 1,
+          "book_flight": 5
+        }
+      }
+    },
+    "shuffled_schema_vs_hot_fixed_schema": {
+      "oracle": {
+        "wins": 4,
+        "losses": 0,
+        "wins_where_reference_has_valid": 0,
+        "wins_by_tool": {
+          "book_flight": 4
+        }
+      },
+      "mbr": {
+        "wins": 4,
+        "losses": 2,
+        "wins_where_reference_has_valid": 0,
+        "wins_by_tool": {
+          "book_flight": 4
+        }
+      }
+    },
+    "varied_first_key_vs_fixed_first_key": {
+      "oracle": {
+        "wins": 1,
+        "losses": 0,
+        "wins_where_reference_has_valid": 1,
+        "wins_by_tool": {
+          "compute_exchange_rate": 1
+        }
+      },
+      "mbr": {
+        "wins": 0,
+        "losses": 2,
+        "wins_where_reference_has_valid": 0,
+        "wins_by_tool": {}
+      }
+    }
+  }
+}

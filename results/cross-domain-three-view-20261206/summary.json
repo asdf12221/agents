@@ -1,0 +1,138 @@
+{
+  "budget": 7,
+  "all": {
+    "n": 36,
+    "hard_infeasible": 0,
+    "hard_covered": 1,
+    "controls": {
+      "A": 23,
+      "B": 20,
+      "C": 11,
+      "AB": 4,
+      "AC": 1,
+      "BC": 5,
+      "ABC": 17,
+      "union": 12
+    },
+    "methods": {
+      "direct": {
+        "exact": 12,
+        "mae": 1.0277777777777777
+      },
+      "max_single": {
+        "exact": 7,
+        "mae": 1.5277777777777777
+      },
+      "soft_pairwise": {
+        "exact": 2,
+        "mae": 2.9722222222222223
+      },
+      "soft_all_queries": {
+        "exact": 2,
+        "mae": 2.9722222222222223
+      },
+      "extra_random": {
+        "exact": 2,
+        "mae": 2.9722222222222223
+      },
+      "extra_low_margin": {
+        "exact": 2,
+        "mae": 2.9722222222222223
+      },
+      "extra_interval_width": {
+        "exact": 2,
+        "mae": 2.9722222222222223
+      }
+    }
+  },
+  "ambiguous_matched_pair": {
+    "n": 16,
+    "hard_infeasible": 0,
+    "hard_covered": 0,
+    "controls": {
+      "A": 12,
+      "B": 9,
+      "C": 3,
+      "AB": 0,
+      "AC": 0,
+      "BC": 0,
+      "ABC": 8,
+      "union": 9
+    },
+    "methods": {
+      "direct": {
+        "exact": 9,
+        "mae": 0.4375
+      },
+      "max_single": {
+        "exact": 7,
+        "mae": 0.625
+      },
+      "soft_pairwise": {
+        "exact": 0,
+        "mae": 3.875
+      },
+      "soft_all_queries": {
+        "exact": 0,
+        "mae": 3.875
+      },
+      "extra_random": {
+        "exact": 0,
+        "mae": 3.875
+      },
+      "extra_low_margin": {
+        "exact": 0,
+        "mae": 3.875
+      },
+      "extra_interval_width": {
+        "exact": 0,
+        "mae": 3.875
+      }
+    }
+  },
+  "other_scenes": {
+    "n": 20,
+    "hard_infeasible": 0,
+    "hard_covered": 1,
+    "controls": {
+      "A": 11,
+      "B": 11,
+      "C": 8,
+      "AB": 4,
+      "AC": 1,
+      "BC": 5,
+      "ABC": 9,
+      "union": 3
+    },
+    "methods": {
+      "direct": {
+        "exact": 3,
+        "mae": 1.5
+      },
+      "max_single": {
+        "exact": 0,
+        "mae": 2.25
+      },
+      "soft_pairwise": {
+        "exact": 2,
+        "mae": 2.25
+      },
+      "soft_all_queries": {
+        "exact": 2,
+        "mae": 2.25
+      },
+      "extra_random": {
+        "exact": 2,
+        "mae": 2.25
+      },
+      "extra_low_margin": {
+        "exact": 2,
+        "mae": 2.25
+      },
+      "extra_interval_width": {
+        "exact": 2,
+        "mae": 2.25
+      }
+    }
+  }
+}

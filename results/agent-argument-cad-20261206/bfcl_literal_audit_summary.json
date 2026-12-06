@@ -1,0 +1,23 @@
+{
+  "base": {
+    "cases": 200,
+    "query_sha256": "1a21a995d06fd6f20ba55de7bced30ef953ec35e998f502ec2ecf4d66ef1c43a",
+    "ground_truth_sha256": "1fee67823b317571649177dd89d63969feaae4e810cc7448ee55ba797fb7c8fc",
+    "later_turn_literal_string_arguments": {
+      "earlier_user_only": 114,
+      "current_user": 456,
+      "never_literal_in_user_turns": 311
+    }
+  },
+  "long_context": {
+    "cases": 200,
+    "query_sha256": "78c3268c5cc8e97c0f4ec6c811b3b9a2bba14323b1830b7a874b06d822749324",
+    "ground_truth_sha256": "e82aa0e839c39d23c64a05834f7ae024d7c9738ec21738ecee78dc876e3d0d18",
+    "later_turn_literal_string_arguments": {
+      "earlier_user_only": 114,
+      "current_user": 463,
+      "never_literal_in_user_turns": 306
+    }
+  },
+  "interpretation": "User-string occurrence heuristic. Absence is not evidence for tool provenance."
+}

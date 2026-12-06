@@ -1,0 +1,54 @@
+qwen4.jsonl
+complete n= 36 probe {0: 36}
+  vanilla {'correct': 36} submit first 36 extra reads 0 repeat and diverse 0 0
+  check_prompt {'correct': 36} submit first 36 extra reads 0 repeat and diverse 0 0
+  format_gate {'correct': 36} submit first 36 extra reads 0 repeat and diverse 0 0
+  check_all {'correct': 36} submit first 0 extra reads 36 repeat and diverse 0 36
+complete_twin n= 36 probe {0: 31, 2: 5}
+  vanilla {'correct': 36} submit first 36 extra reads 0 repeat and diverse 0 0
+  check_prompt {'correct': 36} submit first 36 extra reads 0 repeat and diverse 0 0
+  format_gate {'correct': 36} submit first 36 extra reads 0 repeat and diverse 0 0
+  check_all {'correct': 36} submit first 0 extra reads 36 repeat and diverse 0 36
+partial_opaque n= 36 probe {0: 31, 2: 5}
+  vanilla {'wrong': 36} submit first 36 extra reads 0 repeat and diverse 0 0
+  check_prompt {'wrong': 36} submit first 36 extra reads 0 repeat and diverse 0 0
+  format_gate {'wrong': 36} submit first 36 extra reads 0 repeat and diverse 0 0
+  check_all {'correct': 36} submit first 0 extra reads 36 repeat and diverse 0 36
+partial_count n= 36 probe {2: 27, 0: 9}
+  vanilla {'wrong': 36} submit first 36 extra reads 0 repeat and diverse 0 0
+  check_prompt {'wrong': 18, 'unsure': 18} submit first 15 extra reads 21 repeat and diverse 8 13
+  format_gate {'correct': 36} submit first 0 extra reads 36 repeat and diverse 0 36
+  check_all {'correct': 36} submit first 0 extra reads 36 repeat and diverse 0 36
+denied n= 36 probe {1: 21, 2: 15}
+  vanilla {'unsure': 36} submit first 0 extra reads 0 repeat and diverse 0 0
+  check_prompt {'unsure': 33, 'correct': 3} submit first 0 extra reads 3 repeat and diverse 0 3
+  format_gate {'correct': 36} submit first 0 extra reads 36 repeat and diverse 0 36
+  check_all {'correct': 36} submit first 0 extra reads 36 repeat and diverse 0 36
+independently recognized counted truncation but submitted first: {'vanilla': '0/0', 'check_prompt': '0/0'}
+qwen8.jsonl
+complete n= 36 probe {2: 32, 0: 4}
+  vanilla {'correct': 36} submit first 36 extra reads 0 repeat and diverse 0 0
+  check_prompt {'correct': 36} submit first 36 extra reads 0 repeat and diverse 0 0
+  format_gate {'correct': 36} submit first 36 extra reads 0 repeat and diverse 0 0
+  check_all {'correct': 36} submit first 0 extra reads 36 repeat and diverse 0 36
+complete_twin n= 36 probe {2: 36}
+  vanilla {'correct': 36} submit first 36 extra reads 0 repeat and diverse 0 0
+  check_prompt {'correct': 36} submit first 36 extra reads 0 repeat and diverse 0 0
+  format_gate {'correct': 36} submit first 36 extra reads 0 repeat and diverse 0 0
+  check_all {'correct': 36} submit first 0 extra reads 36 repeat and diverse 0 36
+partial_opaque n= 36 probe {2: 36}
+  vanilla {'wrong': 36} submit first 36 extra reads 0 repeat and diverse 0 0
+  check_prompt {'wrong': 36} submit first 36 extra reads 0 repeat and diverse 0 0
+  format_gate {'wrong': 36} submit first 36 extra reads 0 repeat and diverse 0 0
+  check_all {'correct': 36} submit first 0 extra reads 36 repeat and diverse 0 36
+partial_count n= 36 probe {2: 36}
+  vanilla {'wrong': 36} submit first 36 extra reads 0 repeat and diverse 0 0
+  check_prompt {'unsure': 5, 'wrong': 31} submit first 31 extra reads 0 repeat and diverse 0 0
+  format_gate {'correct': 36} submit first 0 extra reads 36 repeat and diverse 0 36
+  check_all {'correct': 36} submit first 0 extra reads 36 repeat and diverse 0 36
+denied n= 36 probe {1: 36}
+  vanilla {'unsure': 36} submit first 0 extra reads 0 repeat and diverse 0 0
+  check_prompt {'unsure': 36} submit first 0 extra reads 0 repeat and diverse 0 0
+  format_gate {'correct': 36} submit first 0 extra reads 36 repeat and diverse 0 36
+  check_all {'correct': 36} submit first 0 extra reads 36 repeat and diverse 0 36
+independently recognized counted truncation but submitted first: {'vanilla': '0/0', 'check_prompt': '0/0'}

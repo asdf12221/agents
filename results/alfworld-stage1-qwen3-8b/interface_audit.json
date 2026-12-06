@@ -1,0 +1,232 @@
+{
+  "counts": {
+    "episodes": 60,
+    "steps": 2100,
+    "outside_admissible": 1893,
+    "recorded_invalid": 1893,
+    "observation_mismatches": 0,
+    "won_flag_mismatches": 0,
+    "admissible_invalid_disagreement": 0,
+    "episodes_with_5_consecutive_admissible": 7,
+    "episodes_solved": 0
+  },
+  "distinct_floorplans": 4,
+  "by_step": {
+    "0": {
+      "steps": 60,
+      "outside_admissible": 60
+    },
+    "1": {
+      "steps": 60,
+      "outside_admissible": 50
+    },
+    "2": {
+      "steps": 60,
+      "outside_admissible": 54
+    },
+    "3": {
+      "steps": 60,
+      "outside_admissible": 57
+    },
+    "4": {
+      "steps": 60,
+      "outside_admissible": 55
+    },
+    "5": {
+      "steps": 60,
+      "outside_admissible": 56
+    },
+    "6": {
+      "steps": 60,
+      "outside_admissible": 56
+    },
+    "7": {
+      "steps": 60,
+      "outside_admissible": 54
+    },
+    "8": {
+      "steps": 60,
+      "outside_admissible": 55
+    },
+    "9": {
+      "steps": 60,
+      "outside_admissible": 53
+    },
+    "10": {
+      "steps": 60,
+      "outside_admissible": 52
+    },
+    "11": {
+      "steps": 60,
+      "outside_admissible": 54
+    },
+    "12": {
+      "steps": 60,
+      "outside_admissible": 53
+    },
+    "13": {
+      "steps": 60,
+      "outside_admissible": 55
+    },
+    "14": {
+      "steps": 60,
+      "outside_admissible": 55
+    },
+    "15": {
+      "steps": 60,
+      "outside_admissible": 53
+    },
+    "16": {
+      "steps": 60,
+      "outside_admissible": 54
+    },
+    "17": {
+      "steps": 60,
+      "outside_admissible": 52
+    },
+    "18": {
+      "steps": 60,
+      "outside_admissible": 55
+    },
+    "19": {
+      "steps": 60,
+      "outside_admissible": 52
+    },
+    "20": {
+      "steps": 60,
+      "outside_admissible": 51
+    },
+    "21": {
+      "steps": 60,
+      "outside_admissible": 52
+    },
+    "22": {
+      "steps": 60,
+      "outside_admissible": 54
+    },
+    "23": {
+      "steps": 60,
+      "outside_admissible": 54
+    },
+    "24": {
+      "steps": 60,
+      "outside_admissible": 52
+    },
+    "25": {
+      "steps": 60,
+      "outside_admissible": 55
+    },
+    "26": {
+      "steps": 60,
+      "outside_admissible": 55
+    },
+    "27": {
+      "steps": 60,
+      "outside_admissible": 52
+    },
+    "28": {
+      "steps": 60,
+      "outside_admissible": 56
+    },
+    "29": {
+      "steps": 60,
+      "outside_admissible": 54
+    },
+    "30": {
+      "steps": 60,
+      "outside_admissible": 53
+    },
+    "31": {
+      "steps": 60,
+      "outside_admissible": 54
+    },
+    "32": {
+      "steps": 60,
+      "outside_admissible": 55
+    },
+    "33": {
+      "steps": 60,
+      "outside_admissible": 56
+    },
+    "34": {
+      "steps": 60,
+      "outside_admissible": 55
+    }
+  },
+  "top_early_invalid_actions": [
+    [
+      "look around",
+      69
+    ],
+    [
+      "open fridge 1",
+      45
+    ],
+    [
+      "open drawer 1",
+      27
+    ],
+    [
+      "open drawer 2",
+      14
+    ],
+    [
+      "open cabinet 1",
+      13
+    ],
+    [
+      "open drawer 3",
+      12
+    ],
+    [
+      "turn on desklamp 1",
+      9
+    ],
+    [
+      "look in cabinet 1",
+      7
+    ],
+    [
+      "open drawer 4",
+      7
+    ],
+    [
+      "open cabinet 2",
+      6
+    ],
+    [
+      "look in shelf 1",
+      5
+    ],
+    [
+      "look in cabinet 2",
+      4
+    ]
+  ],
+  "example_early_invalid_actions": [
+    {
+      "episode": 0,
+      "step": 0,
+      "action": "open fridge 1",
+      "observation": "Nothing happens."
+    },
+    {
+      "episode": 0,
+      "step": 1,
+      "action": "open fridge 1",
+      "observation": "Nothing happens."
+    },
+    {
+      "episode": 0,
+      "step": 2,
+      "action": "open fridge 1",
+      "observation": "Nothing happens."
+    },
+    {
+      "episode": 0,
+      "step": 3,
+      "action": "open fridge 1",
+      "observation": "Nothing happens."
+    }
+  ]
+}

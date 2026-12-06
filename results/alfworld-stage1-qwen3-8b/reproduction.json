@@ -1,0 +1,32 @@
+{
+  "input_sha256": {
+    "input.zip": "db99f8d82723ff751886d342dddd1287169cf90c547adef5579f43027972a58b",
+    "config.yaml": "2fb5f24f344eaaf14d517605a27c248b9bb1bce445ca22f5fc4eb8a6d3156863",
+    "models/Qwen3-8B/config.json": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+    "models/Qwen3-8B/model.safetensors.index.json": "f9fdbcb91c23971c13ec5d5f2573d2349e8f61f2f049371ec699281748fdb1bc",
+    "json_2.1.1_json.zip": "25171f16e20ad7b048c47275c45b0babf3aa1cbab29cec97387922350a9844bc",
+    "tw-resume.zip": "5df77ea759f2211a4106082839ddbbb790f1ba4e7d097ed732cf453f72aa36cf"
+  },
+  "packages": {
+    "numpy": "2.2.6",
+    "torch": "2.14.1",
+    "transformers": "5.20.2",
+    "accelerate": "1.15.0",
+    "pyyaml": "6.0.3",
+    "alfworld": "0.4.2",
+    "textworld": "1.8.0"
+  },
+  "dataset_releases": [
+    "https://github.com/alfworld/alfworld/releases/tag/0.2.2",
+    "https://github.com/alfworld/alfworld/releases/tag/0.4.2"
+  ],
+  "textworld_seed": 1234,
+  "inference": {
+    "dtype": "bfloat16",
+    "thinking": false,
+    "admissible_hints": false,
+    "temperature": 0.0,
+    "max_new_tokens": 96,
+    "steps": 35
+  }
+}

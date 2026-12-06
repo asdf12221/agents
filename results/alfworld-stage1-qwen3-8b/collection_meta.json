@@ -1,0 +1,87 @@
+{
+  "model": "/home/jingyue/icml2027/projects/steering-agent/models/Qwen3-8B",
+  "split": "eval_out_of_distribution",
+  "layers": [
+    12,
+    16,
+    20,
+    24,
+    28,
+    32
+  ],
+  "max_steps": 35,
+  "start_episode": 0,
+  "num_episodes": 60,
+  "total_steps": 2100,
+  "textworld_seed": 1234,
+  "shards": [
+    {
+      "model": "/home/jingyue/icml2027/projects/steering-agent/models/Qwen3-8B",
+      "split": "eval_out_of_distribution",
+      "start_episode": 0,
+      "num_episodes": 15,
+      "total_steps": 525,
+      "layers": [
+        12,
+        16,
+        20,
+        24,
+        28,
+        32
+      ],
+      "max_steps": 35,
+      "elapsed_s": 673.0
+    },
+    {
+      "model": "/home/jingyue/icml2027/projects/steering-agent/models/Qwen3-8B",
+      "split": "eval_out_of_distribution",
+      "start_episode": 15,
+      "num_episodes": 15,
+      "total_steps": 525,
+      "layers": [
+        12,
+        16,
+        20,
+        24,
+        28,
+        32
+      ],
+      "max_steps": 35,
+      "elapsed_s": 617.7
+    },
+    {
+      "model": "/home/jingyue/icml2027/projects/steering-agent/models/Qwen3-8B",
+      "split": "eval_out_of_distribution",
+      "start_episode": 30,
+      "num_episodes": 15,
+      "total_steps": 525,
+      "layers": [
+        12,
+        16,
+        20,
+        24,
+        28,
+        32
+      ],
+      "max_steps": 35,
+      "elapsed_s": 648.4
+    },
+    {
+      "model": "/home/jingyue/icml2027/projects/steering-agent/models/Qwen3-8B",
+      "split": "eval_out_of_distribution",
+      "start_episode": 45,
+      "num_episodes": 15,
+      "total_steps": 525,
+      "layers": [
+        12,
+        16,
+        20,
+        24,
+        28,
+        32
+      ],
+      "max_steps": 35,
+      "elapsed_s": 666.8
+    }
+  ]
+}
