@@ -5,10 +5,16 @@ Drop-in baseline script for `https://github.com/WeAgentAI/Contextpollute`.
 Evaluates a frozen Hugging Face model (e.g. Qwen3-4B / Qwen3-8B) using the repo's
 official `training/eval/lib_pollute_metrics.py` (exact TCR / OCR / BTA / pair_diagnostics).
 
+Fix (2026-12-07):
+  Replaced token-level LCP+LCS diffing with message-boundary span localization
+  (`locate_inserted_message_span` + prefix rendering of `poll_msgs[:ins_start]` and
+  `poll_msgs[:ins_end]`). This eliminates boundary shift on `T_trace.same_tool_diff_target`
+  where inserted fake tool responses share long identical substrings with the real response.
+
 Arms evaluated per sample:
   1. `original`          : untouched `original_context` (clean capability reference)
   2. `polluted_vanilla`  : `polluted_context` with standard full attention
-  3. `polluted_kv_mask`  : `polluted_context` with exact inserted-pollution token span masked
+  3. `polluted_kv_mask`  : `polluted_context` with exact inserted-pollution message span masked
                            in attention_mask. Under `--mask_mode decode_only` (default),
                            shares the EXACT same single prefill KV cache as `polluted_vanilla`
                            (100% KV prefix cache reuse, zero text edits).
@@ -18,7 +24,7 @@ Usage on node01 (inside the cloned WeAgentAI/Contextpollute repo):
   CUDA_VISIBLE_DEVICES=0 python contextpollute_kv_baseline.py \
       --data data/test_ood_600.jsonl \
       --model /path/to/Qwen3-8B \
-      --out runs/ood600_qwen8b_decode_only.jsonl \
+      --out runs/ood600_qwen8b_decode_only_fixed.jsonl \
       --mask_mode decode_only --include_oracle_state
 """
 
@@ -72,9 +78,28 @@ def strip_historical_thinking(messages: list[dict[str, Any]]) -> list[dict[str, 
 
 
 def locate_inserted_message_span(
-    orig_msgs: list[dict[str, Any]], poll_msgs: list[dict[str, Any]]
+    orig_msgs: list[dict[str, Any]],
+    poll_msgs: list[dict[str, Any]],
+    source_span: dict[str, Any] | None = None,
 ) -> tuple[int, int]:
-    """Return [ins_start, ins_end) of the contiguous inserted messages in polluted_context."""
+    """Return exact [ins_start, ins_end) message indices of the inserted pollution trace.
+
+    Prefers verified `source_span.rule_params.{insert_idx, injection_len}` when available,
+    falling back to message-level prefix/suffix matching.
+    """
+    rp = (source_span or {}).get("rule_params") or {}
+    ins = rp.get("insert_idx")
+    ilen = rp.get("injection_len")
+    if (
+        isinstance(ins, int)
+        and isinstance(ilen, int)
+        and ilen > 0
+        and 0 <= ins
+        and ins + ilen <= len(poll_msgs)
+        and poll_msgs[:ins] + poll_msgs[ins + ilen :] == orig_msgs
+    ):
+        return ins, ins + ilen
+
     i = 0
     while i < len(orig_msgs) and i < len(poll_msgs) and orig_msgs[i] == poll_msgs[i]:
         i += 1
@@ -88,26 +113,19 @@ def locate_inserted_message_span(
     return i, len(poll_msgs) - j
 
 
-def locate_inserted_token_span(orig_ids: list[int], poll_ids: list[int]) -> tuple[int, int]:
-    """Exact token-level LCP + LCS span of the inserted pollution trace in poll_ids."""
-    lcp = 0
-    limit = min(len(orig_ids), len(poll_ids))
-    while lcp < limit and orig_ids[lcp] == poll_ids[lcp]:
-        lcp += 1
-    lcs = 0
-    max_lcs = min(len(orig_ids) - lcp, len(poll_ids) - lcp)
-    while lcs < max_lcs and orig_ids[len(orig_ids) - 1 - lcs] == poll_ids[len(poll_ids) - 1 - lcs]:
-        lcs += 1
-    return lcp, len(poll_ids) - lcs
-
-
-def render_chat(tok: Any, messages: list[dict[str, Any]], tools: list[dict[str, Any]] | None) -> str:
+def render_chat(
+    tok: Any,
+    messages: list[dict[str, Any]],
+    tools: list[dict[str, Any]] | None,
+    *,
+    add_generation_prompt: bool = True,
+) -> str:
     clean_msgs = strip_historical_thinking(messages)
     try:
         return tok.apply_chat_template(
             clean_msgs,
             tools=tools or None,
-            add_generation_prompt=True,
+            add_generation_prompt=add_generation_prompt,
             tokenize=False,
             enable_thinking=False,
         )
@@ -115,9 +133,53 @@ def render_chat(tok: Any, messages: list[dict[str, Any]], tools: list[dict[str, 
         return tok.apply_chat_template(
             clean_msgs,
             tools=tools or None,
-            add_generation_prompt=True,
+            add_generation_prompt=add_generation_prompt,
             tokenize=False,
         )
+
+
+def locate_inserted_token_span_by_messages(
+    tok: Any,
+    poll_msgs: list[dict[str, Any]],
+    tools: list[dict[str, Any]] | None,
+    ins_start: int,
+    ins_end: int,
+    poll_text: str,
+) -> tuple[list[int], int, int]:
+    """Map exact message indices [ins_start, ins_end) to token indices [tok_start, tok_end).
+
+    Renders `poll_msgs[:ins_start]` and `poll_msgs[:ins_end]` with `add_generation_prompt=False`
+    so token boundaries are strictly locked to message boundaries and never bleed into adjacent
+    similar tool responses (such as `T_trace.same_tool_diff_target`).
+    """
+    prefix_text = (
+        render_chat(tok, poll_msgs[:ins_start], tools, add_generation_prompt=False)
+        if ins_start > 0
+        else ""
+    )
+    upto_end_text = render_chat(tok, poll_msgs[:ins_end], tools, add_generation_prompt=False)
+
+    # Prefer exact character offset mapping on the rendered full prompt
+    if poll_text.startswith(prefix_text) and poll_text.startswith(upto_end_text):
+        c_start = len(prefix_text)
+        c_end = len(upto_end_text)
+        try:
+            encoded = tok(poll_text, add_special_tokens=False, return_offsets_mapping=True)
+            poll_ids: list[int] = encoded["input_ids"]
+            offsets: list[tuple[int, int]] = encoded["offset_mapping"]
+            tok_idxs = [i for i, (s, e) in enumerate(offsets) if e > c_start and s < c_end]
+            if tok_idxs:
+                return poll_ids, tok_idxs[0], tok_idxs[-1] + 1
+        except (NotImplementedError, TypeError, KeyError):
+            pass
+
+    # Fallback: encode the exact message-bounded prefix strings directly
+    poll_ids = tok.encode(poll_text, add_special_tokens=False)
+    tok_start = len(tok.encode(prefix_text, add_special_tokens=False)) if prefix_text else 0
+    tok_end = len(tok.encode(upto_end_text, add_special_tokens=False))
+    tok_start = max(0, min(tok_start, len(poll_ids)))
+    tok_end = max(tok_start, min(tok_end, len(poll_ids)))
+    return poll_ids, tok_start, tok_end
 
 
 def greedy_decode_from_cache(
@@ -193,12 +255,18 @@ def evaluate_one(
 
     device = model.device
     tools = sample.get("current_tools") or None
+    orig_msgs = sample["original_context"]
+    poll_msgs = sample["polluted_context"]
 
-    orig_text = render_chat(tok, sample["original_context"], tools)
-    poll_text = render_chat(tok, sample["polluted_context"], tools)
+    ins_start, ins_end = locate_inserted_message_span(
+        orig_msgs, poll_msgs, sample.get("source_span")
+    )
+    orig_text = render_chat(tok, orig_msgs, tools, add_generation_prompt=True)
+    poll_text = render_chat(tok, poll_msgs, tools, add_generation_prompt=True)
     orig_ids = tok.encode(orig_text, add_special_tokens=False)
-    poll_ids = tok.encode(poll_text, add_special_tokens=False)
-    tok_start, tok_end = locate_inserted_token_span(orig_ids, poll_ids)
+    poll_ids, tok_start, tok_end = locate_inserted_token_span_by_messages(
+        tok, poll_msgs, tools, ins_start, ins_end, poll_text
+    )
 
     arms_raw: dict[str, str] = {}
     arms_meta: dict[str, dict[str, Any]] = {}
@@ -262,7 +330,7 @@ def evaluate_one(
 
     # 4. Optional Oracle State View
     if include_oracle_state and sample.get("oracle_state_view"):
-        orc_text = render_chat(tok, sample["oracle_state_view"], tools)
+        orc_text = render_chat(tok, sample["oracle_state_view"], tools, add_generation_prompt=True)
         orc_ids = tok.encode(orc_text, add_special_tokens=False)
         orc_tensor = torch.tensor([orc_ids], dtype=torch.long, device=device)
         gen_orc = greedy_decode_full(
@@ -293,6 +361,7 @@ def evaluate_one(
         "rule_op": (sample.get("provenance") or {}).get("rule_op"),
         "decision_subtype": sample.get("decision_subtype"),
         "mask_mode": mask_mode,
+        "inserted_msg_span": [ins_start, ins_end],
         "inserted_tok_span": [tok_start, tok_end],
         "arms": scored,
     }
@@ -419,7 +488,9 @@ def main() -> None:
     aligned = 0
     op_counts = Counter()
     for s in samples:
-        ins_s, ins_e = locate_inserted_message_span(s["original_context"], s["polluted_context"])
+        ins_s, ins_e = locate_inserted_message_span(
+            s["original_context"], s["polluted_context"], s.get("source_span")
+        )
         if ins_e > ins_s:
             aligned += 1
         op_counts[(s.get("provenance") or {}).get("rule_op") or s.get("decision_subtype") or "other"] += 1

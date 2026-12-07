@@ -3,19 +3,19 @@
 Samples: 600
   original          : 82.67%
   polluted_vanilla  : 81.50%
-  polluted_kv_mask  : 81.17%
+  polluted_kv_mask  : 81.00%
   oracle_state      : 83.33%
-Pollution drop: +1.17 pp | KV-Mask gain: -0.33 pp | Recovery rate: -28.6%
+Pollution drop: +1.17 pp | KV-Mask gain: -0.50 pp | Recovery rate: -42.9%
 
 Per-Operator ASR:
 | Operator | N | original | polluted_vanilla | polluted_kv_mask | oracle_state |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| `T_iface.extra_param+error` | 67 | 83.6% | 82.1% | 82.1% | 85.1% |
+| `T_iface.extra_param+error` | 67 | 83.6% | 82.1% | 80.6% | 85.1% |
 | `T_iface.format_drift` | 26 | 92.3% | 84.6% | 84.6% | 96.2% |
 | `T_iface.missing_required+error` | 97 | 82.5% | 80.4% | 78.3% | 83.5% |
 | `T_iface.unit_currency_drift` | 22 | 81.8% | 68.2% | 81.8% | 77.3% |
 | `T_iface.wrong_param_name+error` | 63 | 84.1% | 87.3% | 87.3% | 88.9% |
 | `T_iface.wrong_param_name+fake_ok` | 79 | 79.8% | 83.5% | 87.3% | 89.9% |
-| `T_trace.entity_interleaving` | 98 | 83.7% | 72.5% | 84.7% | 77.5% |
-| `T_trace.same_tool_diff_target` | 148 | 81.1% | 85.8% | 73.7% | 79.0% |
-Saved summary -> runs/ood600_qwen8b_decode_only.summary.json
+| `T_trace.entity_interleaving` | 98 | 83.7% | 72.5% | 81.6% | 77.5% |
+| `T_trace.same_tool_diff_target` | 148 | 81.1% | 85.8% | 75.7% | 79.0% |
+Saved summary -> runs/ood600_qwen8b_decode_only_fixed.summary.json
