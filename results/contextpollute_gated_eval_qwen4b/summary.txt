@@ -1,0 +1,9 @@
+
+=== ContextPollute Dual-Gated 5-Arm Eval Summary ===
+Samples: 600
+  polluted_vanilla            : 77.83%
+  oracle_uncond_kv_mask       : 80.83%
+  gated_oracle_span_kv_mask   : 80.83%
+  learned_dual_gate_kv_mask   : 78.50%
+  learned_dual_gate_soft_v    : 77.83%
+Saved summary -> results/contextpollute_gated_eval_qwen4b/ood600.summary.json

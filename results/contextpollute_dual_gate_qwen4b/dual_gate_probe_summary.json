@@ -1,0 +1,33 @@
+{
+  "model": "models/Qwen3-4B",
+  "data": "third_party/Contextpollute/data/val.jsonl",
+  "n_samples_used": 683,
+  "n_call_samples": 419,
+  "n_non_call_samples": 264,
+  "n_candidate_messages": 4350,
+  "n_polluted_messages": 1332,
+  "decision_gate_layer_aucs": {
+    "8": 0.9738,
+    "12": 0.9773,
+    "16": 0.9781,
+    "20": 0.9955,
+    "24": 0.9975,
+    "28": 0.9966,
+    "32": 0.9941
+  },
+  "best_decision_layer": 24,
+  "best_decision_auc": 0.9975,
+  "receipt_gate_layer_aucs": {
+    "8": 0.928,
+    "12": 0.9549,
+    "16": 0.963,
+    "20": 0.97,
+    "24": 0.9675,
+    "28": 0.9597,
+    "32": 0.941
+  },
+  "best_receipt_layer": 20,
+  "best_receipt_auc": 0.97,
+  "verdict_decision_gate": "GO",
+  "verdict_receipt_gate": "GO"
+}
