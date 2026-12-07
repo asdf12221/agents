@@ -1,0 +1,23 @@
+
+=== ContextPollute-Bench KV-Mask Baseline Summary ===
+Samples: 1121
+  original          : 85.16%
+  polluted_vanilla  : 80.72%
+  polluted_kv_mask  : 76.05%
+  oracle_state      : 89.45%
+Pollution drop: +4.45 pp | KV-Mask gain: -4.66 pp | Recovery rate: -104.9%
+
+Per-Operator ASR:
+| Operator | N | original | polluted_vanilla | polluted_kv_mask | oracle_state |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `ANSWER_FROM_EVIDENCE` | 34 | 26.5% | 29.4% | 26.5% | 20.6% |
+| `CLARIFY` | 241 | 39.4% | 13.7% | 17.0% | 78.8% |
+| `T_iface.extra_param+error` | 114 | 86.0% | 86.8% | 85.1% | 86.0% |
+| `T_iface.format_drift` | 69 | 91.3% | 65.2% | 85.5% | 95.7% |
+| `T_iface.missing_required+error` | 130 | 90.0% | 79.2% | 88.5% | 89.2% |
+| `T_iface.unit_currency_drift` | 60 | 91.7% | 78.3% | 86.7% | 90.0% |
+| `T_iface.wrong_param_name+error` | 95 | 90.5% | 90.5% | 88.4% | 92.6% |
+| `T_iface.wrong_param_name+fake_ok` | 117 | 87.2% | 77.8% | 85.5% | 90.6% |
+| `T_trace.entity_interleaving` | 113 | 92.0% | 83.2% | 89.4% | 91.1% |
+| `T_trace.same_tool_diff_target` | 148 | 89.9% | 85.8% | 82.4% | 91.2% |
+Saved summary -> runs/val_qwen4b_decode_only.summary.json

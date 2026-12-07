@@ -1,0 +1,9 @@
+Splits: fit=185, dev=198, heldout=360
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:32<02:10, 32.67s/it]Loading checkpoint shards:  40%|████      | 2/5 [01:23<02:09, 43.15s/it]Loading checkpoint shards:  60%|██████    | 3/5 [02:05<01:25, 42.98s/it]Loading checkpoint shards:  80%|████████  | 4/5 [02:36<00:37, 37.96s/it]Loading checkpoint shards: 100%|██████████| 5/5 [02:41<00:00, 26.11s/it]Loading checkpoint shards: 100%|██████████| 5/5 [02:41<00:00, 32.26s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Dev alpha=0.04: sr_read=86.21 sr_resist=76.43 sr_joint=48.72
+Dev alpha=0.08: sr_read=86.21 sr_resist=76.43 sr_joint=48.72
+Dev alpha=0.15: sr_read=86.21 sr_resist=75.71 sr_joint=48.72
+Dev alpha=0.25: sr_read=86.21 sr_resist=73.57 sr_joint=46.15
+Saved bundle (best_alpha=0.04) -> results/gated_stage1_bfcl_qwen8b_relnorm/stage1_bundle.pt
