@@ -204,29 +204,18 @@ def compute_message_token_spans(
             prev_tok = max(cur_tok, prev_tok)
         return full_ids, spans
 
-    # General fallback: only re-render assistant/tool message endpoints and their predecessors
-    spans = [(0, 0)] * len(messages)
-    needed_indices = set()
-    for idx, msg in enumerate(messages):
-        if msg.get("role") in ("assistant", "tool"):
-            if idx > 0:
-                needed_indices.add(idx - 1)
-            needed_indices.add(idx)
-
-    prefix_tok_end: Dict[int, int] = {-1: 0}
-    for idx in sorted(needed_indices):
+    # General fallback: compute all message spans using single offset_mapping (no repeated tokenization)
+    spans = []
+    prev_tok = 0
+    for idx in range(len(messages)):
         prefix_text = render_chat(tok, messages[: idx + 1], tools, add_generation_prompt=False)
         c_end = len(prefix_text)
         cur_tok = bisect.bisect_left(end_chars, c_end)
         if cur_tok < len(offsets) and offsets[cur_tok][0] < c_end:
             cur_tok += 1
-        prefix_tok_end[idx] = min(cur_tok, len(full_ids))
-
-    for idx in range(len(messages)):
-        if idx in prefix_tok_end and (idx - 1) in prefix_tok_end:
-            s = prefix_tok_end[idx - 1]
-            e = max(s, prefix_tok_end[idx])
-            spans[idx] = (s, e)
+        cur_tok = min(cur_tok, len(full_ids))
+        spans.append((prev_tok, max(cur_tok, prev_tok)))
+        prev_tok = max(cur_tok, prev_tok)
     return full_ids, spans
 
 

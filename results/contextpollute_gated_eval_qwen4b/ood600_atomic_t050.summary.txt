@@ -1,0 +1,11 @@
+
+=== ContextPollute Dual-Gated 5-Arm Eval Summary ===
+Samples: 600
+Arm                          |  BehMac |     TCR |     OCR |     Dec |    DPR |    DRR
+--------------------------------------------------------------------------------------
+polluted_vanilla             |  77.83% |  77.83% |   0.00% |  93.83% |  2.11% |  1.22%
+oracle_uncond_kv_mask        |  80.83% |  80.83% |   0.00% |  92.33% |  0.61% |  0.00%
+gated_oracle_span_kv_mask    |  80.83% |  80.83% |   0.00% |  92.50% |  0.61% |  0.00%
+learned_dual_gate_kv_mask    |  77.50% |  77.50% |   0.00% |  91.83% |  1.22% |  0.41%
+learned_dual_gate_soft_v     |  78.33% |  78.33% |   0.00% |  92.17% |  1.53% |  0.41%
+Saved summary -> results/contextpollute_gated_eval_qwen4b/ood600_atomic_t050.summary.json

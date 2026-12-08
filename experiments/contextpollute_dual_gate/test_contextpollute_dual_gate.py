@@ -16,7 +16,7 @@ from run_contextpollute_dual_gate_probe import (
     kfold_oof_probe,
     locate_inserted_message_span,
 )
-from run_contextpollute_gated_eval import apply_soft_value_scaling_inplace
+from run_contextpollute_gated_eval import apply_soft_value_scaling_inplace, build_atomic_tool_turns
 
 
 class TestContextPolluteDualGate(unittest.TestCase):
@@ -56,6 +56,18 @@ class TestContextPolluteDualGate(unittest.TestCase):
         self.assertTrue(torch.allclose(v0, torch.ones_like(v0)))
         self.assertTrue(torch.allclose(v1[:, :, 2:6, :], torch.full((1, 2, 4, 4), 0.6)))
         self.assertTrue(torch.allclose(v1[:, :, 0:2, :], torch.ones(1, 2, 2, 4)))
+
+    def test_build_atomic_tool_turns(self) -> None:
+        msgs = [
+            {"role": "system", "content": "s"},
+            {"role": "user", "content": "u1"},
+            {"role": "assistant", "content": "a1"},
+            {"role": "tool", "content": "t1"},
+            {"role": "tool", "content": "t2"},
+            {"role": "assistant", "content": "a2"},
+            {"role": "user", "content": "u2"},
+        ]
+        self.assertEqual(build_atomic_tool_turns(msgs), [[2, 3, 4], [5]])
 
     def test_ceiling_analyzer(self) -> None:
         rows = [
