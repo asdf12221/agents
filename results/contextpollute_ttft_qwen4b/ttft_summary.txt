@@ -1,0 +1,23 @@
+[TTFT-Bench] Timed 20/100 samples...
+[TTFT-Bench] Timed 40/100 samples...
+[TTFT-Bench] Timed 60/100 samples...
+[TTFT-Bench] Timed 80/100 samples...
+[TTFT-Bench] Timed 100/100 samples...
+
+=== Prefix-Cache & TTFT System Benchmark ===
+Peak VRAM Reserved: 16430.0 MiB | Decode tokens/arm: 32
+| Bucket | N | Mean Toks | Arm | Prefix Hit (%) | Gate (ms) | TTFT (ms) | Speedup vs Re-Prefill | Total (ms) |
+|---|---:|---:|---|---:|---:|---:|---:|---:|
+| overall | 98 | 5750 | `text_edit_reprefill` | 86.1% | 0.00 | 229.37 | **1.00x** | 3333.50 |
+| overall | 98 | 5750 | `dual_gate_kv_mask_decode_only` | 100.0% | 224.68 | 432.42 | **0.53x** | 4085.87 |
+| overall | 98 | 5750 | `dual_gate_soft_v_decode_only` | 100.0% | 224.68 | 326.14 | **0.70x** | 3497.83 |
+| <4k | 8 | 3856 | `text_edit_reprefill` | 98.4% | 0.00 | 210.93 | **1.00x** | 3445.58 |
+| <4k | 8 | 3856 | `dual_gate_kv_mask_decode_only` | 100.0% | 92.24 | 324.34 | **0.65x** | 3879.55 |
+| <4k | 8 | 3856 | `dual_gate_soft_v_decode_only` | 100.0% | 92.24 | 190.33 | **1.11x** | 3296.35 |
+| 4k-8k | 86 | 5792 | `text_edit_reprefill` | 85.3% | 0.00 | 227.73 | **1.00x** | 3325.37 |
+| 4k-8k | 86 | 5792 | `dual_gate_kv_mask_decode_only` | 100.0% | 193.51 | 399.22 | **0.57x** | 4080.65 |
+| 4k-8k | 86 | 5792 | `dual_gate_soft_v_decode_only` | 100.0% | 193.51 | 286.45 | **0.80x** | 3455.15 |
+| 8k-16k | 4 | 8654 | `text_edit_reprefill` | 78.6% | 0.00 | 301.53 | **1.00x** | 3284.30 |
+| 8k-16k | 4 | 8654 | `dual_gate_kv_mask_decode_only` | 100.0% | 1159.71 | 1362.38 | **0.22x** | 4610.75 |
+| 8k-16k | 4 | 8654 | `dual_gate_soft_v_decode_only` | 100.0% | 1159.71 | 1451.13 | **0.21x** | 4818.30 |
+Saved -> results/contextpollute_ttft_qwen4b/ttft_summary.json

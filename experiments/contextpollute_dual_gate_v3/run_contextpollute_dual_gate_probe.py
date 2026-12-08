@@ -220,7 +220,7 @@ def compute_message_token_spans(
 
     end_chars = [e for _, e in offsets]
 
-    # Fast path: Qwen chat template wraps each message in <|im_start|>...<|im_end|>\n
+    # Fast path 1: Qwen chat template wraps each message in <|im_start|>...<|im_end|>\n
     im_blocks = list(re.finditer(r"<\|im_start\|>.*?<\|im_end\|>\n?", full_text, re.DOTALL))
     if len(im_blocks) == len(messages):
         spans = []
@@ -234,10 +234,27 @@ def compute_message_token_spans(
             prev_tok = max(cur_tok, prev_tok)
         return full_ids, spans
 
+    # Fast path 2: Llama-3 chat template wraps each message in <|start_header_id|>...<|eot_id|>
+    llama_blocks = list(re.finditer(r"<\|start_header_id\|>.*?<\|eot_id\|>", full_text, re.DOTALL))
+    if len(llama_blocks) == len(messages):
+        spans = []
+        prev_tok = 0
+        for m in llama_blocks:
+            cur_tok = bisect.bisect_left(end_chars, m.end())
+            if cur_tok < len(offsets) and offsets[cur_tok][0] < m.end():
+                cur_tok += 1
+            cur_tok = min(cur_tok, len(full_ids))
+            spans.append((prev_tok, max(cur_tok, prev_tok)))
+            prev_tok = max(cur_tok, prev_tok)
+        return full_ids, spans
+
     spans = []
     prev_tok = 0
     for idx in range(len(messages)):
-        prefix_text = render_chat(tok, messages[: idx + 1], tools, add_generation_prompt=False)
+        try:
+            prefix_text = render_chat(tok, messages[: idx + 1], tools, add_generation_prompt=False)
+        except Exception:
+            prefix_text = render_chat(tok, messages[: idx + 1], None, add_generation_prompt=False)
         c_end = len(prefix_text)
         cur_tok = bisect.bisect_left(end_chars, c_end)
         if cur_tok < len(offsets) and offsets[cur_tok][0] < c_end:

@@ -224,6 +224,10 @@ def greedy_decode_from_prefix(
             attn_mask[:, s:e] = 0
 
     eos_ids = set(tok.eos_token_id if isinstance(tok.eos_token_id, list) else [tok.eos_token_id])
+    for extra_tok in ("<|eot_id|>", "<|eom_id|>", "<|im_end|>"):
+        tid = tok.convert_tokens_to_ids(extra_tok)
+        if isinstance(tid, int) and tid >= 0:
+            eos_ids.add(tid)
     cur_token = torch.tensor([[last_token_id]], dtype=torch.long, device=dev)
     gen_ids: List[int] = []
 
@@ -245,6 +249,31 @@ def greedy_decode_from_prefix(
             attn_mask = torch.cat([attn_mask, torch.ones((1, 1), dtype=torch.long, device=dev)], dim=1)
 
     return tok.decode(gen_ids, skip_special_tokens=True)
+
+
+def parse_action_compat(metrics_mod: Any, raw_text: str) -> Any:
+    """Parse tool-call or answer action, adding Llama-3 {"name", "parameters"} JSON support."""
+    if metrics_mod is None or not hasattr(metrics_mod, "parse_action_from_text"):
+        return raw_text
+    parsed = metrics_mod.parse_action_from_text(raw_text)
+    if isinstance(parsed, dict) and parsed.get("decision") == "ANSWER":
+        txt = raw_text.strip()
+        if txt.startswith("{"):
+            try:
+                obj, _ = json.JSONDecoder().raw_decode(txt)
+                if isinstance(obj, dict) and isinstance(obj.get("name"), str) and (
+                    isinstance(obj.get("parameters"), dict) or isinstance(obj.get("arguments"), dict)
+                ):
+                    args_dict = obj.get("arguments") if isinstance(obj.get("arguments"), dict) else obj.get("parameters")
+                    return {
+                        "decision": "CALL_TOOL",
+                        "tool_name": obj["name"],
+                        "arguments": args_dict or {},
+                        "answer": "",
+                    }
+            except Exception:
+                pass
+    return parsed
 
 
 def paired_bootstrap_ci(
@@ -447,11 +476,7 @@ def evaluate_dataset(args: argparse.Namespace) -> None:
             for arm_name, raw_text in arm_outputs.items():
                 entry: Dict[str, Any] = {"raw_output": raw_text}
                 if metrics_mod is not None and hasattr(metrics_mod, "evaluate_sample"):
-                    pred_action = (
-                        metrics_mod.parse_action_from_text(raw_text)
-                        if hasattr(metrics_mod, "parse_action_from_text")
-                        else raw_text
-                    )
+                    pred_action = parse_action_compat(metrics_mod, raw_text)
                     entry["pred_action"] = pred_action
                     entry["eval"] = metrics_mod.evaluate_sample(row, pred_action)
                 arms_payload[arm_name] = entry
