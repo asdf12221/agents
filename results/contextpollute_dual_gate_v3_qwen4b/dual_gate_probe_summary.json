@@ -1,0 +1,40 @@
+{
+  "version": "v3",
+  "model": "models/Qwen3-4B",
+  "data": "third_party/Contextpollute/data/val.jsonl",
+  "receipt_feature_mode": "domain_invariant",
+  "max_length": 16384,
+  "l2_reg": 5.0,
+  "n_folds": 5,
+  "n_unique_seeds": 257,
+  "n_samples_used": 1121,
+  "n_skipped_long": 0,
+  "n_call_samples": 846,
+  "n_non_call_samples": 275,
+  "n_candidate_messages": 10683,
+  "n_polluted_messages": 2435,
+  "decision_gate_layer_aucs": {
+    "8": 0.9683,
+    "12": 0.9679,
+    "16": 0.9654,
+    "20": 0.9943,
+    "24": 0.9968,
+    "28": 0.9958,
+    "32": 0.9929
+  },
+  "best_decision_layer": 24,
+  "best_decision_auc": 0.9968,
+  "receipt_gate_layer_aucs": {
+    "8": 0.9406,
+    "12": 0.963,
+    "16": 0.9692,
+    "20": 0.9724,
+    "24": 0.9694,
+    "28": 0.9611,
+    "32": 0.9401
+  },
+  "best_receipt_layer": 20,
+  "best_receipt_auc": 0.9724,
+  "verdict_decision_gate": "GO",
+  "verdict_receipt_gate": "GO"
+}
