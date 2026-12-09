@@ -1,0 +1,95 @@
+{
+  "n": 600,
+  "span_stats": {
+    "tok_P": 91.06,
+    "tok_R": 89.69,
+    "tok_F1": 90.37
+  },
+  "arms": {
+    "polluted_vanilla": {
+      "beh_mac": 77.83333333333333,
+      "tcr": 77.83333333333333,
+      "ocr": 0.0,
+      "dec": 93.83333333333333,
+      "dpr": 2.108433734939759,
+      "drr": 1.2195121951219512
+    },
+    "v4_fusion_soft_v": {
+      "beh_mac": 73.16666666666667,
+      "tcr": 73.16666666666667,
+      "ocr": 0.0,
+      "dec": 91.66666666666666,
+      "dpr": 0.9259259259259258,
+      "drr": 0.40650406504065045
+    },
+    "v4_bipolar_soft_v": {
+      "beh_mac": 73.16666666666667,
+      "tcr": 73.16666666666667,
+      "ocr": 0.0,
+      "dec": 91.0,
+      "dpr": 1.2461059190031152,
+      "drr": 0.40650406504065045
+    },
+    "v4_head_calibrated_soft_v": {
+      "beh_mac": 79.0,
+      "tcr": 79.0,
+      "ocr": 0.0,
+      "dec": 92.16666666666666,
+      "dpr": 0.6153846153846154,
+      "drr": 0.8130081300813009
+    },
+    "v4_subspace_soft_v": {
+      "beh_mac": 77.16666666666666,
+      "tcr": 77.16666666666666,
+      "ocr": 0.0,
+      "dec": 91.33333333333333,
+      "dpr": 0.6211180124223602,
+      "drr": 1.2195121951219512
+    },
+    "v4_bipolar_head_soft_v": {
+      "beh_mac": 79.0,
+      "tcr": 79.0,
+      "ocr": 0.0,
+      "dec": 91.83333333333333,
+      "dpr": 0.9287925696594427,
+      "drr": 0.8130081300813009
+    }
+  },
+  "bootstrap": {
+    "v4_fusion_soft_v": {
+      "delta_pp": -4.67,
+      "ci95_low_pp": -7.33,
+      "ci95_high_pp": -1.83,
+      "wins": 22,
+      "losses": 50
+    },
+    "v4_bipolar_soft_v": {
+      "delta_pp": -4.67,
+      "ci95_low_pp": -7.33,
+      "ci95_high_pp": -1.83,
+      "wins": 22,
+      "losses": 50
+    },
+    "v4_head_calibrated_soft_v": {
+      "delta_pp": 1.17,
+      "ci95_low_pp": -0.67,
+      "ci95_high_pp": 3.0,
+      "wins": 19,
+      "losses": 12
+    },
+    "v4_subspace_soft_v": {
+      "delta_pp": -0.67,
+      "ci95_low_pp": -2.5,
+      "ci95_high_pp": 1.17,
+      "wins": 15,
+      "losses": 19
+    },
+    "v4_bipolar_head_soft_v": {
+      "delta_pp": 1.17,
+      "ci95_low_pp": -0.5,
+      "ci95_high_pp": 2.83,
+      "wins": 17,
+      "losses": 10
+    }
+  }
+}

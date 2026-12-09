@@ -1,0 +1,22 @@
+{
+  "version": "v4_two_layer_head_subspace",
+  "model": "models/Qwen3-4B",
+  "decision_layer": 24,
+  "receipt_layers": [
+    16,
+    20
+  ],
+  "decision_oof_auc": 0.9968,
+  "receipt_oof_auc": 0.9889,
+  "n_kv_calib_samples": 400,
+  "head_weights_shape": [
+    36,
+    8
+  ],
+  "subspace_basis_shape": [
+    36,
+    8,
+    128,
+    8
+  ]
+}
