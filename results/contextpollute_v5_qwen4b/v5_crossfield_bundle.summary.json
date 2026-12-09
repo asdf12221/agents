@@ -1,0 +1,23 @@
+{
+  "version": "v5_crossfield_bundle",
+  "model": "models/Qwen3-4B",
+  "source_v4_bundle": "results/contextpollute_v4_qwen4b/v4_method_bundle.pt",
+  "n_kv_calib_samples": 400,
+  "nullspace_basis_shape": [
+    36,
+    8,
+    128,
+    8
+  ],
+  "leace_c_shape": [
+    36,
+    8,
+    128
+  ],
+  "rank1_dir_shape": [
+    36,
+    8,
+    128
+  ],
+  "ties_top_frac": 0.35
+}

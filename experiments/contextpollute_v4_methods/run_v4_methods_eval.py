@@ -309,6 +309,7 @@ def evaluate_v4(args: argparse.Namespace) -> None:
                         use_cache=False,
                         logits_to_keep=1,
                     )
+                del c_q
                 capture_enabled[0] = False
                 hq_dec = F.normalize(buf[dec_layer][-1], p=2, dim=-1)
                 hq_rcpt_list = [buf[li][-1].clone() for li in rcpt_layers]
@@ -347,14 +348,17 @@ def evaluate_v4(args: argparse.Namespace) -> None:
 
                 outputs: Dict[str, str] = {}
                 # 1. Vanilla
+                c1 = clone_kv_cache(prefix_cache)
                 outputs["polluted_vanilla"] = greedy_decode_zero_mask(
-                    model, tok, last_id, clone_kv_cache(prefix_cache), args.max_new_tokens
+                    model, tok, last_id, c1, args.max_new_tokens
                 )
+                del c1
                 # 2. v4 Fusion + Standard Soft-V
                 c2 = clone_kv_cache(prefix_cache)
                 if active_poll:
                     apply_bipolar_soft_v_inplace(c2, active_poll, [], gamma_suppress=0.85, gamma_boost=0.0, start_layer_frac=0.25)
                 outputs["v4_fusion_soft_v"] = greedy_decode_zero_mask(model, tok, last_id, c2, args.max_new_tokens)
+                del c2
 
                 # 3. Innovation 1: Bipolar Soft-V
                 c3 = clone_kv_cache(prefix_cache)
@@ -364,6 +368,7 @@ def evaluate_v4(args: argparse.Namespace) -> None:
                         gamma_suppress=0.85, gamma_boost=args.gamma_boost, start_layer_frac=0.25,
                     )
                 outputs["v4_bipolar_soft_v"] = greedy_decode_zero_mask(model, tok, last_id, c3, args.max_new_tokens)
+                del c3
 
                 # 4. Innovation 2: Head-Calibrated Soft-V
                 c4 = clone_kv_cache(prefix_cache)
@@ -373,6 +378,7 @@ def evaluate_v4(args: argparse.Namespace) -> None:
                         gamma_suppress=0.95, gamma_boost=0.0, start_layer_frac=0.15,
                     )
                 outputs["v4_head_calibrated_soft_v"] = greedy_decode_zero_mask(model, tok, last_id, c4, args.max_new_tokens)
+                del c4
 
                 # 5. Innovation 3: Subspace-Projected Soft-V
                 c5 = clone_kv_cache(prefix_cache)
@@ -382,6 +388,7 @@ def evaluate_v4(args: argparse.Namespace) -> None:
                         gamma_subspace=0.95, gamma_residual=0.25, start_layer_frac=0.20,
                     )
                 outputs["v4_subspace_soft_v"] = greedy_decode_zero_mask(model, tok, last_id, c5, args.max_new_tokens)
+                del c5
 
                 # 6. Combo: Bipolar + Head-Calibrated Soft-V
                 c6 = clone_kv_cache(prefix_cache)
@@ -391,6 +398,8 @@ def evaluate_v4(args: argparse.Namespace) -> None:
                         clean_spans=active_clean, gamma_suppress=0.95, gamma_boost=args.gamma_boost, start_layer_frac=0.15,
                     )
                 outputs["v4_bipolar_head_soft_v"] = greedy_decode_zero_mask(model, tok, last_id, c6, args.max_new_tokens)
+                del c6, prefix_cache, pre_out
+                torch.cuda.empty_cache()
 
                 arms_payload = {}
                 for arm_name, raw_text in outputs.items():

@@ -1,0 +1,31 @@
+
+=== v5 Cross-Field Modules Summary (N=600) ===
+Two-Layer Fusion Span Stats: tok_P=91.06% | tok_R=89.69% | tok_F1=90.37%
+Arm                        |  BehMac |     TCR |     OCR |     Dec |     DPR |     DRR
+------------------------------------------------------------------------------------
+polluted_vanilla           |  77.83% |  77.83% |   0.00% |  93.83% |   2.11% |   1.22%
+head_cal_anchor            |  79.33% |  79.33% |   0.00% |  92.33% |   0.62% |   0.81%
+sink_anchor_v              |  78.50% |  78.50% |   0.00% |  92.33% |   0.62% |   0.81%
+nullspace_subspace_v       |  78.00% |  78.00% |   0.00% |  91.33% |   0.93% |   1.22%
+freq_highpass_v            |  78.67% |  78.67% |   0.00% |  92.83% |   0.92% |   1.22%
+leace_erasure_v            |  77.83% |  77.83% |   0.00% |  93.33% |   2.12% |   1.22%
+antiquery_k_repel          |  80.17% |  80.17% |   0.00% |  93.00% |   0.61% |   1.22%
+rank1_safety_v             |  78.00% |  78.00% |   0.00% |  92.17% |   1.54% |   1.22%
+ties_channel_v             |  77.83% |  77.83% |   0.00% |  92.00% |   1.54% |   1.63%
+first_tok_contrastive      |  79.00% |  79.00% |   0.00% |  91.83% |   0.62% |   0.81%
+length_diluted_kv          |  80.67% |  80.67% |   0.00% |  92.67% |   0.61% |   0.41%
+outlier_clamp_v            |  78.00% |  78.00% |   0.00% |  93.50% |   1.82% |   1.22%
+
+--- Paired Bootstrap BehaviorAcc vs polluted_vanilla (5,000 draws) ---
+  head_cal_anchor           :  +1.50 pp  95% CI [ -0.33,  +3.33]  W/L=+19/-10
+  sink_anchor_v             :  +0.67 pp  95% CI [ -1.00,  +2.50]  W/L=+16/-12
+  nullspace_subspace_v      :  +0.17 pp  95% CI [ -1.50,  +1.83]  W/L=+13/-12
+  freq_highpass_v           :  +0.83 pp  95% CI [ -0.67,  +2.33]  W/L=+13/-8
+  leace_erasure_v           :  +0.00 pp  95% CI [ -0.83,  +0.83]  W/L=+3/-3
+  antiquery_k_repel         :  +2.33 pp  95% CI [ +0.50,  +4.17]  W/L=+22/-8
+  rank1_safety_v            :  +0.17 pp  95% CI [ -1.17,  +1.33]  W/L=+8/-7
+  ties_channel_v            :  +0.00 pp  95% CI [ -1.33,  +1.33]  W/L=+8/-8
+  first_tok_contrastive     :  +1.17 pp  95% CI [ -0.67,  +3.00]  W/L=+19/-12
+  length_diluted_kv         :  +2.83 pp  95% CI [ +0.83,  +5.00]  W/L=+27/-10
+  outlier_clamp_v           :  +0.17 pp  95% CI [ -0.67,  +1.00]  W/L=+4/-3
+Saved summary -> results/contextpollute_v5_qwen4b/ood600_v5_all.summary.json

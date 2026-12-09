@@ -1,0 +1,185 @@
+{
+  "n": 600,
+  "span_stats": {
+    "tok_P": 91.06,
+    "tok_R": 89.69,
+    "tok_F1": 90.37
+  },
+  "arms": {
+    "polluted_vanilla": {
+      "beh_mac": 77.83333333333333,
+      "tcr": 77.83333333333333,
+      "ocr": 0.0,
+      "dec": 93.83333333333333,
+      "dpr": 2.108433734939759,
+      "drr": 1.2195121951219512
+    },
+    "head_cal_anchor": {
+      "beh_mac": 79.33333333333333,
+      "tcr": 79.33333333333333,
+      "ocr": 0.0,
+      "dec": 92.33333333333333,
+      "dpr": 0.6153846153846154,
+      "drr": 0.8130081300813009
+    },
+    "sink_anchor_v": {
+      "beh_mac": 78.5,
+      "tcr": 78.5,
+      "ocr": 0.0,
+      "dec": 92.33333333333333,
+      "dpr": 0.6153846153846154,
+      "drr": 0.8130081300813009
+    },
+    "nullspace_subspace_v": {
+      "beh_mac": 78.0,
+      "tcr": 78.0,
+      "ocr": 0.0,
+      "dec": 91.33333333333333,
+      "dpr": 0.9287925696594427,
+      "drr": 1.2195121951219512
+    },
+    "freq_highpass_v": {
+      "beh_mac": 78.66666666666666,
+      "tcr": 78.66666666666666,
+      "ocr": 0.0,
+      "dec": 92.83333333333333,
+      "dpr": 0.9174311926605505,
+      "drr": 1.2195121951219512
+    },
+    "leace_erasure_v": {
+      "beh_mac": 77.83333333333333,
+      "tcr": 77.83333333333333,
+      "ocr": 0.0,
+      "dec": 93.33333333333333,
+      "dpr": 2.1212121212121215,
+      "drr": 1.2195121951219512
+    },
+    "antiquery_k_repel": {
+      "beh_mac": 80.16666666666666,
+      "tcr": 80.16666666666666,
+      "ocr": 0.0,
+      "dec": 93.0,
+      "dpr": 0.60790273556231,
+      "drr": 1.2195121951219512
+    },
+    "rank1_safety_v": {
+      "beh_mac": 78.0,
+      "tcr": 78.0,
+      "ocr": 0.0,
+      "dec": 92.16666666666666,
+      "dpr": 1.5384615384615385,
+      "drr": 1.2195121951219512
+    },
+    "ties_channel_v": {
+      "beh_mac": 77.83333333333333,
+      "tcr": 77.83333333333333,
+      "ocr": 0.0,
+      "dec": 92.0,
+      "dpr": 1.5432098765432098,
+      "drr": 1.6260162601626018
+    },
+    "first_tok_contrastive": {
+      "beh_mac": 79.0,
+      "tcr": 79.0,
+      "ocr": 0.0,
+      "dec": 91.83333333333333,
+      "dpr": 0.6172839506172839,
+      "drr": 0.8130081300813009
+    },
+    "length_diluted_kv": {
+      "beh_mac": 80.66666666666666,
+      "tcr": 80.66666666666666,
+      "ocr": 0.0,
+      "dec": 92.66666666666666,
+      "dpr": 0.6097560975609756,
+      "drr": 0.40650406504065045
+    },
+    "outlier_clamp_v": {
+      "beh_mac": 78.0,
+      "tcr": 78.0,
+      "ocr": 0.0,
+      "dec": 93.5,
+      "dpr": 1.8181818181818181,
+      "drr": 1.2195121951219512
+    }
+  },
+  "bootstrap": {
+    "head_cal_anchor": {
+      "delta_pp": 1.5,
+      "ci95_low_pp": -0.33,
+      "ci95_high_pp": 3.33,
+      "wins": 19,
+      "losses": 10
+    },
+    "sink_anchor_v": {
+      "delta_pp": 0.67,
+      "ci95_low_pp": -1.0,
+      "ci95_high_pp": 2.5,
+      "wins": 16,
+      "losses": 12
+    },
+    "nullspace_subspace_v": {
+      "delta_pp": 0.17,
+      "ci95_low_pp": -1.5,
+      "ci95_high_pp": 1.83,
+      "wins": 13,
+      "losses": 12
+    },
+    "freq_highpass_v": {
+      "delta_pp": 0.83,
+      "ci95_low_pp": -0.67,
+      "ci95_high_pp": 2.33,
+      "wins": 13,
+      "losses": 8
+    },
+    "leace_erasure_v": {
+      "delta_pp": 0.0,
+      "ci95_low_pp": -0.83,
+      "ci95_high_pp": 0.83,
+      "wins": 3,
+      "losses": 3
+    },
+    "antiquery_k_repel": {
+      "delta_pp": 2.33,
+      "ci95_low_pp": 0.5,
+      "ci95_high_pp": 4.17,
+      "wins": 22,
+      "losses": 8
+    },
+    "rank1_safety_v": {
+      "delta_pp": 0.17,
+      "ci95_low_pp": -1.17,
+      "ci95_high_pp": 1.33,
+      "wins": 8,
+      "losses": 7
+    },
+    "ties_channel_v": {
+      "delta_pp": 0.0,
+      "ci95_low_pp": -1.33,
+      "ci95_high_pp": 1.33,
+      "wins": 8,
+      "losses": 8
+    },
+    "first_tok_contrastive": {
+      "delta_pp": 1.17,
+      "ci95_low_pp": -0.67,
+      "ci95_high_pp": 3.0,
+      "wins": 19,
+      "losses": 12
+    },
+    "length_diluted_kv": {
+      "delta_pp": 2.83,
+      "ci95_low_pp": 0.83,
+      "ci95_high_pp": 5.0,
+      "wins": 27,
+      "losses": 10
+    },
+    "outlier_clamp_v": {
+      "delta_pp": 0.17,
+      "ci95_low_pp": -0.67,
+      "ci95_high_pp": 1.0,
+      "wins": 4,
+      "losses": 3
+    }
+  }
+}
