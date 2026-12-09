@@ -1,0 +1,31 @@
+[TTFT-Bench v2] Timed 20/100 samples...
+[TTFT-Bench v2] Timed 40/100 samples...
+[TTFT-Bench v2] Timed 60/100 samples...
+[TTFT-Bench v2] Timed 80/100 samples...
+[TTFT-Bench v2] Timed 100/100 samples...
+
+=== Prefix-Cache & TTFT System Benchmark v2 (GPU-Resident Gating) ===
+Peak VRAM Reserved: 13690.0 MiB | Decode tokens/arm: 32
+### Natural Dataset Position (`val.jsonl`)
+| Bucket | N | Mean Toks | Arm | Prefix Hit (%) | Gate (ms) | TTFT (ms) | Speedup vs Re-Prefill | Total (ms) |
+|---|---:|---:|---|---:|---:|---:|---:|---:|
+| overall | 98 | 5750 | `text_edit_reprefill` | 86.1% | 0.000 | 118.64 | **1.00x** | 947.79 |
+| overall | 98 | 5750 | `dual_gate_kv_mask_decode_only` | 100.0% | 3.708 | 39.40 | **3.01x** | 965.73 |
+| overall | 98 | 5750 | `dual_gate_soft_v_decode_only` | 100.0% | 3.708 | 31.69 | **3.74x** | 859.69 |
+| <4k | 8 | 3856 | `text_edit_reprefill` | 98.4% | 0.000 | 36.17 | **1.00x** | 869.23 |
+| <4k | 8 | 3856 | `dual_gate_kv_mask_decode_only` | 100.0% | 0.677 | 32.35 | **1.12x** | 987.05 |
+| <4k | 8 | 3856 | `dual_gate_soft_v_decode_only` | 100.0% | 0.677 | 28.97 | **1.25x** | 856.85 |
+| 4k-8k | 86 | 5792 | `text_edit_reprefill` | 85.3% | 0.000 | 121.50 | **1.00x** | 950.46 |
+| 4k-8k | 86 | 5792 | `dual_gate_kv_mask_decode_only` | 100.0% | 4.124 | 40.38 | **3.01x** | 963.64 |
+| 4k-8k | 86 | 5792 | `dual_gate_soft_v_decode_only` | 100.0% | 4.124 | 32.08 | **3.79x** | 860.18 |
+| 8k-16k | 4 | 8654 | `text_edit_reprefill` | 78.6% | 0.000 | 221.98 | **1.00x** | 1047.43 |
+| 8k-16k | 4 | 8654 | `dual_gate_kv_mask_decode_only` | 100.0% | 0.830 | 32.37 | **6.86x** | 967.97 |
+| 8k-16k | 4 | 8654 | `dual_gate_soft_v_decode_only` | 100.0% | 0.830 | 28.73 | **7.73x** | 854.79 |
+
+### Controlled Pollution Position Sweep (Early / Mid / Late Multi-Turn History)
+| Pollution Position | Re-Prefill Prefix Hit | Re-Prefill TTFT (ms) | Gate (ms) | Soft-V TTFT (ms) | Soft-V Speedup | KV-Mask TTFT (ms) | KV-Mask Speedup |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `pos_25pct` | 25.0% | 444.61 | 3.708 | 31.69 | **14.03x** | 39.40 | **11.28x** |
+| `pos_50pct` | 50.0% | 295.68 | 3.708 | 31.69 | **9.33x** | 39.40 | **7.50x** |
+| `pos_75pct` | 75.0% | 156.09 | 3.708 | 31.69 | **4.93x** | 39.40 | **3.96x** |
+Saved -> results/contextpollute_ttft_qwen4b_v2/ttft_summary.json

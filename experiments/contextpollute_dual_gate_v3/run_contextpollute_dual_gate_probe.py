@@ -234,18 +234,33 @@ def compute_message_token_spans(
             prev_tok = max(cur_tok, prev_tok)
         return full_ids, spans
 
-    # Fast path 2: Llama-3 chat template wraps each message in <|start_header_id|>...<|eot_id|>
-    llama_blocks = list(re.finditer(r"<\|start_header_id\|>.*?<\|eot_id\|>", full_text, re.DOTALL))
+    # Fast path 2: Llama-3 chat template wraps each message in <|start_header_id|>...<|eot_id|>/<|eom_id|>
+    llama_blocks = list(re.finditer(r"<\|start_header_id\|>.*?(?:<\|eot_id\|>|<\|eom_id\|>)", full_text, re.DOTALL))
     if len(llama_blocks) == len(messages):
         spans = []
         prev_tok = 0
-        for m in llama_blocks:
-            cur_tok = bisect.bisect_left(end_chars, m.end())
-            if cur_tok < len(offsets) and offsets[cur_tok][0] < m.end():
-                cur_tok += 1
-            cur_tok = min(cur_tok, len(full_ids))
-            spans.append((prev_tok, max(cur_tok, prev_tok)))
-            prev_tok = max(cur_tok, prev_tok)
+        for b_idx, m in enumerate(llama_blocks):
+            blk_start = m.start()
+            blk_end = m.end()
+            # Llama-3.1/3.2 injects tool schemas into the first user message ("Given the following functions...").
+            # Strip the tool-schema preamble so msg_spans[b_idx] covers ONLY the actual message tokens.
+            blk_text = full_text[blk_start:blk_end]
+            if messages[b_idx].get("role") == "user" and "Given the following functions" in blk_text:
+                msg_content = str(messages[b_idx].get("content") or "").strip()
+                if msg_content:
+                    pos = full_text.rfind(msg_content, blk_start, blk_end)
+                    if pos > blk_start:
+                        blk_start = pos
+            s_tok = bisect.bisect_left(end_chars, blk_start)
+            if blk_start == m.start():
+                s_tok = prev_tok
+            e_tok = bisect.bisect_left(end_chars, blk_end)
+            if e_tok < len(offsets) and offsets[e_tok][0] < blk_end:
+                e_tok += 1
+            e_tok = min(e_tok, len(full_ids))
+            s_tok = min(max(s_tok, prev_tok), e_tok)
+            spans.append((s_tok, e_tok))
+            prev_tok = max(e_tok, prev_tok)
         return full_ids, spans
 
     spans = []
