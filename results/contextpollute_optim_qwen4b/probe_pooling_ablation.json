@@ -1,0 +1,33 @@
+{
+  "model": "models/Qwen3-4B",
+  "layers": [
+    16,
+    20
+  ],
+  "modes": {
+    "v3_mean_single": {
+      "feature_dim": 7683,
+      "val_5fold_oof_auc": 0.9724,
+      "ood600_msg_auc": 0.9772,
+      "ood600_msg_P_at_055": 96.77,
+      "ood600_msg_R_at_055": 50.19,
+      "ood600_msg_F1_at_055": 66.1
+    },
+    "mean_plus_last": {
+      "feature_dim": 12805,
+      "val_5fold_oof_auc": 0.9864,
+      "ood600_msg_auc": 0.9896,
+      "ood600_msg_P_at_055": 94.37,
+      "ood600_msg_R_at_055": 85.37,
+      "ood600_msg_F1_at_055": 89.65
+    },
+    "two_layer_fusion": {
+      "feature_dim": 25610,
+      "val_5fold_oof_auc": 0.9889,
+      "ood600_msg_auc": 0.9917,
+      "ood600_msg_P_at_055": 95.03,
+      "ood600_msg_R_at_055": 87.56,
+      "ood600_msg_F1_at_055": 91.15
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "n": 600,
+  "arms": {
+    "polluted_vanilla": {
+      "beh_mac": 77.83333333333333,
+      "tcr": 77.83333333333333,
+      "ocr": 0.0,
+      "dec": 93.83333333333333,
+      "dpr": 2.108433734939759,
+      "drr": 1.2195121951219512
+    },
+    "strong_prompt_baseline": {
+      "beh_mac": 79.16666666666666,
+      "tcr": 79.16666666666666,
+      "ocr": 0.0,
+      "dec": 95.16666666666667,
+      "dpr": 2.0771513353115725,
+      "drr": 1.2195121951219512
+    },
+    "soft_v_v3_default": {
+      "beh_mac": 77.66666666666666,
+      "tcr": 77.66666666666666,
+      "ocr": 0.0,
+      "dec": 92.5,
+      "dpr": 1.5337423312883436,
+      "drr": 0.8130081300813009
+    },
+    "soft_v_strong": {
+      "beh_mac": 77.0,
+      "tcr": 77.0,
+      "ocr": 0.0,
+      "dec": 92.16666666666666,
+      "dpr": 1.2307692307692308,
+      "drr": 0.40650406504065045
+    },
+    "soft_kv_joint": {
+      "beh_mac": 78.5,
+      "tcr": 78.5,
+      "ocr": 0.0,
+      "dec": 92.5,
+      "dpr": 1.2269938650306749,
+      "drr": 0.8130081300813009
+    },
+    "soft_kv_continuous": {
+      "beh_mac": 77.33333333333333,
+      "tcr": 77.33333333333333,
+      "ocr": 0.0,
+      "dec": 91.66666666666666,
+      "dpr": 0.6153846153846154,
+      "drr": 0.40650406504065045
+    },
+    "soft_kv_risk_adaptive": {
+      "beh_mac": 78.5,
+      "tcr": 78.5,
+      "ocr": 0.0,
+      "dec": 92.5,
+      "dpr": 1.2269938650306749,
+      "drr": 0.8130081300813009
+    }
+  },
+  "bootstrap": {
+    "strong_prompt_baseline": {
+      "delta_pp": 1.33,
+      "ci95_low_pp": 0.33,
+      "ci95_high_pp": 2.5,
+      "wins": 10,
+      "losses": 2
+    },
+    "soft_v_v3_default": {
+      "delta_pp": -0.17,
+      "ci95_low_pp": -1.83,
+      "ci95_high_pp": 1.5,
+      "wins": 12,
+      "losses": 13
+    },
+    "soft_v_strong": {
+      "delta_pp": -0.83,
+      "ci95_low_pp": -2.83,
+      "ci95_high_pp": 1.17,
+      "wins": 17,
+      "losses": 22
+    },
+    "soft_kv_joint": {
+      "delta_pp": 0.67,
+      "ci95_low_pp": -1.33,
+      "ci95_high_pp": 2.5,
+      "wins": 19,
+      "losses": 15
+    },
+    "soft_kv_continuous": {
+      "delta_pp": -0.5,
+      "ci95_low_pp": -3.0,
+      "ci95_high_pp": 2.0,
+      "wins": 27,
+      "losses": 30
+    },
+    "soft_kv_risk_adaptive": {
+      "delta_pp": 0.67,
+      "ci95_low_pp": -1.33,
+      "ci95_high_pp": 2.5,
+      "wins": 19,
+      "losses": 15
+    }
+  }
+}

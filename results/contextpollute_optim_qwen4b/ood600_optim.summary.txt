@@ -1,0 +1,20 @@
+
+=== 4-Direction Optimization Suite Summary (N=600) ===
+Arm                        |  BehMac |     TCR |     OCR |     Dec |     DPR |     DRR
+------------------------------------------------------------------------------------
+polluted_vanilla           |  77.83% |  77.83% |   0.00% |  93.83% |   2.11% |   1.22%
+strong_prompt_baseline     |  79.17% |  79.17% |   0.00% |  95.17% |   2.08% |   1.22%
+soft_v_v3_default          |  77.67% |  77.67% |   0.00% |  92.50% |   1.53% |   0.81%
+soft_v_strong              |  77.00% |  77.00% |   0.00% |  92.17% |   1.23% |   0.41%
+soft_kv_joint              |  78.50% |  78.50% |   0.00% |  92.50% |   1.23% |   0.81%
+soft_kv_continuous         |  77.33% |  77.33% |   0.00% |  91.67% |   0.62% |   0.41%
+soft_kv_risk_adaptive      |  78.50% |  78.50% |   0.00% |  92.50% |   1.23% |   0.81%
+
+--- Paired Bootstrap BehaviorAcc vs polluted_vanilla (5,000 draws) ---
+  strong_prompt_baseline    :  +1.33 pp  95% CI [ +0.33,  +2.50]  W/L=+10/-2
+  soft_v_v3_default         :  -0.17 pp  95% CI [ -1.83,  +1.50]  W/L=+12/-13
+  soft_v_strong             :  -0.83 pp  95% CI [ -2.83,  +1.17]  W/L=+17/-22
+  soft_kv_joint             :  +0.67 pp  95% CI [ -1.33,  +2.50]  W/L=+19/-15
+  soft_kv_continuous        :  -0.50 pp  95% CI [ -3.00,  +2.00]  W/L=+27/-30
+  soft_kv_risk_adaptive     :  +0.67 pp  95% CI [ -1.33,  +2.50]  W/L=+19/-15
+Saved summary -> results/contextpollute_optim_qwen4b/ood600_optim.summary.json

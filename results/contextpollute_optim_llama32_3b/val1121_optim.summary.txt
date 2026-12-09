@@ -1,0 +1,18 @@
+
+=== 4-Direction Optimization Suite Summary (N=1121) ===
+Arm                        |  BehMac |     TCR |     OCR |     Dec |     DPR |     DRR
+------------------------------------------------------------------------------------
+polluted_vanilla           |  11.81% |  19.62% |  96.00% |  73.06% |   1.60% |   7.09%
+soft_v_v3_default          |  11.33% |  19.03% |  96.36% |  74.75% |   0.70% |   5.41%
+soft_v_strong              |  11.75% |  19.50% |  96.00% |  75.02% |   0.52% |   4.39%
+soft_kv_joint              |  11.33% |  19.03% |  96.36% |  74.67% |   0.52% |   4.39%
+soft_kv_continuous         |  11.38% |  19.86% |  97.09% |  73.95% |   0.52% |   3.04%
+soft_kv_risk_adaptive      |  13.15% |  19.03% |  92.73% |  75.56% |   0.52% |   4.39%
+
+--- Paired Bootstrap BehaviorAcc vs polluted_vanilla (5,000 draws) ---
+  soft_v_v3_default         :  -0.54 pp  95% CI [ -1.87,  +0.80]  W/L=+27/-33
+  soft_v_strong             :  -0.09 pp  95% CI [ -1.61,  +1.52]  W/L=+38/-39
+  soft_kv_joint             :  -0.54 pp  95% CI [ -1.96,  +0.89]  W/L=+32/-38
+  soft_kv_continuous        :  -0.09 pp  95% CI [ -1.69,  +1.52]  W/L=+42/-43
+  soft_kv_risk_adaptive     :  +0.36 pp  95% CI [ -1.25,  +1.96]  W/L=+43/-39
+Saved summary -> results/contextpollute_optim_llama32_3b/val1121_optim.summary.json
