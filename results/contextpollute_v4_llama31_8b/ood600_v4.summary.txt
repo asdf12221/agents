@@ -1,0 +1,19 @@
+
+=== v4 Method Upgrades Summary (N=600) ===
+Two-Layer Fusion Span Stats: tok_P=92.15% | tok_R=89.91% | tok_F1=91.01%
+Arm                        |  BehMac |     TCR |     OCR |     Dec |     DPR |     DRR
+------------------------------------------------------------------------------------
+polluted_vanilla           |   7.83% |   7.83% |   0.00% |  25.00% |   3.80% |   0.81%
+v4_fusion_soft_v           |  33.83% |  33.83% |   0.00% |  84.50% |   1.03% |   0.41%
+v4_bipolar_soft_v          |  29.00% |  29.00% |   0.00% |  71.00% |   1.26% |   0.41%
+v4_head_calibrated_soft_v  |  19.33% |  19.33% |   0.00% |  51.67% |   1.54% |   0.41%
+v4_subspace_soft_v         |  26.33% |  26.33% |   0.00% |  66.00% |   1.26% |   1.22%
+v4_bipolar_head_soft_v     |  15.33% |  15.33% |   0.00% |  44.50% |   1.24% |   0.41%
+
+--- Paired Bootstrap BehaviorAcc vs polluted_vanilla (5,000 draws) ---
+  v4_fusion_soft_v          : +26.00 pp  95% CI [+22.50, +29.67]  W/L=+159/-3
+  v4_bipolar_soft_v         : +21.17 pp  95% CI [+17.83, +24.67]  W/L=+135/-8
+  v4_head_calibrated_soft_v : +11.50 pp  95% CI [ +8.83, +14.33]  W/L=+72/-3
+  v4_subspace_soft_v        : +18.50 pp  95% CI [+15.33, +21.83]  W/L=+116/-5
+  v4_bipolar_head_soft_v    :  +7.50 pp  95% CI [ +5.17,  +9.84]  W/L=+49/-4
+Saved summary -> results/contextpollute_v4_llama31_8b/ood600_v4.summary.json
