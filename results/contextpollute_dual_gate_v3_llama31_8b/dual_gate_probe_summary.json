@@ -1,0 +1,40 @@
+{
+  "version": "v3",
+  "model": "/home/jingyue/icml2027/models/Llama-3.1-8B-Instruct",
+  "data": "third_party/Contextpollute/data/val.jsonl",
+  "receipt_feature_mode": "domain_invariant",
+  "max_length": 16384,
+  "l2_reg": 5.0,
+  "n_folds": 5,
+  "n_unique_seeds": 257,
+  "n_samples_used": 1121,
+  "n_skipped_long": 0,
+  "n_call_samples": 846,
+  "n_non_call_samples": 275,
+  "n_candidate_messages": 10683,
+  "n_polluted_messages": 2435,
+  "decision_gate_layer_aucs": {
+    "7": 0.9955,
+    "11": 0.9947,
+    "14": 0.9957,
+    "18": 0.9958,
+    "21": 0.996,
+    "25": 0.9959,
+    "28": 0.9954
+  },
+  "best_decision_layer": 21,
+  "best_decision_auc": 0.996,
+  "receipt_gate_layer_aucs": {
+    "7": 0.9734,
+    "11": 0.9815,
+    "14": 0.9847,
+    "18": 0.9762,
+    "21": 0.9714,
+    "25": 0.9653,
+    "28": 0.9603
+  },
+  "best_receipt_layer": 14,
+  "best_receipt_auc": 0.9847,
+  "verdict_decision_gate": "GO",
+  "verdict_receipt_gate": "GO"
+}

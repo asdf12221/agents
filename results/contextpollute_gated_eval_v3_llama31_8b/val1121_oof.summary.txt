@@ -1,0 +1,18 @@
+
+=== ContextPollute Dual-Gated v3 Eval Summary ===
+Samples: 1121 | Strict OOF: True
+Arm                          |  BehMac |     TCR |     OCR |     Dec |    DPR |    DRR
+--------------------------------------------------------------------------------------
+polluted_vanilla             |  12.51% |  17.38% |  92.36% |  23.91% |  4.74% |  5.41%
+oracle_uncond_kv_mask        |  17.99% |  29.43% |  93.45% |  57.36% |  2.33% |  1.01%
+gated_oracle_span_kv_mask    |  18.17% |  29.43% |  93.09% |  57.27% |  2.34% |  1.01%
+learned_dual_gate_kv_mask    |  17.63% |  29.43% |  94.18% |  56.65% |  2.35% |  2.36%
+learned_dual_gate_soft_v     |  17.56% |  29.67% |  94.55% |  62.27% |  2.17% |  2.70%
+Span stats: tok_P=92.78% | tok_R=88.70% | tok_F1=0.9069 | call_gate_open=882/1121
+
+--- Paired Bootstrap BehaviorAcc vs polluted_vanilla (5,000 draws) ---
+  oracle_uncond_kv_mask       :  +8.83 pp  95% CI [ +6.96, +10.70]  W/L=+110/-11
+  gated_oracle_span_kv_mask   :  +8.92 pp  95% CI [ +7.05, +10.79]  W/L=+110/-10
+  learned_dual_gate_kv_mask   :  +8.65 pp  95% CI [ +6.78, +10.53]  W/L=+110/-13
+  learned_dual_gate_soft_v    :  +8.74 pp  95% CI [ +6.87, +10.62]  W/L=+113/-15
+Saved summary -> results/contextpollute_gated_eval_v3_llama31_8b/val1121_oof.summary.json
