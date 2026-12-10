@@ -1,0 +1,22 @@
+{
+  "version": "v4_two_layer_head_subspace",
+  "model": "models/Hermes-3-Llama-3.1-8B",
+  "decision_layer": 21,
+  "receipt_layers": [
+    11,
+    14
+  ],
+  "decision_oof_auc": 0.9959,
+  "receipt_oof_auc": 0.989,
+  "n_kv_calib_samples": 400,
+  "head_weights_shape": [
+    32,
+    8
+  ],
+  "subspace_basis_shape": [
+    32,
+    8,
+    128,
+    8
+  ]
+}
