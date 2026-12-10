@@ -1,0 +1,95 @@
+{
+  "n": 600,
+  "span_stats": {
+    "tok_P": 92.15,
+    "tok_R": 89.91,
+    "tok_F1": 91.01
+  },
+  "arms": {
+    "polluted_vanilla": {
+      "beh_mac": 7.833333333333334,
+      "tcr": 7.833333333333334,
+      "ocr": 0.0,
+      "dec": 25.0,
+      "dpr": 3.79746835443038,
+      "drr": 0.8130081300813009
+    },
+    "length_diluted_kv": {
+      "beh_mac": 20.166666666666664,
+      "tcr": 20.166666666666664,
+      "ocr": 0.0,
+      "dec": 55.50000000000001,
+      "dpr": 1.0869565217391304,
+      "drr": 0.0
+    },
+    "length_diluted_kv_uniform": {
+      "beh_mac": 30.666666666666664,
+      "tcr": 30.666666666666664,
+      "ocr": 0.0,
+      "dec": 76.0,
+      "dpr": 0.3875968992248062,
+      "drr": 0.40650406504065045
+    },
+    "antiquery_k_repel": {
+      "beh_mac": 19.0,
+      "tcr": 19.0,
+      "ocr": 0.0,
+      "dec": 51.33333333333333,
+      "dpr": 0.4975124378109453,
+      "drr": 0.40650406504065045
+    },
+    "antiquery_k_repel_uniform": {
+      "beh_mac": 30.5,
+      "tcr": 30.5,
+      "ocr": 0.0,
+      "dec": 76.5,
+      "dpr": 0.3861003861003861,
+      "drr": 0.0
+    },
+    "length_antiquery_combo": {
+      "beh_mac": 31.666666666666664,
+      "tcr": 31.666666666666664,
+      "ocr": 0.0,
+      "dec": 78.66666666666666,
+      "dpr": 0.7633587786259541,
+      "drr": 0.0
+    }
+  },
+  "bootstrap": {
+    "length_diluted_kv": {
+      "delta_pp": 12.33,
+      "ci95_low_pp": 9.5,
+      "ci95_high_pp": 15.17,
+      "wins": 78,
+      "losses": 4
+    },
+    "length_diluted_kv_uniform": {
+      "delta_pp": 22.83,
+      "ci95_low_pp": 19.33,
+      "ci95_high_pp": 26.33,
+      "wins": 140,
+      "losses": 3
+    },
+    "antiquery_k_repel": {
+      "delta_pp": 11.17,
+      "ci95_low_pp": 8.5,
+      "ci95_high_pp": 13.83,
+      "wins": 70,
+      "losses": 3
+    },
+    "antiquery_k_repel_uniform": {
+      "delta_pp": 22.67,
+      "ci95_low_pp": 19.17,
+      "ci95_high_pp": 26.33,
+      "wins": 142,
+      "losses": 6
+    },
+    "length_antiquery_combo": {
+      "delta_pp": 23.83,
+      "ci95_low_pp": 20.33,
+      "ci95_high_pp": 27.33,
+      "wins": 148,
+      "losses": 5
+    }
+  }
+}

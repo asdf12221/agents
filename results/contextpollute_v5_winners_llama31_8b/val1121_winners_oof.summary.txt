@@ -1,0 +1,19 @@
+
+=== v5 Winners Unified Eval Summary (N=1121) ===
+Two-Layer Fusion Span Stats: tok_P=92.80% | tok_R=87.71% | tok_F1=90.18%
+Arm                          |  BehMac |     TCR |     OCR |     Dec |     DPR |     DRR
+--------------------------------------------------------------------------------------
+polluted_vanilla             |  12.51% |  17.38% |  92.36% |  23.91% |   4.74% |   5.41%
+length_diluted_kv            |  17.52% |  28.13% |  93.09% |  48.08% |   3.16% |   3.04%
+length_diluted_kv_uniform    |  18.23% |  29.91% |  93.45% |  61.20% |   2.31% |   2.36%
+antiquery_k_repel            |  17.29% |  27.30% |  92.73% |  46.39% |   2.93% |   4.05%
+antiquery_k_repel_uniform    |  18.28% |  30.02% |  93.45% |  57.98% |   2.37% |   2.70%
+length_antiquery_combo       |  18.28% |  30.02% |  93.45% |  59.77% |   2.32% |   2.03%
+
+--- Paired Bootstrap BehaviorAcc vs polluted_vanilla (5,000 draws) ---
+  length_diluted_kv           :  +7.94 pp  95% CI [ +6.16,  +9.73]  W/L=+97/-8
+  length_diluted_kv_uniform   :  +9.19 pp  95% CI [ +7.31, +11.06]  W/L=+113/-10
+  antiquery_k_repel           :  +7.40 pp  95% CI [ +5.71,  +9.10]  W/L=+90/-7
+  antiquery_k_repel_uniform   :  +9.28 pp  95% CI [ +7.40, +11.15]  W/L=+115/-11
+  length_antiquery_combo      :  +9.28 pp  95% CI [ +7.40, +11.24]  W/L=+115/-11
+Saved summary -> results/contextpollute_v5_winners_llama31_8b/val1121_winners_oof.summary.json
