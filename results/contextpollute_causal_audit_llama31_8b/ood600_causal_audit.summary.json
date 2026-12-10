@@ -1,0 +1,98 @@
+{
+  "n": 600,
+  "bucket_counts": {
+    "early": 0,
+    "mid": 7,
+    "late": 593
+  },
+  "causal_gap_pp": {
+    "overall": -1.5,
+    "early": 0.0
+  },
+  "latency": {
+    "mean_tail_tokens": 35.7,
+    "mean_tail_reprefill_ms": 44.92,
+    "mean_clean_prefill_ms": 621.74
+  },
+  "arms": {
+    "polluted_vanilla": {
+      "overall": 7.833333333333334,
+      "early": 0.0,
+      "mid": 0.0,
+      "late": 7.925801011804384,
+      "dpr": 3.79746835443038
+    },
+    "clean_full_recompute": {
+      "overall": 29.5,
+      "early": 0.0,
+      "mid": 42.857142857142854,
+      "late": 29.34232715008432,
+      "dpr": 0.8888888888888888
+    },
+    "oracle_decode_mask": {
+      "overall": 31.0,
+      "early": 0.0,
+      "mid": 42.857142857142854,
+      "late": 30.86003372681282,
+      "dpr": 0.37174721189591076
+    },
+    "ours_length_diluted_kv": {
+      "overall": 30.666666666666664,
+      "early": 0.0,
+      "mid": 42.857142857142854,
+      "late": 30.522765598650924,
+      "dpr": 0.3875968992248062
+    },
+    "ours_plus_tail_reprefill": {
+      "overall": 30.0,
+      "early": 0.0,
+      "mid": 42.857142857142854,
+      "late": 29.848229342327148,
+      "dpr": 0.78125
+    },
+    "ours_plus_causal_echo": {
+      "overall": 30.333333333333336,
+      "early": 0.0,
+      "mid": 28.57142857142857,
+      "late": 30.354131534569984,
+      "dpr": 0.38167938931297707
+    }
+  },
+  "bootstrap": {
+    "clean_full_recompute": {
+      "delta_pp": 21.67,
+      "ci95_low_pp": 18.17,
+      "ci95_high_pp": 25.17,
+      "wins": 138,
+      "losses": 8
+    },
+    "oracle_decode_mask": {
+      "delta_pp": 23.17,
+      "ci95_low_pp": 19.5,
+      "ci95_high_pp": 26.67,
+      "wins": 147,
+      "losses": 8
+    },
+    "ours_length_diluted_kv": {
+      "delta_pp": 22.83,
+      "ci95_low_pp": 19.33,
+      "ci95_high_pp": 26.33,
+      "wins": 140,
+      "losses": 3
+    },
+    "ours_plus_tail_reprefill": {
+      "delta_pp": 22.17,
+      "ci95_low_pp": 18.67,
+      "ci95_high_pp": 25.67,
+      "wins": 139,
+      "losses": 6
+    },
+    "ours_plus_causal_echo": {
+      "delta_pp": 22.5,
+      "ci95_low_pp": 19.0,
+      "ci95_high_pp": 26.0,
+      "wins": 139,
+      "losses": 4
+    }
+  }
+}

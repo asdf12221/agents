@@ -1,0 +1,21 @@
+
+=== Causal Suffix-Propagation Audit Summary (N=600) ===
+Mean Tail Re-Prefill: 39.9 tokens (42.41 ms) vs Clean Full Re-Prefill: 375.92 ms
+Arm                        | Overall | Early<33% | Mid33-66% | Late>66% |    DPR
+----------------------------------------------------------------------------------
+polluted_vanilla           |  77.83% |     0.00% |    72.73% |   77.93% |  2.11%
+clean_full_recompute       |  84.33% |     0.00% |    90.91% |   84.21% |  0.59%
+oracle_decode_mask         |  80.83% |     0.00% |    90.91% |   80.65% |  0.61%
+ours_length_diluted_kv     |  80.67% |     0.00% |    81.82% |   80.65% |  0.61%
+ours_plus_tail_reprefill   |  81.67% |     0.00% |    72.73% |   81.83% |  0.60%
+ours_plus_causal_echo      |  80.17% |     0.00% |    90.91% |   79.97% |  0.62%
+Bucket counts: Early=0, Mid=11, Late=589
+Causal Propagation Gap (Clean Full Recompute - Oracle Decode Mask): Overall=+3.50 pp | Early=+0.00 pp
+
+--- Paired Bootstrap BehaviorAcc vs polluted_vanilla (5,000 draws) ---
+  clean_full_recompute      :  +6.50 pp  95% CI [ +3.83,  +9.00]  W/L=+53/-14
+  oracle_decode_mask        :  +3.00 pp  95% CI [ +0.67,  +5.50]  W/L=+37/-19
+  ours_length_diluted_kv    :  +2.83 pp  95% CI [ +0.83,  +4.83]  W/L=+27/-10
+  ours_plus_tail_reprefill  :  +3.83 pp  95% CI [ +1.50,  +6.17]  W/L=+38/-15
+  ours_plus_causal_echo     :  +2.33 pp  95% CI [ +0.33,  +4.50]  W/L=+28/-14
+Saved summary -> results/contextpollute_causal_audit_qwen4b/ood600_causal_audit.summary.json
