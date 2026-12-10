@@ -1,0 +1,66 @@
+{
+  "n": 1121,
+  "mean_tail_tokens": 26.85,
+  "mean_tail_ms": 40.31,
+  "arms": {
+    "polluted_vanilla": {
+      "beh_mac": 12.51,
+      "beh_acc": 14.99,
+      "tcr": 17.38,
+      "ocr": 92.36,
+      "dec": 23.91,
+      "dpr": 4.74,
+      "drr": 5.41
+    },
+    "soft_v_only": {
+      "beh_mac": 18.57,
+      "beh_acc": 25.07,
+      "tcr": 31.32,
+      "ocr": 94.18,
+      "dec": 64.5,
+      "dpr": 2.1,
+      "drr": 1.69
+    },
+    "reliability_kv": {
+      "beh_mac": 17.81,
+      "beh_acc": 23.73,
+      "tcr": 29.43,
+      "ocr": 93.82,
+      "dec": 62.98,
+      "dpr": 2.12,
+      "drr": 2.36
+    },
+    "reliability_kv_plus_tail": {
+      "beh_mac": 17.81,
+      "beh_acc": 23.55,
+      "tcr": 29.08,
+      "ocr": 93.45,
+      "dec": 63.69,
+      "dpr": 2.09,
+      "drr": 2.36
+    }
+  },
+  "bootstrap_vs_vanilla": {
+    "soft_v_only": {
+      "delta_pp": 10.08,
+      "ci95_low_pp": 8.21,
+      "ci95_high_pp": 12.04,
+      "wins": 124,
+      "losses": 11
+    },
+    "reliability_kv": {
+      "delta_pp": 8.74,
+      "ci95_low_pp": 6.87,
+      "ci95_high_pp": 10.62,
+      "wins": 111,
+      "losses": 13
+    },
+    "reliability_kv_plus_tail": {
+      "delta_pp": 8.56,
+      "ci95_low_pp": 6.69,
+      "ci95_high_pp": 10.44,
+      "wins": 110,
+      "losses": 14
+    }
+  }
+}

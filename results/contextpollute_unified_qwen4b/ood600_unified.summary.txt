@@ -1,0 +1,15 @@
+
+=== Posterior Reliability KV Scaling Summary (N=600) ===
+Mean Masked Tail Refresh: 39.9 tok (43.78 ms)
+Arm                        |  BehMac |     TCR |     OCR |     Dec |    DPR |    DRR
+--------------------------------------------------------------------------------------
+polluted_vanilla           |  77.83% |  77.83% |   0.00% |  93.83% |  2.11% |  1.22%
+soft_v_only                |  73.83% |  73.83% |   0.00% |  92.50% |  0.92% |  0.41%
+reliability_kv             |  79.33% |  79.33% |   0.00% |  91.67% |  0.62% |  0.81%
+reliability_kv_plus_tail   |  79.17% |  79.17% |   0.00% |  93.00% |  0.61% |  0.81%
+
+--- Paired Bootstrap BehaviorAcc vs polluted_vanilla (5,000 draws) ---
+  soft_v_only               :  -4.00 pp  95% CI [ -6.83,  -1.33]  W/L=+24/-48
+  reliability_kv            :  +1.50 pp  95% CI [ -1.00,  +4.00]  W/L=+35/-26
+  reliability_kv_plus_tail  :  +1.33 pp  95% CI [ -1.33,  +4.00]  W/L=+37/-29
+Saved summary -> results/contextpollute_unified_qwen4b/ood600_unified.summary.json

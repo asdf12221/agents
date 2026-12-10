@@ -1,0 +1,28 @@
+
+=== ContextPollute v6 Optimization Ablation Summary (N=600) ===
+Override Gate Extra Triggers: 0/600 | Mean Masked Tail Re-Prefill: 39.9 tok (40.69 ms)
+Arm                        |  BehMac |     TCR |     OCR |     Dec |    DPR |    DRR
+--------------------------------------------------------------------------------------
+polluted_vanilla           |  77.83% |  77.83% |   0.00% |  93.83% |  2.11% |  1.22%
+v5_length_diluted_kv       |  80.67% |  80.67% |   0.00% |  92.67% |  0.61% |  0.41%
+v6_decoupled_kv            |  80.83% |  80.83% |   0.00% |  92.67% |  0.61% |  0.41%
+v6_decoupled_antiquery     |  81.00% |  81.00% |   0.00% |  92.50% |  0.61% |  0.41%
+v6_override_gate           |  80.83% |  80.83% |   0.00% |  92.67% |  0.61% |  0.41%
+v6_masked_tail_reprefill   |  80.83% |  80.83% |   0.00% |  93.67% |  0.61% |  0.81%
+v6_full_combo              |  81.17% |  81.17% |   0.00% |  93.67% |  0.61% |  0.81%
+
+--- Paired Bootstrap BehaviorAcc vs polluted_vanilla (5,000 draws) ---
+  v5_length_diluted_kv      :  +2.83 pp  95% CI [ +0.83,  +4.83]  W/L=+27/-10
+  v6_decoupled_kv           :  +3.00 pp  95% CI [ +1.00,  +5.00]  W/L=+27/-9
+  v6_decoupled_antiquery    :  +3.17 pp  95% CI [ +1.17,  +5.17]  W/L=+28/-9
+  v6_override_gate          :  +3.00 pp  95% CI [ +1.00,  +5.00]  W/L=+27/-9
+  v6_masked_tail_reprefill  :  +3.00 pp  95% CI [ +0.67,  +5.17]  W/L=+34/-16
+  v6_full_combo             :  +3.33 pp  95% CI [ +1.00,  +5.50]  W/L=+35/-15
+
+--- Paired Bootstrap BehaviorAcc vs v5_length_diluted_kv (5,000 draws) ---
+  v6_decoupled_kv           :  +0.17 pp  95% CI [ -0.33,  +0.83]  W/L=+2/-1
+  v6_decoupled_antiquery    :  +0.33 pp  95% CI [ -0.33,  +1.00]  W/L=+3/-1
+  v6_override_gate          :  +0.17 pp  95% CI [ -0.33,  +0.83]  W/L=+2/-1
+  v6_masked_tail_reprefill  :  +0.17 pp  95% CI [ -1.50,  +1.67]  W/L=+13/-12
+  v6_full_combo             :  +0.50 pp  95% CI [ -1.17,  +2.17]  W/L=+14/-11
+Saved summary -> results/contextpollute_v6_opt_qwen4b/ood600_v6.summary.json
