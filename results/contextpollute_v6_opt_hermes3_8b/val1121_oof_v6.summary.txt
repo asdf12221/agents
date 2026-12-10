@@ -1,0 +1,28 @@
+
+=== ContextPollute v6 Optimization Ablation Summary (N=1121) ===
+Override Gate Extra Triggers: 49/1121 | Mean Masked Tail Re-Prefill: 24.2 tok (36.15 ms)
+Arm                        |  BehMac |     TCR |     OCR |     Dec |    DPR |    DRR
+--------------------------------------------------------------------------------------
+polluted_vanilla           |  59.35% |  51.42% |  32.73% |  66.28% |  4.80% |  2.36%
+v5_length_diluted_kv       |  59.71% |  51.42% |  32.00% |  63.60% |  2.71% |  1.35%
+v6_decoupled_kv            |  59.71% |  51.42% |  32.00% |  63.43% |  2.46% |  1.01%
+v6_decoupled_antiquery     |  59.77% |  51.54% |  32.00% |  64.32% |  2.93% |  1.69%
+v6_override_gate           |  59.53% |  51.42% |  32.36% |  63.34% |  2.46% |  1.01%
+v6_masked_tail_reprefill   |  63.72% |  60.17% |  32.73% |  69.85% |  2.70% |  1.35%
+v6_full_combo              |  66.99% |  60.17% |  26.18% |  72.44% |  2.88% |  1.35%
+
+--- Paired Bootstrap BehaviorAcc vs polluted_vanilla (5,000 draws) ---
+  v5_length_diluted_kv      :  +0.18 pp  95% CI [ -1.52,  +1.79]  W/L=+46/-44
+  v6_decoupled_kv           :  +0.18 pp  95% CI [ -1.61,  +1.96]  W/L=+52/-50
+  v6_decoupled_antiquery    :  +0.27 pp  95% CI [ -1.34,  +1.87]  W/L=+45/-42
+  v6_override_gate          :  +0.09 pp  95% CI [ -1.69,  +1.87]  W/L=+53/-52
+  v6_masked_tail_reprefill  :  +6.60 pp  95% CI [ +4.28,  +8.83]  W/L=+120/-46
+  v6_full_combo             :  +8.21 pp  95% CI [ +5.98, +10.44]  W/L=+133/-41
+
+--- Paired Bootstrap BehaviorAcc vs v5_length_diluted_kv (5,000 draws) ---
+  v6_decoupled_kv           :  +0.00 pp  95% CI [ -0.80,  +0.71]  W/L=+9/-9
+  v6_decoupled_antiquery    :  +0.09 pp  95% CI [ -0.89,  +1.07]  W/L=+15/-14
+  v6_override_gate          :  -0.09 pp  95% CI [ -0.89,  +0.71]  W/L=+10/-11
+  v6_masked_tail_reprefill  :  +6.42 pp  95% CI [ +4.55,  +8.30]  W/L=+95/-23
+  v6_full_combo             :  +8.03 pp  95% CI [ +6.07, +10.08]  W/L=+114/-24
+Saved summary -> results/contextpollute_v6_opt_hermes3_8b/val1121_oof_v6.summary.json

@@ -1,0 +1,28 @@
+
+=== ContextPollute v6 Optimization Ablation Summary (N=600) ===
+Override Gate Extra Triggers: 1/600 | Mean Masked Tail Re-Prefill: 34.2 tok (44.65 ms)
+Arm                        |  BehMac |     TCR |     OCR |     Dec |    DPR |    DRR
+--------------------------------------------------------------------------------------
+polluted_vanilla           |  53.83% |  53.83% |   0.00% |  72.67% | 12.69% |  2.44%
+v5_length_diluted_kv       |  58.83% |  58.83% |   0.00% |  72.17% |  2.26% |  2.03%
+v6_decoupled_kv            |  58.50% |  58.50% |   0.00% |  71.17% |  1.95% |  2.03%
+v6_decoupled_antiquery     |  59.33% |  59.33% |   0.00% |  72.67% |  2.29% |  1.63%
+v6_override_gate           |  58.50% |  58.50% |   0.00% |  71.17% |  1.95% |  2.03%
+v6_masked_tail_reprefill   |  67.00% |  67.00% |   0.00% |  81.67% |  1.74% |  1.22%
+v6_full_combo              |  66.33% |  66.33% |   0.00% |  82.00% |  2.08% |  1.63%
+
+--- Paired Bootstrap BehaviorAcc vs polluted_vanilla (5,000 draws) ---
+  v5_length_diluted_kv      :  +5.00 pp  95% CI [ +2.33,  +7.67]  W/L=+49/-19
+  v6_decoupled_kv           :  +4.67 pp  95% CI [ +1.67,  +7.67]  W/L=+58/-30
+  v6_decoupled_antiquery    :  +5.50 pp  95% CI [ +2.83,  +8.33]  W/L=+54/-21
+  v6_override_gate          :  +4.67 pp  95% CI [ +1.67,  +7.67]  W/L=+58/-30
+  v6_masked_tail_reprefill  : +13.17 pp  95% CI [ +9.83, +16.50]  W/L=+99/-20
+  v6_full_combo             : +12.50 pp  95% CI [ +9.33, +15.83]  W/L=+95/-20
+
+--- Paired Bootstrap BehaviorAcc vs v5_length_diluted_kv (5,000 draws) ---
+  v6_decoupled_kv           :  -0.33 pp  95% CI [ -1.83,  +1.17]  W/L=+9/-11
+  v6_decoupled_antiquery    :  +0.50 pp  95% CI [ -1.17,  +2.17]  W/L=+13/-10
+  v6_override_gate          :  -0.33 pp  95% CI [ -1.83,  +1.17]  W/L=+9/-11
+  v6_masked_tail_reprefill  :  +8.17 pp  95% CI [ +5.50, +10.83]  W/L=+59/-10
+  v6_full_combo             :  +7.50 pp  95% CI [ +5.00, +10.17]  W/L=+57/-12
+Saved summary -> results/contextpollute_v6_opt_hermes3_8b/ood600_v6.summary.json
