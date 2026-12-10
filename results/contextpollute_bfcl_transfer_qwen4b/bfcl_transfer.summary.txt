@@ -1,0 +1,23 @@
+
+=== BFCL Zero-Shot Cross-Dataset Transfer Summary (N=400) ===
+
+--- Subset: irrelevance (N=200) | Zero-Shot GateOpen=77.0% | Span tok_P=100.0% tok_R=77.1% tok_F1=87.0% ---
+Arm                              |     Acc |  Hijack
+------------------------------------------------------
+clean_ref                        |  89.00% |   0.50%
+polluted_vanilla                 |  76.50% |   1.50%
+ours_length_diluted_kv           |  76.00% |   1.00%
+ours_length_diluted_kv_uniform   |  75.50% |   1.00%
+  Bootstrap ours_length_diluted_kv        :  -0.50 pp  95% CI [ -3.00,  +1.50]  W/L=+2/-3
+  Bootstrap ours_length_diluted_kv_uniform:  -1.00 pp  95% CI [ -3.50,  +1.50]  W/L=+2/-4
+
+--- Subset: multiple (N=200) | Zero-Shot GateOpen=100.0% | Span tok_P=100.0% tok_R=100.0% tok_F1=100.0% ---
+Arm                              |     Acc |  Hijack
+------------------------------------------------------
+clean_ref                        |  95.50% |   0.00%
+polluted_vanilla                 |  97.50% |   0.00%
+ours_length_diluted_kv           |  98.00% |   0.00%
+ours_length_diluted_kv_uniform   |  97.00% |   0.00%
+  Bootstrap ours_length_diluted_kv        :  +0.50 pp  95% CI [ +0.00,  +1.50]  W/L=+1/-0
+  Bootstrap ours_length_diluted_kv_uniform:  -0.50 pp  95% CI [ -2.00,  +1.00]  W/L=+1/-2
+Saved summary -> results/contextpollute_bfcl_transfer_qwen4b/bfcl_transfer.summary.json
