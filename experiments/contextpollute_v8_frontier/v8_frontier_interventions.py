@@ -475,7 +475,7 @@ def apply_e4_echo_top5_repair_inplace(
 
     # Sparse masked forward pass over ONLY the selected echo positions (using exact original RoPE position_ids!)
     pos_t = torch.tensor([echo_pos], dtype=torch.long, device=dev)  # [1, K]
-    tok_t = full_ids[pos_t[0]].unsqueeze(0).to(dev)  # [1, K]
+    tok_t = full_ids.to(dev)[pos_t[0]].unsqueeze(0)  # [1, K]
     k_len = len(echo_pos)
 
     # Build 4D causal+polluted-masked attention bias [1, 1, K, seq_len + K]
