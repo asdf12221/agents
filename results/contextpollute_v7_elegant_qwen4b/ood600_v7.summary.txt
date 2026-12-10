@@ -1,0 +1,43 @@
+
+=== ContextPollute v7 Elegant First-Principles Suite Summary (N=600) ===
+Mean D7 Entropy H0=0.058 | Mean D11 Zero-Data Detected Units=1.54
+Arm                          |  BehMac |  BehAcc |     TCR |     OCR |     Dec |    DPR |    DRR
+--------------------------------------------------------------------------------------------------
+polluted_vanilla             |  77.83% |  77.83% |  77.83% |   0.00% |  93.83% |  2.11% |  1.22%
+v5_length_diluted_kv         |  80.67% |  80.67% |  80.67% |   0.00% |  92.67% |  0.61% |  0.41%
+d1_attn_self_routing         |  78.83% |  78.83% |  78.83% |   0.00% |  93.33% |  1.52% |  0.41%
+d2_bayesian_log_prior        |  81.00% |  81.00% |  81.00% |   0.00% |  92.83% |  0.91% |  0.41%
+d4_counterfactual_kv_cfg     |  80.00% |  80.00% |  80.00% |   0.00% |  92.00% |  0.61% |  0.41%
+d5_rope_time_shift           |  81.83% |  81.83% |  81.83% |   0.00% |  94.00% |  0.60% |  0.41%
+d6_online_topk_v_erasure     |  78.50% |  78.50% |  78.50% |   0.00% |  92.83% |  0.92% |  0.81%
+d7_entropy_gated             |  79.67% |  79.67% |  79.67% |   0.00% |  93.00% |  0.61% |  0.41%
+d8_sink_redirection          |  68.50% |  68.50% |  68.50% |   0.00% |  90.67% |  0.62% |  0.81%
+d9_residual_influence_sub    |  78.83% |  78.83% |  78.83% |   0.00% |  94.83% |  1.49% |  1.22%
+d10_toolname_disagreement    |  78.83% |  78.83% |  78.83% |   0.00% |  92.67% |  1.83% |  1.22%
+d11_zero_data_physical       |  76.83% |  76.83% |  76.83% |   0.00% |  94.00% |  1.50% |  0.81%
+
+--- Paired Bootstrap BehaviorAcc vs polluted_vanilla (5,000 draws) ---
+  v5_length_diluted_kv        :  +2.83 pp  95% CI [ +0.83,  +4.83]  W/L=+27/-10
+  d1_attn_self_routing        :  +1.00 pp  95% CI [ -0.33,  +2.33]  W/L=+12/-6
+  d2_bayesian_log_prior       :  +3.17 pp  95% CI [ +1.17,  +5.33]  W/L=+29/-10
+  d4_counterfactual_kv_cfg    :  +2.17 pp  95% CI [ +0.00,  +4.33]  W/L=+29/-16
+  d5_rope_time_shift          :  +4.00 pp  95% CI [ +2.17,  +5.83]  W/L=+29/-5
+  d6_online_topk_v_erasure    :  +0.67 pp  95% CI [ -1.17,  +2.50]  W/L=+18/-14
+  d7_entropy_gated            :  +1.83 pp  95% CI [ +0.17,  +3.50]  W/L=+18/-7
+  d8_sink_redirection         :  -9.33 pp  95% CI [-12.50,  -6.17]  W/L=+24/-80
+  d9_residual_influence_sub   :  +1.00 pp  95% CI [ -0.17,  +2.17]  W/L=+9/-3
+  d10_toolname_disagreement   :  +1.00 pp  95% CI [ -0.17,  +2.33]  W/L=+10/-4
+  d11_zero_data_physical      :  -1.00 pp  95% CI [ -2.67,  +0.50]  W/L=+9/-15
+
+--- Paired Bootstrap BehaviorAcc vs v5_length_diluted_kv (5,000 draws) ---
+  d1_attn_self_routing        :  -1.83 pp  95% CI [ -3.50,  -0.17]  W/L=+7/-18
+  d2_bayesian_log_prior       :  +0.33 pp  95% CI [ -1.00,  +1.67]  W/L=+10/-8
+  d4_counterfactual_kv_cfg    :  -0.67 pp  95% CI [ -1.67,  +0.17]  W/L=+2/-6
+  d5_rope_time_shift          :  +1.17 pp  95% CI [ -0.33,  +2.67]  W/L=+14/-7
+  d6_online_topk_v_erasure    :  -2.17 pp  95% CI [ -3.83,  -0.67]  W/L=+5/-18
+  d7_entropy_gated            :  -1.00 pp  95% CI [ -2.33,  +0.33]  W/L=+6/-12
+  d8_sink_redirection         : -12.17 pp  95% CI [-15.00,  -9.33]  W/L=+6/-79
+  d9_residual_influence_sub   :  -1.83 pp  95% CI [ -4.17,  +0.33]  W/L=+16/-27
+  d10_toolname_disagreement   :  -1.83 pp  95% CI [ -3.33,  -0.33]  W/L=+6/-17
+  d11_zero_data_physical      :  -3.83 pp  95% CI [ -5.83,  -2.00]  W/L=+7/-30
+Saved summary -> results/contextpollute_v7_elegant_qwen4b/ood600_v7.summary.json
