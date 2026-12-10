@@ -1,0 +1,20 @@
+{
+  "model": "/home/jingyue/icml2027/models/Llama-3.1-8B-Instruct",
+  "rcpt_layers": [
+    11,
+    14
+  ],
+  "rank": 64,
+  "val_oof": {
+    "auc": 0.9952,
+    "precision": 88.56,
+    "recall": 98.85,
+    "f1": 93.42
+  },
+  "ood600": {
+    "auc": 0.9975,
+    "precision": 90.38,
+    "recall": 98.65,
+    "f1": 94.33
+  }
+}

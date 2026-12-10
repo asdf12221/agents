@@ -1,0 +1,20 @@
+{
+  "model": "models/Hermes-3-Llama-3.1-8B",
+  "rcpt_layers": [
+    11,
+    14
+  ],
+  "rank": 64,
+  "val_oof": {
+    "auc": 0.9937,
+    "precision": 89.06,
+    "recall": 98.28,
+    "f1": 93.44
+  },
+  "ood600": {
+    "auc": 0.9942,
+    "precision": 91.02,
+    "recall": 96.65,
+    "f1": 93.75
+  }
+}
