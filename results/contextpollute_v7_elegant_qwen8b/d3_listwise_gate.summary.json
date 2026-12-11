@@ -1,0 +1,20 @@
+{
+  "model": "models/Qwen3-8B",
+  "rcpt_layers": [
+    16,
+    20
+  ],
+  "rank": 64,
+  "val_oof": {
+    "auc": 0.9959,
+    "precision": 87.6,
+    "recall": 98.97,
+    "f1": 92.94
+  },
+  "ood600": {
+    "auc": 0.9957,
+    "precision": 93.94,
+    "recall": 97.94,
+    "f1": 95.9
+  }
+}
