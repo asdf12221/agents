@@ -1,0 +1,22 @@
+
+=== ContextPollute v9 Unified D3 + Isometric RoPE Suite Summary (N=600) ===
+Mean Spans: v4=1.27 | D3=1.42 | E2 Guard Rollback=0.0%
+Arm                    |  BehMac |  BehAcc |     TCR |     OCR |     Dec |    DPR |    DRR |     ms
+----------------------------------------------------------------------------------------------------
+polluted_vanilla       |  81.50% |  81.50% |  81.50% |   0.00% |  96.50% |  2.63% |  1.22% | 1748.0
+v4_d5_rope4096         |  82.67% |  82.67% |  82.67% |   0.00% |  96.50% |  1.76% |  0.00% | 1749.0
+d3_d2_log_prior        |  81.17% |  81.17% |  81.17% |   0.00% |  96.50% |  0.59% |  0.00% | 2228.8
+d3_d5_rope4096         |  84.33% |  84.33% |  84.33% |   0.00% |  96.33% |  0.59% |  0.00% | 1752.6
+d3_d5_plus_d2          |  81.67% |  81.67% |  81.67% |   0.00% |  96.33% |  0.59% |  0.00% | 2244.4
+
+--- Paired Bootstrap BehaviorAcc vs polluted_vanilla (5,000 draws) ---
+  v4_d5_rope4096        :  +1.17 pp  95% CI [ -0.67,  +3.00]  W/L=+20/-13
+  d3_d2_log_prior       :  -0.33 pp  95% CI [ -2.67,  +1.84]  W/L=+24/-26
+  d3_d5_rope4096        :  +2.83 pp  95% CI [ +0.83,  +4.83]  W/L=+27/-10
+  d3_d5_plus_d2         :  +0.17 pp  95% CI [ -2.33,  +2.67]  W/L=+29/-28
+
+--- Paired Bootstrap BehaviorAcc vs v4_d5_rope4096 (5,000 draws) ---
+  d3_d2_log_prior       :  -1.50 pp  95% CI [ -3.67,  +0.67]  W/L=+17/-26
+  d3_d5_rope4096        :  +1.67 pp  95% CI [ +0.33,  +3.00]  W/L=+13/-3
+  d3_d5_plus_d2         :  -1.00 pp  95% CI [ -3.17,  +1.17]  W/L=+19/-25
+Saved summary -> results/contextpollute_v9_d3_rope_qwen8b/ood600_v9.summary.json

@@ -1,0 +1,111 @@
+{
+  "n": 1121,
+  "mean_v4_spans": 0.906,
+  "mean_d3_spans": 1.174,
+  "e2_rollback_pct": 0.0,
+  "arms": {
+    "polluted_vanilla": {
+      "beh_mac": 80.9,
+      "beh_acc": 81.36,
+      "tcr": 81.8,
+      "ocr": 20.0,
+      "dec": 91.88,
+      "dpr": 3.57,
+      "drr": 4.05,
+      "mean_ms": 1709.2
+    },
+    "v4_d5_rope4096": {
+      "beh_mac": 84.27,
+      "beh_acc": 86.44,
+      "tcr": 88.53,
+      "ocr": 20.0,
+      "dec": 92.42,
+      "dpr": 2.3,
+      "drr": 2.03,
+      "mean_ms": 1714.0
+    },
+    "d3_d2_log_prior": {
+      "beh_mac": 83.49,
+      "beh_acc": 85.64,
+      "tcr": 87.71,
+      "ocr": 20.73,
+      "dec": 91.7,
+      "dpr": 1.96,
+      "drr": 0.68,
+      "mean_ms": 1958.5
+    },
+    "d3_d5_rope4096": {
+      "beh_mac": 84.01,
+      "beh_acc": 86.8,
+      "tcr": 89.48,
+      "ocr": 21.45,
+      "dec": 92.06,
+      "dpr": 1.94,
+      "drr": 0.68,
+      "mean_ms": 1704.7
+    },
+    "d3_d5_plus_d2": {
+      "beh_mac": 82.95,
+      "beh_acc": 85.01,
+      "tcr": 87.0,
+      "ocr": 21.09,
+      "dec": 91.61,
+      "dpr": 1.96,
+      "drr": 0.68,
+      "mean_ms": 1954.3
+    }
+  },
+  "bootstrap_vs_vanilla": {
+    "v4_d5_rope4096": {
+      "delta_pp": 5.08,
+      "ci95_low_pp": 3.66,
+      "ci95_high_pp": 6.51,
+      "wins": 62,
+      "losses": 5
+    },
+    "d3_d2_log_prior": {
+      "delta_pp": 4.28,
+      "ci95_low_pp": 2.59,
+      "ci95_high_pp": 5.98,
+      "wins": 73,
+      "losses": 25
+    },
+    "d3_d5_rope4096": {
+      "delta_pp": 5.44,
+      "ci95_low_pp": 3.93,
+      "ci95_high_pp": 6.96,
+      "wins": 70,
+      "losses": 9
+    },
+    "d3_d5_plus_d2": {
+      "delta_pp": 3.66,
+      "ci95_low_pp": 1.87,
+      "ci95_high_pp": 5.35,
+      "wins": 69,
+      "losses": 28
+    }
+  },
+  "bootstrap_vs_v4_d5": {
+    "d3_d2_log_prior": {
+      "delta_pp": -0.8,
+      "ci95_low_pp": -2.05,
+      "ci95_high_pp": 0.36,
+      "wins": 18,
+      "losses": 27
+    },
+    "d3_d5_rope4096": {
+      "delta_pp": 0.36,
+      "ci95_low_pp": -0.36,
+      "ci95_high_pp": 1.07,
+      "wins": 11,
+      "losses": 7
+    },
+    "d3_d5_plus_d2": {
+      "delta_pp": -1.43,
+      "ci95_low_pp": -2.68,
+      "ci95_high_pp": -0.27,
+      "wins": 16,
+      "losses": 32
+    }
+  }
+}
