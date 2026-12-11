@@ -36,6 +36,7 @@ Explicit CUDA KV-cache cleanup after every arm & sample guarantees zero OOM on 2
 from __future__ import annotations
 
 import argparse
+import gc
 import json
 import sys
 import time
@@ -415,6 +416,14 @@ def evaluate_v8(args: argparse.Namespace) -> None:
                     }
 
                 def _free(cache_obj: Any) -> None:
+                    if cache_obj is not None:
+                        if hasattr(cache_obj, "layers"):
+                            for _ly in cache_obj.layers:
+                                _ly.keys = None
+                                _ly.values = None
+                        elif hasattr(cache_obj, "key_cache"):
+                            cache_obj.key_cache.clear()
+                            cache_obj.value_cache.clear()
                     del cache_obj
                     if torch.cuda.is_available():
                         torch.cuda.empty_cache()
@@ -646,7 +655,9 @@ def evaluate_v8(args: argparse.Namespace) -> None:
                     _free(c_orig)
 
                 # Explicit sample-level cleanup
+                _free(base_kv)
                 del base_kv
+                gc.collect()
                 if torch.cuda.is_available():
                     torch.cuda.empty_cache()
 
