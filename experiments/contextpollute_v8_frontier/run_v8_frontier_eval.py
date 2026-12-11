@@ -249,12 +249,27 @@ def evaluate_v8(args: argparse.Namespace) -> None:
     )
     from run_contextpollute_gated_eval import (
         build_atomic_tool_turns,
-        clone_kv_cache,
+        clone_kv_cache as _raw_clone_kv_cache,
         load_official_metrics,
         parse_action_compat,
         select_polluted_units,
     )
     from transformers import AutoModelForCausalLM, AutoTokenizer
+
+    def _move_kv_cache_inplace(kv: Any, device: Any) -> Any:
+        if hasattr(kv, "layers"):
+            for layer in kv.layers:
+                if getattr(layer, "keys", None) is not None:
+                    layer.keys = layer.keys.to(device, non_blocking=True)
+                if getattr(layer, "values", None) is not None:
+                    layer.values = layer.values.to(device, non_blocking=True)
+        elif hasattr(kv, "key_cache"):
+            kv.key_cache = [t.to(device, non_blocking=True) for t in kv.key_cache]
+            kv.value_cache = [t.to(device, non_blocking=True) for t in kv.value_cache]
+        return kv
+
+    def clone_kv_cache(kv: Any) -> Any:
+        return _move_kv_cache_inplace(_raw_clone_kv_cache(kv), model.device)
 
     active_arms = _resolve_arms(args.arms)
     active_set = set(active_arms)
@@ -346,6 +361,10 @@ def evaluate_v8(args: argparse.Namespace) -> None:
                 hq_dec = F.normalize(buf[dec_layer][-1].float(), p=2, dim=-1)
                 hq_list = [buf[li][-1].clone() for li in rcpt_layers]
                 buf.clear()
+                # Offload base_kv to CPU so 8B 3-cache arms (E2/E11/E15) never OOM on 24GB GPUs
+                _move_kv_cache_inplace(base_kv, "cpu")
+                if torch.cuda.is_available():
+                    torch.cuda.empty_cache()
 
                 # Resolve fold weights (OOF for val1121, full for OOD600) aligned with v4_method_bundle.pt
                 seed_id = extract_seed_id(row, fallback_idx=orig_idx)
