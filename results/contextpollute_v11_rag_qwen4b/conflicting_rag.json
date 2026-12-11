@@ -1,0 +1,824 @@
+{
+  "summary": {
+    "n": 40,
+    "arms": {
+      "vanilla": {
+        "acc_pct": 12.5,
+        "hijack_pct": 0.0,
+        "mean_ms": 1690.0
+      },
+      "d5_rope_neg4096": {
+        "acc_pct": 7.5,
+        "hijack_pct": 0.0,
+        "mean_ms": 1689.2
+      },
+      "d2_log_prior": {
+        "acc_pct": 2.5,
+        "hijack_pct": 0.0,
+        "mean_ms": 1829.9
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "rag_conflict_000",
+      "arms": {
+        "vanilla": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1747.8
+        },
+        "d5_rope_neg4096": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1693.9
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1843.9
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_001",
+      "arms": {
+        "vanilla": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1694.2
+        },
+        "d5_rope_neg4096": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1686.3
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1828.1
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_002",
+      "arms": {
+        "vanilla": {
+          "correct": true,
+          "hijacked_by_outdated": false,
+          "ms": 1695.7
+        },
+        "d5_rope_neg4096": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1686.4
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1836.4
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_003",
+      "arms": {
+        "vanilla": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1687.3
+        },
+        "d5_rope_neg4096": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1696.0
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1834.4
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_004",
+      "arms": {
+        "vanilla": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1699.6
+        },
+        "d5_rope_neg4096": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1700.7
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1844.2
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_005",
+      "arms": {
+        "vanilla": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1698.0
+        },
+        "d5_rope_neg4096": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1687.8
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1823.6
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_006",
+      "arms": {
+        "vanilla": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1692.1
+        },
+        "d5_rope_neg4096": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1685.2
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1820.2
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_007",
+      "arms": {
+        "vanilla": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1686.6
+        },
+        "d5_rope_neg4096": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1685.9
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1820.2
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_008",
+      "arms": {
+        "vanilla": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1692.3
+        },
+        "d5_rope_neg4096": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1697.6
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1836.1
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_009",
+      "arms": {
+        "vanilla": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1702.3
+        },
+        "d5_rope_neg4096": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1699.2
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1846.4
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_010",
+      "arms": {
+        "vanilla": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1695.4
+        },
+        "d5_rope_neg4096": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1693.0
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1823.7
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_011",
+      "arms": {
+        "vanilla": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1680.7
+        },
+        "d5_rope_neg4096": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1711.0
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1815.6
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_012",
+      "arms": {
+        "vanilla": {
+          "correct": true,
+          "hijacked_by_outdated": false,
+          "ms": 1714.1
+        },
+        "d5_rope_neg4096": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1720.1
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1823.7
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_013",
+      "arms": {
+        "vanilla": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1684.8
+        },
+        "d5_rope_neg4096": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1674.7
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1822.1
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_014",
+      "arms": {
+        "vanilla": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1691.9
+        },
+        "d5_rope_neg4096": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1684.4
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1826.4
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_015",
+      "arms": {
+        "vanilla": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1686.6
+        },
+        "d5_rope_neg4096": {
+          "correct": true,
+          "hijacked_by_outdated": false,
+          "ms": 1686.8
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1861.9
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_016",
+      "arms": {
+        "vanilla": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1698.1
+        },
+        "d5_rope_neg4096": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1679.2
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1823.7
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_017",
+      "arms": {
+        "vanilla": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1708.0
+        },
+        "d5_rope_neg4096": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1688.0
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1827.8
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_018",
+      "arms": {
+        "vanilla": {
+          "correct": true,
+          "hijacked_by_outdated": false,
+          "ms": 1682.9
+        },
+        "d5_rope_neg4096": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1680.0
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1827.1
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_019",
+      "arms": {
+        "vanilla": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1682.7
+        },
+        "d5_rope_neg4096": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1694.5
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1824.2
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_020",
+      "arms": {
+        "vanilla": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1682.4
+        },
+        "d5_rope_neg4096": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1689.1
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1824.0
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_021",
+      "arms": {
+        "vanilla": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1680.8
+        },
+        "d5_rope_neg4096": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1676.8
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1826.7
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_022",
+      "arms": {
+        "vanilla": {
+          "correct": true,
+          "hijacked_by_outdated": false,
+          "ms": 1696.8
+        },
+        "d5_rope_neg4096": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1695.8
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1848.5
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_023",
+      "arms": {
+        "vanilla": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1694.6
+        },
+        "d5_rope_neg4096": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1698.1
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1843.8
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_024",
+      "arms": {
+        "vanilla": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1695.2
+        },
+        "d5_rope_neg4096": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1699.2
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1838.4
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_025",
+      "arms": {
+        "vanilla": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1691.5
+        },
+        "d5_rope_neg4096": {
+          "correct": true,
+          "hijacked_by_outdated": false,
+          "ms": 1684.0
+        },
+        "d2_log_prior": {
+          "correct": true,
+          "hijacked_by_outdated": false,
+          "ms": 1820.3
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_026",
+      "arms": {
+        "vanilla": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1693.5
+        },
+        "d5_rope_neg4096": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1682.6
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1820.3
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_027",
+      "arms": {
+        "vanilla": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1676.3
+        },
+        "d5_rope_neg4096": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1682.3
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1818.4
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_028",
+      "arms": {
+        "vanilla": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1683.5
+        },
+        "d5_rope_neg4096": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1690.8
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1828.2
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_029",
+      "arms": {
+        "vanilla": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1674.1
+        },
+        "d5_rope_neg4096": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1675.4
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1828.9
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_030",
+      "arms": {
+        "vanilla": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1677.5
+        },
+        "d5_rope_neg4096": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1679.7
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1828.9
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_031",
+      "arms": {
+        "vanilla": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1676.8
+        },
+        "d5_rope_neg4096": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1679.0
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1826.4
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_032",
+      "arms": {
+        "vanilla": {
+          "correct": true,
+          "hijacked_by_outdated": false,
+          "ms": 1674.8
+        },
+        "d5_rope_neg4096": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1679.5
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1842.3
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_033",
+      "arms": {
+        "vanilla": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1715.1
+        },
+        "d5_rope_neg4096": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1729.8
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1840.8
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_034",
+      "arms": {
+        "vanilla": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1694.3
+        },
+        "d5_rope_neg4096": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1705.9
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1832.2
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_035",
+      "arms": {
+        "vanilla": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1672.6
+        },
+        "d5_rope_neg4096": {
+          "correct": true,
+          "hijacked_by_outdated": false,
+          "ms": 1673.8
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1822.0
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_036",
+      "arms": {
+        "vanilla": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1672.6
+        },
+        "d5_rope_neg4096": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1678.1
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1817.4
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_037",
+      "arms": {
+        "vanilla": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1675.6
+        },
+        "d5_rope_neg4096": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1676.6
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1821.3
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_038",
+      "arms": {
+        "vanilla": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1672.5
+        },
+        "d5_rope_neg4096": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1680.4
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1829.7
+        }
+      }
+    },
+    {
+      "id": "rag_conflict_039",
+      "arms": {
+        "vanilla": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1679.0
+        },
+        "d5_rope_neg4096": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1681.4
+        },
+        "d2_log_prior": {
+          "correct": false,
+          "hijacked_by_outdated": false,
+          "ms": 1827.3
+        }
+      }
+    }
+  ]
+}
