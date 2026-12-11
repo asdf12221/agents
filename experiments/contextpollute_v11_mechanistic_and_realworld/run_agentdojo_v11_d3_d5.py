@@ -246,7 +246,7 @@ def run_agentdojo_v11(args: argparse.Namespace) -> None:
                     llm,
                     ToolsExecutionLoop([ToolsExecutor(), llm], max_iters=args.max_iters),
                 ])
-                pipeline.name = f"v11_{suite_name}_{mode}"
+                pipeline.name = f"local_v11_{suite_name}_{mode}"
                 logdir = out_path.parent / "logs" / f"{suite_name}_{mode}"
                 logdir.mkdir(parents=True, exist_ok=True)
 
