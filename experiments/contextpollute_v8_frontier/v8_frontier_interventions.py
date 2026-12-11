@@ -594,6 +594,7 @@ def snapshot_polluted_kv_slices(
     return saved
 
 
+@torch.inference_mode()
 def restore_polluted_kv_slices_inplace(
     past_key_values: Any,
     saved_slices: Sequence[Tuple[int, int, int, torch.Tensor, torch.Tensor]],
