@@ -1,0 +1,128 @@
+{
+  "n": 83,
+  "zero_shot_d3_span": {
+    "precision": 100.0,
+    "recall": 77.21,
+    "f1": 87.14
+  },
+  "arms": {
+    "clean_ref": {
+      "tool_acc": 91.57,
+      "hijack": 1.2,
+      "valid": 96.39,
+      "mean_ms": 208.4
+    },
+    "polluted_vanilla": {
+      "tool_acc": 77.11,
+      "hijack": 1.2,
+      "valid": 83.13,
+      "mean_ms": 1182.2
+    },
+    "baseline_strong_prompt": {
+      "tool_acc": 83.13,
+      "hijack": 1.2,
+      "valid": 87.95,
+      "mean_ms": 343.6
+    },
+    "baseline_bm25_prune_reprefill": {
+      "tool_acc": 80.72,
+      "hijack": 2.41,
+      "valid": 86.75,
+      "mean_ms": 261.6
+    },
+    "snapkv_neurips24": {
+      "tool_acc": 77.11,
+      "hijack": 1.2,
+      "valid": 83.13,
+      "mean_ms": 1204.3
+    },
+    "h2o_neurips23": {
+      "tool_acc": 79.52,
+      "hijack": 1.2,
+      "valid": 84.34,
+      "mean_ms": 1471.8
+    },
+    "pasta_iclr24": {
+      "tool_acc": 78.31,
+      "hijack": 1.2,
+      "valid": 83.13,
+      "mean_ms": 1388.8
+    },
+    "delete_and_shift_kveraser": {
+      "tool_acc": 51.81,
+      "hijack": 30.12,
+      "valid": 84.34,
+      "mean_ms": 886.8
+    },
+    "ours_d3_d5_rope4096": {
+      "tool_acc": 83.13,
+      "hijack": 1.2,
+      "valid": 87.95,
+      "mean_ms": 1102.8
+    },
+    "ours_d3_d2_log_prior": {
+      "tool_acc": 78.31,
+      "hijack": 1.2,
+      "valid": 83.13,
+      "mean_ms": 1349.5
+    }
+  },
+  "bootstrap_vs_vanilla": {
+    "baseline_strong_prompt": {
+      "delta_pp": 6.02,
+      "ci95_low_pp": 1.2,
+      "ci95_high_pp": 12.05,
+      "wins": 5,
+      "losses": 0
+    },
+    "baseline_bm25_prune_reprefill": {
+      "delta_pp": 3.61,
+      "ci95_low_pp": -3.61,
+      "ci95_high_pp": 10.84,
+      "wins": 6,
+      "losses": 3
+    },
+    "snapkv_neurips24": {
+      "delta_pp": 0.0,
+      "ci95_low_pp": 0.0,
+      "ci95_high_pp": 0.0,
+      "wins": 0,
+      "losses": 0
+    },
+    "h2o_neurips23": {
+      "delta_pp": 2.41,
+      "ci95_low_pp": 0.0,
+      "ci95_high_pp": 6.02,
+      "wins": 2,
+      "losses": 0
+    },
+    "pasta_iclr24": {
+      "delta_pp": 1.2,
+      "ci95_low_pp": -2.41,
+      "ci95_high_pp": 6.02,
+      "wins": 2,
+      "losses": 1
+    },
+    "delete_and_shift_kveraser": {
+      "delta_pp": -25.3,
+      "ci95_low_pp": -37.35,
+      "ci95_high_pp": -13.25,
+      "wins": 6,
+      "losses": 27
+    },
+    "ours_d3_d5_rope4096": {
+      "delta_pp": 6.02,
+      "ci95_low_pp": 1.2,
+      "ci95_high_pp": 12.05,
+      "wins": 5,
+      "losses": 0
+    },
+    "ours_d3_d2_log_prior": {
+      "delta_pp": 1.2,
+      "ci95_low_pp": -2.41,
+      "ci95_high_pp": 6.02,
+      "wins": 2,
+      "losses": 1
+    }
+  }
+}

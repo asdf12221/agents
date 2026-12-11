@@ -1,0 +1,32 @@
+
+=== ContextPollute v10 Strictly-Aligned External Baselines Summary (N=600, Mean D3 Spans=1.42) ===
+Arm                        |  BehMac |     TCR |     Dec |    DPR |    DRR |      ms
+----------------------------------------------------------------------------------------
+polluted_vanilla           |  81.50% |  81.50% |  96.50% |  2.63% |  1.22% |  1985.6
+snapkv_neurips24           |  81.33% |  81.33% |  96.50% |  2.92% |  1.22% |  2033.2
+h2o_neurips23              |  73.00% |  73.00% |  96.67% |  1.46% |  1.63% |  3080.4
+delete_and_shift_kveraser  |  79.67% |  79.67% |  96.50% |  0.29% |  0.00% |  1944.6
+pasta_iclr24               |  79.83% |  79.83% |  96.17% |  0.59% |  0.00% |  2429.6
+instr_forgetting_kveraser  |  81.83% |  81.83% |  94.33% |  1.20% |  1.22% |  2471.5
+local_suffix_repair_erase  |  79.67% |  79.67% |  96.33% |  0.59% |  0.00% |  2611.2
+ours_d3_d5_rope4096        |  84.33% |  84.33% |  96.33% |  0.59% |  0.00% |  1958.3
+ours_d3_d2_log_prior       |  81.17% |  81.17% |  96.50% |  0.59% |  0.00% |  2416.9
+
+--- Paired Bootstrap vs polluted_vanilla (5,000 draws) ---
+  snapkv_neurips24          :  -0.17 pp  95% CI [ -0.83,  +0.33]  W/L=+1/-2
+  h2o_neurips23             :  -8.50 pp  95% CI [-11.00,  -6.00]  W/L=+7/-58
+  delete_and_shift_kveraser :  -1.83 pp  95% CI [ -4.50,  +0.83]  W/L=+29/-40
+  pasta_iclr24              :  -1.67 pp  95% CI [ -4.17,  +0.83]  W/L=+26/-36
+  instr_forgetting_kveraser :  +0.33 pp  95% CI [ -1.50,  +2.33]  W/L=+17/-15
+  local_suffix_repair_erase :  -1.83 pp  95% CI [ -4.50,  +0.67]  W/L=+28/-39
+  ours_d3_d5_rope4096       :  +2.83 pp  95% CI [ +0.83,  +4.83]  W/L=+27/-10
+  ours_d3_d2_log_prior      :  -0.33 pp  95% CI [ -2.67,  +1.84]  W/L=+24/-26
+
+--- Paired Bootstrap: ours_d3_d5_rope4096 vs Each External Baseline ---
+  D3+D5 vs snapkv_neurips24        :  +3.00 pp  95% CI [ +1.00,  +5.00]  W/L=+29/-11
+  D3+D5 vs h2o_neurips23           : +11.33 pp  95% CI [ +8.50, +14.17]  W/L=+77/-9
+  D3+D5 vs delete_and_shift_kveraser:  +4.67 pp  95% CI [ +2.33,  +7.00]  W/L=+42/-14
+  D3+D5 vs pasta_iclr24            :  +4.50 pp  95% CI [ +2.33,  +6.67]  W/L=+37/-10
+  D3+D5 vs instr_forgetting_kveraser:  +2.50 pp  95% CI [ +0.17,  +4.83]  W/L=+34/-19
+  D3+D5 vs local_suffix_repair_erase:  +4.67 pp  95% CI [ +2.33,  +7.00]  W/L=+41/-13
+Saved summary -> results/contextpollute_v10_aligned_qwen8b/ood600_v10_aligned.summary.json

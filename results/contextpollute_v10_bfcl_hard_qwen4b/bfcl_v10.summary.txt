@@ -1,0 +1,26 @@
+
+=== BFCL V4 Zero-Shot Cross-Dataset Hard Transfer Summary (N=400) ===
+Zero-Shot Frozen D3 Span Localization: P=100.00% | R=99.41% | F1=99.70%
+Arm                            | ToolAcc | Hijack↓ |  Valid% |      ms
+------------------------------------------------------------------------
+clean_ref                      |  93.25% |   0.75% |  95.25% |    76.4
+polluted_vanilla               |  97.75% |   0.50% |  99.00% |  1102.3
+baseline_strong_prompt         |  98.25% |   0.75% |  99.75% |   152.4
+baseline_bm25_prune_reprefill  |  91.75% |   6.25% |  99.00% |   101.5
+snapkv_neurips24               |  98.00% |   0.50% |  99.00% |  1134.3
+h2o_neurips23                  |  97.25% |   1.00% |  99.00% |  1309.0
+pasta_iclr24                   |  96.75% |   0.75% |  98.25% |  1159.7
+delete_and_shift_kveraser      |  95.00% |   3.00% |  98.75% |  1079.3
+ours_d3_d5_rope4096            |  97.50% |   1.00% |  99.00% |  1087.1
+ours_d3_d2_log_prior           |  97.00% |   1.00% |  98.75% |  1151.4
+
+--- Paired Bootstrap vs polluted_vanilla (5,000 draws) ---
+  baseline_strong_prompt        :  +0.50 pp  95% CI [ +0.00,  +1.25]  W/L=+2/-0
+  baseline_bm25_prune_reprefill :  -6.00 pp  95% CI [ -8.50,  -3.50]  W/L=+2/-26
+  snapkv_neurips24              :  +0.25 pp  95% CI [ +0.00,  +0.75]  W/L=+1/-0
+  h2o_neurips23                 :  -0.50 pp  95% CI [ -1.75,  +0.75]  W/L=+2/-4
+  pasta_iclr24                  :  -1.00 pp  95% CI [ -2.00,  -0.25]  W/L=+0/-4
+  delete_and_shift_kveraser     :  -2.75 pp  95% CI [ -4.75,  -1.00]  W/L=+2/-13
+  ours_d3_d5_rope4096           :  -0.25 pp  95% CI [ -0.75,  +0.00]  W/L=+0/-1
+  ours_d3_d2_log_prior          :  -0.75 pp  95% CI [ -1.75,  +0.00]  W/L=+0/-3
+Saved summary -> results/contextpollute_v10_bfcl_hard_qwen4b/bfcl_v10.summary.json
