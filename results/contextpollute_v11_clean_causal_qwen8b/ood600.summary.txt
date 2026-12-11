@@ -1,0 +1,18 @@
+
+=== v11 Clean-View & Causal / Delta-Sweep Summary (N=600, Clean FP Trigger Rate=96.00%) ===
+Arm                        |  BehMac |     Dec |    DPR |    DRR |      ms
+--------------------------------------------------------------------------
+original_vanilla           |  82.67% |  97.00% |  0.29% |  0.00% |  1922.2
+original_d3_d5_neg4096     |  73.67% |  96.17% |  0.59% |  0.00% |  1886.3
+original_d3_d2_logprior    |  71.00% |  96.00% |  0.59% |  0.00% |  2305.8
+polluted_vanilla           |  81.50% |  96.50% |  2.63% |  1.22% |  1958.7
+d3_d5_neg4096              |  84.33% |  96.33% |  0.59% |  0.00% |  1967.9
+d3_d5_pos4096              |  10.17% |  32.67% |  0.56% |  2.03% |  4228.1
+random_clean_d5_neg4096    |  77.67% |  96.67% |  2.63% |  3.25% |  1957.5
+
+Clean-View Zero-Harm (D3+D5 vs Original Vanilla): -9.00 pp  95% CI [-11.50, -6.50]  W/L=+4/-58
+
+--- Paired Bootstrap vs polluted_vanilla ---
+  d3_d5_neg4096             :  +2.83 pp  95% CI [ +0.83,  +4.83]  W/L=+27/-10
+  d3_d5_pos4096             : -71.33 pp  95% CI [-75.00, -67.50]  W/L=+4/-432
+  random_clean_d5_neg4096   :  -3.83 pp  95% CI [ -5.83,  -1.83]  W/L=+7/-30
