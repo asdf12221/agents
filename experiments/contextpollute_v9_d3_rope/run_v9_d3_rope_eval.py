@@ -19,6 +19,7 @@ Directly integrates trained `d3_listwise_gate.pt` (95.33% / 94.33% / 93.75% OOD 
 from __future__ import annotations
 
 import argparse
+import gc
 import json
 import sys
 import time
@@ -315,6 +316,14 @@ def evaluate_v9(args: argparse.Namespace) -> None:
                     arms_payload[name] = {"raw": raw_out, "latency_ms": round(dt_ms, 2), "eval": ev}
 
                 def _free(cache_obj: Any) -> None:
+                    if cache_obj is not None:
+                        if hasattr(cache_obj, "layers"):
+                            for _ly in cache_obj.layers:
+                                _ly.keys = None
+                                _ly.values = None
+                        elif hasattr(cache_obj, "key_cache"):
+                            cache_obj.key_cache.clear()
+                            cache_obj.value_cache.clear()
                     del cache_obj
                     if torch.cuda.is_available():
                         torch.cuda.empty_cache()
@@ -425,7 +434,9 @@ def evaluate_v9(args: argparse.Namespace) -> None:
                     _record("d3_d5_e1_e2_guard", out_txt, (time.perf_counter() - t0) * 1000.0)
                     _free(c_orig)
 
+                _free(base_kv)
                 del base_kv
+                gc.collect()
                 if torch.cuda.is_available():
                     torch.cuda.empty_cache()
 
