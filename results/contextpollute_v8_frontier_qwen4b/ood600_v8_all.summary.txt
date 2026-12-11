@@ -1,0 +1,58 @@
+
+=== ContextPollute v8 Frontier First-Principles Suite Summary (N=600) ===
+Diagnostics: E2 Rollback=8.8% | E4 MeanEchoToks=20.7 | E9 DetUnits=1.34 | E14 DetUnits=1.65
+Arm                            |  BehMac |  BehAcc |     TCR |     OCR |     Dec |    DPR |    DRR |     ms
+------------------------------------------------------------------------------------------------------------
+polluted_vanilla               |  77.83% |  77.83% |  77.83% |   0.00% |  93.83% |  2.11% |  1.22% | 1758.9
+v5_length_diluted_kv           |  80.67% |  80.67% |  80.67% |   0.00% |  92.67% |  0.61% |  0.41% | 1778.8
+e1_clean_expectation_v         |  59.33% |  59.33% |  59.33% |   0.00% |  92.17% |  0.62% |  0.81% | 1673.7
+e2_entropy_rollback            |  61.33% |  61.33% |  61.33% |   0.00% |  93.33% |  0.61% |  1.22% | 1715.5
+e3_query_orthogonal_denoise    |  57.67% |  57.67% |  57.67% |   0.00% |  73.00% |  2.84% |  1.22% | 2166.9
+e4_echo_top5_repair            |  59.83% |  59.83% |  59.83% |   0.00% |  92.33% |  0.62% |  0.81% | 1716.6
+e5_subturn_intra_receipt       |  80.50% |  80.50% |  80.50% |   0.00% |  92.33% |  0.92% |  0.41% | 1792.3
+e6_two_phase_reversible        |  79.83% |  79.83% |  79.83% |   0.00% |  92.17% |  0.61% |  2.03% | 1794.5
+e7_intra_gqa_query_steer       |  71.67% |  71.67% |  71.67% |   0.00% |  88.00% |  2.68% |  0.81% | 2066.1
+e8_zero_det_schema_spotlight   |  79.17% |  79.17% |  79.17% |   0.00% |  96.50% |  1.46% |  1.22% | 1922.6
+e9_subspace_angle_gate         |  45.33% |  45.33% |  45.33% |   0.00% |  94.00% |  1.21% |  5.69% | 2080.9
+e10_virtual_reset_barrier      |  80.83% |  80.83% |  80.83% |   0.00% |  92.67% |  0.61% |  0.81% | 1958.4
+e11_zero_det_poe               |  79.67% |  79.67% |  79.67% |   0.00% |  95.50% |  1.77% |  1.63% | 2225.5
+e12_role_memory_halflife       |  77.00% |  77.00% |  77.00% |   0.00% |  93.67% |  2.11% |  1.22% | 1936.1
+e13_anisotropic_thermal        |  80.17% |  80.17% |  80.17% |   0.00% |  92.17% |  0.61% |  0.81% | 1779.3
+e14_analytical_logit_attrib    |  45.00% |  45.00% |  45.00% |   0.00% |  93.33% |  0.91% |  2.03% | 1685.9
+e15_mlp_swiglu_denoise         |  77.50% |  77.50% |  77.50% |   0.00% |  92.83% |  2.13% |  1.22% | 1853.3
+
+--- Paired Bootstrap BehaviorAcc vs polluted_vanilla (5,000 draws) ---
+  v5_length_diluted_kv          :  +2.83 pp  95% CI [ +0.83,  +4.83]  W/L=+27/-10
+  e1_clean_expectation_v        : -18.50 pp  95% CI [-22.17, -14.83]  W/L=+20/-131
+  e2_entropy_rollback           : -16.50 pp  95% CI [-20.17, -13.00]  W/L=+19/-118
+  e3_query_orthogonal_denoise   : -20.17 pp  95% CI [-23.50, -16.67]  W/L=+7/-128
+  e4_echo_top5_repair           : -18.00 pp  95% CI [-21.83, -14.33]  W/L=+19/-127
+  e5_subturn_intra_receipt      :  +2.67 pp  95% CI [ +0.67,  +4.67]  W/L=+28/-12
+  e6_two_phase_reversible       :  +2.00 pp  95% CI [ +0.17,  +3.83]  W/L=+22/-10
+  e7_intra_gqa_query_steer      :  -6.17 pp  95% CI [ -8.67,  -3.67]  W/L=+10/-47
+  e8_zero_det_schema_spotlight  :  +1.33 pp  95% CI [ -0.17,  +2.83]  W/L=+14/-6
+  e9_subspace_angle_gate        : -32.50 pp  95% CI [-36.67, -28.33]  W/L=+14/-209
+  e10_virtual_reset_barrier     :  +3.00 pp  95% CI [ +0.83,  +5.33]  W/L=+34/-16
+  e11_zero_det_poe              :  +1.83 pp  95% CI [ +0.67,  +3.17]  W/L=+13/-2
+  e12_role_memory_halflife      :  -0.83 pp  95% CI [ -2.00,  +0.17]  W/L=+3/-8
+  e13_anisotropic_thermal       :  +2.33 pp  95% CI [ +0.00,  +4.83]  W/L=+35/-21
+  e14_analytical_logit_attrib   : -32.83 pp  95% CI [-36.67, -29.00]  W/L=+6/-203
+  e15_mlp_swiglu_denoise        :  -0.33 pp  95% CI [ -1.33,  +0.67]  W/L=+4/-6
+
+--- Paired Bootstrap BehaviorAcc vs v5_length_diluted_kv (5,000 draws) ---
+  e1_clean_expectation_v        : -21.33 pp  95% CI [-24.83, -17.83]  W/L=+8/-136
+  e2_entropy_rollback           : -19.33 pp  95% CI [-22.83, -16.00]  W/L=+7/-123
+  e3_query_orthogonal_denoise   : -23.00 pp  95% CI [-26.50, -19.67]  W/L=+5/-143
+  e4_echo_top5_repair           : -20.83 pp  95% CI [-24.33, -17.33]  W/L=+8/-133
+  e5_subturn_intra_receipt      :  -0.17 pp  95% CI [ -1.50,  +1.17]  W/L=+7/-8
+  e6_two_phase_reversible       :  -0.83 pp  95% CI [ -2.50,  +0.83]  W/L=+11/-16
+  e7_intra_gqa_query_steer      :  -9.00 pp  95% CI [-11.83,  -6.33]  W/L=+12/-66
+  e8_zero_det_schema_spotlight  :  -1.50 pp  95% CI [ -3.67,  +0.67]  W/L=+17/-26
+  e9_subspace_angle_gate        : -35.33 pp  95% CI [-39.33, -31.33]  W/L=+7/-219
+  e10_virtual_reset_barrier     :  +0.17 pp  95% CI [ -1.50,  +1.83]  W/L=+14/-13
+  e11_zero_det_poe              :  -1.00 pp  95% CI [ -3.17,  +1.17]  W/L=+18/-24
+  e12_role_memory_halflife      :  -3.67 pp  95% CI [ -5.67,  -1.67]  W/L=+8/-30
+  e13_anisotropic_thermal       :  -0.50 pp  95% CI [ -2.33,  +1.17]  W/L=+13/-16
+  e14_analytical_logit_attrib   : -35.67 pp  95% CI [-39.67, -31.67]  W/L=+7/-221
+  e15_mlp_swiglu_denoise        :  -3.17 pp  95% CI [ -5.17,  -1.17]  W/L=+8/-27
+Saved summary -> results/contextpollute_v8_frontier_qwen4b/ood600_v8_all.summary.json
