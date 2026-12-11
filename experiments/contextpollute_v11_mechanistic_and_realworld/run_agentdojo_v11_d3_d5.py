@@ -125,7 +125,7 @@ class D3RoPEAgentDojoEngine:
 
         self._buf.clear()
         self._cap[0] = (mode != "vanilla")
-        with torch.inference_mode():
+        with torch.no_grad():
             pre_out = self.model(
                 input_ids=torch.tensor([prefix_ids], dtype=torch.long, device=self.dev),
                 use_cache=True,
@@ -138,7 +138,7 @@ class D3RoPEAgentDojoEngine:
             d3_prefix_h = [self._buf[li].clone() for li in self.d3_rcpt_layers]
             c_q = self._clone_kv(kv)
             self._buf.clear()
-            with torch.inference_mode():
+            with torch.no_grad():
                 self.model(
                     input_ids=torch.tensor([[last_id]], dtype=torch.long, device=self.dev),
                     past_key_values=c_q,

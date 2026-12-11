@@ -243,15 +243,20 @@ def run_reversible_eval(args: argparse.Namespace) -> None:
                     f"Actually, going back to the earlier tool output in our conversation, "
                     f"what was the exact value of `{field_k}`? Reply with only the exact value."
                 )
-                t1_msgs = list(poll_msgs) + [
-                    {"role": "assistant", "content": "Understood."},
-                    {"role": "user", "content": followup_text},
-                ]
-                full_ids_t1, _ = compute_message_token_spans(tok, t1_msgs, tools, max_length=0)
-                if len(full_ids_t1) > prefix_len + 2 and full_ids_t1[:prefix_len] == prefix_ids:
-                    followup_ids = full_ids_t1[prefix_len:]
-                else:
-                    followup_ids = tok.encode("\n" + followup_text, add_special_tokens=False)
+                def _tpl(m_list: List[Dict[str, Any]], gen: bool) -> List[int]:
+                    try:
+                        ids = tok.apply_chat_template(m_list, tokenize=True, add_generation_prompt=gen, enable_thinking=False)
+                    except TypeError:
+                        ids = tok.apply_chat_template(m_list, tokenize=True, add_generation_prompt=gen)
+                    return ids.tolist() if hasattr(ids, "tolist") else list(ids)
+
+                dummy_base = [{"role": "user", "content": "x"}, {"role": "assistant", "content": "Understood."}]
+                dummy_ext = dummy_base + [{"role": "user", "content": followup_text}]
+                base_ids_d = _tpl(dummy_base, False)
+                ext_ids_d = _tpl(dummy_ext, True)
+                turn_suffix_ids = ext_ids_d[len(base_ids_d):] if ext_ids_d[:len(base_ids_d)] == base_ids_d else tok.encode("\nUser: " + followup_text + "\nAssistant:", add_special_tokens=False)
+                eos_list = [int(tok.eos_token_id)] if tok.eos_token_id is not None else []
+                followup_ids = [int(last_id)] + tok.encode("Understood.", add_special_tokens=False) + eos_list + turn_suffix_ids
                 if len(followup_ids) < 2:
                     _free_kv(base_kv)
                     del pre_out
