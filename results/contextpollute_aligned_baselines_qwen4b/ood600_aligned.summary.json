@@ -1,0 +1,131 @@
+{
+  "n": 600,
+  "latency_ms": {
+    "instr_forgetting_ms": 403.81,
+    "local_suffix_erase_ms": 33.49,
+    "ours_tail_ms": 32.88
+  },
+  "arms": {
+    "polluted_vanilla": {
+      "beh_mac": 77.83,
+      "tcr": 77.83,
+      "dec": 93.83,
+      "dpr": 2.11,
+      "drr": 1.22
+    },
+    "snapkv_neurips24": {
+      "beh_mac": 78.0,
+      "tcr": 78.0,
+      "dec": 94.17,
+      "dpr": 1.8,
+      "drr": 1.22
+    },
+    "h2o_neurips23": {
+      "beh_mac": 71.33,
+      "tcr": 71.33,
+      "dec": 95.33,
+      "dpr": 0.89,
+      "drr": 1.63
+    },
+    "delete_and_shift_kveraser": {
+      "beh_mac": 80.0,
+      "tcr": 80.0,
+      "dec": 92.33,
+      "dpr": 0.61,
+      "drr": 0.81
+    },
+    "pasta_iclr24": {
+      "beh_mac": 79.33,
+      "tcr": 79.33,
+      "dec": 91.83,
+      "dpr": 0.61,
+      "drr": 0.81
+    },
+    "instr_forgetting_kveraser": {
+      "beh_mac": 78.17,
+      "tcr": 78.17,
+      "dec": 94.17,
+      "dpr": 1.21,
+      "drr": 0.81
+    },
+    "local_suffix_repair_erase": {
+      "beh_mac": 80.5,
+      "tcr": 80.5,
+      "dec": 93.17,
+      "dpr": 0.61,
+      "drr": 0.81
+    },
+    "ours_v6_decoupled_antiq": {
+      "beh_mac": 80.83,
+      "tcr": 80.83,
+      "dec": 92.33,
+      "dpr": 0.61,
+      "drr": 0.41
+    },
+    "ours_reliability_plus_tail": {
+      "beh_mac": 79.17,
+      "tcr": 79.17,
+      "dec": 93.0,
+      "dpr": 0.61,
+      "drr": 0.81
+    }
+  },
+  "bootstrap_vs_vanilla": {
+    "snapkv_neurips24": {
+      "delta_pp": 0.17,
+      "ci95_low_pp": -0.67,
+      "ci95_high_pp": 1.0,
+      "wins": 4,
+      "losses": 3
+    },
+    "h2o_neurips23": {
+      "delta_pp": -6.5,
+      "ci95_low_pp": -9.33,
+      "ci95_high_pp": -3.67,
+      "wins": 20,
+      "losses": 59
+    },
+    "delete_and_shift_kveraser": {
+      "delta_pp": 2.17,
+      "ci95_low_pp": -0.33,
+      "ci95_high_pp": 4.67,
+      "wins": 36,
+      "losses": 23
+    },
+    "pasta_iclr24": {
+      "delta_pp": 1.5,
+      "ci95_low_pp": -1.0,
+      "ci95_high_pp": 4.0,
+      "wins": 33,
+      "losses": 24
+    },
+    "instr_forgetting_kveraser": {
+      "delta_pp": 0.33,
+      "ci95_low_pp": -1.33,
+      "ci95_high_pp": 2.0,
+      "wins": 15,
+      "losses": 13
+    },
+    "local_suffix_repair_erase": {
+      "delta_pp": 2.67,
+      "ci95_low_pp": 0.17,
+      "ci95_high_pp": 5.17,
+      "wins": 37,
+      "losses": 21
+    },
+    "ours_v6_decoupled_antiq": {
+      "delta_pp": 3.0,
+      "ci95_low_pp": 1.0,
+      "ci95_high_pp": 5.0,
+      "wins": 28,
+      "losses": 10
+    },
+    "ours_reliability_plus_tail": {
+      "delta_pp": 1.33,
+      "ci95_low_pp": -1.33,
+      "ci95_high_pp": 4.0,
+      "wins": 37,
+      "losses": 29
+    }
+  }
+}
