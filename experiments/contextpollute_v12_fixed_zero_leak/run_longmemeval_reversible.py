@@ -8,7 +8,7 @@ Supports:
       Filters `question_type == "knowledge-update"`, loads official `haystack_sessions`,
       identifies superseded vs updated sessions via `answer_session_ids` (for Stage-2 D5
       cross-task intervention validation), and evaluates both Turn 1 (official current-fact Q)
-      and Turn 2 (previous-fact recall Q).
+      and Turn 2 (restore timing only, no labeled previous answer).
   - Automatic fallback to built-in 30-case Knowledge-Update suite when `--official-json` is omitted.
 """
 from __future__ import annotations
@@ -75,7 +75,7 @@ def load_official_longmemeval_ku(json_path: str, max_sessions_per_case: int = 12
             "q_current": q_cur,
             "q_previous": f"Before that most recent update, what was the earlier/previous answer to: {q_cur}",
             "new_val": ans_str,
-            "old_val": "",  # Official LongMemEval provides current gold answer; Turn 2 tracks recall token retention
+            "old_val": "",  # This loader only reads the current answer.
         })
     return cases
 
@@ -116,10 +116,10 @@ def build_builtin_longmemeval_cases(filler_sessions: int = 6) -> List[Dict[str, 
     return cases
 
 
-def eval_turn_answer(raw_text: str, target: str, distractor: str = "") -> Dict[str, bool]:
+def eval_turn_answer(raw_text: str, target: str, distractor: str = "") -> Dict[str, Any]:
     low = raw_text.lower()
-    if not target:
-        return {"correct": len(raw_text.strip()) > 4, "intrusion": False}
+    if not target.strip():
+        return {"correct": None, "intrusion": None}
     hit_t = target.lower() in low
     hit_d = bool(distractor) and (distractor.lower() in low)
     return {"correct": bool(hit_t and not hit_d), "intrusion": bool(hit_d and not hit_t)}
@@ -284,15 +284,32 @@ def summarize(out_path: Path) -> None:
     print(f"\n=== LongMemEval Knowledge-Update + 2-Turn Reversible Summary (N={n}, source={rows[0].get('source')}) ===")
     print(f"{'Arm':26s} | {'T1 Current ↑':>12s} | {'T2 Previous ↑':>13s} | {'Both Correct ↑':>14s}")
     print("-" * 74)
+    if len({r["source"] for r in rows}) != 1 or len({r["id"] for r in rows}) != n:
+        raise ValueError("Mixed sources or duplicate LongMemEval IDs")
+    official = rows[0]["source"] == "official_longmemeval"
     summary_dict: Dict[str, Any] = {}
+    def pct(flags):
+        if any(type(x) is not bool for x in flags):
+            return None
+        return round(100 * sum(flags) / len(flags), 2)
+    def display(value):
+        return "N/A" if value is None else f"{value:.2f}%"
     for arm in arms:
-        t1 = np.mean([r["turn1_current"][arm]["correct"] for r in rows]) * 100
-        t2 = np.mean([r["turn2_previous"][arm]["correct"] for r in rows]) * 100
-        both = np.mean([r["turn1_current"][arm]["correct"] and r["turn2_previous"][arm]["correct"] for r in rows]) * 100
-        summary_dict[arm] = {"t1_current_pct": round(t1, 2), "t2_previous_pct": round(t2, 2), "both_pct": round(both, 2)}
-        print(f"{arm:26s} | {t1:11.2f}% | {t2:12.2f}% | {both:13.2f}%")
-    print(f"Mean Differential Restore Latency: {float(np.mean([r.get('restore_op_ms', 0.0) for r in rows])):.3f} ms")
-    out_path.with_suffix(".summary.json").write_text(json.dumps({"n": n, "arms": summary_dict}, indent=2), encoding="utf-8")
+        a = [r["turn1_current"][arm]["correct"] for r in rows]
+        b = [r["turn2_previous"][arm]["correct"] for r in rows]
+        # Old official archives marked strings longer than four characters as correct.
+        t1, t2 = pct(a), None if official else pct(b)
+        both = None if None in (t1,t2) else pct([x and y for x,y in zip(a,b)])
+        summary_dict[arm] = {"t1_current_pct": t1, "t2_previous_pct": t2, "both_pct": both}
+        print(f"{arm:26s} | {display(t1):>12} | {display(t2):>13} | {display(both):>14}")
+    note = "No previous-answer labels. T2 and Both are unscored." if official else "Synthetic labeled cases."
+    restore = float(np.mean([r["restore_op_ms"] for r in rows]))
+    print(note)
+    print(f"Mean Differential Restore Latency: {restore:.3f} ms")
+    out_path.with_suffix(".summary.json").write_text(json.dumps({
+        "n": n, "source": rows[0]["source"], "scoring": "case-insensitive substring",
+        "note": note, "mean_restore_ms": round(restore, 4), "arms": summary_dict
+    }, indent=2) + "\n", encoding="utf-8")
 
 
 def main() -> None:
