@@ -52,7 +52,7 @@ snapshot() {
     printf '\n%s  %s  主队列%s\n' "$(date '+%F %T %Z')" "$(hostname -s)" "$master_state"
     tail -n 1 "$log"
     for stage in 2 3 4 5; do
-        if grep -Eq "STAGE $stage DONE|ALL STAGES 1-5 COMPLETED" "$log"; then last='已结束（主日志）'
+        if grep -Eq "STAGE $stage DONE|STAGE $((stage+1)):|ALL STAGES 1-5 COMPLETED" "$log"; then last='已结束（主日志）'
         elif grep -Fq "STAGE $stage:" "$log"; then last="已进入，主队列$master_state"
         else last='等待'; fi
         printf '  Stage %d  %s\n' "$stage" "$last"
@@ -78,6 +78,7 @@ snapshot() {
         done
         printf '  %-9s %3d/%d  已收尾分片 %d/4\n' "$plan" "$total" "$target" "$finished"
     done
+    python3 scripts/backfill_experiments.py
     campaign 15
     campaign 16
 }
