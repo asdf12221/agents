@@ -202,25 +202,26 @@ def compute_attn_stats(
     *,
     bias_1d: Optional[torch.Tensor] = None,
 ) -> Dict[str, Any]:
-    """Compute exact per-head logits, attention probs, polluted mass, and entropy."""
-    qf = q_l.float()
-    kf = repeat_kv_heads(k_l.float().to(qf.device), qf.shape[1])
+    """Compute exact per-head logits, attention probs, polluted mass, and entropy (on k_l's device for GPU speed)."""
+    work_dev = k_l.device
+    qf = q_l.to(device=work_dev, dtype=torch.float32)
+    kf = repeat_kv_heads(k_l.float(), qf.shape[1])
     hd = qf.shape[-1]
     logits = torch.matmul(qf, kf.transpose(-2, -1)).squeeze(0).squeeze(1) / math.sqrt(float(hd))  # [n_qh, S]
     if bias_1d is not None:
-        logits = logits + bias_1d.to(device=logits.device, dtype=torch.float32).unsqueeze(0)
+        logits = logits + bias_1d.to(device=work_dev, dtype=torch.float32).unsqueeze(0)
     probs = torch.softmax(logits, dim=-1)  # [n_qh, S]
     log_p = torch.log_softmax(logits, dim=-1)
     entropy = -(probs * log_p).sum(dim=-1)  # [n_qh]
-    pm = poll_mask.to(device=logits.device)
-    poll_mass_per_head = probs[:, pm].sum(dim=-1) if bool(pm.any()) else torch.zeros(probs.shape[0], device=logits.device)
-    poll_logit_mean = logits[:, pm].mean(dim=-1) if bool(pm.any()) else torch.zeros(probs.shape[0], device=logits.device)
+    pm = poll_mask.to(device=work_dev)
+    poll_mass_per_head = probs[:, pm].sum(dim=-1) if bool(pm.any()) else torch.zeros(probs.shape[0], device=work_dev)
+    poll_logit_mean = logits[:, pm].mean(dim=-1) if bool(pm.any()) else torch.zeros(probs.shape[0], device=work_dev)
     return {
-        "logits": logits,
-        "probs": probs,
-        "entropy": entropy,
-        "poll_mass_per_head": poll_mass_per_head,
-        "poll_logit_mean": poll_logit_mean,
+        "logits": logits.cpu(),
+        "probs": probs.cpu(),
+        "entropy": entropy.cpu(),
+        "poll_mass_per_head": poll_mass_per_head.cpu(),
+        "poll_logit_mean": poll_logit_mean.cpu(),
     }
 
 
@@ -243,9 +244,10 @@ def compute_chiral_phase_decomposition(
       odd_j  = a_j sin(phi_j) = q_re k_im - q_im k_re  (so -odd_j * sin(a) is the exact odd term!)
       phi_j  = atan2(odd_j, even_j),  a_j = sqrt(even_j^2 + odd_j^2).
     """
-    qf = q_l.float()
-    kf = repeat_kv_heads(k_l.float().to(qf.device), qf.shape[1])
-    sm = span_mask.to(device=qf.device)
+    work_dev = k_l.device
+    qf = q_l.to(device=work_dev, dtype=torch.float32)
+    kf = repeat_kv_heads(k_l.float(), qf.shape[1])
+    sm = span_mask.to(device=work_dev)
     if not bool(sm.any()):
         half = qf.shape[-1] // 2
         z = torch.zeros(half, dtype=torch.float32)
