@@ -102,24 +102,32 @@ def run_bench(args: argparse.Namespace) -> None:
             res: Dict[str, Any] = {"batch_size": B, "seq_len": L, "decode_steps": decode_steps, "total_gen_tokens": B * decode_steps}
 
             # 1. Re-Prefill
-            if torch.cuda.is_available():
-                torch.cuda.reset_peak_memory_stats()
-            _sync()
-            t0 = time.perf_counter()
-            with torch.inference_mode():
-                rp_out = model(input_ids=clean_ids, use_cache=True, logits_to_keep=1)
-                rp_kv = rp_out.past_key_values
-                for _ in range(decode_steps):
-                    rp_out = model(input_ids=next_tok, past_key_values=rp_kv, use_cache=True, logits_to_keep=1)
+            try:
+                if torch.cuda.is_available():
+                    torch.cuda.reset_peak_memory_stats()
+                _sync()
+                t0 = time.perf_counter()
+                with torch.inference_mode():
+                    rp_out = model(input_ids=clean_ids, use_cache=True, logits_to_keep=1)
                     rp_kv = rp_out.past_key_values
-            _sync()
-            t_rp = (time.perf_counter() - t0) * 1000.0
-            res["re_prefill"] = {
-                "ms": round(t_rp, 2),
-                "tok_per_s": round((B * decode_steps) / (t_rp / 1000.0), 1),
-                "peak_mb": round((torch.cuda.max_memory_allocated() / 1e6) if torch.cuda.is_available() else 0.0, 1),
-            }
-            _free_kv(rp_kv)
+                    for _ in range(decode_steps):
+                        rp_out = model(input_ids=next_tok, past_key_values=rp_kv, use_cache=True, logits_to_keep=1)
+                        rp_kv = rp_out.past_key_values
+                _sync()
+                t_rp = (time.perf_counter() - t0) * 1000.0
+                res["re_prefill"] = {
+                    "ms": round(t_rp, 2),
+                    "tok_per_s": round((B * decode_steps) / (t_rp / 1000.0), 1),
+                    "peak_mb": round((torch.cuda.max_memory_allocated() / 1e6) if torch.cuda.is_available() else 0.0, 1),
+                }
+                _free_kv(rp_kv)
+            except torch.cuda.OutOfMemoryError:
+                print(f"[OOM Skip] B={B} L={L} exceeded 24GB VRAM during re_prefill.")
+                _free_kv(base_kv)
+                del base_out
+                gc.collect()
+                torch.cuda.empty_cache()
+                continue
 
             # 2. Delete-and-Shift (Batched physical slice + realloc + suffix RoPE shift, aligned KVEraser)
             kv_ds = clone_kv_cache(base_kv)

@@ -1,0 +1,9 @@
+[Concurrent B=1 L= 2048] re_prefill= 1015.2ms ( 31.5 tok/s) | del_shift= 832.0ms (op 21.98ms) | d5_rope= 824.2ms (op 4.50ms,  38.8 tok/s, 1.23x) | d2_4d= 883.5ms
+[Concurrent B=1 L= 4096] re_prefill= 1204.0ms ( 26.6 tok/s) | del_shift= 831.5ms (op 7.58ms) | d5_rope= 828.5ms (op 4.40ms,  38.6 tok/s, 1.45x) | d2_4d= 994.0ms
+[Concurrent B=1 L= 8192] re_prefill= 1673.9ms ( 19.1 tok/s) | del_shift= 837.9ms (op 7.64ms) | d5_rope= 825.7ms (op 4.50ms,  38.8 tok/s, 2.03x) | d2_4d=1346.4ms
+[Concurrent B=4 L= 2048] re_prefill= 1646.6ms ( 77.7 tok/s) | del_shift= 848.5ms (op 7.56ms) | d5_rope= 854.2ms (op 4.44ms, 149.8 tok/s, 1.93x) | d2_4d=1166.9ms
+[Concurrent B=4 L= 4096] re_prefill= 2565.0ms ( 49.9 tok/s) | del_shift= 925.1ms (op 15.30ms) | d5_rope= 953.6ms (op 4.53ms, 134.2 tok/s, 2.69x) | d2_4d=1642.7ms
+[OOM Skip] B=4 L=8192 exceeded 24GB VRAM during base prefill.
+[Concurrent B=8 L= 2048] re_prefill= 2538.0ms (100.9 tok/s) | del_shift= 926.5ms (op 15.28ms) | d5_rope= 953.7ms (op 4.48ms, 268.4 tok/s, 2.66x) | d2_4d=1674.8ms
+[OOM Skip] B=8 L=4096 exceeded 24GB VRAM during base prefill.
+[OOM Skip] B=8 L=8192 exceeded 24GB VRAM during base prefill.
