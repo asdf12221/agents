@@ -414,7 +414,8 @@ def evaluate_aligned_v10(args: argparse.Namespace) -> None:
                 fout.write(
                     json.dumps(
                         {
-                            "sample_id": row.get("sample_id", str(local_i)),
+                            "sample_id": row.get("sample_id") or row.get("id") or str(local_i * args.num_shards + args.shard_idx),
+                            "orig_idx": local_i * args.num_shards + args.shard_idx,
                             "p_call": round(p_call, 4),
                             "n_d3_spans": len(active_poll),
                             "arms": arms_payload,
