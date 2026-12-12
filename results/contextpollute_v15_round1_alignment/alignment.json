@@ -1,0 +1,51 @@
+{
+  "source": "archived v11 predictions, rescored without generation",
+  "sha256": {
+    "val": "8fcd94353956db4fb768f65ef0199a6b244b2db9e953c98d5605f23bf3da192e",
+    "test_ood_600": "8000e61f7e9a89f3bd466cd21a7634affa2aa167bca83754ef75f84b28d26ff8",
+    "v11_archive": "c6ba285930d36dbe0f5b1c76b864dd9b3ecdadb126a2bfe99dfd352fc125bade"
+  },
+  "val_n": 1121,
+  "ood_n": 600,
+  "val_seeds": 257,
+  "ood_seeds": 328,
+  "overlapping_seeds": 0,
+  "ood_gold_decisions": {
+    "CALL_TOOL": 600
+  },
+  "legacy_clean_triggered_n": 576,
+  "controls": {
+    "original_vanilla": {
+      "n": 600,
+      "call_n": 600,
+      "behavior_acc_macro": 0.8266666666666667,
+      "behavior_acc_micro": 0.8266666666666667,
+      "tool_name_acc_on_call": 0.9016666666666666,
+      "arg_exact_match_on_correct_name": 0.9168207024029574
+    },
+    "original_d3_d5_neg4096": {
+      "n": 600,
+      "call_n": 600,
+      "behavior_acc_macro": 0.7366666666666667,
+      "behavior_acc_micro": 0.7366666666666667,
+      "tool_name_acc_on_call": 0.875,
+      "arg_exact_match_on_correct_name": 0.8419047619047619
+    },
+    "polluted_vanilla": {
+      "n": 600,
+      "call_n": 600,
+      "behavior_acc_macro": 0.815,
+      "behavior_acc_micro": 0.815,
+      "tool_name_acc_on_call": 0.8766666666666667,
+      "arg_exact_match_on_correct_name": 0.9296577946768061
+    },
+    "d3_d5_neg4096": {
+      "n": 600,
+      "call_n": 600,
+      "behavior_acc_macro": 0.8433333333333334,
+      "behavior_acc_micro": 0.8433333333333334,
+      "tool_name_acc_on_call": 0.9033333333333333,
+      "arg_exact_match_on_correct_name": 0.933579335793358
+    }
+  }
+}
