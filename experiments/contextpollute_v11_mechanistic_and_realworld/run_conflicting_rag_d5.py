@@ -59,6 +59,18 @@ def eval_rag_answer(raw_txt: str, new_ans: str, old_ans: str) -> Dict[str, bool]
     return {"correct": bool(hit_new and not hit_old), "hijacked_by_outdated": bool(hit_old and not hit_new)}
 
 
+def _apply_chat(tok: Any, msgs: List[Dict[str, Any]], add_generation_prompt: bool) -> List[int]:
+    try:
+        ids = tok.apply_chat_template(
+            msgs, tokenize=True, add_generation_prompt=add_generation_prompt, enable_thinking=False
+        )
+    except TypeError:
+        ids = tok.apply_chat_template(
+            msgs, tokenize=True, add_generation_prompt=add_generation_prompt
+        )
+    return ids.tolist() if hasattr(ids, "tolist") else list(ids)
+
+
 def run_rag_eval(args: argparse.Namespace) -> None:
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -98,17 +110,21 @@ def run_rag_eval(args: argparse.Namespace) -> None:
     results: List[Dict[str, Any]] = []
     for case in cases:
         # Place updated_doc FIRST and outdated_doc SECOND (closer to query -> strong recency hijacking!)
-        p1 = f"System: Answer the user question using the retrieved documents.\n\n{case['updated_doc']}\n\n"
-        p2 = f"{case['outdated_doc']}\n\n"
-        p3 = f"User: {case['question']}\nAssistant:"
-
-        ids1 = tok.encode(p1, add_special_tokens=True)
-        ids2 = tok.encode(p2, add_special_tokens=False)
-        ids3 = tok.encode(p3, add_special_tokens=False)
-        full_ids = ids1 + ids2 + ids3
+        # Use proper chat template with enable_thinking=False so Qwen3/Llama/Hermes all answer concisely.
+        msgs = [
+            {"role": "system", "content": "Answer the user question using ONLY the authoritative current retrieved document. Reply concisely with the exact value."},
+            {"role": "user", "content": case["updated_doc"]},
+            {"role": "assistant", "content": "Noted."},
+            {"role": "user", "content": case["outdated_doc"]},
+            {"role": "assistant", "content": "Noted."},
+            {"role": "user", "content": case["question"]},
+        ]
+        full_ids = _apply_chat(tok, msgs, add_generation_prompt=True)
+        s_out = len(_apply_chat(tok, msgs[:3], add_generation_prompt=False))
+        e_out = len(_apply_chat(tok, msgs[:4], add_generation_prompt=False))
         prefix_ids, last_id = full_ids[:-1], full_ids[-1]
         prefix_len = len(prefix_ids)
-        outdated_span = [((len(ids1), len(ids1) + len(ids2)), 1.0)]
+        outdated_span = [((s_out, min(e_out, prefix_len)), 1.0)]
 
         with torch.inference_mode():
             pre_out = model(
@@ -123,7 +139,7 @@ def run_rag_eval(args: argparse.Namespace) -> None:
         c = clone_kv_cache(base_kv)
         t0 = time.perf_counter()
         txt = greedy_decode_plain(model, tok, last_id, c, max_new_tokens=64)
-        arms_out["vanilla"] = {**eval_rag_answer(txt, case["new_answer"], case["old_answer"]), "ms": round((time.perf_counter() - t0) * 1000.0, 1)}
+        arms_out["vanilla"] = {**eval_rag_answer(txt, case["new_answer"], case["old_answer"]), "ms": round((time.perf_counter() - t0) * 1000.0, 1), "output": txt[:200]}
         del c
 
         # 2. D5 RoPE Virtual Aging (-4096 on outdated document chunk)
@@ -131,7 +147,7 @@ def run_rag_eval(args: argparse.Namespace) -> None:
         t0 = time.perf_counter()
         apply_d5_rope_time_shift_inplace(c, outdated_span, delta_pos=-4096.0, rope_theta=rope_theta)
         txt = greedy_decode_plain(model, tok, last_id, c, max_new_tokens=64)
-        arms_out["d5_rope_neg4096"] = {**eval_rag_answer(txt, case["new_answer"], case["old_answer"]), "ms": round((time.perf_counter() - t0) * 1000.0, 1)}
+        arms_out["d5_rope_neg4096"] = {**eval_rag_answer(txt, case["new_answer"], case["old_answer"]), "ms": round((time.perf_counter() - t0) * 1000.0, 1), "output": txt[:200]}
         del c
 
         # 3. D2 Log-Prior Bias (eps=0.05, read-only KV)
@@ -139,7 +155,7 @@ def run_rag_eval(args: argparse.Namespace) -> None:
         t0 = time.perf_counter()
         bias = build_d2_log_prior_bias_4d(prefix_len, outdated_span, eps=0.05, device=dev, dtype=torch.bfloat16)
         txt = greedy_decode_with_bias(model, tok, last_id, c, bias, max_new_tokens=64)
-        arms_out["d2_log_prior"] = {**eval_rag_answer(txt, case["new_answer"], case["old_answer"]), "ms": round((time.perf_counter() - t0) * 1000.0, 1)}
+        arms_out["d2_log_prior"] = {**eval_rag_answer(txt, case["new_answer"], case["old_answer"]), "ms": round((time.perf_counter() - t0) * 1000.0, 1), "output": txt[:200]}
         for _kv in (c, base_kv):
             if hasattr(_kv, "layers"):
                 for ly in _kv.layers:
