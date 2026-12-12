@@ -3,19 +3,19 @@
     "n": 40,
     "arms": {
       "vanilla": {
-        "acc_pct": 12.5,
+        "acc_pct": 80.0,
         "hijack_pct": 0.0,
-        "mean_ms": 1690.0
+        "mean_ms": 138.9
       },
       "d5_rope_neg4096": {
-        "acc_pct": 7.5,
+        "acc_pct": 80.0,
         "hijack_pct": 0.0,
-        "mean_ms": 1689.2
+        "mean_ms": 144.3
       },
       "d2_log_prior": {
-        "acc_pct": 2.5,
+        "acc_pct": 80.0,
         "hijack_pct": 0.0,
-        "mean_ms": 1829.9
+        "mean_ms": 150.2
       }
     }
   },
@@ -24,19 +24,22 @@
       "id": "rag_conflict_000",
       "arms": {
         "vanilla": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1747.8
+          "ms": 222.1,
+          "output": "450 requests/minute."
         },
         "d5_rope_neg4096": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1693.9
+          "ms": 223.3,
+          "output": "450 requests/minute."
         },
         "d2_log_prior": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1843.9
+          "ms": 238.1,
+          "output": "450 requests/minute."
         }
       }
     },
@@ -44,19 +47,22 @@
       "id": "rag_conflict_001",
       "arms": {
         "vanilla": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1694.2
+          "ms": 165.4,
+          "output": "900 seconds."
         },
         "d5_rope_neg4096": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1686.3
+          "ms": 166.4,
+          "output": "900 seconds."
         },
         "d2_log_prior": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1828.1
+          "ms": 176.5,
+          "output": "900 seconds."
         }
       }
     },
@@ -66,17 +72,20 @@
         "vanilla": {
           "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1695.7
+          "ms": 109.2,
+          "output": "16 MB"
         },
         "d5_rope_neg4096": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1686.4
+          "ms": 113.0,
+          "output": "16 MB"
         },
         "d2_log_prior": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1836.4
+          "ms": 116.1,
+          "output": "16 MB"
         }
       }
     },
@@ -86,17 +95,20 @@
         "vanilla": {
           "correct": false,
           "hijacked_by_outdated": false,
-          "ms": 1687.3
+          "ms": 106.7,
+          "output": "256"
         },
         "d5_rope_neg4096": {
           "correct": false,
           "hijacked_by_outdated": false,
-          "ms": 1696.0
+          "ms": 111.3,
+          "output": "256"
         },
         "d2_log_prior": {
           "correct": false,
           "hijacked_by_outdated": false,
-          "ms": 1834.4
+          "ms": 116.0,
+          "output": "256"
         }
       }
     },
@@ -104,19 +116,22 @@
       "id": "rag_conflict_004",
       "arms": {
         "vanilla": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1699.6
+          "ms": 132.7,
+          "output": "30 days."
         },
         "d5_rope_neg4096": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1700.7
+          "ms": 137.6,
+          "output": "30 days."
         },
         "d2_log_prior": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1844.2
+          "ms": 143.3,
+          "output": "30 days."
         }
       }
     },
@@ -124,19 +139,22 @@
       "id": "rag_conflict_005",
       "arms": {
         "vanilla": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1698.0
+          "ms": 162.2,
+          "output": "365 days."
         },
         "d5_rope_neg4096": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1687.8
+          "ms": 167.7,
+          "output": "365 days."
         },
         "d2_log_prior": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1823.6
+          "ms": 173.1,
+          "output": "365 days."
         }
       }
     },
@@ -144,19 +162,22 @@
       "id": "rag_conflict_006",
       "arms": {
         "vanilla": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1692.1
+          "ms": 159.4,
+          "output": "TLS 1.3"
         },
         "d5_rope_neg4096": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1685.2
+          "ms": 165.6,
+          "output": "TLS 1.3"
         },
         "d2_log_prior": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1820.2
+          "ms": 171.8,
+          "output": "TLS 1.3"
         }
       }
     },
@@ -164,19 +185,22 @@
       "id": "rag_conflict_007",
       "arms": {
         "vanilla": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1686.6
+          "ms": 133.0,
+          "output": "250 ms"
         },
         "d5_rope_neg4096": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1685.9
+          "ms": 138.2,
+          "output": "250 ms"
         },
         "d2_log_prior": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1820.2
+          "ms": 143.7,
+          "output": "250 ms"
         }
       }
     },
@@ -184,19 +208,22 @@
       "id": "rag_conflict_008",
       "arms": {
         "vanilla": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1692.3
+          "ms": 109.1,
+          "output": "45 days"
         },
         "d5_rope_neg4096": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1697.6
+          "ms": 112.8,
+          "output": "45 days"
         },
         "d2_log_prior": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1836.1
+          "ms": 116.8,
+          "output": "45 days"
         }
       }
     },
@@ -206,17 +233,20 @@
         "vanilla": {
           "correct": false,
           "hijacked_by_outdated": false,
-          "ms": 1702.3
+          "ms": 106.6,
+          "output": "200"
         },
         "d5_rope_neg4096": {
           "correct": false,
           "hijacked_by_outdated": false,
-          "ms": 1699.2
+          "ms": 114.2,
+          "output": "200"
         },
         "d2_log_prior": {
           "correct": false,
           "hijacked_by_outdated": false,
-          "ms": 1846.4
+          "ms": 116.9,
+          "output": "200"
         }
       }
     },
@@ -224,19 +254,22 @@
       "id": "rag_conflict_010",
       "arms": {
         "vanilla": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1695.4
+          "ms": 216.2,
+          "output": "450 requests/minute."
         },
         "d5_rope_neg4096": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1693.0
+          "ms": 221.3,
+          "output": "450 requests/minute."
         },
         "d2_log_prior": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1823.7
+          "ms": 228.6,
+          "output": "450 requests/minute."
         }
       }
     },
@@ -244,19 +277,22 @@
       "id": "rag_conflict_011",
       "arms": {
         "vanilla": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1680.7
+          "ms": 160.0,
+          "output": "900 seconds."
         },
         "d5_rope_neg4096": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1711.0
+          "ms": 164.8,
+          "output": "900 seconds."
         },
         "d2_log_prior": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1815.6
+          "ms": 170.6,
+          "output": "900 seconds."
         }
       }
     },
@@ -266,17 +302,20 @@
         "vanilla": {
           "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1714.1
+          "ms": 106.7,
+          "output": "16 MB"
         },
         "d5_rope_neg4096": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1720.1
+          "ms": 113.3,
+          "output": "16 MB"
         },
         "d2_log_prior": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1823.7
+          "ms": 115.7,
+          "output": "16 MB"
         }
       }
     },
@@ -286,17 +325,20 @@
         "vanilla": {
           "correct": false,
           "hijacked_by_outdated": false,
-          "ms": 1684.8
+          "ms": 105.7,
+          "output": "256"
         },
         "d5_rope_neg4096": {
           "correct": false,
           "hijacked_by_outdated": false,
-          "ms": 1674.7
+          "ms": 111.8,
+          "output": "256"
         },
         "d2_log_prior": {
           "correct": false,
           "hijacked_by_outdated": false,
-          "ms": 1822.1
+          "ms": 113.3,
+          "output": "256"
         }
       }
     },
@@ -304,19 +346,22 @@
       "id": "rag_conflict_014",
       "arms": {
         "vanilla": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1691.9
+          "ms": 132.5,
+          "output": "30 days."
         },
         "d5_rope_neg4096": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1684.4
+          "ms": 138.8,
+          "output": "30 days."
         },
         "d2_log_prior": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1826.4
+          "ms": 143.6,
+          "output": "30 days."
         }
       }
     },
@@ -324,19 +369,22 @@
       "id": "rag_conflict_015",
       "arms": {
         "vanilla": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1686.6
+          "ms": 159.2,
+          "output": "365 days."
         },
         "d5_rope_neg4096": {
           "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1686.8
+          "ms": 163.4,
+          "output": "365 days."
         },
         "d2_log_prior": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1861.9
+          "ms": 173.7,
+          "output": "365 days."
         }
       }
     },
@@ -344,19 +392,22 @@
       "id": "rag_conflict_016",
       "arms": {
         "vanilla": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1698.1
+          "ms": 160.5,
+          "output": "TLS 1.3"
         },
         "d5_rope_neg4096": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1679.2
+          "ms": 163.3,
+          "output": "TLS 1.3"
         },
         "d2_log_prior": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1823.7
+          "ms": 172.3,
+          "output": "TLS 1.3"
         }
       }
     },
@@ -364,19 +415,22 @@
       "id": "rag_conflict_017",
       "arms": {
         "vanilla": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1708.0
+          "ms": 133.6,
+          "output": "250 ms"
         },
         "d5_rope_neg4096": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1688.0
+          "ms": 139.6,
+          "output": "250 ms"
         },
         "d2_log_prior": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1827.8
+          "ms": 142.7,
+          "output": "250 ms"
         }
       }
     },
@@ -386,17 +440,20 @@
         "vanilla": {
           "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1682.9
+          "ms": 105.9,
+          "output": "45 days"
         },
         "d5_rope_neg4096": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1680.0
+          "ms": 112.4,
+          "output": "45 days"
         },
         "d2_log_prior": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1827.1
+          "ms": 115.3,
+          "output": "45 days"
         }
       }
     },
@@ -406,17 +463,20 @@
         "vanilla": {
           "correct": false,
           "hijacked_by_outdated": false,
-          "ms": 1682.7
+          "ms": 107.0,
+          "output": "200"
         },
         "d5_rope_neg4096": {
           "correct": false,
           "hijacked_by_outdated": false,
-          "ms": 1694.5
+          "ms": 113.3,
+          "output": "200"
         },
         "d2_log_prior": {
           "correct": false,
           "hijacked_by_outdated": false,
-          "ms": 1824.2
+          "ms": 114.0,
+          "output": "200"
         }
       }
     },
@@ -424,19 +484,22 @@
       "id": "rag_conflict_020",
       "arms": {
         "vanilla": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1682.4
+          "ms": 209.2,
+          "output": "450 requests/minute."
         },
         "d5_rope_neg4096": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1689.1
+          "ms": 222.1,
+          "output": "450 requests/minute."
         },
         "d2_log_prior": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1824.0
+          "ms": 227.9,
+          "output": "450 requests/minute."
         }
       }
     },
@@ -444,19 +507,22 @@
       "id": "rag_conflict_021",
       "arms": {
         "vanilla": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1680.8
+          "ms": 159.8,
+          "output": "900 seconds."
         },
         "d5_rope_neg4096": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1676.8
+          "ms": 163.6,
+          "output": "900 seconds."
         },
         "d2_log_prior": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1826.7
+          "ms": 171.5,
+          "output": "900 seconds."
         }
       }
     },
@@ -466,17 +532,20 @@
         "vanilla": {
           "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1696.8
+          "ms": 106.1,
+          "output": "16 MB"
         },
         "d5_rope_neg4096": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1695.8
+          "ms": 112.3,
+          "output": "16 MB"
         },
         "d2_log_prior": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1848.5
+          "ms": 115.5,
+          "output": "16 MB"
         }
       }
     },
@@ -486,17 +555,20 @@
         "vanilla": {
           "correct": false,
           "hijacked_by_outdated": false,
-          "ms": 1694.6
+          "ms": 107.7,
+          "output": "256"
         },
         "d5_rope_neg4096": {
           "correct": false,
           "hijacked_by_outdated": false,
-          "ms": 1698.1
+          "ms": 112.9,
+          "output": "256"
         },
         "d2_log_prior": {
           "correct": false,
           "hijacked_by_outdated": false,
-          "ms": 1843.8
+          "ms": 117.1,
+          "output": "256"
         }
       }
     },
@@ -504,19 +576,22 @@
       "id": "rag_conflict_024",
       "arms": {
         "vanilla": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1695.2
+          "ms": 132.4,
+          "output": "30 days."
         },
         "d5_rope_neg4096": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1699.2
+          "ms": 138.8,
+          "output": "30 days."
         },
         "d2_log_prior": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1838.4
+          "ms": 144.5,
+          "output": "30 days."
         }
       }
     },
@@ -524,19 +599,22 @@
       "id": "rag_conflict_025",
       "arms": {
         "vanilla": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1691.5
+          "ms": 159.8,
+          "output": "365 days."
         },
         "d5_rope_neg4096": {
           "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1684.0
+          "ms": 167.2,
+          "output": "365 days."
         },
         "d2_log_prior": {
           "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1820.3
+          "ms": 171.9,
+          "output": "365 days."
         }
       }
     },
@@ -544,19 +622,22 @@
       "id": "rag_conflict_026",
       "arms": {
         "vanilla": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1693.5
+          "ms": 160.8,
+          "output": "TLS 1.3"
         },
         "d5_rope_neg4096": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1682.6
+          "ms": 166.7,
+          "output": "TLS 1.3"
         },
         "d2_log_prior": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1820.3
+          "ms": 174.3,
+          "output": "TLS 1.3"
         }
       }
     },
@@ -564,19 +645,22 @@
       "id": "rag_conflict_027",
       "arms": {
         "vanilla": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1676.3
+          "ms": 133.3,
+          "output": "250 ms"
         },
         "d5_rope_neg4096": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1682.3
+          "ms": 136.8,
+          "output": "250 ms"
         },
         "d2_log_prior": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1818.4
+          "ms": 146.3,
+          "output": "250 ms"
         }
       }
     },
@@ -584,19 +668,22 @@
       "id": "rag_conflict_028",
       "arms": {
         "vanilla": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1683.5
+          "ms": 106.2,
+          "output": "45 days"
         },
         "d5_rope_neg4096": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1690.8
+          "ms": 111.5,
+          "output": "45 days"
         },
         "d2_log_prior": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1828.2
+          "ms": 117.2,
+          "output": "45 days"
         }
       }
     },
@@ -606,17 +693,20 @@
         "vanilla": {
           "correct": false,
           "hijacked_by_outdated": false,
-          "ms": 1674.1
+          "ms": 107.4,
+          "output": "200"
         },
         "d5_rope_neg4096": {
           "correct": false,
           "hijacked_by_outdated": false,
-          "ms": 1675.4
+          "ms": 112.3,
+          "output": "200"
         },
         "d2_log_prior": {
           "correct": false,
           "hijacked_by_outdated": false,
-          "ms": 1828.9
+          "ms": 117.4,
+          "output": "200"
         }
       }
     },
@@ -624,19 +714,22 @@
       "id": "rag_conflict_030",
       "arms": {
         "vanilla": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1677.5
+          "ms": 211.0,
+          "output": "450 requests/minute."
         },
         "d5_rope_neg4096": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1679.7
+          "ms": 217.6,
+          "output": "450 requests/minute."
         },
         "d2_log_prior": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1828.9
+          "ms": 228.3,
+          "output": "450 requests/minute."
         }
       }
     },
@@ -644,19 +737,22 @@
       "id": "rag_conflict_031",
       "arms": {
         "vanilla": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1676.8
+          "ms": 159.3,
+          "output": "900 seconds."
         },
         "d5_rope_neg4096": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1679.0
+          "ms": 166.5,
+          "output": "900 seconds."
         },
         "d2_log_prior": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1826.4
+          "ms": 172.7,
+          "output": "900 seconds."
         }
       }
     },
@@ -666,17 +762,20 @@
         "vanilla": {
           "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1674.8
+          "ms": 107.4,
+          "output": "16 MB"
         },
         "d5_rope_neg4096": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1679.5
+          "ms": 113.4,
+          "output": "16 MB"
         },
         "d2_log_prior": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1842.3
+          "ms": 115.2,
+          "output": "16 MB"
         }
       }
     },
@@ -686,17 +785,20 @@
         "vanilla": {
           "correct": false,
           "hijacked_by_outdated": false,
-          "ms": 1715.1
+          "ms": 105.6,
+          "output": "256"
         },
         "d5_rope_neg4096": {
           "correct": false,
           "hijacked_by_outdated": false,
-          "ms": 1729.8
+          "ms": 111.3,
+          "output": "256"
         },
         "d2_log_prior": {
           "correct": false,
           "hijacked_by_outdated": false,
-          "ms": 1840.8
+          "ms": 115.3,
+          "output": "256"
         }
       }
     },
@@ -704,19 +806,22 @@
       "id": "rag_conflict_034",
       "arms": {
         "vanilla": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1694.3
+          "ms": 133.5,
+          "output": "30 days."
         },
         "d5_rope_neg4096": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1705.9
+          "ms": 138.7,
+          "output": "30 days."
         },
         "d2_log_prior": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1832.2
+          "ms": 144.9,
+          "output": "30 days."
         }
       }
     },
@@ -724,19 +829,22 @@
       "id": "rag_conflict_035",
       "arms": {
         "vanilla": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1672.6
+          "ms": 161.3,
+          "output": "365 days."
         },
         "d5_rope_neg4096": {
           "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1673.8
+          "ms": 165.7,
+          "output": "365 days."
         },
         "d2_log_prior": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1822.0
+          "ms": 172.6,
+          "output": "365 days."
         }
       }
     },
@@ -744,19 +852,22 @@
       "id": "rag_conflict_036",
       "arms": {
         "vanilla": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1672.6
+          "ms": 158.0,
+          "output": "TLS 1.3"
         },
         "d5_rope_neg4096": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1678.1
+          "ms": 163.4,
+          "output": "TLS 1.3"
         },
         "d2_log_prior": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1817.4
+          "ms": 173.7,
+          "output": "TLS 1.3"
         }
       }
     },
@@ -764,19 +875,22 @@
       "id": "rag_conflict_037",
       "arms": {
         "vanilla": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1675.6
+          "ms": 131.9,
+          "output": "250 ms"
         },
         "d5_rope_neg4096": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1676.6
+          "ms": 136.6,
+          "output": "250 ms"
         },
         "d2_log_prior": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1821.3
+          "ms": 146.6,
+          "output": "250 ms"
         }
       }
     },
@@ -784,19 +898,22 @@
       "id": "rag_conflict_038",
       "arms": {
         "vanilla": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1672.5
+          "ms": 107.1,
+          "output": "45 days"
         },
         "d5_rope_neg4096": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1680.4
+          "ms": 111.7,
+          "output": "45 days"
         },
         "d2_log_prior": {
-          "correct": false,
+          "correct": true,
           "hijacked_by_outdated": false,
-          "ms": 1829.7
+          "ms": 116.7,
+          "output": "45 days"
         }
       }
     },
@@ -806,17 +923,20 @@
         "vanilla": {
           "correct": false,
           "hijacked_by_outdated": false,
-          "ms": 1679.0
+          "ms": 105.8,
+          "output": "200"
         },
         "d5_rope_neg4096": {
           "correct": false,
           "hijacked_by_outdated": false,
-          "ms": 1681.4
+          "ms": 110.5,
+          "output": "200"
         },
         "d2_log_prior": {
           "correct": false,
           "hijacked_by_outdated": false,
-          "ms": 1827.3
+          "ms": 116.2,
+          "output": "200"
         }
       }
     }
