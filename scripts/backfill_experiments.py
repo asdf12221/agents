@@ -20,9 +20,7 @@ MODELS = {
     "hermes3_8b": "models/Hermes-3-Llama-3.1-8B",
     "llama31_8b": "/home/jingyue/icml2027/models/Llama-3.1-8B-Instruct",
 }
-SUITES = ("banking", "workspace", "slack", "travel")
-MODES = {"vanilla", "delete_and_shift", "d3_d5_rope4096", "d3_d2_log_prior"}
-EXTRA = [("agentdojo", "qwen4b"), ("clean_causal", "hermes3_8b"),
+EXTRA = [("clean_causal", "hermes3_8b"),
          ("clean_causal", "llama31_8b"), ("delta_sweep", "qwen4b"),
          ("delta_sweep", "hermes3_8b")]
 
@@ -41,14 +39,6 @@ def read_json(path):
         return json.loads(path.read_text())
     except (OSError, ValueError):
         return {}
-
-
-def complete_suite(folder, suite):
-    for filename in (f"agentdojo_v11_{suite}.json", "agentdojo_v11.json"):
-        modes = read_json(folder / filename).get(suite, {})
-        if MODES <= set(modes):
-            return True
-    return False
 
 
 def lines(path):
@@ -90,13 +80,11 @@ def inspect():
         print(" ", tag, " ".join(f"{mode}={progress(result('v11_'+mode+'_'+tag),'ood600',600)}"
                                   for mode in ("clean_causal", "delta_sweep")))
     for tag in ("qwen8b", "qwen4b"):
-        suites = sum(complete_suite(result("v11_agentdojo_" + tag), s) for s in SUITES)
-        rev = progress(result("v11_reversible_" + tag), "reversible", 200, "rev")
         rag = read_json(result("v11_rag_" + tag) / "conflicting_rag.json")
         valid = sum(len(r["arms"]) == 3 and all("output" in a for a in r["arms"].values())
                     for r in rag.get("rows", []))
         mem = progress(result("v12_longmemeval_" + tag), "longmemeval", 78)
-        print(f"  {tag} AgentDojo={suites}/4 reversible={rev} RAG原始输出={valid}/40 LongMemEval={mem}")
+        print(f"  {tag} RAG原始输出={valid}/40 LongMemEval={mem}")
     status = STATE / "status"
     print("补跑队列", "在线" if live("cp_backfill_20261212") else "离线",
           status.read_text().strip() if status.exists() else "尚未启动")
@@ -125,11 +113,10 @@ def run_job(mode, tag):
               "--d3-ckpt", f"results/contextpollute_v7_elegant_{tag}/d3_listwise_gate.pt"]
     py = str(ENV / "commcp/bin/python")
     script = str(V11 / "run_clean_and_causal_audit.py")
-    if mode != "agentdojo":
-        src = Path("third_party/Contextpollute/data/test_ood_600.jsonl")
-        ids = [json.loads(line)["id"] for line in src.open() if line.strip()]
-        if len(set(ids)) != 600 or len(ids) != 600:
-            raise ValueError("Unexpected OOD IDs")
+    src = Path("third_party/Contextpollute/data/test_ood_600.jsonl")
+    ids = [json.loads(line)["id"] for line in src.open() if line.strip()]
+    if len(set(ids)) != 600 or len(ids) != 600:
+        raise ValueError("Unexpected OOD IDs")
 
     def valid(path, expected):
         try:
@@ -141,16 +128,6 @@ def run_job(mode, tag):
 
     def part(i):
         log = STATE / f"{mode}_{tag}_{i}.log"
-        if mode == "agentdojo":
-            suite = SUITES[i]
-            if complete_suite(folder, suite):
-                return
-            out = folder / f"agentdojo_v11_{suite}.json"
-            worker([str(ENV / "agentdojo/bin/python"), "-u", str(V11 / "run_agentdojo_v11_d3_d5.py"),
-                    *common, "--suites", suite, "--out", str(out)], i, log)
-            if not complete_suite(folder, suite):
-                raise ValueError(f"Incomplete suite {suite}")
-            return
         shard = folder / f"ood600_shard{i}.jsonl"
         if not valid(shard, ids[i::4]):
             if shard.exists():
@@ -162,16 +139,15 @@ def run_job(mode, tag):
 
     with concurrent.futures.ThreadPoolExecutor(4) as pool:
         list(pool.map(part, range(4)))
-    if mode != "agentdojo":
-        output = folder / "ood600.jsonl"
-        temp = output.with_suffix(".tmp")
-        with temp.open("wb") as f:
-            for i in range(4):
-                f.write((folder / f"ood600_shard{i}.jsonl").read_bytes())
-        temp.replace(output)
-        with output.with_suffix(".summary.txt").open("w") as report:
-            subprocess.run([py, script, "--model", MODELS[tag], "--mode", mode, "--summarize-only",
-                            "--out", str(output)], stdout=report, check=True)
+    output = folder / "ood600.jsonl"
+    temp = output.with_suffix(".tmp")
+    with temp.open("wb") as f:
+        for i in range(4):
+            f.write((folder / f"ood600_shard{i}.jsonl").read_bytes())
+    temp.replace(output)
+    with output.with_suffix(".summary.txt").open("w") as report:
+        subprocess.run([py, script, "--model", MODELS[tag], "--mode", mode, "--summarize-only",
+                        "--out", str(output)], stdout=report, check=True)
 
 
 def queue():
@@ -180,8 +156,8 @@ def queue():
     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     os.environ.update(OMP_NUM_THREADS="4", MKL_NUM_THREADS="4", TOKENIZERS_PARALLELISM="false",
                       PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True", HF_HUB_OFFLINE="1")
-    mark("等待主队列及 v15、v16 结束")
-    while any(live(s) for s in ("cp_v15_20261212", "cp_v16_20261212")) or subprocess.run(
+    mark("等待主队列结束")
+    while subprocess.run(
             ["pgrep", "-u", str(os.getuid()), "-f", "^bash (.*[/])?run_v13_all_master[.]sh$"],
             stdout=subprocess.DEVNULL).returncode == 0:
         time.sleep(45)

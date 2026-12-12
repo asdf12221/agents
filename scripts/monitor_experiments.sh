@@ -6,43 +6,6 @@ log=logs/v13_all_master.log
 [[ -r "$log" ]] || { echo "找不到 $PWD/$log" >&2; exit 1; }
 shopt -s nullglob
 
-eval_progress() {
-    local label=$1 summary=$2
-    shift 2
-    local rows=0 f
-    for f in "$@"; do rows=$((rows + $(wc -l < "$f"))); done
-    if [[ -s "$summary" ]]; then
-        printf '  %-18s %d/600，汇总已生成\n' "$label" "$rows"
-    elif (( $# )); then
-        printf '  %-18s %d/600 已写入\n' "$label" "$rows"
-    fi
-    return 0
-}
-
-campaign() {
-    local v=$1 d="results/contextpollute_v${1}_qwen8b_campaign" state rc plan
-    if [[ -f "$d/exit.code" ]]; then
-        rc=$(cat "$d/exit.code")
-        if [[ "$rc" == 0 ]]; then state='已正常退出'; else state="失败，退出码 $rc"; fi
-    elif tmux has-session -t "=cp_v${v}_20261212" 2>/dev/null; then
-        state='队列在线'
-    else
-        state='队列离线，未发现退出码'
-    fi
-    printf 'v%s  %s\n' "$v" "$state"
-    if [[ -s "$d/campaign.log" ]]; then tail -n 1 "$d/campaign.log" | cut -c1-200; fi
-    if [[ "$v" == 15 ]]; then
-        for plan in legacy d3v2; do
-            eval_progress "$plan" "$d/$plan/v15_ood600.summary.json" "$d/$plan"/v15_ood600_shard*.jsonl
-        done
-        if [[ -s "$d/fit/d3_v2_clean_calibrated.pt" ]]; then echo '  D3-v2 拟合权重已写入'; fi
-    else
-        for plan in "$d"/full/*/; do
-            eval_progress "$(basename "$plan")" "${plan}ood600.summary.json" "${plan}"shards/ood600.shard*.jsonl
-        done
-    fi
-}
-
 snapshot() {
     local master_state=离线 pid stage plan target n i last part dir total finished audit_status='' flag
     for pid in $(pgrep -u "$(id -u)" -f '^bash (.*[/])?run_v13_all_master[.]sh$' || true); do
@@ -90,8 +53,6 @@ snapshot() {
     done
     printf '  Stage 2  %s\n' "$audit_status"
     python3 scripts/backfill_experiments.py
-    campaign 15
-    campaign 16
 }
 
 case "${1:-}" in

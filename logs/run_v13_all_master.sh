@@ -5,7 +5,6 @@ SH13="experiments/contextpollute_v13_rope_mechanism/launch_v13_rope_mechanism_4g
 SH12="experiments/contextpollute_v12_fixed_zero_leak/launch_v12_fixed_4gpu.sh"
 SH11="experiments/contextpollute_v11_mechanistic_and_realworld/launch_v11_all_4gpu.sh"
 PY="/home/jingyue/icml2027/.envs/commcp/bin/python"
-ADPY="/home/jingyue/icml2027/.envs/agentdojo/bin/python"
 
 export TOKENIZERS_PARALLELISM=false
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
@@ -75,21 +74,8 @@ for phase in fix_hermes_bfcl_400 injecagent_qwen8b injecagent_qwen4b injecagent_
   echo "=== [$(date)] Finished v12-fixed ${phase} ==="
 done
 
-echo "=== [$(date)] STAGE 5: v11 AgentDojo 4-Suite Parallel + Remaining v11 Phases ==="
-mkdir -p results/contextpollute_v11_agentdojo_qwen8b
-for idx_suite in "0:banking" "1:workspace" "2:slack" "3:travel"; do
-  g="${idx_suite%%:*}"
-  s="${idx_suite##*:}"
-  CUDA_VISIBLE_DEVICES="$g" "$ADPY" -u experiments/contextpollute_v11_mechanistic_and_realworld/run_agentdojo_v11_d3_d5.py \
-    --model models/Qwen3-8B \
-    --bundle results/contextpollute_v4_qwen8b/v4_method_bundle.pt \
-    --d3-ckpt results/contextpollute_v7_elegant_qwen8b/d3_listwise_gate.pt \
-    --suites "$s" \
-    --out "results/contextpollute_v11_agentdojo_qwen8b/agentdojo_v11_${s}.json" \
-    > "logs/v11_ad_qwen8b_${s}.log" 2>&1 &
-done
-wait
-for phase in delta_sweep_qwen8b reversible_qwen8b delta_sweep_llama8b clean_causal_qwen4b reversible_qwen4b; do
+echo "=== [$(date)] STAGE 5: v11 clean audit and delta sweeps ==="
+for phase in delta_sweep_qwen8b delta_sweep_llama8b clean_causal_qwen4b; do
   echo "=== [$(date)] Starting v11 ${phase} (GPU_IDS=0,1,2,3) ==="
   GPU_IDS=0,1,2,3 bash "$SH11" "$phase" > "logs/v11_${phase}.log" 2>&1
   echo "=== [$(date)] Finished v11 ${phase} ==="
