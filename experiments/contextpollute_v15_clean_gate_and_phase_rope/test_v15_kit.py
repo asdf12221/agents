@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import sys
 import tempfile
+import json
+from argparse import Namespace
 from pathlib import Path
 
 import torch
@@ -20,7 +22,7 @@ from d3_v2_clean_calibrated import (
     load_d3_v2_bundle,
 )
 from fit_d3_v2_clean_calibrated import eval_split, train_d3_v2_and_presence
-from run_v15_phase_adaptive_rope import ToolCallPhaseDetector, apply_differential_rope_inplace
+from run_v15_phase_adaptive_rope import ToolCallPhaseDetector, apply_differential_rope_inplace, summarize_v15
 
 
 class _DummyLayerKV:
@@ -119,6 +121,8 @@ def test_phase_detector_streaming() -> None:
     det2 = ToolCallPhaseDetector()
     fired2 = [i for i, tok in enumerate(llama_stream) if det2.feed(tok, i)]
     assert fired2 == [7], f"Expected Llama trigger at step 7, got {fired2}"
+    det3 = ToolCallPhaseDetector()
+    assert not det3.feed('The schema includes "arguments": {', 0)
     print("[PASS] test_phase_detector_streaming (Qwen3/Hermes & Llama JSON boundaries exact)")
 
 
@@ -148,10 +152,48 @@ def test_repo_cross_import() -> None:
     print("[PASS] test_repo_cross_import")
 
 
+def test_summary_denominators_and_coverage() -> None:
+    v3 = KIT_DIR.parent / "contextpollute_dual_gate_v3"
+    sys.path.insert(0, str(v3))
+    from run_contextpollute_gated_eval import load_official_metrics
+
+    repo = KIT_DIR.parents[1] / "third_party/Contextpollute"
+    metrics = load_official_metrics(repo)
+    call = {"decision": "CALL_TOOL", "tool_name": "lookup", "arguments": {}}
+    answer = {"decision": "ANSWER", "answer": "hi"}
+    rows, predictions = [], []
+    for i, (gold, pred) in enumerate([(call, call), (call, call), (answer, call)]):
+        row = {"id": str(i), "gold_action": gold, "pollution_type": "stale"}
+        ev = metrics.evaluate_sample(row, pred)
+        arm = {"eval": ev, "latency_ms": 1.0, "meta": {"phase_triggered": False, "rot_ms": 0.0}}
+        rows.append(row)
+        predictions.append({"sample_id": str(i), "detector": "fixture", "presence_threshold": 0,
+                            "views": {"clean": {"n_triggered_spans": 0, "arms": {"A_vanilla": arm}}}})
+    with tempfile.TemporaryDirectory() as td:
+        data, out = Path(td) / "data.jsonl", Path(td) / "pred.jsonl"
+        data.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+        out.write_text("".join(json.dumps(r) + "\n" for r in reversed(predictions)), encoding="utf-8")
+        args = Namespace(v3_dir=v3, repo_root=repo, data=data, max_samples=0, views="clean", arms="A_vanilla")
+        summarize_v15(out, args)
+        arm = json.loads(out.with_suffix(".summary.json").read_text())["views"]["clean"]["arms"]["A_vanilla"]
+        assert arm["behavior_acc_macro"] == 0.5
+        assert arm["behavior_acc_micro"] == 2 / 3
+        assert arm["tool_name_acc_on_call"] == 1 and arm["call_n"] == 2
+        out.write_text(json.dumps(predictions[0]) + "\n", encoding="utf-8")
+        try:
+            summarize_v15(out, args)
+        except ValueError as exc:
+            assert "ID" in str(exc)
+        else:
+            raise AssertionError("An incomplete run produced a summary")
+    print("[PASS] test_summary_denominators_and_coverage")
+
+
 
 if __name__ == "__main__":
     test_d3_v2_clean_suppression_and_roundtrip()
     test_phase_detector_streaming()
     test_v15_differential_reversibility()
     test_repo_cross_import()
+    test_summary_denominators_and_coverage()
     print("\nALL V15 CLEAN-GATE & PHASE-ADAPTIVE ROPE UNIT TESTS PASSED!")

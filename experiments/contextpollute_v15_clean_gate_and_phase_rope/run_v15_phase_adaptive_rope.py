@@ -45,7 +45,10 @@ ALL_V15_ARMS: Tuple[str, ...] = (
 )
 
 # Matches Qwen3/Hermes `"arguments": {` or Llama `"parameters": {` (also tolerant of spaces/newlines)
-_ARG_PHASE_RE = re.compile(r'"(?:arguments|parameters)"\s*:\s*\{', re.IGNORECASE)
+_ARG_PHASE_RE = re.compile(
+    r'\{\s*"name"\s*:\s*"(?:[^"\\]|\\.)+"\s*,\s*"(?:arguments|parameters)"\s*:\s*\{',
+    re.IGNORECASE,
+)
 
 
 class ToolCallPhaseDetector:
@@ -157,18 +160,23 @@ def apply_differential_rope_inplace(
         else 1.0 / (float(rope_theta) ** (torch.arange(0, head_dim, 2, dtype=torch.float32) / float(head_dim)))
     )
 
+    rotations = {}
     for li in range(l0, n_layers):
         kt = _get_k(past_key_values, li, mode)
         seq_len = kt.shape[2]
-        freqs_dev = freqs_cpu.to(device=kt.device)
-        for (ts, te), delta_val in span_deltas:
-            if abs(float(delta_val)) < 1e-6:
-                continue
+        if kt.device not in rotations:
+            freqs_dev = freqs_cpu.to(device=kt.device)
+            angles_for_spans = []
+            for span, delta_val in span_deltas:
+                if abs(float(delta_val)) < 1e-6:
+                    continue
+                angles = float(delta_val) * freqs_dev
+                emb = torch.cat([angles, angles]).view(1, 1, 1, head_dim)
+                angles_for_spans.append((span, emb.cos(), emb.sin()))
+            rotations[kt.device] = angles_for_spans
+        for (ts, te), cos_v, sin_v in rotations[kt.device]:
             s, e = max(0, int(ts)), min(seq_len, int(te))
             if s < e:
-                angles = float(delta_val) * freqs_dev
-                emb = torch.cat([angles, angles], dim=-1).view(1, 1, 1, head_dim)
-                cos_v, sin_v = torch.cos(emb), torch.sin(emb)
                 k_seg = kt[:, :, s:e, :].float()
                 k_rot = k_seg * cos_v + _rotate_half(k_seg) * sin_v
                 kt[:, :, s:e, :].copy_(k_rot.to(kt.dtype))
