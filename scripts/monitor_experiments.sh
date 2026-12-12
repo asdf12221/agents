@@ -44,7 +44,7 @@ campaign() {
 }
 
 snapshot() {
-    local master_state=离线 pid stage plan target n i last part dir total finished
+    local master_state=离线 pid stage plan target n i last part dir total finished audit_status='' flag
     for pid in $(pgrep -u "$(id -u)" -f '^bash (.*[/])?run_v13_all_master[.]sh$' || true); do
         if [[ "$(readlink "/proc/$pid/cwd" || true)" == "$PWD" ]]; then master_state="在线 PID=$pid"; fi
     done
@@ -55,6 +55,7 @@ snapshot() {
         if grep -Eq "STAGE $stage DONE|STAGE $((stage+1)):|ALL STAGES 1-5 COMPLETED" "$log"; then last='已结束（主日志）'
         elif grep -Fq "STAGE $stage:" "$log"; then last="已进入，主队列$master_state"
         else last='等待'; fi
+        if [[ "$stage" == 2 ]]; then audit_status=$last; continue; fi
         printf '  Stage %d  %s\n' "$stage" "$last"
     done
     for plan in mass heads position band task; do
@@ -66,9 +67,7 @@ snapshot() {
             n=0
             if [[ -f "$part" ]]; then
                 finished=$((finished + 1))
-                last=$(tail -n 1 "logs/v13_attn_${plan}_s$i.log" 2>/dev/null || true)
-                if [[ "$last" =~ ^Saved[[:space:]]+([0-9]+)[[:space:]]+cases ]]; then n=${BASH_REMATCH[1]}
-                else n=$(wc -l < "$part"); fi
+                n=$(wc -l < "$part")
             elif [[ -f "${part%.jsonl}.partial" ]]; then
                 last=$(tail -n 8 "logs/v13_attn_${plan}_s$i.log" 2>/dev/null | awk -v p="$plan" '$1==p && $3~/^[0-9]+$/ {n=$3} END{print n}')
                 if [[ -n "$last" ]]; then n=$last
@@ -76,8 +75,20 @@ snapshot() {
             fi
             total=$((total+n))
         done
-        printf '  %-9s %3d/%d  已收尾分片 %d/4\n' "$plan" "$total" "$target" "$finished"
+        flag=''
+        if (( total != target || finished != 4 )) || [[ ! -s "$dir/summary.csv" || ! -s "$dir/paired.csv" ]]; then
+            if [[ "$audit_status" == 已结束* || "$audit_status" == 未完成* ]]; then
+                audit_status='未完成，分片或报告不全'
+                flag='需核验'
+            fi
+            if grep -qiE 'out of memory' logs/v13_attn_${plan}_s[0-3].log 2>/dev/null; then flag='显存不足'; fi
+        fi
+        printf '  %-9s %3d/%d  已收尾分片 %d/4 %s\n' "$plan" "$total" "$target" "$finished" "$flag"
+        if [[ "$plan" == band && -s logs/v13_band_retry.status ]]; then
+            tail -1 logs/v13_band_retry.status
+        fi
     done
+    printf '  Stage 2  %s\n' "$audit_status"
     python3 scripts/backfill_experiments.py
     campaign 15
     campaign 16

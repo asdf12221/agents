@@ -80,6 +80,13 @@ case "$PHASE" in
     run_part "run_rope_mech_part2_dynamics.py" "part2_exps7_10" "$QWEN8B_MODEL" "qwen8b" "7,8,9,10" "--offload-base-kv"
     ;;
   part3_qwen8b)
+    # Only an explicitly registered parent may insert a missing audit between phases.
+    ticket=logs/v13_band_retry.parent
+    if [[ "$GPU_IDS" == 0,1,2,3 && -s "$ticket" && -r /proc/$PPID/stat ]] &&
+       [[ "$(cat "$ticket")" == "$PPID $(awk '{print $22}' /proc/$PPID/stat)" ]]; then
+      bash scripts/retry_v13_band.sh >>logs/v13_band_retry.log 2>&1 ||
+        echo "Band retry failed, see logs/v13_band_retry.log. Continuing Part 3." >&2
+    fi
     run_part "run_rope_mech_part3_geometry.py" "part3_exps11_16" "$QWEN8B_MODEL" "qwen8b" "11,12,13,14,15,16" "--offload-base-kv"
     ;;
   all_16_qwen8b)
