@@ -1,0 +1,144 @@
+{
+  "model": "Qwen3-8B",
+  "input_checks": {
+    "views": 1200,
+    "cached_pairs": 588,
+    "max_length": 10195,
+    "test_sha256": "8000e61f7e9a89f3bd466cd21a7634affa2aa167bca83754ef75f84b28d26ff8",
+    "val_sha256": "8fcd94353956db4fb768f65ef0199a6b244b2db9e953c98d5605f23bf3da192e",
+    "targets_sha256": "82b78f582b8a0d50cd0a539f07f58079401d03e432d8a7b0b7e3c2edb7f1a330",
+    "cached_sha256": "3c6c8c43362fc266140c27c5c44f16b46ea9357171d3fc5be74901453028e357",
+    "overlapping_seeds": 0
+  },
+  "single_pass": {
+    "pairs": 600,
+    "views": 1200,
+    "seed_clusters": 328,
+    "generated_tokens": 0,
+    "prefill_calls": 1200,
+    "cached_name_pairs": 588,
+    "bootstrap": 10000,
+    "contract": {
+      "dual_gate_bundle.pt": "ef7ff7d3b6b2b97cd2b447f21d104a35d77a88aaae2585315d706ef28dea973e",
+      "v4_method_bundle.pt": "d13ec5d6b2e201869b5a1b934953ae97c32a0e4c6c2d28179cfd8105f0b3bab1",
+      "d3_listwise_gate.pt": "d7c12d05aaa45d3451e4cebf256a7977158a00ea090bc3b64f2c3423faa67376",
+      "r11_calibration.json": "2a314780de515f115680ad004b2709affbf2ca4ed62f2bc9ef1c07a6b8e4ef14",
+      "input_audit.json": "12fcf5148159c29b36f02c4fc5136232cc6f1af8b704e16142fccf91d43fcce6",
+      "locate.py": "564c9c1e88f4e021d9a40e703221c356159528c82e4acd691f2d617473f5c91d"
+    }
+  },
+  "extra_checks": {
+    "views": 1200,
+    "pairs": 600,
+    "seed_clusters": 328,
+    "bootstrap": 10000,
+    "arms": [
+      "r3_voi_name_gain",
+      "r4_zero_hist_name",
+      "r6_dual_track_echo",
+      "r9_surprisal_gap",
+      "r10_fragility"
+    ],
+    "signature": {
+      "experiments/contextpollute_gate_screening/probe_routes.py": "28d7c59dbc68ab243d34b376585e0f714fec7b8802b6337d10abe81559dd0bfe",
+      "experiments/contextpollute_gate_screening/extra_worker.py": "fa5fa1eeae2b18bb27f0e65059d8f70eefaa0131c014d7adfa454ba6457ddb27",
+      "experiments/contextpollute_gate_screening/screen_data.py": "d44718ca51354b0ac306529b4b49dca0fccbcfcf508cd6139980597dd2942cf2",
+      "third_party/Contextpollute/data/val.jsonl": "8fcd94353956db4fb768f65ef0199a6b244b2db9e953c98d5605f23bf3da192e",
+      "third_party/Contextpollute/data/test_ood_600.jsonl": "8000e61f7e9a89f3bd466cd21a7634affa2aa167bca83754ef75f84b28d26ff8",
+      "models/Qwen3-8B/config.json": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+      "models/Qwen3-8B/tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+      "experiments/contextpollute_v18_d3_all_routes_suite/v17_common.py": "8081edef8476ca95759976b200654641214b19335ae3251af78a0fd6cd5fc43b",
+      "experiments/contextpollute_v18_d3_all_routes_suite/v18_common.py": "165caac7c000be0b8ee163def91839e166ca2e771ab6132d3c74c639f7544ebb",
+      "experiments/contextpollute_v18_d3_all_routes_suite/route_utils.py": "d8fbc674329da18ce1391b53665e96824d1b46c984c33d9f2c6c44ffc164c0fd",
+      "experiments/contextpollute_v18_d3_all_routes_suite/run_r3_voi_counterfactual_gate.py": "fcb7301b2584c27b4abcc87c03491b31c3f860f5755b1ca52a7a57cec5d84bed",
+      "experiments/contextpollute_v18_d3_all_routes_suite/run_r4_r6_r10_counterfactual_probes.py": "2f0dbf5258c29e24dfca1e274668eaeaef615544359235d2619e249dbbf3054d"
+    },
+    "generated_tokens": 0,
+    "r3_target": "validation tool name gain proxy",
+    "r6_target": "unprotected echo",
+    "diagnostics": {
+      "polluted": {
+        "r4_disagree": 224,
+        "r6_disagree": 53,
+        "r6_aged_wins": 20,
+        "r10_flip": 4,
+        "full_context_prefills": 600,
+        "no_history_prefills": 600,
+        "teacher_forced_branches": 1800,
+        "r10_steps": 598
+      },
+      "clean": {
+        "r4_disagree": 226,
+        "r6_disagree": 43,
+        "r6_aged_wins": 13,
+        "r10_flip": 2,
+        "full_context_prefills": 600,
+        "no_history_prefills": 600,
+        "teacher_forced_branches": 1800,
+        "r10_steps": 597
+      }
+    }
+  },
+  "r3_fit": {
+    "val_samples": 200,
+    "views": 400,
+    "generated_tokens": 0,
+    "proxy": "source tool-name log probability",
+    "gain_nats": 0.1,
+    "counts": {
+      "neutral": 1093,
+      "loss": 44,
+      "gain": 16,
+      "harm": 18,
+      "fix": 6
+    },
+    "units": 1177,
+    "n_pos": 22,
+    "seeds": 68,
+    "threshold": 0.85,
+    "calibration": "grouped_oof_5",
+    "sha256": "64a796317e2887170e988376dc6a6ed634e3fac2d86661dc25e287a0af210148",
+    "signature": {
+      "experiments/contextpollute_gate_screening/probe_routes.py": "28d7c59dbc68ab243d34b376585e0f714fec7b8802b6337d10abe81559dd0bfe",
+      "experiments/contextpollute_gate_screening/extra_worker.py": "fa5fa1eeae2b18bb27f0e65059d8f70eefaa0131c014d7adfa454ba6457ddb27",
+      "experiments/contextpollute_gate_screening/screen_data.py": "d44718ca51354b0ac306529b4b49dca0fccbcfcf508cd6139980597dd2942cf2",
+      "third_party/Contextpollute/data/val.jsonl": "8fcd94353956db4fb768f65ef0199a6b244b2db9e953c98d5605f23bf3da192e",
+      "third_party/Contextpollute/data/test_ood_600.jsonl": "8000e61f7e9a89f3bd466cd21a7634affa2aa167bca83754ef75f84b28d26ff8",
+      "models/Qwen3-8B/config.json": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+      "models/Qwen3-8B/tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+      "experiments/contextpollute_v18_d3_all_routes_suite/v17_common.py": "8081edef8476ca95759976b200654641214b19335ae3251af78a0fd6cd5fc43b",
+      "experiments/contextpollute_v18_d3_all_routes_suite/v18_common.py": "165caac7c000be0b8ee163def91839e166ca2e771ab6132d3c74c639f7544ebb",
+      "experiments/contextpollute_v18_d3_all_routes_suite/route_utils.py": "d8fbc674329da18ce1391b53665e96824d1b46c984c33d9f2c6c44ffc164c0fd",
+      "experiments/contextpollute_v18_d3_all_routes_suite/run_r3_voi_counterfactual_gate.py": "fcb7301b2584c27b4abcc87c03491b31c3f860f5755b1ca52a7a57cec5d84bed",
+      "experiments/contextpollute_v18_d3_all_routes_suite/run_r4_r6_r10_counterfactual_probes.py": "2f0dbf5258c29e24dfca1e274668eaeaef615544359235d2619e249dbbf3054d"
+    }
+  },
+  "source_files": {
+    "experiments/contextpollute_gate_screening/extra_worker.py": "fa5fa1eeae2b18bb27f0e65059d8f70eefaa0131c014d7adfa454ba6457ddb27",
+    "experiments/contextpollute_gate_screening/launch.sh": "affb4163d7f91a6d824df8242da41120e2ed7b002a27c33946cbacd49a23dbf5",
+    "experiments/contextpollute_gate_screening/launch_extra.sh": "fb52606eaeba7f6483437a4da13f67d3f9e80e4bb2ef979ae94b4510382dc5e4",
+    "experiments/contextpollute_gate_screening/locate.py": "564c9c1e88f4e021d9a40e703221c356159528c82e4acd691f2d617473f5c91d",
+    "experiments/contextpollute_gate_screening/probe_routes.py": "28d7c59dbc68ab243d34b376585e0f714fec7b8802b6337d10abe81559dd0bfe",
+    "experiments/contextpollute_gate_screening/queue_extra.py": "b33f70daf7f46becac67939816be8324c6a70fe955851a70d0e33b1807d236d2",
+    "experiments/contextpollute_gate_screening/queue_localization.py": "4afdfb8841e8f9b090f1c4b8064b7c2be4d917d1cc103a06420f7d878b531ebe",
+    "experiments/contextpollute_gate_screening/README.md": "33ee151656f16f39e349a6a1abbdf9cb4b36e6a8376ddde9a8d6b19996b4772a",
+    "experiments/contextpollute_gate_screening/score_extra.py": "ae278a042ee409093b5494b4abbb720973f3f35c550c1cf077bc22bce23e35c3",
+    "experiments/contextpollute_gate_screening/score_localization.py": "05e8dccf4e6c7e37d0f7a11d52c2fb7e6f1bcc2f71a4f29bfdba9146452a5fda",
+    "experiments/contextpollute_gate_screening/screen_data.py": "d44718ca51354b0ac306529b4b49dca0fccbcfcf508cd6139980597dd2942cf2",
+    "experiments/contextpollute_gate_screening/status.py": "65e4f71cc49cc75398af39919f5209d01dfd5aacc5d34b10fe509fd183664d41",
+    "experiments/contextpollute_gate_screening/test_extra.py": "b5d3a26237c6b055c38c1aad5630cbbd128753950308317b48bee0b5962a13b4",
+    "experiments/contextpollute_gate_screening/test_single_pass.py": "014f63dafed84a7cfea514f11af148b8a27f92da43296eb83ee047befc465f1a",
+    "experiments/contextpollute_v18_d3_all_routes_suite/route_utils.py": "d8fbc674329da18ce1391b53665e96824d1b46c984c33d9f2c6c44ffc164c0fd",
+    "experiments/contextpollute_v18_d3_all_routes_suite/run_r1_lazy_reverse_check.py": "db726c505bd10b0ac49e205f4c7e7f8465bef570f6ccdcad892689903a165d62",
+    "experiments/contextpollute_v18_d3_all_routes_suite/run_r11_copy_vs_retrieval_heads.py": "dd499d04aa65f5e12d73ba1961e384726e144e2256a8d3f544e29d8a3bf09b32",
+    "experiments/contextpollute_v18_d3_all_routes_suite/run_r2_attention_native_detector.py": "4435e5a508e9bdfb5960fdbd67db946e365796a826b74c4822f44a5968dce92a",
+    "experiments/contextpollute_v18_d3_all_routes_suite/run_r3_voi_counterfactual_gate.py": "fcb7301b2584c27b4abcc87c03491b31c3f860f5755b1ca52a7a57cec5d84bed",
+    "experiments/contextpollute_v18_d3_all_routes_suite/run_r4_r6_r10_counterfactual_probes.py": "2f0dbf5258c29e24dfca1e274668eaeaef615544359235d2619e249dbbf3054d",
+    "experiments/contextpollute_v18_d3_all_routes_suite/v17_adapter.py": "a54ffa3a1195e274c2e7bc8f4f22426bb33237de72d00077b274a0330f156189",
+    "experiments/contextpollute_v18_d3_all_routes_suite/v17_common.py": "8081edef8476ca95759976b200654641214b19335ae3251af78a0fd6cd5fc43b",
+    "experiments/contextpollute_v18_d3_all_routes_suite/v18_common.py": "165caac7c000be0b8ee163def91839e166ca2e771ab6132d3c74c639f7544ebb",
+    "experiments/contextpollute_v19_wed_locator_plus_d5/gpu_slots.py": "0ff646f3b68176ebfa77f9256018cb9435967d7d4c99bc5a86ef38674cd478fe",
+    "experiments/contextpollute_v19_wed_locator_plus_d5/run_wed_locator_plus_d5.py": "073d254b4e471bfce653040e1f97f3bfb4afdd5898f01b04c585b2839aa3c233"
+  },
+  "metrics_sha256": "f1aa8d5a24b1a852d661aa927627022e9987139bc96f70d458523f8bb62c41c0"
+}
