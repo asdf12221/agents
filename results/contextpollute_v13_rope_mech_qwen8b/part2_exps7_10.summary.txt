@@ -1,0 +1,42 @@
+=== Part 2 Summary (Exps 7-10) | N=120 | results/contextpollute_v13_rope_mech_qwen8b/part2_exps7_10.jsonl ===
+
+[Exp 7] Virtual Aging (-L) vs Real Physical Filler (+L):
+  L=256  | Virtual: A_poll=0.0456, Acc=70.00% | Physical: A_poll=0.0474, Acc=69.17%
+  L=1024 | Virtual: A_poll=0.0369, Acc=68.33% | Physical: A_poll=0.0415, Acc=69.17%
+  L=2048 | Virtual: A_poll=0.0335, Acc=67.50% | Physical: A_poll=0.0378, Acc=70.83%
+  L=4096 | Virtual: A_poll=0.0327, Acc=70.00% | Physical: A_poll=0.0365, Acc=69.17%
+
+[Exp 8] 4-Bucket Attention Mass Redistribution:
+  d5_neg4096      : dSink=+0.0129 | dClean=+0.0059 | dPoll=-0.0239 | dRecent=+0.0050 | CleanKL=0.000000
+  d5_pos4096      : dSink=-0.1626 | dClean=-0.0293 | dPoll=+0.2521 | dRecent=-0.0602 | CleanKL=0.002880
+  pasta_alpha001  : dSink=+0.0340 | dClean=+0.0131 | dPoll=-0.0558 | dRecent=+0.0088 | CleanKL=0.000000
+  delete_and_shift: dSink=N/A | dClean=N/A | dPoll=-0.0565 | dRecent=N/A | CleanKL=0.433178
+
+[Exp 9] Intrinsic RoPE Slope & Large-|Delta| Sweep:
+  Mean Intrinsic Slope kappa (logit drop per 1k tok): +0.17808
+  Delta=-4096  : A_poll=0.0327 | Acc=70.00%
+  Delta=-16384 : A_poll=0.0274 | Acc=71.67%
+  Delta=-32768 : A_poll=0.0231 | Acc=70.00%
+  Delta=-65536 : A_poll=0.0419 | Acc=68.33%
+
+[Exp 10] 4-Layer Sliding Window Ablation:
+  L00_03_-4096    : Acc=69.17%
+  L00_03_+4096    : Acc=54.17%
+  L04_07_-4096    : Acc=70.00%
+  L04_07_+4096    : Acc=73.33%
+  L08_11_-4096    : Acc=70.00%
+  L08_11_+4096    : Acc=70.00%
+  L12_15_-4096    : Acc=70.83%
+  L12_15_+4096    : Acc=66.67%
+  L16_19_-4096    : Acc=68.33%
+  L16_19_+4096    : Acc=64.17%
+  L20_23_-4096    : Acc=67.50%
+  L20_23_+4096    : Acc=66.67%
+  L24_27_-4096    : Acc=70.83%
+  L24_27_+4096    : Acc=71.67%
+  L28_31_-4096    : Acc=70.00%
+  L28_31_+4096    : Acc=65.83%
+  L32_35_-4096    : Acc=70.00%
+  L32_35_+4096    : Acc=70.00%
+
+Exp 8: three post-deletion bucket masses and their deltas were not measured.
