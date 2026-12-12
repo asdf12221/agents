@@ -2,13 +2,12 @@
 
 在多轮工具调用 Agent 中，历史失败或无关的工具回执会留在上下文中误导当前决策（**上下文污染**），而直接物理删除历史又会破坏 Prefix Cache、打乱干净上下文的相对位置几何，并永久丢失后续填参数所需的实体信息（如订单号、用户 ID）。
 
-本项目研究**不微调基座模型、不重算 Prefill、保值且可逆**的推理期抗污染框架：**单次前向轻量定位（D3）+ 键空间负向 RoPE 虚拟老化（D5）+ 生成期动态可逆访问控制（v15 / v16）**。实验基于 [ContextPollute-Bench](https://github.com/WeAgentAI/ContextPollute)（[论文](https://arxiv.org/abs/2608.06057)），验证集包含 1,121 条 CALL/ANSWER 样本（按 `seed_id` 分组 5 折折外评估，257 seeds），OOD-600 包含 600 条未见工具 CALL 样本（328 seeds，与验证集零重叠）。
+本项目研究**不微调基座模型、不重算 Prefill、保值且可逆**的推理期抗污染框架：**单次前向轻量定位（D3）+ 键空间负向 RoPE 虚拟老化（D5）**。实验基于 [ContextPollute-Bench](https://github.com/WeAgentAI/ContextPollute)（[论文](https://arxiv.org/abs/2608.06057)），验证集包含 1,121 条 CALL/ANSWER 样本（按 `seed_id` 分组 5 折折外评估，257 seeds），OOD-600 包含 600 条未见工具 CALL 样本（328 seeds，与验证集零重叠）。
 
 ## 核心方法主线
 
 1. **阶段一 · 单次前向定位（D3，~3.7 ms）**：在 Prefill 末端复用深层 `pre-MLP` 表征，通过 `DecisionGate` 与组中心化低秩双线性 `ReceiptGate`（`rank=64`，`BCE + 0.5·MarginRanking`）输出各历史片段的污染概率 $p_i \in [0,1]$。5 个跨家族模型在 OOD-600 未见工具上的定位 F1 均 **> 93.7%**（Qwen3-8B 为 `95.90%`）。
 2. **阶段二 · 键空间负向 RoPE 虚拟老化（D5，~4.5 ms）**：保持 Value 不变，仅在中高层 KV Cache 中对污染片段的 Key 原地施加负向旋转偏移 $K'_i = R(-4096 \cdot p_i)K_i$。该操作保持 Key 范数等距不变、干净区内部注意力零畸变（`Clean-KL = 0.000000`）、兼容 FlashAttention / PagedKV，且代数严格可逆（$R(+4096p_i)R(-4096p_i)K_i = K_i$）。对位置衰减较平坦的基座（如 Llama-3.1-8B），提供只读 KV 的 Logit 层补充算子 **D2**。
-3. **阶段三 · 干净视图零伤害与动态可逆控制（v15 / v16，验证中）**：针对旧版 D3 在纯干净对话中的高误触发问题，引入全局污染存在性校准门控（`D3-v2`），并利用 RoPE 可逆性探索**分阶段恢复（v15）**、**决策分叉点干预（v16 方案一）**与**反事实短前缀重放（v16 方案二）**，实现“选工具时屏蔽污染、填参数时无损回读历史”。
 
 ---
 
@@ -27,7 +26,7 @@
 | **Llama-3.1-8B** | 7.83% → **20.00%** *(D3+D2: 30.50%)* | +12.17 [8.53, 15.86] | 88 / 15 | 12.51% → 18.06% |
 
 - 在对齐的外部基线评测（V10）中，Qwen3-4B 与 Hermes-3-8B 的 `D3+D5` 显著超越全部 6 个外部基线；Qwen3-8B（`84.33%`）高于论文 8×H20 微调的 Oracle-OPD（`82.17%`）。
-- **干净视图边界（旧版 D3 门控，v15 待修复）**：在 Qwen3-8B 原始干净上下文（`82.67%`）上，旧版组中心化 D3 误触发率达 `96.0%`（576/600），使完整正确率降至 `73.67%`（`-9.00 pp`，胜/负 `4 / 58`，其中选对工具名条件下的参数精确匹配从 `91.68%` 降至 `84.19%`）。因此旧版 D3 不推荐无条件启用，需以 `v15` / `v16` 的两视图验收为准（[V11 审计](results/contextpollute_v11_clean_causal_qwen8b/ood600.summary.txt) · [V15 对齐审计](https://github.com/asdf12221/agents/blob/e3638ef06b65416883387ec18303d4b8f4c3ff8d/results/contextpollute_v15_round1_alignment/alignment.json)）。
+- **干净视图边界（旧版 D3 门控）**：在 Qwen3-8B 原始干净上下文（`82.67%`）上，旧版组中心化 D3 误触发率达 `96.0%`（576/600），使完整正确率降至 `73.67%`（`-9.00 pp`，胜/负 `4 / 58`，其中选对工具名条件下的参数精确匹配从 `91.68%` 降至 `84.19%`）。因此旧版 D3 不推荐无条件启用，后续方法需同时报告污染与干净视图的表现（[V11 审计](results/contextpollute_v11_clean_causal_qwen8b/ood600.summary.txt) · [历史对齐审计](https://github.com/asdf12221/agents/blob/e3638ef06b65416883387ec18303d4b8f4c3ff8d/results/contextpollute_v15_round1_alignment/alignment.json)）。
 
 ### 2. RoPE 机理闭环（Qwen3-8B，V13 Part 1–2 & AttentionInterface 审计）
 
@@ -61,7 +60,6 @@
 | **干净视图审计、Paged-KV 与 RAG** | [V11 机制与真实基准](experiments/contextpollute_v11_mechanistic_and_realworld/) | [V11 双视图](results/contextpollute_v11_clean_causal_qwen8b/) · [Paged-KV](results/contextpollute_v11_stress_pagedkv_qwen8b/) |
 | **流式引擎、并发吞吐与 LongMemEval** | [V12 零泄漏流式套件](experiments/contextpollute_v12_fixed_zero_leak/) | [并发基准](results/contextpollute_v12_concurrent_qwen8b/) · [LongMemEval](https://github.com/asdf12221/agents/tree/e3638ef06b65416883387ec18303d4b8f4c3ff8d/results/contextpollute_v12_longmemeval_qwen8b/) |
 | **RoPE 机理深度解剖** | [V13 16 项实验](experiments/contextpollute_v13_rope_mechanism/) · [AttentionInterface 5 项审计](experiments/contextpollute_rope_mechanism/) | [V13 Part 1–2](https://github.com/asdf12221/agents/tree/e3638ef06b65416883387ec18303d4b8f4c3ff8d/results/contextpollute_v13_rope_mech_qwen8b/) · [Attn 审计](https://github.com/asdf12221/agents/tree/e3638ef06b65416883387ec18303d4b8f4c3ff8d/results/contextpollute_v13_attn_audit_qwen8b/) |
-| **Clean 校准门控与外科手术式 RoPE** | [V15 阶段自适应](https://github.com/asdf12221/agents/tree/e3638ef06b65416883387ec18303d4b8f4c3ff8d/experiments/contextpollute_v15_clean_gate_and_phase_rope/) · [V16 方案一/二/六/七](https://github.com/asdf12221/agents/tree/e3638ef06b65416883387ec18303d4b8f4c3ff8d/experiments/contextpollute_v16_surgical_rope_suite/) | [V15 对齐审计](https://github.com/asdf12221/agents/tree/e3638ef06b65416883387ec18303d4b8f4c3ff8d/results/contextpollute_v15_round1_alignment/) *(正式实验运行中)* |
 
 ---
 
@@ -78,6 +76,4 @@ python scripts/audit_mainline.py
 
 # CPU 离线校验 RoPE 物理等距性、频带与阶段恢复逻辑（无需模型权重）
 python experiments/contextpollute_rope_mechanism/test_physics.py
-python experiments/contextpollute_v15_clean_gate_and_phase_rope/test_v15_kit.py
-python experiments/contextpollute_v16_surgical_rope_suite/test_v16_kit.py
 ```
