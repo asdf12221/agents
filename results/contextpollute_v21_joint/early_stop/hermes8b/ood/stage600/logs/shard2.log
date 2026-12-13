@@ -1,0 +1,99 @@
+
+2026-12-13T04:01:04.001312 GPU 0
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.10it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.14it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.11it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.58it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.37it/s]
+completed views 1 / 100
+completed views 10 / 100
+completed views 20 / 100
+completed views 30 / 100
+completed views 40 / 100
+completed views 50 / 100
+[v20 shard 2/4] processed 25/50 samples
+completed views 60 / 100
+completed views 70 / 100
+completed views 80 / 100
+completed views 90 / 100
+completed views 100 / 100
+[v20 shard 2/4] processed 50/50 samples
+==================================================================================================================
+ContextPollute v20 + v21 — models/Hermes-3-Llama-3.1-8B
+==================================================================================================================
+
+[View: polluted | N=50]
+Arm                          |  BehAcc |     dBeh vs Van [95% CI] |     W/L | ToolAcc |  Arg|T |  Trig% |     ms
+----------------------------------------------------------------------------------------------------------------
+vanilla                      |  32.00% |                      --- |     --- |  44.00% |  72.7% |   0.0% |   1560
+m2_freq_selective_rope       |  36.00% |    +4.00 [ +0.00,+10.20] |     2/0 |  48.00% |  75.0% | 100.0% |   1655
+m4_mass_budgeted_rope        |  32.00% |    +0.00 [ +0.00, +0.00] |     0/0 |  44.00% |  72.7% |   4.0% |     48
+m5_schema_nearfield          |  44.00% |   +12.00 [ +3.92,+22.00] |     6/0 |  54.00% |  81.5% | 100.0% |   1496
+m6_highfreq_guided_rope      |  42.00% |   +10.00 [ +2.04,+19.23] |     5/0 |  56.00% |  75.0% | 100.0% |   1611
+m8_two_stage_tool_arg        |  44.00% |   +12.00 [ +0.00,+24.49] |     8/2 |  56.00% |  78.6% | 100.0% |   1654
+m9_weber_log_clock           |  44.00% |   +12.00 [ +3.92,+22.00] |     6/0 |  56.00% |  78.6% | 100.0% |   1585
+m10_counterfactual_q_align   |  62.00% |   +30.00 [+16.00,+44.90] |    16/1 |  70.00% |  88.6% | 100.0% |   1451
+m11_multiscale_poe           |  44.00% |   +12.00 [ +3.85,+22.00] |     6/0 |  56.00% |  78.6% | 100.0% |   2302
+m14_layer_disagreement_gate  |  40.00% |    +8.00 [ +1.89,+16.33] |     4/0 |  52.00% |  76.9% |  96.0% |   1532
+m16_append_query_echo        |  64.00% |   +32.00 [+17.65,+47.92] |    18/2 |  74.00% |  86.5% | 100.0% |   1639
+m17_echo_triggered_loo       |  36.00% |    +4.00 [ +0.00,+10.42] |     2/0 |  44.00% |  81.8% |  34.0% |    506
+m18_online_induction_heads   |  34.00% |    +2.00 [ +0.00, +6.38] |     1/0 |  46.00% |  73.9% |  60.0% |    849
+m19_star_topology_rope       |  40.00% |    +8.00 [ +1.89,+16.33] |     4/0 |  52.00% |  76.9% |  98.0% |   1567
+g1_low_entropy_prior_conflict |  38.00% |    +6.00 [ -2.00,+15.09] |     4/1 |  52.00% |  73.1% |  42.0% |    766
+g2_mild_perturbation_fragility |  38.00% |    +6.00 [ +0.00,+13.73] |     3/0 |  50.00% |  76.0% |   6.0% |     91
+g4_tug_of_war_density        |  32.00% |    +0.00 [ +0.00, +0.00] |     0/0 |  44.00% |  72.7% |  10.0% |    147
+g5_entity_grounding_shield   |  34.00% |    +2.00 [ +0.00, +6.38] |     1/0 |  46.00% |  73.9% |  14.0% |    145
+g6_rope_vs_nope_agreement    |  32.00% |    +0.00 [ +0.00, +0.00] |     0/0 |  44.00% |  72.7% |   0.0% |      2
+g7_turn_order_permutation    |  38.00% |    +6.00 [ +0.00,+13.73] |     3/0 |  50.00% |  76.0% |  12.0% |    178
+g8_intent_shift_archiving    |  32.00% |    +0.00 [ +0.00, +0.00] |     0/0 |  44.00% |  72.7% |   0.0% |      0
+g9_attention_concentration   |  32.00% |    +0.00 [ +0.00, +0.00] |     0/0 |  44.00% |  72.7% |   0.0% |      0
+g10_low_prior_high_lift      |  40.00% |    +8.00 [ +1.89,+16.33] |     4/0 |  54.00% |  74.1% |  44.0% |    777
+
+[View: clean | N=50]
+Arm                          |  BehAcc |     dBeh vs Van [95% CI] |     W/L | ToolAcc |  Arg|T |  Trig% |     ms
+----------------------------------------------------------------------------------------------------------------
+vanilla                      |  62.00% |                      --- |     --- |  62.00% | 100.0% |   0.0% |   1502
+m2_freq_selective_rope       |  66.00% |    +4.00 [ +0.00,+10.42] |     2/0 |  66.00% | 100.0% |  90.0% |   1475
+m4_mass_budgeted_rope        |  62.00% |    +0.00 [ +0.00, +0.00] |     0/0 |  62.00% | 100.0% |   0.0% |      0
+m5_schema_nearfield          |  68.00% |    +6.00 [ -3.85,+16.67] |     4/1 |  68.00% | 100.0% |  98.0% |   1478
+m6_highfreq_guided_rope      |  74.00% |   +12.00 [ +2.13,+23.40] |     6/0 |  76.00% |  97.4% |  90.0% |   1421
+m8_two_stage_tool_arg        |  60.00% |    -2.00 [-12.50, +8.33] |     3/4 |  62.00% |  96.8% |  90.0% |   1465
+m9_weber_log_clock           |  74.00% |   +12.00 [ +1.85,+24.49] |     7/1 |  74.00% | 100.0% |  90.0% |   1528
+m10_counterfactual_q_align   |  82.00% |   +20.00 [ +4.26,+35.29] |    12/2 |  82.00% | 100.0% |  90.0% |   1551
+m11_multiscale_poe           |  68.00% |    +6.00 [ +0.00,+13.46] |     3/0 |  68.00% | 100.0% |  90.0% |   2140
+m14_layer_disagreement_gate  |  66.00% |    +4.00 [ -3.92,+12.24] |     3/1 |  68.00% |  97.1% |  76.0% |   1260
+m16_append_query_echo        |  86.00% |   +24.00 [+10.42,+38.30] |    13/1 |  90.00% |  95.6% |  90.0% |   1887
+m17_echo_triggered_loo       |  62.00% |    +0.00 [ +0.00, +0.00] |     0/0 |  62.00% | 100.0% |   6.0% |     68
+m18_online_induction_heads   |  60.00% |    -2.00 [ -6.38, +0.00] |     0/1 |  60.00% | 100.0% |  46.0% |    730
+m19_star_topology_rope       |  72.00% |   +10.00 [ +1.96,+20.75] |     5/0 |  72.00% | 100.0% |  90.0% |   1376
+g1_low_entropy_prior_conflict |  68.00% |    +6.00 [ +0.00,+13.73] |     3/0 |  68.00% | 100.0% |  30.0% |    544
+g2_mild_perturbation_fragility |  66.00% |    +4.00 [ +0.00,+10.42] |     2/0 |  66.00% | 100.0% |   4.0% |     57
+g4_tug_of_war_density        |  62.00% |    +0.00 [ +0.00, +0.00] |     0/0 |  62.00% | 100.0% |   4.0% |     54
+g5_entity_grounding_shield   |  62.00% |    +0.00 [ +0.00, +0.00] |     0/0 |  62.00% | 100.0% |   6.0% |     83
+g6_rope_vs_nope_agreement    |  62.00% |    +0.00 [ +0.00, +0.00] |     0/0 |  62.00% | 100.0% |   0.0% |      1
+g7_turn_order_permutation    |  62.00% |    +0.00 [ +0.00, +0.00] |     0/0 |  62.00% | 100.0% |   2.0% |     42
+g8_intent_shift_archiving    |  62.00% |    +0.00 [ +0.00, +0.00] |     0/0 |  62.00% | 100.0% |   0.0% |      0
+g9_attention_concentration   |  62.00% |    +0.00 [ +0.00, +0.00] |     0/0 |  62.00% | 100.0% |   0.0% |      0
+g10_low_prior_high_lift      |  70.00% |    +8.00 [ +1.92,+16.67] |     4/0 |  70.00% | 100.0% |  30.0% |    556
+
+[Clean-Safe Pareto Ranking (Score = Polluted_dBeh + 2 * min(0, Clean_dBeh))]
+Rank | Arm                          | Polluted dBeh | Clean dBeh | Clean-Safe Score
+----------------------------------------------------------------------------------
+   1 | m16_append_query_echo        |       +32.00% |    +24.00% |          +32.00
+   2 | m10_counterfactual_q_align   |       +30.00% |    +20.00% |          +30.00
+   3 | m9_weber_log_clock           |       +12.00% |    +12.00% |          +12.00
+   4 | m5_schema_nearfield          |       +12.00% |     +6.00% |          +12.00
+   5 | m11_multiscale_poe           |       +12.00% |     +6.00% |          +12.00
+   6 | m6_highfreq_guided_rope      |       +10.00% |    +12.00% |          +10.00
+   7 | m8_two_stage_tool_arg        |       +12.00% |     -2.00% |           +8.00
+   8 | m19_star_topology_rope       |        +8.00% |    +10.00% |           +8.00
+   9 | g10_low_prior_high_lift      |        +8.00% |     +8.00% |           +8.00
+  10 | m14_layer_disagreement_gate  |        +8.00% |     +4.00% |           +8.00
+  11 | g1_low_entropy_prior_conflict |        +6.00% |     +6.00% |           +6.00
+  12 | g2_mild_perturbation_fragility |        +6.00% |     +4.00% |           +6.00
+  13 | g7_turn_order_permutation    |        +6.00% |     +0.00% |           +6.00
+  14 | m2_freq_selective_rope       |        +4.00% |     +4.00% |           +4.00
+  15 | m17_echo_triggered_loo       |        +4.00% |     +0.00% |           +4.00
+  16 | g5_entity_grounding_shield   |        +2.00% |     +0.00% |           +2.00
+  17 | m4_mass_budgeted_rope        |        +0.00% |     +0.00% |           +0.00
+  18 | g9_attention_concentration   |        +0.00% |     +0.00% |           +0.00
+  19 | g8_intent_shift_archiving    |        +0.00% |     +0.00% |           +0.00
+  20 | g6_rope_vs_nope_agreement    |        +0.00% |     +0.00% |           +0.00
+  21 | g4_tug_of_war_density        |        +0.00% |     +0.00% |           +0.00
+  22 | m18_online_induction_heads   |        +2.00% |     -2.00% |           -2.00

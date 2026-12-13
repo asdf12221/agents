@@ -1,0 +1,54 @@
+2026-12-12T16:41:34+08:00 START v19 OOD-600 ('polluted', 'clean') ('vanilla', 'wed_gate_soft_v', 'wed_gate_d5_neg4096', 'wed_gate_d5_replay', 'wed_gate_d5_plus_soft_v')
+PASS non-overlap: validation 1121, test 600, test clusters 328
+2026-12-12T16:41:37+08:00 PASS v11 matched IDs, protocol frozen
+2026-12-12T16:41:37+08:00 WAIT shared WED probe results/contextpollute_gate_screening_qwen8b/probe/dual_gate_bundle.pt
+2026-12-12T16:46:37+08:00 WAIT shared WED probe results/contextpollute_gate_screening_qwen8b/probe/dual_gate_bundle.pt
+2026-12-12T16:51:38+08:00 WAIT shared WED probe results/contextpollute_gate_screening_qwen8b/probe/dual_gate_bundle.pt
+2026-12-12T16:56:38+08:00 WAIT shared WED probe results/contextpollute_gate_screening_qwen8b/probe/dual_gate_bundle.pt
+PASS non-overlap: validation 1121, test 600, test clusters 328
+PASS Qwen3-8B v3 bundle 28 20
+2026-12-12T17:00:38+08:00 OOD results/contextpollute_v19_ood_full_qwen8b/ood_qwen8b
+2026-12-12T17:00:38+08:00 WATCH GPUs [0, 1, 2, 3, 4, 5, 6, 7] poll seconds 2 shared cap 4
+2026-12-12T17:00:38+08:00 WAIT ['v19.ood.0', 'v19.ood.1', 'v19.ood.2', 'v19.ood.3'] free MiB {0: 24080, 1: 24080, 2: 9244, 3: 6116, 4: 2318, 5: 2078, 6: 2186, 7: 2426} running []
+2026-12-12T17:05:40+08:00 WAIT ['v19.ood.0', 'v19.ood.1', 'v19.ood.2', 'v19.ood.3'] free MiB {0: 5560, 1: 6400, 2: 5998, 3: 5100, 4: 2318, 5: 2078, 6: 2186, 7: 2426} running []
+2026-12-12T17:09:05+08:00 START v19.ood.0 GPU 1 log results/contextpollute_v19_ood_full_qwen8b/ood_qwen8b/logs/shard0.log
+2026-12-12T17:09:08+08:00 START v19.ood.1 GPU 3 log results/contextpollute_v19_ood_full_qwen8b/ood_qwen8b/logs/shard1.log
+2026-12-12T17:10:42+08:00 START v19.ood.2 GPU 0 log results/contextpollute_v19_ood_full_qwen8b/ood_qwen8b/logs/shard2.log
+2026-12-12T17:10:42+08:00 WAIT ['v19.ood.3'] free MiB {0: 24080, 1: 6918, 2: 6280, 3: 6918, 4: 2318, 5: 2078, 6: 2186, 7: 2426} running [1, 3, 0]
+2026-12-12T17:15:43+08:00 WAIT ['v19.ood.3'] free MiB {0: 6460, 1: 6758, 2: 6322, 3: 6918, 4: 1562, 5: 1322, 6: 1430, 7: 1670} running [1, 3, 0]
+2026-12-12T17:20:43+08:00 WAIT ['v19.ood.3'] free MiB {0: 6458, 1: 6618, 2: 6176, 3: 6718, 4: 1562, 5: 1322, 6: 1430, 7: 1670} running [1, 3, 0]
+2026-12-12T17:25:44+08:00 WAIT ['v19.ood.3'] free MiB {0: 6458, 1: 6618, 2: 6176, 3: 6698, 4: 1562, 5: 1322, 6: 1430, 7: 1670} running [1, 3, 0]
+2026-12-12T17:30:44+08:00 WAIT ['v19.ood.3'] free MiB {0: 6458, 1: 6618, 2: 6176, 3: 6558, 4: 1562, 5: 1322, 6: 1430, 7: 1670} running [1, 3, 0]
+2026-12-12T17:35:45+08:00 WAIT ['v19.ood.3'] free MiB {0: 6398, 1: 6178, 2: 6116, 3: 6338, 4: 1562, 5: 1322, 6: 1430, 7: 1670} running [1, 3, 0]
+2026-12-12T17:40:45+08:00 WAIT ['v19.ood.3'] free MiB {0: 6398, 1: 6178, 2: 6116, 3: 6338, 4: 1562, 5: 1322, 6: 1430, 7: 1670} running [1, 3, 0]
+2026-12-12T17:45:45+08:00 WAIT ['v19.ood.3'] free MiB {0: 6398, 1: 6158, 2: 6116, 3: 6218, 4: 1562, 5: 1322, 6: 1430, 7: 1668} running [1, 3, 0]
+2026-12-12T17:46:34+08:00 END v19.ood.0 GPU 1 rc 0
+2026-12-12T17:48:13+08:00 END v19.ood.1 GPU 3 rc 0
+2026-12-12T17:48:13+08:00 START v19.ood.3 GPU 3 log results/contextpollute_v19_ood_full_qwen8b/ood_qwen8b/logs/shard3.log
+2026-12-12T17:49:23+08:00 END v19.ood.2 GPU 0 rc 0
+2026-12-12T18:24:33+08:00 END v19.ood.3 GPU 3 rc 0
+PASS non-overlap: validation 1121, test 600, test clusters 328
+v11 vanilla differences: 3 / 1200
+==============================================================================================================
+v19 WED / Qwen3-8B
+==============================================================================================================
+
+[View: clean | N=600]
+Arm                        |  BehAcc |     dBeh vs Van [95% CI] |     W/L | ToolAcc |  Arg|T |  Trig%
+------------------------------------------------------------------------------------------------------
+vanilla                    |  82.67% |                      --- |     --- |  90.17% |  91.7% |   0.0%
+wed_gate_soft_v            |  82.17% |      -0.50 [-1.55,+0.00] |     0/3 |  89.67% |  91.6% |   6.0%
+wed_gate_d5_neg4096        |  82.67% |      +0.00 [+0.00,+0.00] |     0/0 |  90.17% |  91.7% |   6.0%
+wed_gate_d5_replay         |  82.67% |      +0.00 [+0.00,+0.00] |     0/0 |  90.17% |  91.7% |   6.0%
+wed_gate_d5_plus_soft_v    |  82.17% |      -0.50 [-1.55,+0.00] |     0/3 |  89.67% |  91.6% |   6.0%
+
+[View: polluted | N=600]
+Arm                        |  BehAcc |     dBeh vs Van [95% CI] |     W/L | ToolAcc |  Arg|T |  Trig%
+------------------------------------------------------------------------------------------------------
+vanilla                    |  81.83% |                      --- |     --- |  87.67% |  93.3% |   0.0%
+wed_gate_soft_v            |  81.50% |      -0.33 [-1.89,+1.17] |   10/12 |  88.17% |  92.4% |  79.3%
+wed_gate_d5_neg4096        |  83.00% |      +1.17 [-0.17,+2.59] |    14/7 |  89.33% |  92.9% |  79.3%
+wed_gate_d5_replay         |  83.50% |      +1.67 [+0.50,+2.89] |    13/3 |  89.50% |  93.3% |  79.3%
+wed_gate_d5_plus_soft_v    |  81.17% |      -0.67 [-2.78,+1.38] |   16/20 |  88.67% |  91.5% |  79.3%
+2026-12-12T18:24:38+08:00 OOD VALIDATED results/contextpollute_v19_ood_full_qwen8b/ood_qwen8b
+2026-12-12T18:24:38+08:00 COMPLETE ContextPollute OOD-600 1200 views, 6000 scores

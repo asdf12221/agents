@@ -1,0 +1,155 @@
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:03,  1.15it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:01<00:02,  1.21it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:02<00:01,  1.25it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:03<00:00,  1.39it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:03<00:00,  1.85it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:03<00:00,  1.54it/s]
+[v19-BFCL-MT] Serving Qwen/Qwen3-8B (mode=wed_gate_soft_v) on http://127.0.0.1:18282/v1
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 58588)
+Traceback (most recent call last):
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/socketserver.py", line 683, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/http/server.py", line 433, in handle
+    self.handle_one_request()
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/http/server.py", line 421, in handle_one_request
+    method()
+  File "/home/jingyue/icml2027/projects/steering-agent/experiments/contextpollute_v19_wed_locator_plus_d5/serve_v19_wed_d5_bfcl_mt.py", line 165, in do_POST
+    res = engine.generate(messages=req.get("messages", []), tools=req.get("tools"), max_tokens=req.get("max_tokens"))
+  File "/home/jingyue/icml2027/projects/steering-agent/experiments/contextpollute_v19_wed_locator_plus_d5/serve_v19_wed_d5_bfcl_mt.py", line 121, in generate
+    base, last, selected, trace = self.runner.prefill(msgs, tools or None, limit, mode!="vanilla")
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/jingyue/icml2027/projects/steering-agent/experiments/contextpollute_v19_wed_locator_plus_d5/run_wed_locator_plus_d5.py", line 354, in prefill
+    out = self.model.model(input_ids=torch.tensor([prefix[start:start+4096]], device=self.dev),
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/transformers/utils/generic.py", line 1064, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 410, in forward
+    hidden_states = decoder_layer(
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/transformers/modeling_layers.py", line 94, in __call__
+    return super().__call__(*args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/transformers/utils/deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 260, in forward
+    hidden_states, _ = self.self_attn(
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/transformers/utils/deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 216, in forward
+    attn_output, attn_weights = attention_interface(
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/transformers/integrations/sdpa_attention.py", line 83, in sdpa_attention_forward
+    attn_output = torch.nn.functional.scaled_dot_product_attention(
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 180.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 2.03 GiB is free. Including non-PyTorch memory, this process has 21.47 GiB memory in use. 21.16 GiB allowed; Of the allocated memory 20.71 GiB is allocated by PyTorch, and 315.28 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 39374)
+Traceback (most recent call last):
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/socketserver.py", line 683, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/http/server.py", line 433, in handle
+    self.handle_one_request()
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/http/server.py", line 421, in handle_one_request
+    method()
+  File "/home/jingyue/icml2027/projects/steering-agent/experiments/contextpollute_v19_wed_locator_plus_d5/serve_v19_wed_d5_bfcl_mt.py", line 165, in do_POST
+    res = engine.generate(messages=req.get("messages", []), tools=req.get("tools"), max_tokens=req.get("max_tokens"))
+  File "/home/jingyue/icml2027/projects/steering-agent/experiments/contextpollute_v19_wed_locator_plus_d5/serve_v19_wed_d5_bfcl_mt.py", line 121, in generate
+    base, last, selected, trace = self.runner.prefill(msgs, tools or None, limit, mode!="vanilla")
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/jingyue/icml2027/projects/steering-agent/experiments/contextpollute_v19_wed_locator_plus_d5/run_wed_locator_plus_d5.py", line 354, in prefill
+    out = self.model.model(input_ids=torch.tensor([prefix[start:start+4096]], device=self.dev),
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/transformers/utils/generic.py", line 1064, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 410, in forward
+    hidden_states = decoder_layer(
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/transformers/modeling_layers.py", line 94, in __call__
+    return super().__call__(*args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/transformers/utils/deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 260, in forward
+    hidden_states, _ = self.self_attn(
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/transformers/utils/deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 216, in forward
+    attn_output, attn_weights = attention_interface(
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/transformers/integrations/sdpa_attention.py", line 83, in sdpa_attention_forward
+    attn_output = torch.nn.functional.scaled_dot_product_attention(
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 180.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 2.05 GiB is free. Including non-PyTorch memory, this process has 21.45 GiB memory in use. 21.16 GiB allowed; Of the allocated memory 20.70 GiB is allocated by PyTorch, and 305.67 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 45354)
+Traceback (most recent call last):
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/socketserver.py", line 683, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/http/server.py", line 433, in handle
+    self.handle_one_request()
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/http/server.py", line 421, in handle_one_request
+    method()
+  File "/home/jingyue/icml2027/projects/steering-agent/experiments/contextpollute_v19_wed_locator_plus_d5/serve_v19_wed_d5_bfcl_mt.py", line 165, in do_POST
+    res = engine.generate(messages=req.get("messages", []), tools=req.get("tools"), max_tokens=req.get("max_tokens"))
+  File "/home/jingyue/icml2027/projects/steering-agent/experiments/contextpollute_v19_wed_locator_plus_d5/serve_v19_wed_d5_bfcl_mt.py", line 121, in generate
+    base, last, selected, trace = self.runner.prefill(msgs, tools or None, limit, mode!="vanilla")
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/jingyue/icml2027/projects/steering-agent/experiments/contextpollute_v19_wed_locator_plus_d5/run_wed_locator_plus_d5.py", line 354, in prefill
+    out = self.model.model(input_ids=torch.tensor([prefix[start:start+4096]], device=self.dev),
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/transformers/utils/generic.py", line 1064, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 410, in forward
+    hidden_states = decoder_layer(
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/transformers/modeling_layers.py", line 94, in __call__
+    return super().__call__(*args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/transformers/utils/deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 260, in forward
+    hidden_states, _ = self.self_attn(
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/transformers/utils/deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 216, in forward
+    attn_output, attn_weights = attention_interface(
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/transformers/integrations/sdpa_attention.py", line 83, in sdpa_attention_forward
+    attn_output = torch.nn.functional.scaled_dot_product_attention(
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 180.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 2.00 GiB is free. Including non-PyTorch memory, this process has 21.51 GiB memory in use. 21.16 GiB allowed; Of the allocated memory 20.64 GiB is allocated by PyTorch, and 428.01 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+----------------------------------------

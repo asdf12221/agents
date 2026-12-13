@@ -1,0 +1,302 @@
+{
+  "plan": "p1",
+  "n": 2,
+  "views": {
+    "polluted": {
+      "triggered_n": 2,
+      "arms": {
+        "vanilla": {
+          "behavior_acc_macro": 0.0,
+          "behavior_acc_micro": 0.0,
+          "decision_acc": 0.0,
+          "tool_name_acc_on_call": 0.0,
+          "call_n": 2,
+          "correct_name_n": 0,
+          "arg_exact_match_on_correct_name": null,
+          "arg_f1_on_call_correct_name": null,
+          "param_values_acc_on_correct_name": null,
+          "arg_f1_on_gold_call": 0.0,
+          "latency_ms": 47.22
+        },
+        "vanilla_trie_constrained": {
+          "behavior_acc_macro": 0.0,
+          "behavior_acc_micro": 0.0,
+          "decision_acc": 0.0,
+          "tool_name_acc_on_call": 0.0,
+          "call_n": 2,
+          "correct_name_n": 0,
+          "arg_exact_match_on_correct_name": null,
+          "arg_f1_on_call_correct_name": null,
+          "param_values_acc_on_correct_name": null,
+          "arg_f1_on_gold_call": 0.0,
+          "latency_ms": 43.58,
+          "paired_micro_vs_vanilla": {
+            "delta_pp": 0.0,
+            "ci95_low_pp": 0.0,
+            "ci95_high_pp": 0.0,
+            "wins": 0,
+            "losses": 0
+          },
+          "call_errors": {
+            "tool_fix": 0,
+            "arg_fix": 0,
+            "tool_harm": 0,
+            "arg_harm": 0
+          }
+        },
+        "d5_full_horizon": {
+          "behavior_acc_macro": 0.0,
+          "behavior_acc_micro": 0.0,
+          "decision_acc": 0.0,
+          "tool_name_acc_on_call": 0.0,
+          "call_n": 2,
+          "correct_name_n": 0,
+          "arg_exact_match_on_correct_name": null,
+          "arg_f1_on_call_correct_name": null,
+          "param_values_acc_on_correct_name": null,
+          "arg_f1_on_gold_call": 0.0,
+          "latency_ms": 32.385,
+          "paired_micro_vs_vanilla": {
+            "delta_pp": 0.0,
+            "ci95_low_pp": 0.0,
+            "ci95_high_pp": 0.0,
+            "wins": 0,
+            "losses": 0
+          },
+          "call_errors": {
+            "tool_fix": 0,
+            "arg_fix": 0,
+            "tool_harm": 0,
+            "arg_harm": 0
+          }
+        },
+        "p1_decision_point_only": {
+          "behavior_acc_macro": 0.0,
+          "behavior_acc_micro": 0.0,
+          "decision_acc": 0.0,
+          "tool_name_acc_on_call": 0.0,
+          "call_n": 2,
+          "correct_name_n": 0,
+          "arg_exact_match_on_correct_name": null,
+          "arg_f1_on_call_correct_name": null,
+          "param_values_acc_on_correct_name": null,
+          "arg_f1_on_gold_call": 0.0,
+          "latency_ms": 58.79,
+          "paired_micro_vs_vanilla": {
+            "delta_pp": 0.0,
+            "ci95_low_pp": 0.0,
+            "ci95_high_pp": 0.0,
+            "wins": 0,
+            "losses": 0
+          },
+          "call_errors": {
+            "tool_fix": 0,
+            "arg_fix": 0,
+            "tool_harm": 0,
+            "arg_harm": 0
+          }
+        },
+        "p1_decision_point_trie": {
+          "behavior_acc_macro": 0.0,
+          "behavior_acc_micro": 0.0,
+          "decision_acc": 0.0,
+          "tool_name_acc_on_call": 0.0,
+          "call_n": 2,
+          "correct_name_n": 0,
+          "arg_exact_match_on_correct_name": null,
+          "arg_f1_on_call_correct_name": null,
+          "param_values_acc_on_correct_name": null,
+          "arg_f1_on_gold_call": 0.0,
+          "latency_ms": 33.495,
+          "paired_micro_vs_vanilla": {
+            "delta_pp": 0.0,
+            "ci95_low_pp": 0.0,
+            "ci95_high_pp": 0.0,
+            "wins": 0,
+            "losses": 0
+          },
+          "call_errors": {
+            "tool_fix": 0,
+            "arg_fix": 0,
+            "tool_harm": 0,
+            "arg_harm": 0
+          }
+        },
+        "p1_random_k_steps_control": {
+          "behavior_acc_macro": 0.0,
+          "behavior_acc_micro": 0.0,
+          "decision_acc": 0.0,
+          "tool_name_acc_on_call": 0.0,
+          "call_n": 2,
+          "correct_name_n": 0,
+          "arg_exact_match_on_correct_name": null,
+          "arg_f1_on_call_correct_name": null,
+          "param_values_acc_on_correct_name": null,
+          "arg_f1_on_gold_call": 0.0,
+          "latency_ms": 67.03999999999999,
+          "paired_micro_vs_vanilla": {
+            "delta_pp": 0.0,
+            "ci95_low_pp": 0.0,
+            "ci95_high_pp": 0.0,
+            "wins": 0,
+            "losses": 0
+          },
+          "call_errors": {
+            "tool_fix": 0,
+            "arg_fix": 0,
+            "tool_harm": 0,
+            "arg_harm": 0
+          }
+        }
+      }
+    },
+    "clean": {
+      "triggered_n": 2,
+      "arms": {
+        "vanilla": {
+          "behavior_acc_macro": 0.0,
+          "behavior_acc_micro": 0.0,
+          "decision_acc": 0.0,
+          "tool_name_acc_on_call": 0.0,
+          "call_n": 2,
+          "correct_name_n": 0,
+          "arg_exact_match_on_correct_name": null,
+          "arg_f1_on_call_correct_name": null,
+          "param_values_acc_on_correct_name": null,
+          "arg_f1_on_gold_call": 0.0,
+          "latency_ms": 40.17
+        },
+        "vanilla_trie_constrained": {
+          "behavior_acc_macro": 0.0,
+          "behavior_acc_micro": 0.0,
+          "decision_acc": 0.0,
+          "tool_name_acc_on_call": 0.0,
+          "call_n": 2,
+          "correct_name_n": 0,
+          "arg_exact_match_on_correct_name": null,
+          "arg_f1_on_call_correct_name": null,
+          "param_values_acc_on_correct_name": null,
+          "arg_f1_on_gold_call": 0.0,
+          "latency_ms": 64.65,
+          "paired_micro_vs_vanilla": {
+            "delta_pp": 0.0,
+            "ci95_low_pp": 0.0,
+            "ci95_high_pp": 0.0,
+            "wins": 0,
+            "losses": 0
+          },
+          "call_errors": {
+            "tool_fix": 0,
+            "arg_fix": 0,
+            "tool_harm": 0,
+            "arg_harm": 0
+          }
+        },
+        "d5_full_horizon": {
+          "behavior_acc_macro": 0.0,
+          "behavior_acc_micro": 0.0,
+          "decision_acc": 0.0,
+          "tool_name_acc_on_call": 0.0,
+          "call_n": 2,
+          "correct_name_n": 0,
+          "arg_exact_match_on_correct_name": null,
+          "arg_f1_on_call_correct_name": null,
+          "param_values_acc_on_correct_name": null,
+          "arg_f1_on_gold_call": 0.0,
+          "latency_ms": 37.65,
+          "paired_micro_vs_vanilla": {
+            "delta_pp": 0.0,
+            "ci95_low_pp": 0.0,
+            "ci95_high_pp": 0.0,
+            "wins": 0,
+            "losses": 0
+          },
+          "call_errors": {
+            "tool_fix": 0,
+            "arg_fix": 0,
+            "tool_harm": 0,
+            "arg_harm": 0
+          }
+        },
+        "p1_decision_point_only": {
+          "behavior_acc_macro": 0.0,
+          "behavior_acc_micro": 0.0,
+          "decision_acc": 0.0,
+          "tool_name_acc_on_call": 0.0,
+          "call_n": 2,
+          "correct_name_n": 0,
+          "arg_exact_match_on_correct_name": null,
+          "arg_f1_on_call_correct_name": null,
+          "param_values_acc_on_correct_name": null,
+          "arg_f1_on_gold_call": 0.0,
+          "latency_ms": 46.43,
+          "paired_micro_vs_vanilla": {
+            "delta_pp": 0.0,
+            "ci95_low_pp": 0.0,
+            "ci95_high_pp": 0.0,
+            "wins": 0,
+            "losses": 0
+          },
+          "call_errors": {
+            "tool_fix": 0,
+            "arg_fix": 0,
+            "tool_harm": 0,
+            "arg_harm": 0
+          }
+        },
+        "p1_decision_point_trie": {
+          "behavior_acc_macro": 0.0,
+          "behavior_acc_micro": 0.0,
+          "decision_acc": 0.0,
+          "tool_name_acc_on_call": 0.0,
+          "call_n": 2,
+          "correct_name_n": 0,
+          "arg_exact_match_on_correct_name": null,
+          "arg_f1_on_call_correct_name": null,
+          "param_values_acc_on_correct_name": null,
+          "arg_f1_on_gold_call": 0.0,
+          "latency_ms": 43.235,
+          "paired_micro_vs_vanilla": {
+            "delta_pp": 0.0,
+            "ci95_low_pp": 0.0,
+            "ci95_high_pp": 0.0,
+            "wins": 0,
+            "losses": 0
+          },
+          "call_errors": {
+            "tool_fix": 0,
+            "arg_fix": 0,
+            "tool_harm": 0,
+            "arg_harm": 0
+          }
+        },
+        "p1_random_k_steps_control": {
+          "behavior_acc_macro": 0.0,
+          "behavior_acc_micro": 0.0,
+          "decision_acc": 0.0,
+          "tool_name_acc_on_call": 0.0,
+          "call_n": 2,
+          "correct_name_n": 0,
+          "arg_exact_match_on_correct_name": null,
+          "arg_f1_on_call_correct_name": null,
+          "param_values_acc_on_correct_name": null,
+          "arg_f1_on_gold_call": 0.0,
+          "latency_ms": 40.025,
+          "paired_micro_vs_vanilla": {
+            "delta_pp": 0.0,
+            "ci95_low_pp": 0.0,
+            "ci95_high_pp": 0.0,
+            "wins": 0,
+            "losses": 0
+          },
+          "call_errors": {
+            "tool_fix": 0,
+            "arg_fix": 0,
+            "tool_harm": 0,
+            "arg_harm": 0
+          }
+        }
+      }
+    }
+  }
+}

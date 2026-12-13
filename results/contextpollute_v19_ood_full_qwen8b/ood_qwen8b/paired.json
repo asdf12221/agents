@@ -1,0 +1,470 @@
+[
+  {
+    "view": "polluted",
+    "arm": "vanilla",
+    "n": 600,
+    "correct": 491,
+    "triggers": 0,
+    "contrasts": {
+      "wed_gate_soft_v": {
+        "delta_ci_pp": [
+          0.33333,
+          -1.1745,
+          1.88977
+        ],
+        "win": 12,
+        "loss": 10
+      },
+      "wed_gate_d5_neg4096": {
+        "delta_ci_pp": [
+          -1.16667,
+          -2.589,
+          0.17065
+        ],
+        "win": 7,
+        "loss": 14
+      },
+      "v11_d3_d5": {
+        "delta_ci_pp": [
+          -2.5,
+          -4.5677,
+          -0.5059
+        ],
+        "win": 10,
+        "loss": 25
+      }
+    }
+  },
+  {
+    "view": "polluted",
+    "arm": "wed_gate_soft_v",
+    "n": 600,
+    "correct": 489,
+    "triggers": 476,
+    "contrasts": {
+      "vanilla": {
+        "delta_ci_pp": [
+          -0.33333,
+          -1.88977,
+          1.1745
+        ],
+        "win": 10,
+        "loss": 12
+      },
+      "wed_gate_d5_neg4096": {
+        "delta_ci_pp": [
+          -1.5,
+          -3.22581,
+          0.16639
+        ],
+        "win": 8,
+        "loss": 17
+      },
+      "v11_d3_d5": {
+        "delta_ci_pp": [
+          -2.83333,
+          -4.96,
+          -0.83056
+        ],
+        "win": 9,
+        "loss": 26
+      }
+    }
+  },
+  {
+    "view": "polluted",
+    "arm": "wed_gate_d5_neg4096",
+    "n": 600,
+    "correct": 498,
+    "triggers": 476,
+    "contrasts": {
+      "vanilla": {
+        "delta_ci_pp": [
+          1.16667,
+          -0.17065,
+          2.589
+        ],
+        "win": 14,
+        "loss": 7
+      },
+      "wed_gate_soft_v": {
+        "delta_ci_pp": [
+          1.5,
+          -0.16639,
+          3.22581
+        ],
+        "win": 17,
+        "loss": 8
+      },
+      "v11_d3_d5": {
+        "delta_ci_pp": [
+          -1.33333,
+          -2.92683,
+          0.16722
+        ],
+        "win": 7,
+        "loss": 15
+      }
+    }
+  },
+  {
+    "view": "polluted",
+    "arm": "wed_gate_d5_replay",
+    "n": 600,
+    "correct": 501,
+    "triggers": 476,
+    "contrasts": {
+      "vanilla": {
+        "delta_ci_pp": [
+          1.66667,
+          0.50251,
+          2.89128
+        ],
+        "win": 13,
+        "loss": 3
+      },
+      "wed_gate_soft_v": {
+        "delta_ci_pp": [
+          2.0,
+          0.34187,
+          3.6907
+        ],
+        "win": 18,
+        "loss": 6
+      },
+      "wed_gate_d5_neg4096": {
+        "delta_ci_pp": [
+          0.5,
+          -0.33278,
+          1.36986
+        ],
+        "win": 5,
+        "loss": 2
+      },
+      "v11_d3_d5": {
+        "delta_ci_pp": [
+          -0.83333,
+          -2.47791,
+          0.6734
+        ],
+        "win": 10,
+        "loss": 15
+      }
+    }
+  },
+  {
+    "view": "polluted",
+    "arm": "wed_gate_d5_plus_soft_v",
+    "n": 600,
+    "correct": 487,
+    "triggers": 476,
+    "contrasts": {
+      "vanilla": {
+        "delta_ci_pp": [
+          -0.66667,
+          -2.77778,
+          1.38415
+        ],
+        "win": 16,
+        "loss": 20
+      },
+      "wed_gate_soft_v": {
+        "delta_ci_pp": [
+          -0.33333,
+          -1.88993,
+          1.18243
+        ],
+        "win": 9,
+        "loss": 11
+      },
+      "wed_gate_d5_neg4096": {
+        "delta_ci_pp": [
+          -1.83333,
+          -3.68509,
+          0.0
+        ],
+        "win": 9,
+        "loss": 20
+      },
+      "v11_d3_d5": {
+        "delta_ci_pp": [
+          -3.16667,
+          -5.02515,
+          -1.38648
+        ],
+        "win": 5,
+        "loss": 24
+      }
+    }
+  },
+  {
+    "view": "polluted",
+    "arm": "v11_d3_d5",
+    "n": 600,
+    "correct": 506,
+    "triggers": null,
+    "contrasts": {
+      "vanilla": {
+        "delta_ci_pp": [
+          2.5,
+          0.5059,
+          4.5677
+        ],
+        "win": 25,
+        "loss": 10
+      },
+      "wed_gate_soft_v": {
+        "delta_ci_pp": [
+          2.83333,
+          0.83056,
+          4.96
+        ],
+        "win": 26,
+        "loss": 9
+      },
+      "wed_gate_d5_neg4096": {
+        "delta_ci_pp": [
+          1.33333,
+          -0.16722,
+          2.92683
+        ],
+        "win": 15,
+        "loss": 7
+      }
+    }
+  },
+  {
+    "view": "clean",
+    "arm": "vanilla",
+    "n": 600,
+    "correct": 496,
+    "triggers": 0,
+    "contrasts": {
+      "wed_gate_soft_v": {
+        "delta_ci_pp": [
+          0.5,
+          0.0,
+          1.54639
+        ],
+        "win": 3,
+        "loss": 0
+      },
+      "wed_gate_d5_neg4096": {
+        "delta_ci_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "win": 0,
+        "loss": 0
+      },
+      "v11_d3_d5": {
+        "delta_ci_pp": [
+          9.0,
+          5.67604,
+          12.60508
+        ],
+        "win": 58,
+        "loss": 4
+      }
+    }
+  },
+  {
+    "view": "clean",
+    "arm": "wed_gate_soft_v",
+    "n": 600,
+    "correct": 493,
+    "triggers": 36,
+    "contrasts": {
+      "vanilla": {
+        "delta_ci_pp": [
+          -0.5,
+          -1.54639,
+          0.0
+        ],
+        "win": 0,
+        "loss": 3
+      },
+      "wed_gate_d5_neg4096": {
+        "delta_ci_pp": [
+          -0.5,
+          -1.54639,
+          0.0
+        ],
+        "win": 0,
+        "loss": 3
+      },
+      "v11_d3_d5": {
+        "delta_ci_pp": [
+          8.5,
+          5.30822,
+          12.02636
+        ],
+        "win": 55,
+        "loss": 4
+      }
+    }
+  },
+  {
+    "view": "clean",
+    "arm": "wed_gate_d5_neg4096",
+    "n": 600,
+    "correct": 496,
+    "triggers": 36,
+    "contrasts": {
+      "vanilla": {
+        "delta_ci_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "win": 0,
+        "loss": 0
+      },
+      "wed_gate_soft_v": {
+        "delta_ci_pp": [
+          0.5,
+          0.0,
+          1.54639
+        ],
+        "win": 3,
+        "loss": 0
+      },
+      "v11_d3_d5": {
+        "delta_ci_pp": [
+          9.0,
+          5.67604,
+          12.60508
+        ],
+        "win": 58,
+        "loss": 4
+      }
+    }
+  },
+  {
+    "view": "clean",
+    "arm": "wed_gate_d5_replay",
+    "n": 600,
+    "correct": 496,
+    "triggers": 36,
+    "contrasts": {
+      "vanilla": {
+        "delta_ci_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "win": 0,
+        "loss": 0
+      },
+      "wed_gate_soft_v": {
+        "delta_ci_pp": [
+          0.5,
+          0.0,
+          1.54639
+        ],
+        "win": 3,
+        "loss": 0
+      },
+      "wed_gate_d5_neg4096": {
+        "delta_ci_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "win": 0,
+        "loss": 0
+      },
+      "v11_d3_d5": {
+        "delta_ci_pp": [
+          9.0,
+          5.67604,
+          12.60508
+        ],
+        "win": 58,
+        "loss": 4
+      }
+    }
+  },
+  {
+    "view": "clean",
+    "arm": "wed_gate_d5_plus_soft_v",
+    "n": 600,
+    "correct": 493,
+    "triggers": 36,
+    "contrasts": {
+      "vanilla": {
+        "delta_ci_pp": [
+          -0.5,
+          -1.54639,
+          0.0
+        ],
+        "win": 0,
+        "loss": 3
+      },
+      "wed_gate_soft_v": {
+        "delta_ci_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "win": 0,
+        "loss": 0
+      },
+      "wed_gate_d5_neg4096": {
+        "delta_ci_pp": [
+          -0.5,
+          -1.54639,
+          0.0
+        ],
+        "win": 0,
+        "loss": 3
+      },
+      "v11_d3_d5": {
+        "delta_ci_pp": [
+          8.5,
+          5.30822,
+          12.02636
+        ],
+        "win": 55,
+        "loss": 4
+      }
+    }
+  },
+  {
+    "view": "clean",
+    "arm": "v11_d3_d5",
+    "n": 600,
+    "correct": 442,
+    "triggers": null,
+    "contrasts": {
+      "vanilla": {
+        "delta_ci_pp": [
+          -9.0,
+          -12.60508,
+          -5.67604
+        ],
+        "win": 4,
+        "loss": 58
+      },
+      "wed_gate_soft_v": {
+        "delta_ci_pp": [
+          -8.5,
+          -12.02636,
+          -5.30822
+        ],
+        "win": 4,
+        "loss": 55
+      },
+      "wed_gate_d5_neg4096": {
+        "delta_ci_pp": [
+          -9.0,
+          -12.60508,
+          -5.67604
+        ],
+        "win": 4,
+        "loss": 58
+      }
+    }
+  }
+]

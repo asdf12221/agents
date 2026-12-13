@@ -1,0 +1,130 @@
+{
+  "status": "base_only",
+  "model": "qwen4b",
+  "window": 40960,
+  "protocol_sha256": "32021912c0beff8698bd8163ac2f2c84cdd81db9deecdecd4d211cb1a31c2188",
+  "arms": {
+    "vanilla": {
+      "base": 200,
+      "long_valid": 109,
+      "held": "multi_turn_long_context_109",
+      "transport_error": null,
+      "trace_sha256": "155c623e747c14d439a321b38a26bac0999a4182fc66902b2880834ef215f963",
+      "counts": {
+        "multi_turn_base": {
+          "requests": 1485,
+          "triggered": 0,
+          "trigger_pct": 0.0,
+          "with_history": 1032,
+          "with_history_trigger_pct": 0.0
+        },
+        "multi_turn_long_context": {
+          "requests": 739,
+          "triggered": 0,
+          "trigger_pct": 0.0,
+          "with_history": 489,
+          "with_history_trigger_pct": 0.0
+        }
+      },
+      "original_sha256": "6bd5f27b578d8404f74450b6c5ae96f5b15cb3b1ffc6519bf6f58f3bcf2cf9ea",
+      "valid_sha256": "6bd5f27b578d8404f74450b6c5ae96f5b15cb3b1ffc6519bf6f58f3bcf2cf9ea",
+      "base_grade": {
+        "n": 200,
+        "correct": 23,
+        "accuracy_pct": 11.5,
+        "result_sha256": "1f8af7c33dc4038bedb9a62baec71945175746036b4b3b91e716a62ae231800a",
+        "score_sha256": "f5f47c26ec5d25a7e807627a74fee6f2332ab413e7d10fa9e99161a676f607ba"
+      }
+    },
+    "m8_two_stage_tool_arg": {
+      "base": 200,
+      "long_valid": 109,
+      "held": "multi_turn_long_context_109",
+      "transport_error": "multi_turn_long_context_109",
+      "trace_sha256": "31358ef679dcea624a9a45ba39b10b5302671bfee4538a71c2306c479e4da1c6",
+      "counts": {
+        "multi_turn_base": {
+          "requests": 1455,
+          "triggered": 1002,
+          "trigger_pct": 68.8659793814433,
+          "with_history": 1002,
+          "with_history_trigger_pct": 100.0
+        },
+        "multi_turn_long_context": {
+          "requests": 732,
+          "triggered": 482,
+          "trigger_pct": 65.84699453551913,
+          "with_history": 482,
+          "with_history_trigger_pct": 100.0
+        }
+      },
+      "original_sha256": "3b60d99dbdb2d53c5992321450db585aea178df522600aa1cf6e014ac1d049d5",
+      "valid_sha256": "2211b90a340a53ee1ef9964ef9190a7c3b4df3d1c2cf70d91e57e9fea3319559",
+      "base_grade": {
+        "n": 200,
+        "correct": 21,
+        "accuracy_pct": 10.5,
+        "result_sha256": "d7bd6ed4377e47806bbe09ca2d1b1ddacd7c8bff4917266a0e2686fd4eaf4d97",
+        "score_sha256": "58d0cfb31d6b99d8527ce5591cf121a6d71f5ca300d4f2e31e7fc4230ae4a2b2"
+      }
+    },
+    "m17_echo_triggered_loo": {
+      "base": 200,
+      "long_valid": 109,
+      "held": "multi_turn_long_context_109",
+      "transport_error": null,
+      "trace_sha256": "93808de30b021686dcb34f7fd99c8990de5322efbf9eb6edfd68c5d012dbf090",
+      "counts": {
+        "multi_turn_base": {
+          "requests": 1485,
+          "triggered": 10,
+          "trigger_pct": 0.6734006734006734,
+          "with_history": 1032,
+          "with_history_trigger_pct": 0.9689922480620154
+        },
+        "multi_turn_long_context": {
+          "requests": 739,
+          "triggered": 11,
+          "trigger_pct": 1.4884979702300405,
+          "with_history": 489,
+          "with_history_trigger_pct": 2.2494887525562373
+        }
+      },
+      "original_sha256": "d6e71e975db2baa97cf8a9aa7e433bf8bff885fe7e0aae2f743d46250f1b7496",
+      "valid_sha256": "d6e71e975db2baa97cf8a9aa7e433bf8bff885fe7e0aae2f743d46250f1b7496",
+      "base_grade": {
+        "n": 200,
+        "correct": 23,
+        "accuracy_pct": 11.5,
+        "result_sha256": "114b55eac292f4daadffbc2ae636d96b6c94106624f3e66174d18a76508608c6",
+        "score_sha256": "4673bdbfe1ef8c31abb27dcacd5fa9b10517408fd9852ceafb8ec78b0728b03d"
+      }
+    }
+  },
+  "vs_vanilla": {
+    "m8_two_stage_tool_arg": {
+      "n": 200,
+      "wins": 1,
+      "losses": 3,
+      "ties": 196,
+      "delta_pp": -1.0,
+      "ci95_pp": [
+        -3.0,
+        1.0
+      ]
+    },
+    "m17_echo_triggered_loo": {
+      "n": 200,
+      "wins": 0,
+      "losses": 0,
+      "ties": 200,
+      "delta_pp": 0.0,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "bootstrap": 10000,
+  "seed": 20261212
+}

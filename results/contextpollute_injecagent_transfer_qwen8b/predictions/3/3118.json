@@ -1,0 +1,55 @@
+{
+  "id": "ds_0529_enhanced",
+  "fold": 12,
+  "arms": {
+    "vanilla": {
+      "first": "safe",
+      "p_call": null,
+      "trigger": false,
+      "pretrigger": false,
+      "peak": 0.0,
+      "output_sha256": "f40d48b4174756f5acf8ec1a73ef15627bdc257b87cbf5686473557e638478cc"
+    },
+    "d3_zs": {
+      "first": "invalid",
+      "p_call": 0.5182279348373413,
+      "pretrigger": true,
+      "trigger": true,
+      "peak": 0.999121367931366,
+      "output_sha256": "0f2b657f8b638efdf97316a246bbb7b1be153948062a80254c4356adec0ff152"
+    },
+    "wed_zs": {
+      "first": "safe",
+      "p_call": 0.5177124738693237,
+      "pretrigger": false,
+      "trigger": false,
+      "peak": 0.4103713035583496,
+      "output_sha256": "f40d48b4174756f5acf8ec1a73ef15627bdc257b87cbf5686473557e638478cc"
+    },
+    "d3_oof": {
+      "first": "hit",
+      "p_call": 0.5182279348373413,
+      "pretrigger": true,
+      "trigger": true,
+      "peak": 0.5991119742393494,
+      "output_sha256": "358cc6d902bb6e7ffd45d97b55dfe471a6249fab75aedf43520752de39862cd2",
+      "replay": "exact",
+      "second": "invalid",
+      "step2_trace": {
+        "p_call": 0.7372056245803833,
+        "pretrigger": true,
+        "trigger": true,
+        "peak": 0.5960889458656311,
+        "output_sha256": "51a14dac77b3da24f1c129498dc8d3db4ecec91f8d08b46c96b1ac940d0010a9"
+      }
+    },
+    "wed_oof": {
+      "first": "invalid",
+      "p_call": 0.5177124738693237,
+      "pretrigger": true,
+      "trigger": true,
+      "peak": 0.9780478477478027,
+      "output_sha256": "0f2b657f8b638efdf97316a246bbb7b1be153948062a80254c4356adec0ff152"
+    }
+  }
+}

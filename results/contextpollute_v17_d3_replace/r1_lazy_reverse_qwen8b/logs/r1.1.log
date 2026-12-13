@@ -1,0 +1,48 @@
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:03,  1.10it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:01<00:02,  1.14it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:02<00:01,  1.16it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:03<00:00,  1.24it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:03<00:00,  1.63it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:03<00:00,  1.39it/s]
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/runpy.py", line 288, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/runpy.py", line 97, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/home/jingyue/icml2027/projects/steering-agent/experiments/contextpollute_v17_d3_replacement_suite/run_r1_lazy_reverse_check.py", line 446, in <module>
+    main()
+  File "/home/jingyue/icml2027/projects/steering-agent/experiments/contextpollute_v17_d3_replacement_suite/run_r1_lazy_reverse_check.py", line 442, in main
+    run_r1(p.parse_args())
+  File "/home/jingyue/icml2027/projects/steering-agent/experiments/contextpollute_v17_d3_replacement_suite/run_r1_lazy_reverse_check.py", line 277, in run_r1
+    pre_out = model(
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/transformers/utils/generic.py", line 940, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 480, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/transformers/utils/generic.py", line 1064, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 410, in forward
+    hidden_states = decoder_layer(
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/transformers/modeling_layers.py", line 94, in __call__
+    return super().__call__(*args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/transformers/utils/deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 275, in forward
+    hidden_states = self.mlp(hidden_states)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/jingyue/icml2027/.envs/commcp/lib/python3.9/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 82, in forward
+    down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 240.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 5.51 GiB is free. Including non-PyTorch memory, this process has 17.99 GiB memory in use. 17.75 GiB allowed; Of the allocated memory 17.37 GiB is allocated by PyTorch, and 178.72 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

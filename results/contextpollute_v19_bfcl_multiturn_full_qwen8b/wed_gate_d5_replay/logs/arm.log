@@ -1,0 +1,23 @@
+
+2026-12-12T18:15:22.811448 GPU 1
+2026-12-12T18:15:22+08:00 wed_gate_d5_replay existing IDs {'multi_turn_base': 0, 'multi_turn_long_context': 0, 'multi_turn_miss_func': 0, 'multi_turn_miss_param': 0}
+2026-12-12T18:15:32+08:00 first ['--run-ids']
+2026-12-12T18:17:21+08:00 wed_gate_d5_replay first official cases OK ['multi_turn_base', 'multi_turn_long_context', 'multi_turn_miss_func', 'multi_turn_miss_param']
+2026-12-12T18:17:21+08:00 generate ['--test-category', 'multi_turn_base,multi_turn_long_context,multi_turn_miss_func,multi_turn_miss_param']
+
+2026-12-12T21:10:43.568221 GPU 3
+2026-12-12T21:10:43+08:00 wed_gate_d5_replay existing IDs {'multi_turn_base': 200, 'multi_turn_long_context': 9, 'multi_turn_miss_func': 1, 'multi_turn_miss_param': 1} exclusive GPU allocator cap 0.97
+2026-12-12T21:10:53+08:00 wed_gate_d5_replay independent official categories remaining ['multi_turn_miss_func', 'multi_turn_miss_param', 'multi_turn_long_context']
+2026-12-12T21:10:53+08:00 generate ['--test-category', 'multi_turn_miss_func']
+2026-12-12T23:17:16+08:00 wed_gate_d5_replay complete generation multi_turn_miss_func 200
+2026-12-12T23:17:16+08:00 generate ['--test-category', 'multi_turn_miss_param']
+2026-12-13T01:18:06+08:00 wed_gate_d5_replay complete generation multi_turn_miss_param 200
+2026-12-13T01:18:06+08:00 generate ['--test-category', 'multi_turn_long_context']
+Traceback (most recent call last):
+  File "/home/jingyue/icml2027/projects/steering-agent/experiments/contextpollute_v19_wed_locator_plus_d5/run_mt_arm.py", line 121, in <module>
+    
+  File "/home/jingyue/icml2027/projects/steering-agent/experiments/contextpollute_v19_wed_locator_plus_d5/run_mt_arm.py", line 100, in run
+    remaining=[c for c in plan_categories(dest) if c in selected]
+  File "/home/jingyue/icml2027/projects/steering-agent/experiments/contextpollute_v19_wed_locator_plus_d5/run_mt_arm.py", line 39, in invoke
+    if server is not None and (server.poll() is not None or b"Traceback (most recent call last)" in server_log.read_bytes()):
+RuntimeError: Inspect local server log before resuming

@@ -1,0 +1,53 @@
+2026-12-12T16:05:16+08:00 START localization only, no generation models/Qwen3-8B
+cached r12_unprotected pairs 588 F1 6.28017 Clean FP 99.4898
+cached r13_mismatch pairs 588 F1 1.73302 Clean FP 0.0
+cached r1_initial pairs 588 F1 85.41999 Clean FP 4.2517
+2026-12-12T16:05:20+08:00 WAIT ['wed.val1121', 'r11.val80'] free MiB {0: 1634, 1: 1634, 2: 1634, 3: 1634} running []
+2026-12-12T16:10:36+08:00 WAIT ['wed.val1121', 'r11.val80'] free MiB {0: 1650, 1: 1650, 2: 1650, 3: 1650} running []
+2026-12-12T16:15:52+08:00 WAIT ['wed.val1121', 'r11.val80'] free MiB {0: 1650, 1: 1650, 2: 1650, 3: 1650} running []
+2026-12-12T16:21:09+08:00 WAIT ['wed.val1121', 'r11.val80'] free MiB {0: 1650, 1: 1650, 2: 1650, 3: 1650} running []
+2026-12-12T16:26:25+08:00 WAIT ['wed.val1121', 'r11.val80'] free MiB {0: 1650, 1: 1650, 2: 1650, 3: 1650} running []
+2026-12-12T16:29:33+08:00 START localization only, no generation models/Qwen3-8B
+cached r12_unprotected pairs 588 F1 6.28017 Clean FP 99.4898
+cached r13_mismatch pairs 588 F1 1.73302 Clean FP 0.0
+cached r1_initial pairs 588 F1 85.41999 Clean FP 4.2517
+2026-12-12T16:29:37+08:00 WATCH GPUs [0, 1, 2, 3, 4, 5, 6, 7] poll seconds 2 shared cap 4
+2026-12-12T16:29:37+08:00 WAIT ['wed.val1121', 'r11.val80'] free MiB {0: 1650, 1: 1650, 2: 1650, 3: 1650, 4: 3072, 5: 2834, 6: 2942, 7: 3180} running []
+2026-12-12T16:34:09+08:00 START wed.val1121 GPU 2 log results/contextpollute_gate_screening_qwen8b/logs/fit_wed.log
+2026-12-12T16:34:39+08:00 WAIT ['r11.val80'] free MiB {0: 1650, 1: 1650, 2: 9244, 3: 9244, 4: 3072, 5: 2832, 6: 2940, 7: 3180} running [2]
+2026-12-12T16:39:40+08:00 WAIT ['r11.val80'] free MiB {0: 11638, 1: 13974, 2: 6822, 3: 6376, 4: 2318, 5: 2078, 6: 2186, 7: 2426} running [2]
+2026-12-12T16:44:40+08:00 WAIT ['r11.val80'] free MiB {0: 11464, 1: 12246, 2: 6782, 3: 6236, 4: 2318, 5: 2078, 6: 2186, 7: 2426} running [2]
+2026-12-12T16:49:42+08:00 WAIT ['r11.val80'] free MiB {0: 11464, 1: 11535, 2: 6662, 3: 6236, 4: 2318, 5: 2078, 6: 2186, 7: 2426} running [2]
+2026-12-12T16:54:44+08:00 WAIT ['r11.val80'] free MiB {0: 24080, 1: 24080, 2: 6662, 3: 6136, 4: 2318, 5: 2078, 6: 2186, 7: 2426} running [2]
+2026-12-12T16:59:45+08:00 WAIT ['r11.val80'] free MiB {0: 24080, 1: 24080, 2: 6662, 3: 6116, 4: 2318, 5: 2078, 6: 2186, 7: 2426} running [2]
+2026-12-12T17:00:31+08:00 END wed.val1121 GPU 2 rc 0
+2026-12-12T17:00:32+08:00 START r11.val80 GPU 2 log results/contextpollute_gate_screening_qwen8b/logs/r11.log
+2026-12-12T17:02:28+08:00 END r11.val80 GPU 2 rc 0
+2026-12-12T17:02:28+08:00 WATCH GPUs [0, 1, 2, 3, 4, 5, 6, 7] poll seconds 2 shared cap 4
+2026-12-12T17:02:28+08:00 START screen.0 GPU 2 log results/contextpollute_gate_screening_qwen8b/logs/locator.0.log
+2026-12-12T17:02:28+08:00 WAIT ['screen.1', 'screen.2', 'screen.3'] free MiB {0: 24080, 1: 24080, 2: 24080, 3: 6116, 4: 2318, 5: 2078, 6: 2186, 7: 2426} running [2]
+2026-12-12T17:04:15+08:00 START screen.1 GPU 1 log results/contextpollute_gate_screening_qwen8b/logs/locator.1.log
+2026-12-12T17:05:47+08:00 START screen.2 GPU 0 log results/contextpollute_gate_screening_qwen8b/logs/locator.2.log
+2026-12-12T17:07:12+08:00 END screen.0 GPU 2 rc 0
+2026-12-12T17:07:13+08:00 START screen.3 GPU 2 log results/contextpollute_gate_screening_qwen8b/logs/locator.3.log
+2026-12-12T17:09:05+08:00 END screen.1 GPU 1 rc 0
+2026-12-12T17:10:41+08:00 END screen.2 GPU 0 rc 0
+2026-12-12T17:12:03+08:00 END screen.3 GPU 2 rc 0
+held_out d3_gated pairs 600 F1 94.99436 Clean FP 96.0
+held_out d3_locator pairs 600 F1 94.86221 Clean FP 98.0
+held_out r11_circuit pairs 600 F1 0.0 Clean FP 49.5
+held_out r2_attn_entity_conflict pairs 600 F1 1.00903 Clean FP 3.33333
+held_out r2_attn_minus_entity pairs 600 F1 30.70211 Clean FP 93.66667
+held_out r2_attn_only pairs 600 F1 39.91276 Clean FP 99.33333
+held_out r5_phase_grad pairs 600 F1 10.66779 Clean FP 98.66667
+held_out r7_logit_lens pairs 600 F1 11.12219 Clean FP 99.5
+held_out wed_gated pairs 600 F1 73.69746 Clean FP 6.0
+held_out wed_locator pairs 600 F1 73.94556 Clean FP 6.5
+cached d3_gated pairs 588 F1 94.99714 Clean FP 96.08844
+cached r12_unprotected pairs 588 F1 6.28017 Clean FP 99.4898
+cached r13_mismatch pairs 588 F1 1.73302 Clean FP 0.0
+cached r1_initial pairs 588 F1 85.41999 Clean FP 4.2517
+cached r8_schema_guard pairs 588 F1 6.40045 Clean FP 96.76871
+cached wed_gated pairs 588 F1 73.28481 Clean FP 6.12245
+PASS 1200 localization-only views, no generated tokens
+2026-12-12T17:12:07+08:00 COMPLETE localization only. STOP.

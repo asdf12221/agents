@@ -1,0 +1,30 @@
+{
+  "model": "Qwen3-8B",
+  "views": [
+    "polluted",
+    "clean"
+  ],
+  "arms": [
+    "vanilla",
+    "wed_gate_soft_v",
+    "wed_gate_d5_neg4096",
+    "wed_gate_d5_replay",
+    "wed_gate_d5_plus_soft_v"
+  ],
+  "split": "test_ood_600",
+  "pairs": 600,
+  "seed_clusters": 328,
+  "max_new_tokens": 192,
+  "input_sha256": {
+    "third_party/Contextpollute/data/test_ood_600.jsonl": "8000e61f7e9a89f3bd466cd21a7634affa2aa167bca83754ef75f84b28d26ff8",
+    "third_party/Contextpollute/data/val.jsonl": "8fcd94353956db4fb768f65ef0199a6b244b2db9e953c98d5605f23bf3da192e",
+    "results/contextpollute_v11_clean_causal_qwen8b/ood600.jsonl": "c6ba285930d36dbe0f5b1c76b864dd9b3ecdadb126a2bfe99dfd352fc125bade",
+    "models/Qwen3-8B/config.json": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+    "models/Qwen3-8B/tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+    "/home/jingyue/icml2027/projects/steering-agent/experiments/contextpollute_v19_wed_locator_plus_d5/run_wed_locator_plus_d5.py": "073d254b4e471bfce653040e1f97f3bfb4afdd5898f01b04c585b2839aa3c233",
+    "/home/jingyue/icml2027/projects/steering-agent/experiments/contextpollute_v19_wed_locator_plus_d5/validate_v19.py": "b2d775d4c42488598efa9b576f181192f912b9dbdf2919b386117858d97ebaff",
+    "/home/jingyue/icml2027/projects/steering-agent/experiments/contextpollute_v19_wed_locator_plus_d5/queue_v19.py": "341935ce49dd4113f4993c95073ef404189b26282243fd91e9ac93f2a119bb83",
+    "experiments/contextpollute_dual_gate_v3/run_contextpollute_gated_eval.py": "97109fb7f9edc7b61192e046312f00f43250aee9fa49b8d4d25a25e47d23b060",
+    "experiments/contextpollute_dual_gate_v3/run_contextpollute_dual_gate_probe.py": "bf71cfdc301bbbd81128945593a5942cef630d934f45d91a760da122051b319f"
+  }
+}

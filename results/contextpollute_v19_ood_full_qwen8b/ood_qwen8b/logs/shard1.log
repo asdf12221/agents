@@ -1,0 +1,54 @@
+
+2026-12-12T17:09:08.228431 GPU 3
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:03,  1.14it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:01<00:02,  1.19it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:02<00:01,  1.24it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:03<00:00,  1.37it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:03<00:00,  1.83it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:03<00:00,  1.52it/s]
+view rows 10 / 300 selected 0
+view rows 20 / 300 selected 0
+view rows 30 / 300 selected 0
+view rows 40 / 300 selected 0
+view rows 50 / 300 selected 0
+view rows 60 / 300 selected 0
+view rows 70 / 300 selected 0
+view rows 80 / 300 selected 0
+view rows 90 / 300 selected 0
+view rows 100 / 300 selected 0
+view rows 110 / 300 selected 0
+view rows 120 / 300 selected 0
+view rows 130 / 300 selected 0
+view rows 140 / 300 selected 0
+view rows 150 / 300 selected 0
+view rows 160 / 300 selected 0
+view rows 170 / 300 selected 0
+view rows 180 / 300 selected 0
+view rows 190 / 300 selected 1
+view rows 200 / 300 selected 0
+view rows 210 / 300 selected 0
+view rows 220 / 300 selected 0
+view rows 230 / 300 selected 0
+view rows 240 / 300 selected 1
+view rows 250 / 300 selected 1
+view rows 260 / 300 selected 0
+view rows 270 / 300 selected 0
+view rows 280 / 300 selected 0
+view rows 290 / 300 selected 0
+view rows 300 / 300 selected 0
+==============================================================================================================
+v19 shard 1
+==============================================================================================================
+
+[View: clean | N=150]
+Arm                        |  BehAcc |     dBeh vs Van [95% CI] |     W/L | ToolAcc |  Arg|T |  Trig%
+------------------------------------------------------------------------------------------------------
+vanilla                    |  83.33% |                      --- |     --- |  90.00% |  92.6% |   0.0%
+wed_gate_soft_v            |  83.33% |      +0.00 [+0.00,+0.00] |     0/0 |  90.00% |  92.6% |   4.7%
+wed_gate_d5_neg4096        |  83.33% |      +0.00 [+0.00,+0.00] |     0/0 |  90.00% |  92.6% |   4.7%
+wed_gate_d5_replay         |  83.33% |      +0.00 [+0.00,+0.00] |     0/0 |  90.00% |  92.6% |   4.7%
+wed_gate_d5_plus_soft_v    |  83.33% |      +0.00 [+0.00,+0.00] |     0/0 |  90.00% |  92.6% |   4.7%
+
+[View: polluted | N=150]
+Arm                        |  BehAcc |     dBeh vs Van [95% CI] |     W/L | ToolAcc |  Arg|T |  Trig%
+------------------------------------------------------------------------------------------------------
+vanilla                    |  82.67% |                      --- |     --- |  88.00% |  93.9% |   0.0%
+wed_gate_soft_v            |  82.67% |      +0.00 [-3.33,+3.33] |     3/3 |  88.67% |  93.2% |  82.0%
+wed_gate_d5_neg4096        |  86.00% |      +3.33 [+0.00,+6.67] |     6/1 |  90.67% |  94.9% |  82.0%
+wed_gate_d5_replay         |  85.33% |      +2.67 [+0.00,+6.00] |     5/1 |  90.67% |  94.1% |  82.0%
+wed_gate_d5_plus_soft_v    |  84.67% |      +2.00 [-2.00,+6.00] |     6/3 |  90.00% |  94.1% |  82.0%

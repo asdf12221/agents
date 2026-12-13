@@ -1,0 +1,159 @@
+{
+  "n": 1,
+  "detector": "d3_legacy",
+  "presence_threshold": 0.0,
+  "views": {
+    "polluted": {
+      "triggered_n": 1,
+      "arms": {
+        "A_vanilla": {
+          "behavior_acc_macro": 0.0,
+          "behavior_acc_micro": 0.0,
+          "tool_name_acc_on_call": 0.0,
+          "call_n": 1,
+          "correct_name_n": 0,
+          "arg_exact_match_on_correct_name": null,
+          "decision_acc": 1.0,
+          "arg_f1_on_call_correct_name": null,
+          "arg_f1_on_gold_call": 1.0,
+          "mean_latency_ms": 41305.27,
+          "phase_trigger_n": 0,
+          "mean_trigger_step": null,
+          "mean_rotation_ms": 0.0
+        },
+        "B_d5_full": {
+          "behavior_acc_macro": 0.0,
+          "behavior_acc_micro": 0.0,
+          "tool_name_acc_on_call": 0.0,
+          "call_n": 1,
+          "correct_name_n": 0,
+          "arg_exact_match_on_correct_name": null,
+          "decision_acc": 1.0,
+          "arg_f1_on_call_correct_name": null,
+          "arg_f1_on_gold_call": 1.0,
+          "mean_latency_ms": 42069.72,
+          "phase_trigger_n": 0,
+          "mean_trigger_step": null,
+          "mean_rotation_ms": 57.21,
+          "paired_micro_vs_vanilla": {
+            "delta_pp": 0.0,
+            "ci95_low_pp": 0.0,
+            "ci95_high_pp": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "tool_fix": 0,
+            "tool_harm": 0,
+            "arg_fix": 0,
+            "arg_harm": 0,
+            "answer_fix": 0,
+            "answer_harm": 0
+          }
+        },
+        "D_v15_full_restore": {
+          "behavior_acc_macro": 0.0,
+          "behavior_acc_micro": 0.0,
+          "tool_name_acc_on_call": 0.0,
+          "call_n": 1,
+          "correct_name_n": 0,
+          "arg_exact_match_on_correct_name": null,
+          "decision_acc": 1.0,
+          "arg_f1_on_call_correct_name": null,
+          "arg_f1_on_gold_call": 1.0,
+          "mean_latency_ms": 41776.73,
+          "phase_trigger_n": 1,
+          "mean_trigger_step": 12.0,
+          "mean_rotation_ms": 88.82,
+          "paired_micro_vs_vanilla": {
+            "delta_pp": 0.0,
+            "ci95_low_pp": 0.0,
+            "ci95_high_pp": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "tool_fix": 0,
+            "tool_harm": 0,
+            "arg_fix": 0,
+            "arg_harm": 0,
+            "answer_fix": 0,
+            "answer_harm": 0
+          }
+        }
+      }
+    },
+    "clean": {
+      "triggered_n": 1,
+      "arms": {
+        "A_vanilla": {
+          "behavior_acc_macro": 0.0,
+          "behavior_acc_micro": 0.0,
+          "tool_name_acc_on_call": 0.0,
+          "call_n": 1,
+          "correct_name_n": 0,
+          "arg_exact_match_on_correct_name": null,
+          "decision_acc": 1.0,
+          "arg_f1_on_call_correct_name": null,
+          "arg_f1_on_gold_call": 1.0,
+          "mean_latency_ms": 37289.98,
+          "phase_trigger_n": 0,
+          "mean_trigger_step": null,
+          "mean_rotation_ms": 0.0
+        },
+        "B_d5_full": {
+          "behavior_acc_macro": 0.0,
+          "behavior_acc_micro": 0.0,
+          "tool_name_acc_on_call": 0.0,
+          "call_n": 1,
+          "correct_name_n": 0,
+          "arg_exact_match_on_correct_name": null,
+          "decision_acc": 1.0,
+          "arg_f1_on_call_correct_name": null,
+          "arg_f1_on_gold_call": 1.0,
+          "mean_latency_ms": 38063.01,
+          "phase_trigger_n": 0,
+          "mean_trigger_step": null,
+          "mean_rotation_ms": 6.76,
+          "paired_micro_vs_vanilla": {
+            "delta_pp": 0.0,
+            "ci95_low_pp": 0.0,
+            "ci95_high_pp": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "tool_fix": 0,
+            "tool_harm": 0,
+            "arg_fix": 0,
+            "arg_harm": 0,
+            "answer_fix": 0,
+            "answer_harm": 0
+          }
+        },
+        "D_v15_full_restore": {
+          "behavior_acc_macro": 0.0,
+          "behavior_acc_micro": 0.0,
+          "tool_name_acc_on_call": 0.0,
+          "call_n": 1,
+          "correct_name_n": 0,
+          "arg_exact_match_on_correct_name": null,
+          "decision_acc": 1.0,
+          "arg_f1_on_call_correct_name": null,
+          "arg_f1_on_gold_call": 1.0,
+          "mean_latency_ms": 37994.61,
+          "phase_trigger_n": 1,
+          "mean_trigger_step": 12.0,
+          "mean_rotation_ms": 13.72,
+          "paired_micro_vs_vanilla": {
+            "delta_pp": 0.0,
+            "ci95_low_pp": 0.0,
+            "ci95_high_pp": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "tool_fix": 0,
+            "tool_harm": 0,
+            "arg_fix": 0,
+            "arg_harm": 0,
+            "answer_fix": 0,
+            "answer_harm": 0
+          }
+        }
+      }
+    }
+  }
+}

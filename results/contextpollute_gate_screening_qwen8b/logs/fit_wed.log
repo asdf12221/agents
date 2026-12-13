@@ -1,0 +1,55 @@
+
+2026-12-12T16:34:09.754009 GPU 2
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:20<01:20, 20.03s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:21<00:26,  8.87s/it]Loading checkpoint shards:  60%|██████    | 3/5 [01:13<00:57, 28.85s/it]Loading checkpoint shards:  80%|████████  | 4/5 [01:55<00:34, 34.08s/it]Loading checkpoint shards: 100%|██████████| 5/5 [01:56<00:00, 21.90s/it]Loading checkpoint shards: 100%|██████████| 5/5 [01:56<00:00, 23.22s/it]
+[Stage0-v3] Model layers=36, probing layers=[8, 12, 16, 20, 24, 28, 32], max_length=0
+[Stage0-v3] Processed 100/1121 (skipped_long=0)...
+[Stage0-v3] Processed 200/1121 (skipped_long=0)...
+[Stage0-v3] Processed 300/1121 (skipped_long=0)...
+[Stage0-v3] Processed 400/1121 (skipped_long=0)...
+[Stage0-v3] Processed 500/1121 (skipped_long=0)...
+[Stage0-v3] Processed 600/1121 (skipped_long=0)...
+[Stage0-v3] Processed 700/1121 (skipped_long=0)...
+[Stage0-v3] Processed 800/1121 (skipped_long=0)...
+[Stage0-v3] Processed 900/1121 (skipped_long=0)...
+[Stage0-v3] Processed 1000/1121 (skipped_long=0)...
+[Stage0-v3] Processed 1100/1121 (skipped_long=0)...
+{
+  "version": "v3",
+  "model": "models/Qwen3-8B",
+  "data": "third_party/Contextpollute/data/val.jsonl",
+  "receipt_feature_mode": "domain_invariant",
+  "max_length": 0,
+  "l2_reg": 5.0,
+  "n_folds": 5,
+  "n_unique_seeds": 257,
+  "n_samples_used": 1121,
+  "n_skipped_long": 0,
+  "n_call_samples": 846,
+  "n_non_call_samples": 275,
+  "n_candidate_messages": 10683,
+  "n_polluted_messages": 2435,
+  "decision_gate_layer_aucs": {
+    "8": 0.9731,
+    "12": 0.9592,
+    "16": 0.9761,
+    "20": 0.9937,
+    "24": 0.9958,
+    "28": 0.9961,
+    "32": 0.9944
+  },
+  "best_decision_layer": 28,
+  "best_decision_auc": 0.9961,
+  "receipt_gate_layer_aucs": {
+    "8": 0.9377,
+    "12": 0.9576,
+    "16": 0.9698,
+    "20": 0.9724,
+    "24": 0.9715,
+    "28": 0.9641,
+    "32": 0.9506
+  },
+  "best_receipt_layer": 20,
+  "best_receipt_auc": 0.9724,
+  "verdict_decision_gate": "GO",
+  "verdict_receipt_gate": "GO"
+}
