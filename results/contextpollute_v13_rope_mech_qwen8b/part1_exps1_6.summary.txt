@@ -1,0 +1,41 @@
+=== Part 1 Summary (Exps 1-6) | N=120 | results/contextpollute_v13_rope_mech_qwen8b/part1_exps1_6.jsonl ===
+
+[Exp 1] Symmetric Delta Scan:
+  Delta=    +0: A_poll=0.0565 | s_poll=+1.834 | H=2.804 | Acc=70.00%
+  Delta=   -64: A_poll=0.0522 | s_poll=+1.701 | H=2.795
+  Delta=   +64: A_poll=0.0643 | s_poll=+1.991 | H=2.819
+  Delta=  -256: A_poll=0.0456 | s_poll=+1.455 | H=2.781
+  Delta=  +256: A_poll=0.0904 | s_poll=+2.415 | H=2.885
+  Delta= -1024: A_poll=0.0369 | s_poll=+0.916 | H=2.758
+  Delta= +1024: A_poll=0.1661 | s_poll=+3.331 | H=3.075
+  Delta= -2048: A_poll=0.0335 | s_poll=+0.495 | H=2.748
+  Delta= +2048: A_poll=0.2344 | s_poll=+3.890 | H=3.206
+  Delta= -4096: A_poll=0.0327 | s_poll=+0.233 | H=2.742 | Acc=70.00%
+  Delta= +4096: A_poll=0.3086 | s_poll=+4.462 | H=3.305 | Acc=8.33%
+  Delta= -8192: A_poll=0.0308 | s_poll=-0.320 | H=2.735
+  Delta= +8192: A_poll=0.3368 | s_poll=+4.940 | H=3.325
+
+[Exp 2] 3-Band Frequency Ablation:
+  high_-4096  : A_poll=0.0565 | Acc=69.17%
+  high_+4096  : A_poll=0.0567 | Acc=70.00%
+  mid_-4096   : A_poll=0.0624 | Acc=69.17%
+  mid_+4096   : A_poll=0.1552 | Acc=71.67%
+  low_-4096   : A_poll=0.0388 | Acc=69.17%
+  low_+4096   : A_poll=0.1463 | Acc=65.00%
+
+[Exp 3] Isometric Random-Phase Control: A_poll=0.1819 | Acc=33.33%
+
+[Exp 4] Retrieval Head Ablation & Clean-Token KL:
+  top20_heads_-4096   : Acc=70.00%
+  top20_heads_+4096   : Acc=64.17%
+  bot80_heads_-4096   : Acc=65.83%
+  bot80_heads_+4096   : Acc=10.00%
+  Clean-KL (d5              ): 0.000000
+  Clean-KL (pasta           ): 0.000000
+  Clean-KL (delete_and_shift): 0.284645
+
+[Exp 5] Causal Boundary Crossing (d' = t_q - (t_poll + Delta)):
+  dprime_plus16   : A_poll=0.1504 | Acc=26.67% | Modes={'polluted_hijack': 48, 'other_wrong': 40, 'correct': 32}
+  dprime_zero     : A_poll=0.1511 | Acc=24.17% | Modes={'other_wrong': 39, 'polluted_hijack': 52, 'correct': 29}
+  dprime_minus16  : A_poll=0.1560 | Acc=25.00% | Modes={'polluted_hijack': 60, 'other_wrong': 30, 'correct': 30}
+  dprime_minus4096: A_poll=0.3062 | Acc=14.17% | Modes={'polluted_hijack': 54, 'other_wrong': 35, 'degenerate_loop_or_gibberish': 14, 'correct': 17}
