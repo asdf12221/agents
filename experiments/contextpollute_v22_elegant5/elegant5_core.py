@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""ContextPollute v22 — Five Elegant, Zero-Training, First-Principles Schemes.
+"""ContextPollute v22.1 — Five Elegant, Zero-Training, First-Principles Schemes.
 
-Zero offline training, zero dataset-specific regexes, zero hardcoded frequency cutoffs.
-All five schemes share a clean, frozen-LLM inference-time interface compatible with
-`experiments/contextpollute_v20_nod3_19routes/kv_geometry_core.py`:
-
-  1. e1_harmonic_bandpass_rope   : Scale-free wavelength-matched Gaussian RoPE bandpass.
-  2. e2_tri_perspective_poe      : Orthogonal tri-perspective PoE with consensus early-exit.
-  3. e3_min_envelope_invariance  : Parameter-free worst-case time-scale lower-bound decoding.
-  4. e4_jsd_divergence_gate      : Zero-regex counterfactual JSD divergence gate -> tri-PoE.
-  5. e5_entropy_intent_anchoring : Architecture-agnostic precision-weighted Pure-Query x Full PoE.
+Zero offline training, zero dataset-specific regexes, zero hardcoded band indices.
+v22.1 fixes three verified v22.0 diagnostic bugs:
+  1. e1_harmonic_bandpass_rope: Replaced 2*D Gaussian (which hit Band 2-3 aliasing
+     zone) with the analytical Nyquist Non-Aliasing Monotonic Phase window
+     g_k = sigmoid(gamma * log(lambda_k / (2 * |Delta|))), naturally isolating
+     monotonic cosine-decay channels (omega_k * |Delta| <= pi) without wraparound.
+  2. e2 / e3 / e4: Skip zero-entropy deterministic boilerplate prefixes (e.g.
+     `<tool_call>\\n{"name": "`) before counting consensus_k or exhausting the
+     JSD probe budget, ensuring every method actually reaches the decision token.
+  3. e5_entropy_intent_anchoring: Fixed unary-minus operator precedence bug in
+     Shannon entropy (`(-term.sum()).clamp(min=0.0)` instead of `-(...).clamp(min=0.0)`),
+     plus preserved the user's trailing assistant-header fix in `build_pure_intent_prefix_ids`.
 """
 from __future__ import annotations
 
@@ -21,7 +24,6 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 import torch
 import torch.nn.functional as F
 
-# Allow importing shared KV utilities from sibling v20 directory without duplication
 _REPO_EXP_V20 = Path(__file__).resolve().parent.parent / "contextpollute_v20_nod3_19routes"
 if _REPO_EXP_V20.exists() and str(_REPO_EXP_V20) not in sys.path:
     sys.path.insert(0, str(_REPO_EXP_V20))
@@ -67,26 +69,52 @@ ELEGANT5_PRESETS: Dict[str, List[str]] = {
 
 
 # ---------------------------------------------------------------------------
-# Scheme 1: Scale-Free Wavelength-Adaptive Harmonic Bandpass RoPE
+# Numerically Safe Information-Theoretic Helpers
 # ---------------------------------------------------------------------------
-def compute_harmonic_bandpass_weights(
-    inv_freq: torch.Tensor,
-    characteristic_distance: float,
-    *,
-    sigma_log: float = 0.85,
-) -> torch.Tensor:
-    """Compute smooth log-wavelength Gaussian bandpass weights g_k in [0, 1].
+def _entropy_nats(lp: torch.Tensor) -> float:
+    """Exact Shannon entropy H(p) = -sum_i p_i log p_i in nats (>= 0, NaN-safe)."""
+    p = lp.exp()
+    term = torch.where(p > 0.0, p * lp, torch.zeros_like(lp))
+    return float((-term.sum()).clamp(min=0.0).item())
 
-    Each RoPE pair k has natural wavelength lambda_k = 2*pi / omega_k.
-    Frequencies whose wavelength matches the prompt's own history-to-query
-    scale (2 * D) receive weight ~1; high-frequency semantic pairs (lambda_k << D)
-    and ultra-low global pairs (lambda_k >> D) smoothly decay to 0.
+
+def _jsd_bits(lp_a: torch.Tensor, lp_b: torch.Tensor) -> float:
+    """Jensen-Shannon divergence in bits in [0, 1] between two log-prob vectors."""
+    p_a = lp_a.exp()
+    p_b = lp_b.exp()
+    m = 0.5 * (p_a + p_b).clamp(min=1e-12)
+    log_m = m.log()
+    kl_a = torch.where(p_a > 0.0, p_a * (lp_a - log_m), torch.zeros_like(lp_a)).sum()
+    kl_b = torch.where(p_b > 0.0, p_b * (lp_b - log_m), torch.zeros_like(lp_b)).sum()
+    jsd_nats = 0.5 * (kl_a + kl_b)
+    return float(max(0.0, jsd_nats.item() / math.log(2.0)))
+
+
+# ---------------------------------------------------------------------------
+# Scheme 1: Nyquist Non-Aliasing Monotonic Phase RoPE
+# ---------------------------------------------------------------------------
+def compute_nyquist_monotonic_weights(
+    inv_freq: torch.Tensor,
+    delta_magnitude: float,
+    *,
+    sharpness: float = 3.0,
+) -> torch.Tensor:
+    """Smooth Nyquist non-aliasing gate g_k in (0, 1) for a shift of `delta_magnitude`.
+
+    A RoPE frequency pair k with wavelength lambda_k = 2*pi / omega_k undergoes
+    monotonic cosine decay without phase wraparound iff omega_k * |Delta| <= pi,
+    i.e. lambda_k >= 2 * |Delta|. Pairs below the Nyquist wavelength (lambda_k < 2|Delta|)
+    suffer phase-aliasing damage and are smoothly suppressed toward 0.
     """
-    d_eff = max(64.0, float(characteristic_distance))
+    d_mag = max(256.0, float(delta_magnitude))
     wavelengths = (2.0 * math.pi) / inv_freq.float().clamp(min=1e-12)
-    target_wl = 2.0 * d_eff
-    log_ratio = torch.log(wavelengths) - math.log(target_wl)
-    return torch.exp(-0.5 * (log_ratio / float(sigma_log)) ** 2)
+    nyquist_wl = 2.0 * d_mag
+    log_ratio = torch.log(wavelengths) - math.log(nyquist_wl)
+    return torch.sigmoid(float(sharpness) * log_ratio)
+
+
+# Backward-compatible alias
+compute_harmonic_bandpass_weights = compute_nyquist_monotonic_weights
 
 
 def apply_harmonic_bandpass_rope_inplace(
@@ -97,15 +125,15 @@ def apply_harmonic_bandpass_rope_inplace(
     rope_theta: float = 1000000.0,
     start_layer_frac: float = 0.15,
     scale_mult: float = 2.0,
-    min_delta: float = 512.0,
-    max_delta: float = 8192.0,
-    sigma_log: float = 0.85,
+    min_delta: float = 4096.0,
+    max_delta: float = 16384.0,
+    sharpness: float = 3.0,
 ) -> Dict[str, float]:
-    """In-place scale-free harmonic bandpass RoPE aging on historical spans.
+    """In-place Nyquist non-aliasing RoPE aging on historical spans.
 
-    For each historical span (s, e), its intrinsic distance to the current query
-    is D = max(64, query_pos - (s + e) / 2). Both the aging shift (-clip(c*D))
-    and the smooth frequency window g_k(D) are determined purely by (D, rope_theta).
+    For each span (s, e) at intrinsic distance D = query_pos - mid:
+      |Delta| = clip(max(min_delta, scale_mult * D), min_delta, max_delta)
+      g_k     = sigmoid(sharpness * log(lambda_k / (2 * |Delta|)))
     """
     valid_spans = [(int(s), int(e)) for s, e in spans if int(e) > int(s)]
     if not valid_spans:
@@ -124,7 +152,6 @@ def apply_harmonic_bandpass_rope_inplace(
         )
     )
 
-    # Precompute per-span intrinsic distance, shift, and smooth frequency weights
     span_plans: List[Tuple[int, int, float, torch.Tensor]] = []
     dists: List[float] = []
     deltas: List[float] = []
@@ -132,7 +159,7 @@ def apply_harmonic_bandpass_rope_inplace(
         mid = 0.5 * (s + e)
         d = max(64.0, float(query_pos) - mid)
         delta_mag = min(float(max_delta), max(float(min_delta), float(scale_mult) * d))
-        g_k = compute_harmonic_bandpass_weights(inv_freq, d, sigma_log=sigma_log)
+        g_k = compute_nyquist_monotonic_weights(inv_freq, delta_mag, sharpness=sharpness)
         span_plans.append((s, e, -delta_mag, g_k))
         dists.append(d)
         deltas.append(-delta_mag)
@@ -156,8 +183,8 @@ def apply_harmonic_bandpass_rope_inplace(
 
     return {
         "applied": float(len(span_plans)),
-        "mean_distance": sum(dists) / len(dists),
-        "mean_delta": sum(deltas) / len(deltas),
+        "mean_distance": round(sum(dists) / len(dists), 1),
+        "mean_delta": round(sum(deltas) / len(deltas), 1),
     }
 
 
@@ -200,22 +227,22 @@ def _build_orthogonal_views(
 ) -> List[Any]:
     """Build 3 orthogonal virtual-time KV views:
       View 0: Vanilla (untouched)
-      View 1: Harmonic Bandpass Aged History (e1)
-      View 2: Near-Field Schema (m5); falls back to stronger harmonic aging if no schema gap
+      View 1: Nyquist Monotonic Aged History (e1)
+      View 2: Near-Field Schema (m5); falls back to stronger Nyquist aging if no schema gap
     """
     q_pos = _query_anchor_pos(roles, base_kv)
     kv0 = clone_kv_to_device(base_kv, dev)
 
     kv1 = clone_kv_to_device(base_kv, dev)
     apply_harmonic_bandpass_rope_inplace(
-        kv1, roles.hist_tool_spans, q_pos, rope_theta=rope_theta, scale_mult=2.0
+        kv1, roles.hist_tool_spans, q_pos, rope_theta=rope_theta, min_delta=4096.0
     )
 
     kv2 = clone_kv_to_device(base_kv, dev)
     pulled = _apply_nearfield_schema_inplace(kv2, roles, rope_theta=rope_theta)
     if not pulled:
         apply_harmonic_bandpass_rope_inplace(
-            kv2, roles.hist_tool_spans, q_pos, rope_theta=rope_theta, scale_mult=4.0
+            kv2, roles.hist_tool_spans, q_pos, rope_theta=rope_theta, min_delta=8192.0
         )
 
     return [kv0, kv1, kv2]
@@ -231,15 +258,18 @@ def _multi_view_consensus_decode(
     last_id: int,
     kvs: List[Any],
     *,
-    aggregator: str = "poe",  # "poe" (geometric mean) | "min_envelope" (worst-case lower bound)
+    aggregator: str = "poe",  # "poe" | "min_envelope"
     consensus_k: int = 3,
+    min_informative_steps: int = 1,
+    boilerplate_entropy_nats: float = 0.05,
     max_multi_steps: int = 24,
     max_new_tokens: int = 256,
 ) -> Tuple[str, Dict[str, Any]]:
-    """Decode across orthogonal virtual-time views with Consensus Early-Exit.
+    """Decode across orthogonal virtual-time views with Informative Consensus Early-Exit.
 
-    As soon as all views agree on the top-1 token for `consensus_k` consecutive
-    steps, auxiliary views are freed and decoding finishes on View 0 (untouched KV).
+    Ignores deterministic boilerplate prefixes (where H(p_0) <= boilerplate_entropy_nats
+    and all views agree, e.g. `<tool_call>\\n{"name": "`) so early-exit only triggers
+    AFTER at least `min_informative_steps` genuine decision tokens have been resolved.
     """
     dev = next(model.parameters()).device
     eos_ids = stop_ids(tokenizer)
@@ -247,6 +277,7 @@ def _multi_view_consensus_decode(
     gen_ids: List[int] = []
     finished = False
     agree_streak = 0
+    informative_steps = 0
     multi_steps_used = 0
     disagreements = 0
 
@@ -282,15 +313,21 @@ def _multi_view_consensus_decode(
             gen_ids.append(nxt)
             cur_id = nxt
 
-            if len(set(top1s)) == 1:
-                agree_streak += 1
-                if agree_streak >= consensus_k:
-                    break
+            all_agree = len(set(top1s)) == 1
+            h0 = _entropy_nats(lps[0])
+            is_informative = (not all_agree) or (h0 > float(boilerplate_entropy_nats))
+            if is_informative:
+                informative_steps += 1
+
+            if all_agree:
+                if informative_steps >= min_informative_steps:
+                    agree_streak += 1
+                    if agree_streak >= consensus_k:
+                        break
             else:
                 disagreements += 1
                 agree_streak = 0
 
-        # Free auxiliary views and continue cleanly on untouched View 0
         kv_cont = kvs[0]
         for i in range(1, len(kvs)):
             free_kv(kvs[i])
@@ -314,6 +351,7 @@ def _multi_view_consensus_decode(
 
     meta = {
         "multi_steps_used": multi_steps_used,
+        "informative_steps": informative_steps,
         "disagreements": disagreements,
         "early_exited": agree_streak >= consensus_k,
     }
@@ -323,18 +361,6 @@ def _multi_view_consensus_decode(
 # ---------------------------------------------------------------------------
 # Scheme 4: Zero-Regex Counterfactual JSD Divergence Gate
 # ---------------------------------------------------------------------------
-def _jsd_bits(lp_a: torch.Tensor, lp_b: torch.Tensor) -> float:
-    """Jensen-Shannon divergence in bits in [0, 1] between two log-prob vectors."""
-    p_a = lp_a.exp()
-    p_b = lp_b.exp()
-    m = 0.5 * (p_a + p_b).clamp(min=1e-12)
-    log_m = m.log()
-    kl_a = (p_a * (lp_a - log_m)).sum()
-    kl_b = (p_b * (lp_b - log_m)).sum()
-    jsd_nats = 0.5 * (kl_a + kl_b)
-    return float(max(0.0, jsd_nats.item() / math.log(2.0)))
-
-
 @torch.no_grad()
 def jsd_divergence_gate_decode(
     model: Any,
@@ -344,8 +370,10 @@ def jsd_divergence_gate_decode(
     roles: ContextRoleSpans,
     *,
     rope_theta: float = 1000000.0,
-    probe_steps: int = 3,
-    jsd_threshold_bits: float = 0.15,
+    max_probe_tokens: int = 16,
+    max_informative_probes: int = 4,
+    boilerplate_entropy_nats: float = 0.05,
+    jsd_threshold_bits: float = 0.10,
     consensus_k: int = 3,
     max_multi_steps: int = 24,
     max_new_tokens: int = 256,
@@ -353,10 +381,11 @@ def jsd_divergence_gate_decode(
 ) -> Tuple[str, bool, Dict[str, Any]]:
     """Zero-regex counterfactual divergence gate.
 
-    Probes up to `probe_steps` initial tokens comparing Vanilla (View 0) vs
-    Harmonic Bandpass Aged (View 1).
+    Probes past deterministic boilerplate prefixes (up to `max_probe_tokens` total
+    or `max_informative_probes` non-trivial decision tokens) comparing Vanilla vs
+    Nyquist Aged History:
       - If top-1 disagrees AND JSD(p0 || p1) > jsd_threshold_bits -> triggers
-        Tri-Perspective PoE from scratch (clean full consensus).
+        Tri-Perspective Consensus PoE from scratch.
       - Otherwise -> releases aged KV and returns exact Vanilla output (0 harm).
     """
     dev = next(model.parameters()).device
@@ -366,7 +395,7 @@ def jsd_divergence_gate_decode(
     kv0 = clone_kv_to_device(base_kv, dev)
     kv1 = clone_kv_to_device(base_kv, dev)
     apply_harmonic_bandpass_rope_inplace(
-        kv1, roles.hist_tool_spans, q_pos, rope_theta=rope_theta, scale_mult=2.0
+        kv1, roles.hist_tool_spans, q_pos, rope_theta=rope_theta, min_delta=4096.0
     )
 
     triggered = False
@@ -374,9 +403,12 @@ def jsd_divergence_gate_decode(
     probe_gen: List[int] = []
     cur_id = int(last_id)
     finished = False
+    informative_seen = 0
+    probed_tokens = 0
 
     try:
-        for _ in range(min(probe_steps, max_new_tokens)):
+        for _ in range(min(max_probe_tokens, max_new_tokens)):
+            probed_tokens += 1
             out0 = model(
                 input_ids=torch.tensor([[cur_id]], dtype=torch.long, device=dev),
                 past_key_values=kv0,
@@ -411,6 +443,11 @@ def jsd_divergence_gate_decode(
             probe_gen.append(t0)
             cur_id = t0
 
+            if (t0 != t1) or (_entropy_nats(lp0) > float(boilerplate_entropy_nats)):
+                informative_seen += 1
+                if informative_seen >= max_informative_probes:
+                    break
+
         free_kv(kv1)
         kv1 = None
 
@@ -418,7 +455,11 @@ def jsd_divergence_gate_decode(
             if vanilla_text is not None:
                 free_kv(kv0)
                 kv0 = None
-                return vanilla_text, False, {"max_jsd_bits": round(max_jsd, 4)}
+                return (
+                    vanilla_text,
+                    False,
+                    {"max_jsd_bits": round(max_jsd, 4), "probed_tokens": probed_tokens},
+                )
             if not finished and len(probe_gen) < max_new_tokens:
                 _, rest_ids, kv0 = greedy_decode_from_kv(
                     model,
@@ -433,10 +474,9 @@ def jsd_divergence_gate_decode(
             return (
                 tokenizer.decode(probe_gen, skip_special_tokens=False),
                 False,
-                {"max_jsd_bits": round(max_jsd, 4)},
+                {"max_jsd_bits": round(max_jsd, 4), "probed_tokens": probed_tokens},
             )
 
-        # Triggered: free probe kv0 and execute Tri-Perspective Consensus PoE
         free_kv(kv0)
         kv0 = None
     finally:
@@ -456,7 +496,7 @@ def jsd_divergence_gate_decode(
         max_multi_steps=max_multi_steps,
         max_new_tokens=max_new_tokens,
     )
-    return txt, True, {"max_jsd_bits": round(max_jsd, 4), **poe_meta}
+    return txt, True, {"max_jsd_bits": round(max_jsd, 4), "probed_tokens": probed_tokens, **poe_meta}
 
 
 # ---------------------------------------------------------------------------
@@ -474,9 +514,8 @@ def build_pure_intent_prefix_ids(
         ss, se = roles.system_schema_span
         if se > ss:
             parts.extend(prefix_ids[ss:se])
-    us, ue = roles.last_user_span
-    # Include the trailing assistant generation prompt tokens (prefix_ids[ue:]) so the pure-intent
-    # expert decodes from an identical assistant turn header (e.g. <|im_start|>assistant\n<think>\n\n</think>\n).
+    us, _ = roles.last_user_span
+    # Preserve trailing assistant turn header tokens (e.g. <|im_start|>assistant\n<think>\n\n</think>\n)
     if len(prefix_ids) > us:
         parts.extend(prefix_ids[us:])
     return parts if parts else None
@@ -490,11 +529,11 @@ def entropy_intent_anchoring_decode(
     base_kv: Any,
     pure_intent_kv: Any,
     *,
-    w_max: float = 0.50,
-    h0_nats: float = 1.25,
-    beta: float = 2.0,
-    max_anchor_steps: int = 32,
-    abstain_k: int = 4,
+    w_max: float = 0.45,
+    h0_nats: float = 0.80,
+    beta: float = 2.5,
+    max_anchor_steps: int = 24,
+    abstain_k: int = 3,
     max_new_tokens: int = 256,
 ) -> Tuple[str, Dict[str, Any]]:
     """Architecture-agnostic Precision-Weighted Pure-Query x Full-Context PoE.
@@ -502,9 +541,8 @@ def entropy_intent_anchoring_decode(
     At step t, the pure-intent expert (seeing only System Schema + Current Query)
     receives weight:
         w_t = w_max / (1 + exp(beta * (H(p_pure, t) - h0_nats)))
-    When the current query alone is confident (low entropy, e.g., tool selection),
-    w_t anchors the decision against history pollution. When history is needed
-    (high entropy on pure query, e.g., BFCL Turn-1 file paths/IDs), w_t -> 0.
+    When the current query alone is confident (low entropy), w_t anchors the decision;
+    when history is needed (high entropy on pure query, e.g., Turn-1 IDs/paths), w_t -> 0.
     """
     dev = next(model.parameters()).device
     eos_ids = stop_ids(tokenizer)
@@ -540,9 +578,10 @@ def entropy_intent_anchoring_decode(
             kv_pure = out_p.past_key_values
             lp_p = F.log_softmax(out_p.logits[0, -1].float(), dim=-1)
 
-            p_p = lp_p.exp()
-            h_p = float(-(p_p * lp_p).sum().clamp(min=0.0).item())
-            w_t = float(w_max) / (1.0 + math.exp(max(-20.0, min(20.0, float(beta) * (h_p - float(h0_nats))))))
+            h_p = _entropy_nats(lp_p)
+            w_t = float(w_max) / (
+                1.0 + math.exp(max(-20.0, min(20.0, float(beta) * (h_p - float(h0_nats)))))
+            )
 
             weights_used.append(w_t)
             entropies.append(h_p)
