@@ -1,0 +1,29 @@
+====================================================================================================
+HistoFlow v2 | backend=lightweight | device=cpu | epochs=150
+Zero-Leakage Seed Audit: fit_seeds=206, cal_seeds=51, ood_seeds=328 | overlap(fit,cal)=0, overlap(fit,ood)=0, overlap(cal,ood)=0
+====================================================================================================
+Extracting features for fit_clean (892 trajs)...
+Extracting features for cal_clean (229 trajs)...
+Extracting features for blind OOD (600 pairs / 1200 trajs)...
+Feature dims: behavior=42 (14 struct + 12 dynamics + 16 PCA), context=46 | fit_events=9860, cal_events=2571, ood_events=15500 (pos=1552)
+
+[Blind OOD Evaluation — Overall Results]
+Method                         | EvAUROC | EvAUPRC | BenRet90 | TrAUROC | TPR@10% |  Hit@1 |  Hit@3
+---------------------------------------------------------------------------------------------------
+HistoFlow v2 (Dual+PrecGate)   |  0.7652 |  0.3366 |    0.393 |  0.7730 |   0.415 |  58.0% |  85.2%
+Flow-CAD (Dual-Temporal)       |  0.7436 |  0.3495 |    0.323 |  0.8004 |   0.425 |  64.0% |  84.5%
+Flow-CAD (Current-Only)        |  0.7161 |  0.3252 |    0.277 |  0.7816 |   0.383 |  61.2% |  81.0%
+Flow-CAD (Origin-Only)         |  0.7520 |  0.3464 |    0.335 |  0.8147 |   0.463 |  63.7% |  88.2%
+TCCM (One-Step Contraction)    |  0.7036 |  0.2385 |    0.307 |  0.7226 |   0.328 |  47.7% |  77.5%
+Conditional-Mean MLP           |  0.6696 |  0.2328 |    0.233 |  0.7146 |   0.295 |  47.7% |  75.0%
+Conditional Mahalanobis        |  0.5957 |  0.1571 |    0.120 |  0.6511 |   0.135 |  39.2% |  72.5%
+Deterministic Rules Only       |  0.5524 |  0.1413 |    0.460 |  0.5504 |   0.000 |  32.3% |  74.0%
+
+[HistoFlow v2 — Per-Pollution-Type Breakdown]
+Pollution Type                 | PosEv | EvAUROC | EvAUPRC | TrAUROC | TPR@10% |  Hit@1 |  Hit@3
+------------------------------------------------------------------------------------------------
+insufficient                   |   844 |  0.6822 |  0.2145 |  0.7339 |   0.390 |  41.1% |  70.3%
+wrong                          |   708 |  0.8731 |  0.3739 |  0.8002 |   0.432 |  69.8% |  95.5%
+
+[Stage II Zero-OOD LOO Counterfactual (N=100)] Stage-I Hit@1=53.0% -> Stage-II LOO Hit@1=55.0% | Hit@3=79.0%
+Saved metrics JSON -> results/histoflow_v2_qwen8b/lightweight_ood600.json
