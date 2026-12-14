@@ -288,7 +288,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--data", required=True, help="Path to test_ood_600.jsonl")
     p.add_argument("--model", default="models/Qwen3-8B", help="Model path or HF ID")
     p.add_argument("--out", required=True, help="Output JSONL path (comma-list when --summarize-only)")
-    p.add_argument("--arms", default="all", help="Preset (v22_3|v22_2|all|rope_geo|gated_fast) or comma-list")
+    p.add_argument("--arms", default="all", help="Preset (v22_4|v22_3|v22_2|all) or comma-list")
     p.add_argument("--views", default="polluted,clean")
     p.add_argument("--max-samples", type=int, default=0)
     p.add_argument("--max-length", type=int, default=16384)

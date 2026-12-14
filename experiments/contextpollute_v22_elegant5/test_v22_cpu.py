@@ -27,6 +27,9 @@ from elegant5_core import (  # noqa: E402
     ContextRoleSpans,
     _prep_head_scales,
     apply_harmonic_bandpass_rope_inplace,
+    compute_pvm_span_scores,
+    derotate_keys_span,
+    rotate_half,
     clone_kv_to_device,
     execute_elegant5_method,
     extract_action_spans,
@@ -169,8 +172,96 @@ def test_v22_3_suite_end_to_end() -> None:
     print("[PASS] test_v22_3_suite_end_to_end")
 
 
+
+
+def test_v22_4_pvm_derotation_and_discrimination() -> None:
+    torch.manual_seed(7)
+    n_layers, n_heads, seq_len, head_dim = 6, 4, 120, 16
+    rope_theta = 1000000.0
+    inv_freq = 1.0 / (rope_theta ** (torch.arange(0, head_dim, 2, dtype=torch.float32) / float(head_dim)))
+
+    # Construct synthetic raw semantic keys:
+    #   [0..20) system schema (random)
+    #   [30..50) span 0: orthogonal distractor (polluted)
+    #   [60..80) span 1: shares strong semantic signal with user [95..110) (clean relevant receipt)
+    k_raw_layers = []
+    user_sig = torch.randn(1, n_heads, 1, head_dim)
+    dist_sig = -user_sig  # opposite/orthogonal distractor
+    for _ in range(n_layers):
+        k_raw = 0.25 * torch.randn(1, n_heads, seq_len, head_dim)
+        k_raw[:, :, 95:110, :] += user_sig
+        k_raw[:, :, 60:80, :] += user_sig
+        k_raw[:, :, 30:50, :] += dist_sig
+        # Apply forward RoPE R(+pos)
+        pos = torch.arange(seq_len, dtype=torch.float32)
+        ang = pos.unsqueeze(-1) * inv_freq.unsqueeze(0)
+        emb = torch.cat([ang, ang], dim=-1).view(1, 1, seq_len, head_dim)
+        k_rot = k_raw * torch.cos(emb) + rotate_half(k_raw) * torch.sin(emb)
+        v_dummy = torch.zeros_like(k_rot)
+        k_raw_layers.append((k_raw, k_rot, v_dummy))
+
+    # 1. Exact de-rotation check
+    k_raw_0, k_rot_0, _ = k_raw_layers[3]
+    rec = derotate_keys_span(k_rot_0, 60, 80, inv_freq, max_tokens=256)
+    gt = k_raw_0[0, :, 60:80, :].permute(1, 0, 2).reshape(20, -1)
+    gt = torch.nn.functional.normalize(gt, p=2, dim=-1)
+    derot_err = (rec - gt).abs().max().item()
+    assert derot_err < 1e-5, f"De-rotation error too large: {derot_err}"
+
+    # 2. PVM discrimination check: polluted span 0 must get higher page-out weight than relevant span 1
+    synth_kv = tuple((kr, vd) for _, kr, vd in k_raw_layers)
+    roles = ContextRoleSpans(
+        prefix_len=120,
+        system_schema_span=(0, 20),
+        hist_tool_spans=[(30, 50), (60, 80)],
+        hist_tool_texts=["polluted", "relevant"],
+        last_user_span=(95, 110),
+        last_user_text="user query",
+    )
+    weights, diag = compute_pvm_span_scores(synth_kv, roles, roles.hist_tool_spans, rope_theta=rope_theta, mode="kv_maxsim")
+    assert weights[0] > weights[1] + 0.3, f"PVM failed to separate polluted vs relevant: {diag}"
+
+    # 3. Weighted SO(2) exact inverse check
+    kv_w = clone_kv_to_device(synth_kv, torch.device("cpu"))
+    apply_harmonic_bandpass_rope_inplace(kv_w, roles.hist_tool_spans, query_pos=95, sign=-1.0, span_weights=weights)
+    apply_harmonic_bandpass_rope_inplace(kv_w, roles.hist_tool_spans, query_pos=95, sign=+1.0, span_weights=weights)
+    w_err = max((kv_w[li][0] - synth_kv[li][0]).abs().max().item() for li in range(n_layers))
+    assert w_err < 1e-5, f"Weighted SO(2) inverse error too large: {w_err}"
+    print(f"[PASS] test_v22_4_pvm_derotation_and_discrimination (derot_err={derot_err:.2e}, w_err={w_err:.2e}, w={weights})")
+
+
+def test_v22_4_suite_end_to_end() -> None:
+    torch.manual_seed(0)
+    model = _TinyRoPECausalLM().eval()
+    tok = _DummyTokenizer()
+    prefix_ids = [((i * 7 + 5) % 120) + 3 for i in range(115)]
+    roles = ContextRoleSpans(
+        prefix_len=115,
+        system_schema_span=(0, 20),
+        hist_tool_spans=[(25, 50), (55, 85)],
+        hist_tool_texts=['[{"name":"old_tool"}]', '[{"name":"get_order"}]'],
+        last_user_span=(95, 110),
+        last_user_text="now return it",
+    )
+    with torch.no_grad():
+        base_kv = model(input_ids=torch.tensor([prefix_ids]), use_cache=True, logits_to_keep=1).past_key_values
+
+    arms = ELEGANT5_PRESETS["v22_4"]
+    van_txt, _, _ = execute_elegant5_method("vanilla", model, tok, base_kv, 17, roles, max_new_tokens=18)
+    for arm in arms[1:]:
+        txt, trig, meta = execute_elegant5_method(
+            arm, model, tok, base_kv, 17, roles, max_new_tokens=18, vanilla_text=van_txt,
+        )
+        assert isinstance(txt, str) and isinstance(meta, dict)
+        print(f"  [OK] {arm:<24} trig={str(trig):<5} weights={meta.get('weights')} gate={meta.get('causal_gate', '-')}")
+    free_kv(base_kv)
+    print("[PASS] test_v22_4_suite_end_to_end")
+
+
 if __name__ == "__main__":
     test_action_vs_observation_extraction()
     test_so2_cosine_anneal_and_depth_spectral_exact_inverse()
     test_v22_3_suite_end_to_end()
-    print("\nALL V22.3 CPU & EXACTNESS TESTS PASSED.")
+    test_v22_4_pvm_derotation_and_discrimination()
+    test_v22_4_suite_end_to_end()
+    print("\nALL V22.3 + V22.4 CPU & EXACTNESS TESTS PASSED.")

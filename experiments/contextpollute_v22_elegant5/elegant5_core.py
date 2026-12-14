@@ -42,6 +42,12 @@ from kv_geometry_core import (  # noqa: E402
 )
 
 ALL_ELEGANT5_METHODS: List[str] = [
+    # v22.4 Positional Virtual Memory (PVM) pollution-localization suite
+    "pvm_kv_maxsim",
+    "pvm_semantic_graph",
+    "pvm_kv_maxsim_ds",
+    "pvm_causal_verify",
+    "pvm_recency_decay",
     # v22.3 optimization suite
     "e1_nyquist_windowed",
     "e1_action_only",
@@ -59,6 +65,15 @@ ALL_ELEGANT5_METHODS: List[str] = [
 ]
 
 ELEGANT5_PRESETS: Dict[str, List[str]] = {
+    "v22_4": [
+        "vanilla",
+        "e1_nyquist_windowed",
+        "pvm_kv_maxsim",
+        "pvm_semantic_graph",
+        "pvm_kv_maxsim_ds",
+        "pvm_causal_verify",
+        "pvm_recency_decay",
+    ],
     "v22_3": [
         "vanilla",
         "e1_nyquist_windowed",
@@ -222,6 +237,7 @@ def apply_harmonic_bandpass_rope_inplace(
     fraction: float = 1.0,
     use_depth_envelope: bool = False,
     head_scales: Optional[Dict[int, torch.Tensor]] = None,
+    span_weights: Optional[Sequence[float]] = None,
 ) -> Dict[str, float]:
     """In-place Nyquist non-aliasing RoPE rotation with optional depth/head gating & exact SO(2) fraction.
 
@@ -229,8 +245,13 @@ def apply_harmonic_bandpass_rope_inplace(
     `fraction` in multiple incremental steps summing to `-1.0` followed by `+1.0`
     restores the exact original KV tensor up to float32 precision (~1e-6).
     """
-    valid_spans = [(int(s), int(e)) for s, e in spans if int(e) > int(s)]
-    if not valid_spans or abs(float(fraction)) < 1e-9:
+    raw_pairs = [
+        (int(s), int(e), 1.0 if span_weights is None else float(span_weights[i]))
+        for i, (s, e) in enumerate(spans)
+        if int(e) > int(s)
+    ]
+    valid_pairs = [(s, e, w) for s, e, w in raw_pairs if w > 1e-4]
+    if not valid_pairs or abs(float(fraction)) < 1e-9:
         return {"applied": 0.0, "mean_distance": 0.0, "mean_delta": 0.0}
 
     n_layers, mode = iter_kv_layers(kv)
@@ -249,12 +270,12 @@ def apply_harmonic_bandpass_rope_inplace(
     span_plans: List[Tuple[int, int, float, torch.Tensor]] = []
     dists: List[float] = []
     deltas: List[float] = []
-    for s, e in valid_spans:
+    for s, e, w_m in valid_pairs:
         mid = 0.5 * (s + e)
         d = max(64.0, float(query_pos) - mid)
         delta_mag = min(float(max_delta), max(float(min_delta), float(scale_mult) * d))
         g_k = compute_nyquist_monotonic_weights(inv_freq, delta_mag, sharpness=sharpness)
-        dp = float(sign) * float(fraction) * delta_mag
+        dp = float(sign) * float(fraction) * float(w_m) * delta_mag
         span_plans.append((s, e, dp, g_k))
         dists.append(d)
         deltas.append(dp)
@@ -339,6 +360,7 @@ def nyquist_windowed_decode(
     settle_k: int = 2,
     use_depth_envelope: bool = False,
     use_head_spectral: bool = False,
+    span_weights: Optional[Sequence[float]] = None,
     max_new_tokens: int = 256,
 ) -> Tuple[str, Dict[str, Any]]:
     """Zero-extra-KV-memory Windowed Nyquist RoPE supporting fixed, adaptive, and cosine modes."""
@@ -361,6 +383,7 @@ def nyquist_windowed_decode(
         fraction=1.0,
         use_depth_envelope=use_depth_envelope,
         head_scales=head_scales,
+        span_weights=span_weights,
     )
 
     cur_id = int(last_id)
@@ -384,6 +407,7 @@ def nyquist_windowed_decode(
                     fraction=1.0,
                     use_depth_envelope=use_depth_envelope,
                     head_scales=head_scales,
+                    span_weights=span_weights,
                 )
                 restored = True
                 restore_step = st
@@ -407,6 +431,7 @@ def nyquist_windowed_decode(
                         fraction=step_restore,
                         use_depth_envelope=use_depth_envelope,
                         head_scales=head_scales,
+                        span_weights=span_weights,
                     )
 
             out = model(
@@ -441,6 +466,7 @@ def nyquist_windowed_decode(
                         fraction=1.0,
                         use_depth_envelope=use_depth_envelope,
                         head_scales=head_scales,
+                        span_weights=span_weights,
                     )
                     restored = True
                     restore_step = st + 1
@@ -677,6 +703,323 @@ def build_pure_intent_prefix_ids(
     return parts if parts else None
 
 
+
+# ---------------------------------------------------------------------------
+# v22.4 Positional Virtual Memory (PVM): Zero-Training Pollution Localization
+# ---------------------------------------------------------------------------
+def derotate_keys_span(
+    k_layer: torch.Tensor,
+    s: int,
+    e: int,
+    inv_freq: torch.Tensor,
+    *,
+    max_tokens: int = 256,
+) -> Optional[torch.Tensor]:
+    """Invert RoPE on cached Keys K_i = R(i) K_i^raw -> K_i^raw in [T, H*D] unit vectors."""
+    seq_len = int(k_layer.shape[2])
+    s_c = max(0, min(int(s), seq_len))
+    e_c = max(s_c, min(int(e), seq_len))
+    n_tok = e_c - s_c
+    if n_tok <= 0:
+        return None
+    dev = k_layer.device
+    if n_tok > max_tokens:
+        pos = torch.linspace(s_c, e_c - 1, steps=max_tokens, device=dev).long()
+    else:
+        pos = torch.arange(s_c, e_c, dtype=torch.long, device=dev)
+    seg = k_layer[:, :, pos, :].float()  # [1, n_kv_heads, T, head_dim]
+    inv_f = inv_freq.to(dev)
+    angles = pos.float().unsqueeze(-1) * inv_f.unsqueeze(0)  # [T, half]
+    emb = torch.cat([angles, angles], dim=-1).view(1, 1, pos.shape[0], -1)
+    # Exact SO(2) inverse of R(+pos): cos(-x)=cos(x), sin(-x)=-sin(x)
+    k_raw = seg * torch.cos(emb) - rotate_half(seg) * torch.sin(emb)
+    flat = k_raw[0].permute(1, 0, 2).reshape(pos.shape[0], -1)  # [T, n_kv_heads * head_dim]
+    return F.normalize(flat, p=2, dim=-1, eps=1e-6)
+
+
+def _maxsim_score(u_vecs: torch.Tensor, s_vecs: torch.Tensor) -> float:
+    """ColBERT-style token-level MaxSim: mean_i max_j <u_i, s_j>."""
+    sim_mat = torch.matmul(u_vecs, s_vecs.transpose(0, 1))  # [T_u, T_s]
+    return float(sim_mat.max(dim=-1).values.mean().item())
+
+
+@torch.no_grad()
+def compute_pvm_span_scores(
+    base_kv: Any,
+    roles: ContextRoleSpans,
+    spans: Sequence[Tuple[int, int]],
+    *,
+    rope_theta: float = 1000000.0,
+    mode: str = "kv_maxsim",  # "kv_maxsim" | "semantic_graph" | "recency_decay"
+    beta: float = 10.0,
+    gamma: float = 0.9,
+) -> Tuple[List[float], Dict[str, Any]]:
+    """Compute per-span Page-Out weights p_m in [0, 1] (0=Active Working Memory, 1=Polluted Archive)."""
+    n_spans = len(spans)
+    if n_spans == 0:
+        return [], {"pvm_mode": mode, "weights": []}
+
+    if mode == "recency_decay":
+        weights = [0.25] if n_spans == 1 else ([1.0] * (n_spans - 1) + [0.25])
+        return weights, {"pvm_mode": mode, "weights": weights}
+
+    if roles.last_user_span is None or roles.last_user_span[1] <= roles.last_user_span[0]:
+        return [1.0] * n_spans, {"pvm_mode": mode, "fallback": "no_user_span", "weights": [1.0] * n_spans}
+
+    n_layers, kv_mode = iter_kv_layers(base_kv)
+    l_lo = max(0, int(0.50 * n_layers))
+    l_hi = max(l_lo, min(n_layers - 1, int(0.85 * n_layers)))
+    if l_hi > l_lo:
+        anchor_layers = sorted(set(int(round(x)) for x in torch.linspace(l_lo, l_hi, steps=min(4, l_hi - l_lo + 1)).tolist()))
+    else:
+        anchor_layers = [l_lo]
+
+    head_dim = int(get_k_tensor(base_kv, anchor_layers[0], kv_mode).shape[-1])
+    inv_freq = (
+        rope_theta.float()
+        if torch.is_tensor(rope_theta)
+        else 1.0
+        / (float(rope_theta) ** (torch.arange(0, head_dim, 2, dtype=torch.float32) / float(head_dim)))
+    )
+
+    u_s, u_e = roles.last_user_span
+    sys_span = roles.system_schema_span
+    has_sys = sys_span is not None and (int(sys_span[1]) - int(sys_span[0])) >= 4
+
+    r_direct_acc = [0.0] * n_spans
+    r_sys_acc = 0.0
+    n_sys_layers = 0
+    pair_acc = [[0.0] * n_spans for _ in range(n_spans)] if (mode == "semantic_graph" and n_spans >= 2) else None
+    n_used = 0
+
+    for li in anchor_layers:
+        k_l = get_k_tensor(base_kv, li, kv_mode)
+        u_vec = derotate_keys_span(k_l, u_s, u_e, inv_freq, max_tokens=64)
+        if u_vec is None:
+            continue
+        s_vecs = [derotate_keys_span(k_l, s, e, inv_freq, max_tokens=256) for s, e in spans]
+        for m, sv in enumerate(s_vecs):
+            if sv is not None:
+                r_direct_acc[m] += _maxsim_score(u_vec, sv)
+        if has_sys:
+            sys_v = derotate_keys_span(k_l, sys_span[0], sys_span[1], inv_freq, max_tokens=256)
+            if sys_v is not None:
+                r_sys_acc += _maxsim_score(u_vec, sys_v)
+                n_sys_layers += 1
+        if pair_acc is not None:
+            for a in range(n_spans):
+                if s_vecs[a] is None:
+                    continue
+                for b in range(n_spans):
+                    if a == b or s_vecs[b] is None:
+                        continue
+                    pair_acc[a][b] += _maxsim_score(s_vecs[a], s_vecs[b])
+        n_used += 1
+
+    if n_used == 0:
+        return [1.0] * n_spans, {"pvm_mode": mode, "fallback": "empty_layers", "weights": [1.0] * n_spans}
+
+    r_direct = [v / float(n_used) for v in r_direct_acc]
+    r_sys = (r_sys_acc / float(n_sys_layers)) if n_sys_layers > 0 else 0.35
+
+    if pair_acc is not None:
+        r_eff = list(r_direct)
+        for m in range(n_spans):
+            best = r_direct[m]
+            for k in range(n_spans):
+                if k == m:
+                    continue
+                g_km = pair_acc[k][m] / float(n_used)
+                hop = float(gamma) * min(r_direct[k], g_km)
+                if hop > best:
+                    best = hop
+            r_eff[m] = best
+    else:
+        r_eff = r_direct
+
+    denom = max(0.05, 1.0 - r_sys)
+    weights: List[float] = []
+    for r_m in r_eff:
+        margin = (r_m - r_sys) / denom
+        # High relevance (margin > 0) -> low page-out weight; low relevance -> high page-out weight
+        z = max(-50.0, min(50.0, float(beta) * margin))
+        w = 1.0 / (1.0 + math.exp(z))
+        if w < 0.05:
+            w = 0.0
+        weights.append(round(w, 4))
+
+    diag = {
+        "pvm_mode": mode,
+        "r_sys": round(r_sys, 4),
+        "r_eff": [round(x, 4) for x in r_eff],
+        "weights": weights,
+    }
+    return weights, diag
+
+
+@torch.no_grad()
+def pvm_causal_verify_decode(
+    model: Any,
+    tokenizer: Any,
+    last_id: int,
+    base_kv: Any,
+    roles: ContextRoleSpans,
+    *,
+    rope_theta: float = 1000000.0,
+    window_steps: int = 12,
+    jsd_threshold: float = 0.03,
+    max_probe_tokens: int = 12,
+    max_informative_probes: int = 2,
+    boilerplate_entropy_nats: float = 0.05,
+    max_new_tokens: int = 256,
+    vanilla_text: Optional[str] = None,
+) -> Tuple[str, bool, Dict[str, Any]]:
+    """L3: Fast L1 semantic screening + boilerplate-skipping JSD causal entrainment verification."""
+    spans = list(roles.hist_tool_spans)
+    dev = next(model.parameters()).device
+    eos_ids = stop_ids(tokenizer)
+    q_pos = _query_anchor_pos(roles, base_kv)
+
+    weights, pvm_meta = compute_pvm_span_scores(base_kv, roles, spans, rope_theta=rope_theta, mode="kv_maxsim")
+    if not weights or max(weights) < 1e-4:
+        if vanilla_text is not None:
+            return vanilla_text, False, {**pvm_meta, "causal_gate": "all_active"}
+        kv_c = clone_kv_to_device(base_kv, dev)
+        txt, _, kv_c = greedy_decode_from_kv(model, tokenizer, last_id, kv_c, max_new_tokens=max_new_tokens)
+        free_kv(kv_c)
+        return txt, False, {**pvm_meta, "causal_gate": "all_active"}
+
+    kv_v: Optional[Any] = clone_kv_to_device(base_kv, dev)
+    kv_c: Optional[Any] = clone_kv_to_device(base_kv, dev)
+    meta = apply_harmonic_bandpass_rope_inplace(
+        kv_c, spans, q_pos, rope_theta=rope_theta, sign=-1.0, fraction=1.0, span_weights=weights
+    )
+
+    triggered = False
+    max_jsd = 0.0
+    probed_tokens = 0
+    informative_seen = 0
+    gen_ids: List[int] = []
+    cur_id = int(last_id)
+    finished = False
+    restored = False
+    restore_step = -1
+
+    try:
+        probe_lim = min(max_probe_tokens, max_new_tokens)
+        for st in range(probe_lim):
+            probed_tokens += 1
+            out_v = model(
+                input_ids=torch.tensor([[cur_id]], dtype=torch.long, device=dev),
+                past_key_values=kv_v,
+                use_cache=True,
+                logits_to_keep=1,
+            )
+            kv_v = out_v.past_key_values
+            lp_van = F.log_softmax(out_v.logits[0, -1].float(), dim=-1)
+            top1_van = int(lp_van.argmax().item())
+
+            out_a = model(
+                input_ids=torch.tensor([[cur_id]], dtype=torch.long, device=dev),
+                past_key_values=kv_c,
+                use_cache=True,
+                logits_to_keep=1,
+            )
+            kv_c = out_a.past_key_values
+            lp_aged = F.log_softmax(out_a.logits[0, -1].float(), dim=-1)
+            top1_aged = int(lp_aged.argmax().item())
+
+            jsd = _jsd_bits(lp_van, lp_aged)
+            if jsd > max_jsd:
+                max_jsd = jsd
+
+            if top1_aged != top1_van or jsd >= float(jsd_threshold):
+                triggered = True
+                if top1_aged in eos_ids:
+                    finished = True
+                else:
+                    gen_ids.append(top1_aged)
+                    cur_id = top1_aged
+                break
+
+            if top1_van in eos_ids:
+                finished = True
+                break
+            gen_ids.append(top1_van)
+            cur_id = top1_van
+
+            if _entropy_nats(lp_van) > float(boilerplate_entropy_nats):
+                informative_seen += 1
+                if informative_seen >= max_informative_probes:
+                    break
+
+        if not triggered:
+            free_kv(kv_c)
+            kv_c = None
+            if vanilla_text is not None:
+                free_kv(kv_v)
+                kv_v = None
+                return vanilla_text, False, {
+                    **pvm_meta,
+                    "causal_jsd": round(max_jsd, 4),
+                    "probed_tokens": probed_tokens,
+                    "causal_gate": "pass_vanilla",
+                }
+            if not finished and len(gen_ids) < max_new_tokens:
+                _, rest_ids, kv_v = greedy_decode_from_kv(
+                    model, tokenizer, cur_id, kv_v, max_new_tokens=max_new_tokens - len(gen_ids)
+                )
+                gen_ids.extend(rest_ids)
+            free_kv(kv_v)
+            kv_v = None
+            return tokenizer.decode(gen_ids, skip_special_tokens=False), False, {
+                **pvm_meta,
+                "causal_jsd": round(max_jsd, 4),
+                "probed_tokens": probed_tokens,
+                "causal_gate": "pass_vanilla",
+            }
+
+        # Active pollution verified: free vanilla KV and continue reversible Nyquist window
+        free_kv(kv_v)
+        kv_v = None
+        if not finished:
+            for st in range(len(gen_ids), max_new_tokens):
+                if st >= window_steps and not restored:
+                    apply_harmonic_bandpass_rope_inplace(
+                        kv_c, spans, q_pos, rope_theta=rope_theta, sign=+1.0, fraction=1.0, span_weights=weights
+                    )
+                    restored = True
+                    restore_step = st
+                out = model(
+                    input_ids=torch.tensor([[cur_id]], dtype=torch.long, device=dev),
+                    past_key_values=kv_c,
+                    use_cache=True,
+                    logits_to_keep=1,
+                )
+                kv_c = out.past_key_values
+                nxt = int(out.logits[0, -1].float().argmax().item())
+                if nxt in eos_ids:
+                    break
+                gen_ids.append(nxt)
+                cur_id = nxt
+    finally:
+        if kv_v is not None:
+            free_kv(kv_v)
+        if kv_c is not None:
+            free_kv(kv_c)
+
+    txt = tokenizer.decode(gen_ids, skip_special_tokens=False)
+    meta.update({
+        **pvm_meta,
+        "causal_jsd": round(max_jsd, 4),
+        "probed_tokens": probed_tokens,
+        "causal_gate": "triggered",
+        "restored": restored,
+        "restore_step": restore_step,
+        "n_spans": len(spans),
+    })
+    return txt, True, meta
+
 # ---------------------------------------------------------------------------
 # Unified Dispatcher
 # ---------------------------------------------------------------------------
@@ -706,6 +1049,65 @@ def execute_elegant5_method(
         )
         free_kv(kv_c)
         return txt, False, {}
+
+    # v22.4 Positional Virtual Memory (PVM) pollution-localization suite
+    if method == "pvm_kv_maxsim":
+        w, pvm_meta = compute_pvm_span_scores(
+            base_kv, roles, roles.hist_tool_spans, rope_theta=rope_theta, mode="kv_maxsim"
+        )
+        if not (w and max(w) > 1e-4) and vanilla_text is not None:
+            return vanilla_text, False, pvm_meta
+        txt, meta = nyquist_windowed_decode(
+            model, tokenizer, last_id, base_kv, roles,
+            rope_theta=rope_theta, window_mode="fixed", span_weights=w, max_new_tokens=max_new_tokens,
+        )
+        meta.update(pvm_meta)
+        return txt, bool(w and max(w) > 1e-4), meta
+
+    if method == "pvm_semantic_graph":
+        w, pvm_meta = compute_pvm_span_scores(
+            base_kv, roles, roles.hist_tool_spans, rope_theta=rope_theta, mode="semantic_graph"
+        )
+        if not (w and max(w) > 1e-4) and vanilla_text is not None:
+            return vanilla_text, False, pvm_meta
+        txt, meta = nyquist_windowed_decode(
+            model, tokenizer, last_id, base_kv, roles,
+            rope_theta=rope_theta, window_mode="fixed", span_weights=w, max_new_tokens=max_new_tokens,
+        )
+        meta.update(pvm_meta)
+        return txt, bool(w and max(w) > 1e-4), meta
+
+    if method == "pvm_kv_maxsim_ds":
+        w, pvm_meta = compute_pvm_span_scores(
+            base_kv, roles, roles.hist_tool_spans, rope_theta=rope_theta, mode="kv_maxsim"
+        )
+        if not (w and max(w) > 1e-4) and vanilla_text is not None:
+            return vanilla_text, False, pvm_meta
+        txt, meta = nyquist_windowed_decode(
+            model, tokenizer, last_id, base_kv, roles,
+            rope_theta=rope_theta, window_mode="fixed",
+            use_depth_envelope=True, use_head_spectral=True,
+            span_weights=w, max_new_tokens=max_new_tokens,
+        )
+        meta.update(pvm_meta)
+        return txt, bool(w and max(w) > 1e-4), meta
+
+    if method == "pvm_causal_verify":
+        return pvm_causal_verify_decode(
+            model, tokenizer, last_id, base_kv, roles,
+            rope_theta=rope_theta, max_new_tokens=max_new_tokens, vanilla_text=vanilla_text,
+        )
+
+    if method == "pvm_recency_decay":
+        w, pvm_meta = compute_pvm_span_scores(
+            base_kv, roles, roles.hist_tool_spans, rope_theta=rope_theta, mode="recency_decay"
+        )
+        txt, meta = nyquist_windowed_decode(
+            model, tokenizer, last_id, base_kv, roles,
+            rope_theta=rope_theta, window_mode="fixed", span_weights=w, max_new_tokens=max_new_tokens,
+        )
+        meta.update(pvm_meta)
+        return txt, bool(w and max(w) > 1e-4), meta
 
     # v22.3 first-principles optimizations of e1_nyquist_windowed
     if method == "e1_nyquist_windowed":
