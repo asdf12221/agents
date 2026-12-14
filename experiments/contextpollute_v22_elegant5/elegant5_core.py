@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
-"""ContextPollute v22.1 — Five Elegant, Zero-Training, First-Principles Schemes.
+"""ContextPollute v22.2 — Nyquist Multi-Scale Zero-Training Schemes.
 
-Zero offline training, zero dataset-specific regexes, zero hardcoded band indices.
-v22.1 fixes three verified v22.0 diagnostic bugs:
-  1. e1_harmonic_bandpass_rope: Replaced 2*D Gaussian (which hit Band 2-3 aliasing
-     zone) with the analytical Nyquist Non-Aliasing Monotonic Phase window
-     g_k = sigmoid(gamma * log(lambda_k / (2 * |Delta|))), naturally isolating
-     monotonic cosine-decay channels (omega_k * |Delta| <= pi) without wraparound.
-  2. e2 / e3 / e4: Skip zero-entropy deterministic boilerplate prefixes (e.g.
-     `<tool_call>\\n{"name": "`) before counting consensus_k or exhausting the
-     JSD probe budget, ensuring every method actually reaches the decision token.
-  3. e5_entropy_intent_anchoring: Fixed unary-minus operator precedence bug in
-     Shannon entropy (`(-term.sum()).clamp(min=0.0)` instead of `-(...).clamp(min=0.0)`),
-     plus preserved the user's trailing assistant-header fix in `build_pure_intent_prefix_ids`.
+v22.2 fixes the two bottlenecks revealed by v22.1 on Qwen3-8B OOD-600:
+  1. Multi-view voting balance (`e2`, `e3`, `e4`): Replaced `{Vanilla, e1, m5}`
+     (2 un-aged vs 1 aged, which outvoted `e1` 2-to-1 on the 36 Polluted JSD
+     cases where `e1` achieved 63.9% vs Vanilla 16.7%) with Nyquist Multi-Scale
+     views `{Vanilla, Nyquist(-1024), Nyquist(-4096)}` (2 Nyquist-aged vs 1
+     un-aged), preserving Band 0-2 semantic channels and restoring Vanilla KV
+     for faithful argument generation.
+  2. Windowed Nyquist RoPE (`e1_nyquist_windowed`): Applies exact orthogonal
+     inverse Nyquist rotation after the decision window (zero extra KV memory,
+     zero extra forward passes) to capture `e1`'s +3.00 pp ToolAcc without
+     degrading argument copying on Clean contexts.
+  3. Direct head-to-head `m11_multiscale_poe` baseline arm built in; `e5`
+     removed from the default `"all"` preset (still callable explicitly).
 """
 from __future__ import annotations
 
@@ -30,13 +31,13 @@ if _REPO_EXP_V20.exists() and str(_REPO_EXP_V20) not in sys.path:
 
 from kv_geometry_core import (  # noqa: E402
     ContextRoleSpans,
-    apply_rope_delta_inplace,
     clone_kv_to_device,
     free_kv,
     get_k_tensor,
     get_rope_theta,
     greedy_decode_from_kv,
     iter_kv_layers,
+    multiscale_poe_decode,
     offload_kv_to_cpu,
     rotate_half,
     segment_context_roles,
@@ -44,26 +45,38 @@ from kv_geometry_core import (  # noqa: E402
 )
 
 ALL_ELEGANT5_METHODS: List[str] = [
-    "e1_harmonic_bandpass_rope",
+    "m11_multiscale_poe",
+    "e1_nyquist_windowed",
     "e2_tri_perspective_poe",
     "e3_min_envelope_invariance",
     "e4_jsd_divergence_gate",
+    "e1_harmonic_bandpass_rope",
     "e5_entropy_intent_anchoring",
 ]
 
 ELEGANT5_PRESETS: Dict[str, List[str]] = {
-    "all": ["vanilla"] + ALL_ELEGANT5_METHODS,
-    "rope_geo": [
+    # Default v22.2 suite: drops retired e5, includes original m11 baseline + fixed Nyquist arms
+    "all": [
         "vanilla",
-        "e1_harmonic_bandpass_rope",
+        "m11_multiscale_poe",
+        "e1_nyquist_windowed",
         "e2_tri_perspective_poe",
         "e3_min_envelope_invariance",
-    ],
-    "gated_fast": [
-        "vanilla",
-        "e1_harmonic_bandpass_rope",
         "e4_jsd_divergence_gate",
-        "e5_entropy_intent_anchoring",
+    ],
+    "v22_2": [
+        "vanilla",
+        "m11_multiscale_poe",
+        "e1_nyquist_windowed",
+        "e2_tri_perspective_poe",
+        "e3_min_envelope_invariance",
+        "e4_jsd_divergence_gate",
+    ],
+    "fast": [
+        "vanilla",
+        "e1_nyquist_windowed",
+        "e2_tri_perspective_poe",
+        "e4_jsd_divergence_gate",
     ],
 }
 
@@ -91,7 +104,7 @@ def _jsd_bits(lp_a: torch.Tensor, lp_b: torch.Tensor) -> float:
 
 
 # ---------------------------------------------------------------------------
-# Scheme 1: Nyquist Non-Aliasing Monotonic Phase RoPE
+# Scheme 1: Nyquist Non-Aliasing Monotonic Phase RoPE (+ Exact Orthogonal Inverse)
 # ---------------------------------------------------------------------------
 def compute_nyquist_monotonic_weights(
     inv_freq: torch.Tensor,
@@ -103,8 +116,7 @@ def compute_nyquist_monotonic_weights(
 
     A RoPE frequency pair k with wavelength lambda_k = 2*pi / omega_k undergoes
     monotonic cosine decay without phase wraparound iff omega_k * |Delta| <= pi,
-    i.e. lambda_k >= 2 * |Delta|. Pairs below the Nyquist wavelength (lambda_k < 2|Delta|)
-    suffer phase-aliasing damage and are smoothly suppressed toward 0.
+    i.e. lambda_k >= 2 * |Delta|.
     """
     d_mag = max(256.0, float(delta_magnitude))
     wavelengths = (2.0 * math.pi) / inv_freq.float().clamp(min=1e-12)
@@ -113,7 +125,6 @@ def compute_nyquist_monotonic_weights(
     return torch.sigmoid(float(sharpness) * log_ratio)
 
 
-# Backward-compatible alias
 compute_harmonic_bandpass_weights = compute_nyquist_monotonic_weights
 
 
@@ -128,13 +139,9 @@ def apply_harmonic_bandpass_rope_inplace(
     min_delta: float = 4096.0,
     max_delta: float = 16384.0,
     sharpness: float = 3.0,
+    sign: float = -1.0,
 ) -> Dict[str, float]:
-    """In-place Nyquist non-aliasing RoPE aging on historical spans.
-
-    For each span (s, e) at intrinsic distance D = query_pos - mid:
-      |Delta| = clip(max(min_delta, scale_mult * D), min_delta, max_delta)
-      g_k     = sigmoid(sharpness * log(lambda_k / (2 * |Delta|)))
-    """
+    """In-place Nyquist non-aliasing RoPE rotation (sign=-1 ages; sign=+1 exactly inverts)."""
     valid_spans = [(int(s), int(e)) for s, e in spans if int(e) > int(s)]
     if not valid_spans:
         return {"applied": 0.0, "mean_distance": 0.0, "mean_delta": 0.0}
@@ -160,9 +167,10 @@ def apply_harmonic_bandpass_rope_inplace(
         d = max(64.0, float(query_pos) - mid)
         delta_mag = min(float(max_delta), max(float(min_delta), float(scale_mult) * d))
         g_k = compute_nyquist_monotonic_weights(inv_freq, delta_mag, sharpness=sharpness)
-        span_plans.append((s, e, -delta_mag, g_k))
+        dp = float(sign) * delta_mag
+        span_plans.append((s, e, dp, g_k))
         dists.append(d)
-        deltas.append(-delta_mag)
+        deltas.append(dp)
 
     for li in range(l0, n_layers):
         k = get_k_tensor(kv, li, mode)
@@ -188,29 +196,6 @@ def apply_harmonic_bandpass_rope_inplace(
     }
 
 
-def _apply_nearfield_schema_inplace(
-    kv: Any,
-    roles: ContextRoleSpans,
-    *,
-    rope_theta: float = 1000000.0,
-    max_shift: float = 4096.0,
-) -> bool:
-    """Pull system schema span forward toward the current user turn (m5 geometry)."""
-    if roles.system_schema_span is None or roles.last_user_span is None:
-        return False
-    gap = roles.last_user_span[0] - roles.system_schema_span[1]
-    if gap <= 64:
-        return False
-    shift = min(float(max_shift), 0.85 * float(gap))
-    apply_rope_delta_inplace(
-        kv,
-        [(roles.system_schema_span, +shift)],
-        rope_theta=rope_theta,
-        low_freq_frac=1.0,
-    )
-    return True
-
-
 def _query_anchor_pos(roles: ContextRoleSpans, base_kv: Any) -> int:
     if roles.last_user_span is not None:
         return int(roles.last_user_span[0])
@@ -218,38 +203,88 @@ def _query_anchor_pos(roles: ContextRoleSpans, base_kv: Any) -> int:
     return int(get_k_tensor(base_kv, 0, mode).shape[2])
 
 
-def _build_orthogonal_views(
+@torch.no_grad()
+def nyquist_windowed_decode(
+    model: Any,
+    tokenizer: Any,
+    last_id: int,
+    base_kv: Any,
+    roles: ContextRoleSpans,
+    *,
+    rope_theta: float = 1000000.0,
+    window_steps: int = 12,
+    max_new_tokens: int = 256,
+) -> Tuple[str, Dict[str, Any]]:
+    """Zero-overhead Windowed Nyquist RoPE: ages during decision window, then exact-inverts."""
+    dev = next(model.parameters()).device
+    eos_ids = stop_ids(tokenizer)
+    q_pos = _query_anchor_pos(roles, base_kv)
+
+    kv_c = clone_kv_to_device(base_kv, dev)
+    meta = apply_harmonic_bandpass_rope_inplace(
+        kv_c, roles.hist_tool_spans, q_pos, rope_theta=rope_theta, sign=-1.0
+    )
+
+    cur_id = int(last_id)
+    gen_ids: List[int] = []
+    restored = False
+    try:
+        for st in range(max_new_tokens):
+            if st == window_steps and not restored:
+                # Exact orthogonal inverse rotation restores historical KVs for argument copying
+                apply_harmonic_bandpass_rope_inplace(
+                    kv_c, roles.hist_tool_spans, q_pos, rope_theta=rope_theta, sign=+1.0
+                )
+                restored = True
+            out = model(
+                input_ids=torch.tensor([[cur_id]], dtype=torch.long, device=dev),
+                past_key_values=kv_c,
+                use_cache=True,
+                logits_to_keep=1,
+            )
+            kv_c = out.past_key_values
+            nxt = int(out.logits[0, -1].argmax().item())
+            if nxt in eos_ids:
+                break
+            gen_ids.append(nxt)
+            cur_id = nxt
+    finally:
+        free_kv(kv_c)
+
+    meta["restored"] = restored
+    return tokenizer.decode(gen_ids, skip_special_tokens=False), meta
+
+
+def _build_nyquist_multiscale_views(
     base_kv: Any,
     roles: ContextRoleSpans,
     dev: torch.device,
     *,
     rope_theta: float = 1000000.0,
 ) -> List[Any]:
-    """Build 3 orthogonal virtual-time KV views:
-      View 0: Vanilla (untouched)
-      View 1: Nyquist Monotonic Aged History (e1)
-      View 2: Near-Field Schema (m5); falls back to stronger Nyquist aging if no schema gap
+    """Build 3 Nyquist Multi-Scale virtual-time KV views (2 aged vs 1 un-aged):
+      View 0: Vanilla (Delta = 0)
+      View 1: Medium-scale Nyquist aging (min_delta = 1024, scale_mult = 1.0)
+      View 2: Long-scale Nyquist aging   (min_delta = 4096, scale_mult = 2.0)
     """
     q_pos = _query_anchor_pos(roles, base_kv)
     kv0 = clone_kv_to_device(base_kv, dev)
 
     kv1 = clone_kv_to_device(base_kv, dev)
     apply_harmonic_bandpass_rope_inplace(
-        kv1, roles.hist_tool_spans, q_pos, rope_theta=rope_theta, min_delta=4096.0
+        kv1, roles.hist_tool_spans, q_pos, rope_theta=rope_theta, min_delta=1024.0, scale_mult=1.0
     )
 
     kv2 = clone_kv_to_device(base_kv, dev)
-    pulled = _apply_nearfield_schema_inplace(kv2, roles, rope_theta=rope_theta)
-    if not pulled:
-        apply_harmonic_bandpass_rope_inplace(
-            kv2, roles.hist_tool_spans, q_pos, rope_theta=rope_theta, min_delta=8192.0
-        )
+    apply_harmonic_bandpass_rope_inplace(
+        kv2, roles.hist_tool_spans, q_pos, rope_theta=rope_theta, min_delta=4096.0, scale_mult=2.0
+    )
 
     return [kv0, kv1, kv2]
 
 
 # ---------------------------------------------------------------------------
-# Schemes 2 & 3: Tri-Perspective Consensus PoE & Min-Envelope Invariance
+# Schemes 2 & 3: Nyquist Multi-Scale PoE & Min-Envelope Invariance
 # ---------------------------------------------------------------------------
 @torch.no_grad()
 def _multi_view_consensus_decode(
@@ -265,12 +300,7 @@ def _multi_view_consensus_decode(
     max_multi_steps: int = 24,
     max_new_tokens: int = 256,
 ) -> Tuple[str, Dict[str, Any]]:
-    """Decode across orthogonal virtual-time views with Informative Consensus Early-Exit.
-
-    Ignores deterministic boilerplate prefixes (where H(p_0) <= boilerplate_entropy_nats
-    and all views agree, e.g. `<tool_call>\\n{"name": "`) so early-exit only triggers
-    AFTER at least `min_informative_steps` genuine decision tokens have been resolved.
-    """
+    """Decode across Nyquist multi-scale views with Informative Consensus Early-Exit."""
     dev = next(model.parameters()).device
     eos_ids = stop_ids(tokenizer)
     cur_id = int(last_id)
@@ -298,7 +328,7 @@ def _multi_view_consensus_decode(
                 lps.append(lp)
                 top1s.append(int(lp.argmax().item()))
 
-            stacked = torch.stack(lps, dim=0)  # [V, vocab]
+            stacked = torch.stack(lps, dim=0)
             if aggregator == "min_envelope":
                 score = stacked.min(dim=0).values
             elif aggregator == "poe":
@@ -315,8 +345,7 @@ def _multi_view_consensus_decode(
 
             all_agree = len(set(top1s)) == 1
             h0 = _entropy_nats(lps[0])
-            is_informative = (not all_agree) or (h0 > float(boilerplate_entropy_nats))
-            if is_informative:
+            if (not all_agree) or (h0 > float(boilerplate_entropy_nats)):
                 informative_steps += 1
 
             if all_agree:
@@ -359,7 +388,7 @@ def _multi_view_consensus_decode(
 
 
 # ---------------------------------------------------------------------------
-# Scheme 4: Zero-Regex Counterfactual JSD Divergence Gate
+# Scheme 4: Zero-Regex Counterfactual JSD Divergence Gate -> Nyquist PoE
 # ---------------------------------------------------------------------------
 @torch.no_grad()
 def jsd_divergence_gate_decode(
@@ -379,15 +408,7 @@ def jsd_divergence_gate_decode(
     max_new_tokens: int = 256,
     vanilla_text: Optional[str] = None,
 ) -> Tuple[str, bool, Dict[str, Any]]:
-    """Zero-regex counterfactual divergence gate.
-
-    Probes past deterministic boilerplate prefixes (up to `max_probe_tokens` total
-    or `max_informative_probes` non-trivial decision tokens) comparing Vanilla vs
-    Nyquist Aged History:
-      - If top-1 disagrees AND JSD(p0 || p1) > jsd_threshold_bits -> triggers
-        Tri-Perspective Consensus PoE from scratch.
-      - Otherwise -> releases aged KV and returns exact Vanilla output (0 harm).
-    """
+    """Zero-regex counterfactual divergence gate dispatching to Nyquist Multi-Scale PoE."""
     dev = next(model.parameters()).device
     eos_ids = stop_ids(tokenizer)
     q_pos = _query_anchor_pos(roles, base_kv)
@@ -485,7 +506,7 @@ def jsd_divergence_gate_decode(
         if kv1 is not None:
             free_kv(kv1)
 
-    kvs = _build_orthogonal_views(base_kv, roles, dev, rope_theta=rope_theta)
+    kvs = _build_nyquist_multiscale_views(base_kv, roles, dev, rope_theta=rope_theta)
     txt, poe_meta = _multi_view_consensus_decode(
         model,
         tokenizer,
@@ -500,13 +521,12 @@ def jsd_divergence_gate_decode(
 
 
 # ---------------------------------------------------------------------------
-# Scheme 5: Precision-Weighted Pure-Query x Full-Context Intent Anchoring
+# Optional Legacy e5 Helper (kept for backward compatibility)
 # ---------------------------------------------------------------------------
 def build_pure_intent_prefix_ids(
     prefix_ids: Sequence[int],
     roles: ContextRoleSpans,
 ) -> Optional[List[int]]:
-    """Construct history-free pure-intent prefix: [system_schema] + [last_user + assistant_gen_prompt]."""
     if roles.last_user_span is None:
         return None
     parts: List[int] = []
@@ -515,7 +535,6 @@ def build_pure_intent_prefix_ids(
         if se > ss:
             parts.extend(prefix_ids[ss:se])
     us, _ = roles.last_user_span
-    # Preserve trailing assistant turn header tokens (e.g. <|im_start|>assistant\n<think>\n\n</think>\n)
     if len(prefix_ids) > us:
         parts.extend(prefix_ids[us:])
     return parts if parts else None
@@ -536,19 +555,10 @@ def entropy_intent_anchoring_decode(
     abstain_k: int = 3,
     max_new_tokens: int = 256,
 ) -> Tuple[str, Dict[str, Any]]:
-    """Architecture-agnostic Precision-Weighted Pure-Query x Full-Context PoE.
-
-    At step t, the pure-intent expert (seeing only System Schema + Current Query)
-    receives weight:
-        w_t = w_max / (1 + exp(beta * (H(p_pure, t) - h0_nats)))
-    When the current query alone is confident (low entropy), w_t anchors the decision;
-    when history is needed (high entropy on pure query, e.g., Turn-1 IDs/paths), w_t -> 0.
-    """
     dev = next(model.parameters()).device
     eos_ids = stop_ids(tokenizer)
     kv_full = clone_kv_to_device(base_kv, dev)
     kv_pure = clone_kv_to_device(pure_intent_kv, dev)
-
     cur_id = int(last_id)
     gen_ids: List[int] = []
     finished = False
@@ -556,7 +566,6 @@ def entropy_intent_anchoring_decode(
     entropies: List[float] = []
     abstain_streak = 0
     steps_anchored = 0
-
     try:
         for _ in range(min(max_anchor_steps, max_new_tokens)):
             steps_anchored += 1
@@ -582,35 +591,25 @@ def entropy_intent_anchoring_decode(
             w_t = float(w_max) / (
                 1.0 + math.exp(max(-20.0, min(20.0, float(beta) * (h_p - float(h0_nats)))))
             )
-
             weights_used.append(w_t)
             entropies.append(h_p)
-
-            score = (1.0 - w_t) * lp_f + w_t * lp_p
-            nxt = int(score.argmax().item())
+            nxt = int(((1.0 - w_t) * lp_f + w_t * lp_p).argmax().item())
             if nxt in eos_ids:
                 finished = True
                 break
             gen_ids.append(nxt)
             cur_id = nxt
-
             if w_t < 0.05:
                 abstain_streak += 1
                 if abstain_streak >= abstain_k:
                     break
             else:
                 abstain_streak = 0
-
         free_kv(kv_pure)
         kv_pure = None
-
         if not finished and len(gen_ids) < max_new_tokens:
             _, rest_ids, kv_full = greedy_decode_from_kv(
-                model,
-                tokenizer,
-                cur_id,
-                kv_full,
-                max_new_tokens=max_new_tokens - len(gen_ids),
+                model, tokenizer, cur_id, kv_full, max_new_tokens=max_new_tokens - len(gen_ids)
             )
             gen_ids.extend(rest_ids)
         free_kv(kv_full)
@@ -620,7 +619,6 @@ def entropy_intent_anchoring_decode(
             free_kv(kv_pure)
         if kv_full is not None:
             free_kv(kv_full)
-
     meta = {
         "steps_anchored": steps_anchored,
         "mean_w": round(sum(weights_used) / len(weights_used), 4) if weights_used else 0.0,
@@ -630,7 +628,7 @@ def entropy_intent_anchoring_decode(
 
 
 # ---------------------------------------------------------------------------
-# Unified Dispatcher for Vanilla + All 5 Elegant Schemes
+# Unified Dispatcher
 # ---------------------------------------------------------------------------
 @torch.no_grad()
 def execute_elegant5_method(
@@ -646,7 +644,6 @@ def execute_elegant5_method(
     vanilla_text: Optional[str] = None,
     pure_intent_kv: Optional[Any] = None,
 ) -> Tuple[str, bool, Dict[str, Any]]:
-    """Execute `vanilla` or any of the 5 elegant methods. Returns (text, triggered, meta)."""
     dev = next(model.parameters()).device
 
     if method == "vanilla" or not roles.hist_tool_spans:
@@ -658,6 +655,31 @@ def execute_elegant5_method(
         )
         free_kv(kv_c)
         return txt, False, {}
+
+    if method == "m11_multiscale_poe":
+        txt = multiscale_poe_decode(
+            model,
+            tokenizer,
+            last_id,
+            base_kv,
+            roles.hist_tool_spans,
+            scales=(0.0, -1024.0, -4096.0),
+            rope_theta=rope_theta,
+            max_new_tokens=max_new_tokens,
+        )
+        return txt, True, {"baseline": "m11"}
+
+    if method == "e1_nyquist_windowed":
+        txt, meta = nyquist_windowed_decode(
+            model,
+            tokenizer,
+            last_id,
+            base_kv,
+            roles,
+            rope_theta=rope_theta,
+            max_new_tokens=max_new_tokens,
+        )
+        return txt, True, meta
 
     if method == "e1_harmonic_bandpass_rope":
         q_pos = _query_anchor_pos(roles, base_kv)
@@ -672,7 +694,7 @@ def execute_elegant5_method(
         return txt, True, meta
 
     if method == "e2_tri_perspective_poe":
-        kvs = _build_orthogonal_views(base_kv, roles, dev, rope_theta=rope_theta)
+        kvs = _build_nyquist_multiscale_views(base_kv, roles, dev, rope_theta=rope_theta)
         txt, meta = _multi_view_consensus_decode(
             model,
             tokenizer,
@@ -684,7 +706,7 @@ def execute_elegant5_method(
         return txt, True, meta
 
     if method == "e3_min_envelope_invariance":
-        kvs = _build_orthogonal_views(base_kv, roles, dev, rope_theta=rope_theta)
+        kvs = _build_nyquist_multiscale_views(base_kv, roles, dev, rope_theta=rope_theta)
         txt, meta = _multi_view_consensus_decode(
             model,
             tokenizer,
