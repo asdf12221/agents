@@ -32,6 +32,7 @@ from elegant5_core import (  # noqa: E402
     ALL_ELEGANT5_METHODS,
     build_pure_intent_prefix_ids,
     execute_elegant5_method,
+    extract_action_spans,
     free_kv,
     get_rope_theta,
     segment_context_roles,
@@ -78,6 +79,7 @@ class V22InferenceEngine:
         full_ids, msg_spans = compute_spans_fallback(self.tokenizer, norm_msgs, tools)
         prefix_ids, last_id = full_ids[:-1], int(full_ids[-1])
         roles = segment_context_roles(norm_msgs, msg_spans, len(prefix_ids))
+        action_spans = extract_action_spans(norm_msgs, msg_spans, len(prefix_ids))
         budget = min(int(max_tokens or self.max_new_tokens), self.max_new_tokens)
 
         t0 = time.perf_counter()
@@ -113,6 +115,7 @@ class V22InferenceEngine:
                     rope_theta=self.rope_theta,
                     max_new_tokens=budget,
                     pure_intent_kv=pure_intent_kv,
+                    action_spans=action_spans,
                 )
             finally:
                 free_kv(base_kv)

@@ -21,6 +21,7 @@ from elegant5_core import (
     ELEGANT5_PRESETS,
     build_pure_intent_prefix_ids,
     execute_elegant5_method,
+    extract_action_spans,
     free_kv,
     get_rope_theta,
     offload_kv_to_cpu,
@@ -196,6 +197,7 @@ def run_eval(args: argparse.Namespace) -> None:
                 )
                 prefix_ids, last_id = full_ids[:-1], int(full_ids[-1])
                 roles = segment_context_roles(msgs, msg_spans, len(prefix_ids))
+                action_spans = extract_action_spans(msgs, msg_spans, len(prefix_ids))
 
                 with torch.no_grad():
                     pre_out = model(
@@ -237,6 +239,7 @@ def run_eval(args: argparse.Namespace) -> None:
                         max_new_tokens=args.max_new_tokens,
                         vanilla_text=vanilla_txt,
                         pure_intent_kv=pure_intent_kv,
+                        action_spans=action_spans,
                     )
                     ms = (time.perf_counter() - t0) * 1000.0
                     if arm == "vanilla":
@@ -285,7 +288,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--data", required=True, help="Path to test_ood_600.jsonl")
     p.add_argument("--model", default="models/Qwen3-8B", help="Model path or HF ID")
     p.add_argument("--out", required=True, help="Output JSONL path (comma-list when --summarize-only)")
-    p.add_argument("--arms", default="all", help="Preset (all|rope_geo|gated_fast) or comma-list")
+    p.add_argument("--arms", default="all", help="Preset (v22_3|v22_2|all|rope_geo|gated_fast) or comma-list")
     p.add_argument("--views", default="polluted,clean")
     p.add_argument("--max-samples", type=int, default=0)
     p.add_argument("--max-length", type=int, default=16384)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CPU unit & regression tests for ContextPollute v22.2."""
+"""CPU unit & mathematical exactness tests for ContextPollute v22.3."""
 from __future__ import annotations
 
 import math
@@ -25,18 +25,18 @@ for cand in (
 from elegant5_core import (  # noqa: E402
     ELEGANT5_PRESETS,
     ContextRoleSpans,
-    _entropy_nats,
-    _jsd_bits,
+    _prep_head_scales,
     apply_harmonic_bandpass_rope_inplace,
     clone_kv_to_device,
-    compute_nyquist_monotonic_weights,
     execute_elegant5_method,
+    extract_action_spans,
     free_kv,
+    nyquist_windowed_decode,
 )
 
 
 class _DummyTokenizer:
-    eos_token_id = 2
+    eos_token_id = 999
 
     def decode(self, ids: List[int], skip_special_tokens: bool = False) -> str:
         return " ".join(f"tok{i}" for i in ids)
@@ -46,7 +46,7 @@ class _DummyTokenizer:
 
 
 class _TinyRoPECausalLM(nn.Module):
-    def __init__(self, vocab_size: int = 128, n_layers: int = 4, n_heads: int = 2, head_dim: int = 16) -> None:
+    def __init__(self, vocab_size: int = 128, n_layers: int = 6, n_heads: int = 4, head_dim: int = 16) -> None:
         super().__init__()
         self.vocab_size = vocab_size
         self.n_layers = n_layers
@@ -86,23 +86,59 @@ class _TinyRoPECausalLM(nn.Module):
         return SimpleNamespace(logits=logits, past_key_values=tuple(new_kv) if use_cache else None)
 
 
-def test_nyquist_exact_orthogonal_inverse() -> None:
+def test_action_vs_observation_extraction() -> None:
+    msgs = [
+        {"role": "system", "content": "tools"},
+        {"role": "user", "content": "check order"},
+        {"role": "assistant", "content": "", "tool_calls": [{"function": {"name": "get_order"}}]},
+        {"role": "tool", "name": "get_order", "content": '{"status": "delivered"}'},
+        {"role": "user", "content": "now return it"},
+    ]
+    spans = [(0, 20), (20, 35), (35, 55), (55, 95), (95, 110)]
+    act = extract_action_spans(msgs, spans, prefix_len=115)
+    assert act == [(35, 55)], f"Expected only assistant action span (35, 55), got {act}"
+    print("[PASS] test_action_vs_observation_extraction")
+
+
+def test_so2_cosine_anneal_and_depth_spectral_exact_inverse() -> None:
     torch.manual_seed(0)
     model = _TinyRoPECausalLM().eval()
     prefix_ids = [((i * 7 + 5) % 120) + 3 for i in range(115)]
     with torch.no_grad():
         base_kv = model(input_ids=torch.tensor([prefix_ids]), use_cache=True, logits_to_keep=1).past_key_values
-    kv_test = clone_kv_to_device(base_kv, torch.device("cpu"))
-    apply_harmonic_bandpass_rope_inplace(kv_test, [(20, 60)], query_pos=95, sign=-1.0)
-    apply_harmonic_bandpass_rope_inplace(kv_test, [(20, 60)], query_pos=95, sign=+1.0)
-    max_err = max((kv_test[li][0] - base_kv[li][0]).abs().max().item() for li in range(len(base_kv)))
-    assert max_err < 1e-5, f"Inverse Nyquist RoPE did not restore KV: max_err={max_err}"
+
+    # 1. Verify incremental cosine annealing sums to exact identity
+    kv_cos = clone_kv_to_device(base_kv, torch.device("cpu"))
+    apply_harmonic_bandpass_rope_inplace(kv_cos, [(35, 55)], query_pos=95, sign=-1.0, fraction=1.0)
+    rem = 1.0
+    W = 12
+    for st in range(1, W + 1):
+        target = 0.0 if st == W else 0.5 * (1.0 + math.cos(math.pi * st / W))
+        step_r = rem - target
+        rem = target
+        apply_harmonic_bandpass_rope_inplace(kv_cos, [(35, 55)], query_pos=95, sign=+1.0, fraction=step_r)
+    err_cos = max((kv_cos[li][0] - base_kv[li][0]).abs().max().item() for li in range(len(base_kv)))
+    assert err_cos < 1e-5, f"SO(2) cosine anneal did not return to identity: {err_cos}"
+
+    # 2. Verify depth_envelope + head_spectral exact inverse
+    kv_ds = clone_kv_to_device(base_kv, torch.device("cpu"))
+    hs = _prep_head_scales(kv_ds, [(35, 55)], query_pos=95, rope_theta=1000000.0)
+    apply_harmonic_bandpass_rope_inplace(
+        kv_ds, [(35, 55)], query_pos=95, sign=-1.0, use_depth_envelope=True, head_scales=hs
+    )
+    apply_harmonic_bandpass_rope_inplace(
+        kv_ds, [(35, 55)], query_pos=95, sign=+1.0, use_depth_envelope=True, head_scales=hs
+    )
+    err_ds = max((kv_ds[li][0] - base_kv[li][0]).abs().max().item() for li in range(len(base_kv)))
+    assert err_ds < 1e-5, f"Depth+Spectral inverse error too large: {err_ds}"
+
     free_kv(base_kv)
-    free_kv(kv_test)
-    print(f"[PASS] test_nyquist_exact_orthogonal_inverse (max_err={max_err:.2e})")
+    free_kv(kv_cos)
+    free_kv(kv_ds)
+    print(f"[PASS] test_so2_cosine_anneal_and_depth_spectral_exact_inverse (err_cos={err_cos:.2e}, err_ds={err_ds:.2e})")
 
 
-def test_v22_2_suite_end_to_end() -> None:
+def test_v22_3_suite_end_to_end() -> None:
     torch.manual_seed(0)
     model = _TinyRoPECausalLM().eval()
     tok = _DummyTokenizer()
@@ -110,34 +146,31 @@ def test_v22_2_suite_end_to_end() -> None:
     roles = ContextRoleSpans(
         prefix_len=115,
         system_schema_span=(0, 20),
-        hist_tool_spans=[(20, 60), (60, 95)],
-        hist_tool_texts=['<tool_call>{"name":"foo"}</tool_call>', '<tool_call>{"name":"bar"}</tool_call>'],
+        hist_tool_spans=[(35, 95)],
+        hist_tool_texts=['[{"name":"get_order"}]'],
         last_user_span=(95, 110),
-        last_user_text="Please run baz.",
+        last_user_text="now return it",
     )
+    action_spans = [(35, 55)]
     with torch.no_grad():
         base_kv = model(input_ids=torch.tensor([prefix_ids]), use_cache=True, logits_to_keep=1).past_key_values
 
-    arms = ELEGANT5_PRESETS["v22_2"]
-    van_txt, _, _ = execute_elegant5_method("vanilla", model, tok, base_kv, 17, roles, max_new_tokens=16)
+    arms = ELEGANT5_PRESETS["v22_3"]
+    van_txt, _, _ = execute_elegant5_method("vanilla", model, tok, base_kv, 17, roles, max_new_tokens=18)
     for arm in arms[1:]:
         txt, trig, meta = execute_elegant5_method(
-            arm, model, tok, base_kv, 17, roles, max_new_tokens=16, vanilla_text=van_txt
+            arm, model, tok, base_kv, 17, roles, max_new_tokens=18,
+            vanilla_text=van_txt, action_spans=action_spans,
         )
         assert isinstance(txt, str) and isinstance(meta, dict)
-        if arm == "e1_nyquist_windowed":
-            assert meta["restored"] is True
-        print(f"  [OK] {arm:<28} trig={str(trig):<5} meta={meta}")
+        assert meta.get("restored") is True, f"{arm} did not restore KV: {meta}"
+        print(f"  [OK] {arm:<24} trig={str(trig):<5} restore_step={meta['restore_step']} n_spans={meta['n_spans']}")
     free_kv(base_kv)
-    print("[PASS] test_v22_2_suite_end_to_end")
+    print("[PASS] test_v22_3_suite_end_to_end")
 
 
 if __name__ == "__main__":
-    assert abs(_entropy_nats(torch.log_softmax(torch.zeros(16), dim=-1)) - math.log(16.0)) < 1e-4
-    assert _jsd_bits(torch.log_softmax(torch.zeros(4), dim=-1), torch.log_softmax(torch.zeros(4), dim=-1)) < 1e-6
-    inv_f = 1.0 / (1000000.0 ** (torch.arange(0, 128, 2, dtype=torch.float32) / 128.0))
-    g = compute_nyquist_monotonic_weights(inv_f, 4096.0)
-    assert float(g[:24].max()) < 0.01 and float(g[32:].mean()) > 0.85
-    test_nyquist_exact_orthogonal_inverse()
-    test_v22_2_suite_end_to_end()
-    print("\nALL V22.2 CPU & REGRESSION TESTS PASSED.")
+    test_action_vs_observation_extraction()
+    test_so2_cosine_anneal_and_depth_spectral_exact_inverse()
+    test_v22_3_suite_end_to_end()
+    print("\nALL V22.3 CPU & EXACTNESS TESTS PASSED.")
