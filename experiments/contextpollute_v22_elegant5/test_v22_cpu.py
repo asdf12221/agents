@@ -258,10 +258,53 @@ def test_v22_4_suite_end_to_end() -> None:
     print("[PASS] test_v22_4_suite_end_to_end")
 
 
+
+
+def test_v22_5_controlled_ablation_2x2() -> None:
+    torch.manual_seed(0)
+    model = _TinyRoPECausalLM().eval()
+    tok = _DummyTokenizer()
+    prefix_ids = [((i * 7 + 5) % 120) + 3 for i in range(115)]
+    roles = ContextRoleSpans(
+        prefix_len=115,
+        system_schema_span=(0, 20),
+        hist_tool_spans=[(25, 50), (55, 85)],
+        hist_tool_texts=['[{"name":"old_tool"}]', '[{"name":"get_order"}]'],
+        last_user_span=(95, 110),
+        last_user_text="now return it",
+    )
+    with torch.no_grad():
+        base_kv = model(input_ids=torch.tensor([prefix_ids]), use_cache=True, logits_to_keep=1).past_key_values
+
+    # Verify full-band SO(2) exact inverse too
+    kv_fb = clone_kv_to_device(base_kv, torch.device("cpu"))
+    apply_harmonic_bandpass_rope_inplace(kv_fb, roles.hist_tool_spans, query_pos=95, sign=-1.0, span_weights=[1.0, 0.25], use_nyquist=False)
+    apply_harmonic_bandpass_rope_inplace(kv_fb, roles.hist_tool_spans, query_pos=95, sign=+1.0, span_weights=[1.0, 0.25], use_nyquist=False)
+    fb_err = max((kv_fb[li][0] - base_kv[li][0]).abs().max().item() for li in range(len(base_kv)))
+    assert fb_err < 1e-5, f"Fullband SO(2) inverse error too large: {fb_err}"
+
+    arms = ELEGANT5_PRESETS["v22_5_ablation"]
+    van_txt, _, _ = execute_elegant5_method("vanilla", model, tok, base_kv, 17, roles, max_new_tokens=18)
+    for arm in arms[1:]:
+        txt, trig, meta = execute_elegant5_method(
+            arm, model, tok, base_kv, 17, roles, max_new_tokens=18, vanilla_text=van_txt,
+        )
+        assert isinstance(txt, str) and isinstance(meta, dict)
+        if arm in ("ab_naive_d5", "ab_nyquist_perm"):
+            assert meta.get("restored") is False, f"{arm} should NOT restore KV: {meta}"
+        else:
+            assert meta.get("restored") is True, f"{arm} SHOULD restore KV: {meta}"
+        print(f"  [OK] {arm:<22} trig={str(trig):<5} restored={str(meta.get('restored')):<5} weights={meta.get('weights')}")
+    free_kv(base_kv)
+    free_kv(kv_fb)
+    print(f"[PASS] test_v22_5_controlled_ablation_2x2 (fb_err={fb_err:.2e})")
+
+
 if __name__ == "__main__":
     test_action_vs_observation_extraction()
     test_so2_cosine_anneal_and_depth_spectral_exact_inverse()
     test_v22_3_suite_end_to_end()
     test_v22_4_pvm_derotation_and_discrimination()
     test_v22_4_suite_end_to_end()
-    print("\nALL V22.3 + V22.4 CPU & EXACTNESS TESTS PASSED.")
+    test_v22_5_controlled_ablation_2x2()
+    print("\nALL V22.3 + V22.4 + V22.5 CPU & EXACTNESS TESTS PASSED.")

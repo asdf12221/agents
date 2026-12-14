@@ -42,6 +42,11 @@ from kv_geometry_core import (  # noqa: E402
 )
 
 ALL_ELEGANT5_METHODS: List[str] = [
+    # v22.5 2x2 controlled-variable ablation & strict Markov working-slot
+    "ab_naive_d5",
+    "ab_nyquist_perm",
+    "ab_fullband_rev",
+    "pvm_markov_strict",
     # v22.4 Positional Virtual Memory (PVM) pollution-localization suite
     "pvm_kv_maxsim",
     "pvm_semantic_graph",
@@ -65,6 +70,15 @@ ALL_ELEGANT5_METHODS: List[str] = [
 ]
 
 ELEGANT5_PRESETS: Dict[str, List[str]] = {
+    "v22_5_ablation": [
+        "vanilla",
+        "ab_naive_d5",
+        "ab_nyquist_perm",
+        "ab_fullband_rev",
+        "pvm_recency_decay",
+        "pvm_markov_strict",
+        "e1_nyquist_windowed",
+    ],
     "v22_4": [
         "vanilla",
         "e1_nyquist_windowed",
@@ -238,6 +252,7 @@ def apply_harmonic_bandpass_rope_inplace(
     use_depth_envelope: bool = False,
     head_scales: Optional[Dict[int, torch.Tensor]] = None,
     span_weights: Optional[Sequence[float]] = None,
+    use_nyquist: bool = True,
 ) -> Dict[str, float]:
     """In-place Nyquist non-aliasing RoPE rotation with optional depth/head gating & exact SO(2) fraction.
 
@@ -274,7 +289,11 @@ def apply_harmonic_bandpass_rope_inplace(
         mid = 0.5 * (s + e)
         d = max(64.0, float(query_pos) - mid)
         delta_mag = min(float(max_delta), max(float(min_delta), float(scale_mult) * d))
-        g_k = compute_nyquist_monotonic_weights(inv_freq, delta_mag, sharpness=sharpness)
+        g_k = (
+            compute_nyquist_monotonic_weights(inv_freq, delta_mag, sharpness=sharpness)
+            if use_nyquist
+            else torch.ones_like(inv_freq)
+        )
         dp = float(sign) * float(fraction) * float(w_m) * delta_mag
         span_plans.append((s, e, dp, g_k))
         dists.append(d)
@@ -361,6 +380,8 @@ def nyquist_windowed_decode(
     use_depth_envelope: bool = False,
     use_head_spectral: bool = False,
     span_weights: Optional[Sequence[float]] = None,
+    use_nyquist: bool = True,
+    reversible: bool = True,
     max_new_tokens: int = 256,
 ) -> Tuple[str, Dict[str, Any]]:
     """Zero-extra-KV-memory Windowed Nyquist RoPE supporting fixed, adaptive, and cosine modes."""
@@ -384,6 +405,7 @@ def nyquist_windowed_decode(
         use_depth_envelope=use_depth_envelope,
         head_scales=head_scales,
         span_weights=span_weights,
+        use_nyquist=use_nyquist,
     )
 
     cur_id = int(last_id)
@@ -397,7 +419,7 @@ def nyquist_windowed_decode(
 
     try:
         for st in range(max_new_tokens):
-            if window_mode == "fixed" and st == window_steps and not restored:
+            if reversible and window_mode == "fixed" and st == window_steps and not restored:
                 apply_harmonic_bandpass_rope_inplace(
                     kv_c,
                     spans,
@@ -408,10 +430,11 @@ def nyquist_windowed_decode(
                     use_depth_envelope=use_depth_envelope,
                     head_scales=head_scales,
                     span_weights=span_weights,
+                    use_nyquist=use_nyquist,
                 )
                 restored = True
                 restore_step = st
-            elif window_mode == "cosine_anneal" and not restored and st > 0:
+            elif reversible and window_mode == "cosine_anneal" and not restored and st > 0:
                 if st >= window_steps:
                     step_restore = rem_frac
                     rem_frac = 0.0
@@ -432,6 +455,7 @@ def nyquist_windowed_decode(
                         use_depth_envelope=use_depth_envelope,
                         head_scales=head_scales,
                         span_weights=span_weights,
+                        use_nyquist=use_nyquist,
                     )
 
             out = model(
@@ -467,6 +491,7 @@ def nyquist_windowed_decode(
                         use_depth_envelope=use_depth_envelope,
                         head_scales=head_scales,
                         span_weights=span_weights,
+                        use_nyquist=use_nyquist,
                     )
                     restored = True
                     restore_step = st + 1
@@ -763,6 +788,10 @@ def compute_pvm_span_scores(
         weights = [0.25] if n_spans == 1 else ([1.0] * (n_spans - 1) + [0.25])
         return weights, {"pvm_mode": mode, "weights": weights}
 
+    if mode == "markov_strict":
+        weights = [0.0] if n_spans == 1 else ([1.0] * (n_spans - 1) + [0.0])
+        return weights, {"pvm_mode": mode, "weights": weights}
+
     if roles.last_user_span is None or roles.last_user_span[1] <= roles.last_user_span[0]:
         return [1.0] * n_spans, {"pvm_mode": mode, "fallback": "no_user_span", "weights": [1.0] * n_spans}
 
@@ -1051,6 +1080,62 @@ def execute_elegant5_method(
         return txt, False, {}
 
     # v22.4 Positional Virtual Memory (PVM) pollution-localization suite
+    # v22.5 2x2 controlled-variable ablation (exact same Markov working-slot spans)
+    if method == "ab_naive_d5":
+        w, pvm_meta = compute_pvm_span_scores(
+            base_kv, roles, roles.hist_tool_spans, rope_theta=rope_theta, mode="recency_decay"
+        )
+        txt, meta = nyquist_windowed_decode(
+            model, tokenizer, last_id, base_kv, roles,
+            rope_theta=rope_theta, window_mode="fixed", span_weights=w,
+            use_nyquist=False, reversible=False, max_new_tokens=max_new_tokens,
+        )
+        meta.update(pvm_meta)
+        return txt, True, meta
+
+    if method == "ab_nyquist_perm":
+        w, pvm_meta = compute_pvm_span_scores(
+            base_kv, roles, roles.hist_tool_spans, rope_theta=rope_theta, mode="recency_decay"
+        )
+        txt, meta = nyquist_windowed_decode(
+            model, tokenizer, last_id, base_kv, roles,
+            rope_theta=rope_theta, window_mode="fixed", span_weights=w,
+            use_nyquist=True, reversible=False, max_new_tokens=max_new_tokens,
+        )
+        meta.update(pvm_meta)
+        return txt, True, meta
+
+    if method == "ab_fullband_rev":
+        w, pvm_meta = compute_pvm_span_scores(
+            base_kv, roles, roles.hist_tool_spans, rope_theta=rope_theta, mode="recency_decay"
+        )
+        txt, meta = nyquist_windowed_decode(
+            model, tokenizer, last_id, base_kv, roles,
+            rope_theta=rope_theta, window_mode="fixed", span_weights=w,
+            use_nyquist=False, reversible=True, max_new_tokens=max_new_tokens,
+        )
+        meta.update(pvm_meta)
+        return txt, True, meta
+
+    if method == "pvm_markov_strict":
+        w, pvm_meta = compute_pvm_span_scores(
+            base_kv, roles, roles.hist_tool_spans, rope_theta=rope_theta, mode="markov_strict"
+        )
+        if not w or max(w) < 1e-4:
+            if vanilla_text is not None:
+                return vanilla_text, False, {**pvm_meta, "skipped": "single_working_slot"}
+            kv_c = clone_kv_to_device(base_kv, dev)
+            txt, _, kv_c = greedy_decode_from_kv(model, tokenizer, last_id, kv_c, max_new_tokens=max_new_tokens)
+            free_kv(kv_c)
+            return txt, False, {**pvm_meta, "skipped": "single_working_slot"}
+        txt, meta = nyquist_windowed_decode(
+            model, tokenizer, last_id, base_kv, roles,
+            rope_theta=rope_theta, window_mode="fixed", span_weights=w,
+            use_nyquist=True, reversible=True, max_new_tokens=max_new_tokens,
+        )
+        meta.update(pvm_meta)
+        return txt, True, meta
+
     if method == "pvm_kv_maxsim":
         w, pvm_meta = compute_pvm_span_scores(
             base_kv, roles, roles.hist_tool_spans, rope_theta=rope_theta, mode="kv_maxsim"
