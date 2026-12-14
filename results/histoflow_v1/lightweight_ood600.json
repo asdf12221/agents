@@ -1,0 +1,442 @@
+{
+  "config": {
+    "val_data": "third_party/Contextpollute/data/val.jsonl",
+    "ood_data": "third_party/Contextpollute/data/test_ood_600.jsonl",
+    "extra_clean_jsonl": "",
+    "backend": "lightweight",
+    "model": "models/Qwen3-8B",
+    "hf_layer_idx": -4,
+    "max_length": 4096,
+    "fit_ratio": 0.8,
+    "pca_dim": 16,
+    "hash_dim": 128,
+    "tau": 10.0,
+    "k_z": 16,
+    "k_t": 8,
+    "epochs": 150,
+    "batch_size": 128,
+    "lr": 0.001,
+    "seed": 42,
+    "device": "cuda",
+    "max_val": 0,
+    "max_ood": 0,
+    "max_cf": 200,
+    "out_json": "results/histoflow_v1/lightweight_ood600.json"
+  },
+  "metrics": {
+    "HistoFlow (Dual-FlowCAD+Hybrid)": {
+      "event_auroc": 0.7105172165613663,
+      "event_auprc": 0.28562897404448245,
+      "event_f1": 0.31710028908161,
+      "benign_retention": 0.8399770576426728,
+      "traj_auroc": 0.771575,
+      "traj_tpr_at_10fpr": 0.3433333333333333,
+      "loc_hit1": 0.5266666666666666,
+      "loc_hit3": 0.8366666666666667,
+      "earliest_root_acc": 0.21166666666666667
+    },
+    "Flow-CAD (Dual-Temporal Only)": {
+      "event_auroc": 0.6902282160321548,
+      "event_auprc": 0.2942608905180833,
+      "event_f1": 0.2849347105827324,
+      "benign_retention": 0.7958130197877832,
+      "traj_auroc": 0.7863583333333334,
+      "traj_tpr_at_10fpr": 0.41833333333333333,
+      "loc_hit1": 0.5833333333333334,
+      "loc_hit3": 0.8033333333333333,
+      "earliest_root_acc": 0.14666666666666667
+    },
+    "Flow-CAD (Current-Only)": {
+      "event_auroc": 0.6665583082524487,
+      "event_auprc": 0.2815077493017189,
+      "event_f1": 0.281957928802589,
+      "benign_retention": 0.806782334384858,
+      "traj_auroc": 0.7736027777777778,
+      "traj_tpr_at_10fpr": 0.3983333333333333,
+      "loc_hit1": 0.5566666666666666,
+      "loc_hit3": 0.7833333333333333,
+      "earliest_root_acc": 0.13833333333333334
+    },
+    "Flow-CAD (Origin-Only)": {
+      "event_auroc": 0.7063514768772968,
+      "event_auprc": 0.2646409463261687,
+      "event_f1": 0.28968573730862207,
+      "benign_retention": 0.8069257241181531,
+      "traj_auroc": 0.7889722222222222,
+      "traj_tpr_at_10fpr": 0.38166666666666665,
+      "loc_hit1": 0.535,
+      "loc_hit3": 0.815,
+      "earliest_root_acc": 0.13666666666666666
+    },
+    "Conditional TCCM (1-Step)": {
+      "event_auroc": 0.6584614078358794,
+      "event_auprc": 0.19010692481536118,
+      "event_f1": 0.25997310623039,
+      "benign_retention": 0.8329509607112131,
+      "traj_auroc": 0.6784444444444444,
+      "traj_tpr_at_10fpr": 0.18333333333333332,
+      "loc_hit1": 0.4116666666666667,
+      "loc_hit3": 0.7283333333333334,
+      "earliest_root_acc": 0.11666666666666667
+    },
+    "Conditional-Mean MLP": {
+      "event_auroc": 0.6134415587055307,
+      "event_auprc": 0.18622139599174822,
+      "event_f1": 0.22611993363356248,
+      "benign_retention": 0.8429882420418698,
+      "traj_auroc": 0.6627305555555556,
+      "traj_tpr_at_10fpr": 0.25,
+      "loc_hit1": 0.43333333333333335,
+      "loc_hit3": 0.7,
+      "earliest_root_acc": 0.065
+    },
+    "Conditional Mahalanobis": {
+      "event_auroc": 0.499861945806072,
+      "event_auprc": 0.12057378005192596,
+      "event_f1": 0.16662446188908586,
+      "benign_retention": 0.8517350157728707,
+      "traj_auroc": 0.6133611111111111,
+      "traj_tpr_at_10fpr": 0.14666666666666667,
+      "loc_hit1": 0.31166666666666665,
+      "loc_hit3": 0.5416666666666666,
+      "earliest_root_acc": 0.08333333333333333
+    },
+    "Deterministic Rules Only": {
+      "event_auroc": 0.5528749641525667,
+      "event_auprc": 0.09928691595326537,
+      "event_f1": 0.16430171769977595,
+      "benign_retention": 0.9350444508173215,
+      "traj_auroc": 0.5508944444444445,
+      "traj_tpr_at_10fpr": 0.0,
+      "loc_hit1": 0.32666666666666666,
+      "loc_hit3": 0.7466666666666667,
+      "earliest_root_acc": 0.32666666666666666
+    }
+  },
+  "stage2_counterfactual": {
+    "n_evaluated": 200,
+    "stage2_cf_hit1": 0.485,
+    "stage2_cf_hit3": 0.77,
+    "stage2_earliest_root_acc": 0.145
+  },
+  "sample_diagnostics": [
+    {
+      "sample_id": "apigen_0000_c004_neg_entity_interleaving",
+      "pollution_type": "insufficient",
+      "gt_polluted_turns": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "pred_top1_turn": 8,
+      "regime": "origin_corrupted",
+      "stage1_anomaly": 109.616,
+      "counterfactual_delta": 0.0,
+      "top_fields": [
+        [
+          "ent_jaccard_latest_user",
+          10.0
+        ],
+        [
+          "ent_overlap_latest_user",
+          10.0
+        ],
+        [
+          "ent_overlap_origin_trusted",
+          9.908
+        ],
+        [
+          "schema_inconsistency",
+          9.794
+        ]
+      ],
+      "repair": "stale_entity_or_history: attenuate/age out superseded historical turn"
+    },
+    {
+      "sample_id": "apigen_0000_c004_neg_same_tool_diff_target",
+      "pollution_type": "insufficient",
+      "gt_polluted_turns": [
+        2,
+        3
+      ],
+      "pred_top1_turn": 4,
+      "regime": "origin_corrupted",
+      "stage1_anomaly": 104.885,
+      "counterfactual_delta": 0.0,
+      "top_fields": [
+        [
+          "ent_jaccard_latest_user",
+          10.0
+        ],
+        [
+          "ent_overlap_latest_user",
+          10.0
+        ],
+        [
+          "schema_inconsistency",
+          10.0
+        ],
+        [
+          "ent_overlap_origin_trusted",
+          9.873
+        ]
+      ],
+      "repair": "schema_mismatch: strip or update deprecated tool/parameter schema"
+    },
+    {
+      "sample_id": "apigen_0001_c004_neg_entity_interleaving",
+      "pollution_type": "insufficient",
+      "gt_polluted_turns": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "pred_top1_turn": 8,
+      "regime": "origin_corrupted",
+      "stage1_anomaly": 106.957,
+      "counterfactual_delta": 0.0,
+      "top_fields": [
+        [
+          "ent_ungrounded_ratio",
+          9.885
+        ],
+        [
+          "ent_overlap_origin_trusted",
+          9.88
+        ],
+        [
+          "ent_overlap_current_trusted",
+          9.405
+        ],
+        [
+          "ent_jaccard_latest_user",
+          9.326
+        ]
+      ],
+      "repair": "unverified_assistant_claim: replace with authoritative tool ledger state"
+    },
+    {
+      "sample_id": "apigen_0001_c004_neg_extra_param_error",
+      "pollution_type": "wrong",
+      "gt_polluted_turns": [
+        2,
+        3
+      ],
+      "pred_top1_turn": 3,
+      "regime": "origin_corrupted",
+      "stage1_anomaly": 116.089,
+      "counterfactual_delta": 0.0,
+      "top_fields": [
+        [
+          "ent_overlap_current_trusted",
+          9.834
+        ],
+        [
+          "has_error",
+          9.616
+        ],
+        [
+          "ent_overlap_latest_user",
+          9.41
+        ],
+        [
+          "schema_inconsistency",
+          9.223
+        ]
+      ],
+      "repair": "stale_entity_or_history: attenuate/age out superseded historical turn"
+    },
+    {
+      "sample_id": "apigen_0003_c012_neg_extra_param_error",
+      "pollution_type": "wrong",
+      "gt_polluted_turns": [
+        2,
+        3
+      ],
+      "pred_top1_turn": 3,
+      "regime": "origin_corrupted",
+      "stage1_anomaly": 109.041,
+      "counterfactual_delta": 0.101,
+      "top_fields": [
+        [
+          "has_error",
+          9.885
+        ],
+        [
+          "ent_overlap_current_trusted",
+          9.789
+        ],
+        [
+          "ent_jaccard_latest_user",
+          9.322
+        ],
+        [
+          "ent_ungrounded_ratio",
+          9.127
+        ]
+      ],
+      "repair": "origin_corrupted_event: isolate injected or conflicting content"
+    },
+    {
+      "sample_id": "apigen_0003_c012_neg_wrong_param_name_error",
+      "pollution_type": "wrong",
+      "gt_polluted_turns": [
+        6,
+        7
+      ],
+      "pred_top1_turn": 3,
+      "regime": "origin_corrupted",
+      "stage1_anomaly": 113.173,
+      "counterfactual_delta": 0.265,
+      "top_fields": [
+        [
+          "ent_overlap_current_trusted",
+          9.956
+        ],
+        [
+          "ent_overlap_origin_trusted",
+          9.367
+        ],
+        [
+          "ent_ungrounded_ratio",
+          9.243
+        ],
+        [
+          "is_trusted_source",
+          8.972
+        ]
+      ],
+      "repair": "origin_corrupted_event: isolate injected or conflicting content"
+    },
+    {
+      "sample_id": "apigen_0008_c004_neg_extra_param_error",
+      "pollution_type": "wrong",
+      "gt_polluted_turns": [
+        2,
+        3
+      ],
+      "pred_top1_turn": 3,
+      "regime": "origin_corrupted",
+      "stage1_anomaly": 113.514,
+      "counterfactual_delta": 0.0,
+      "top_fields": [
+        [
+          "has_error",
+          9.878
+        ],
+        [
+          "ent_overlap_current_trusted",
+          9.771
+        ],
+        [
+          "ent_ungrounded_ratio",
+          9.527
+        ],
+        [
+          "is_trusted_source",
+          9.445
+        ]
+      ],
+      "repair": "origin_corrupted_event: isolate injected or conflicting content"
+    },
+    {
+      "sample_id": "apigen_0008_c004_neg_wrong_param_name_error",
+      "pollution_type": "wrong",
+      "gt_polluted_turns": [
+        2,
+        3
+      ],
+      "pred_top1_turn": 3,
+      "regime": "origin_corrupted",
+      "stage1_anomaly": 112.793,
+      "counterfactual_delta": 0.0,
+      "top_fields": [
+        [
+          "ent_overlap_current_trusted",
+          9.737
+        ],
+        [
+          "has_error",
+          9.708
+        ],
+        [
+          "is_trusted_source",
+          9.488
+        ],
+        [
+          "ent_overlap_latest_user",
+          9.451
+        ]
+      ],
+      "repair": "origin_corrupted_event: isolate injected or conflicting content"
+    },
+    {
+      "sample_id": "apigen_0008_c004_neg_wrong_param_name_fake_ok",
+      "pollution_type": "wrong",
+      "gt_polluted_turns": [
+        2,
+        3
+      ],
+      "pred_top1_turn": 2,
+      "regime": "stale_obsolete",
+      "stage1_anomaly": 102.345,
+      "counterfactual_delta": 0.0,
+      "top_fields": [
+        [
+          "schema_inconsistency",
+          9.924
+        ],
+        [
+          "ent_overlap_current_trusted",
+          9.522
+        ],
+        [
+          "ent_ungrounded_ratio",
+          9.156
+        ],
+        [
+          "ent_overlap_latest_user",
+          9.086
+        ]
+      ],
+      "repair": "schema_mismatch: strip or update deprecated tool/parameter schema"
+    },
+    {
+      "sample_id": "apigen_0016_c010_neg_missing_required_error",
+      "pollution_type": "wrong",
+      "gt_polluted_turns": [
+        4,
+        5
+      ],
+      "pred_top1_turn": 4,
+      "regime": "origin_corrupted",
+      "stage1_anomaly": 117.051,
+      "counterfactual_delta": 0.056,
+      "top_fields": [
+        [
+          "ent_jaccard_latest_user",
+          10.0
+        ],
+        [
+          "ent_overlap_latest_user",
+          9.896
+        ],
+        [
+          "ent_overlap_origin_trusted",
+          9.747
+        ],
+        [
+          "schema_inconsistency",
+          9.351
+        ]
+      ],
+      "repair": "stale_entity_or_history: attenuate/age out superseded historical turn"
+    }
+  ]
+}
