@@ -1,0 +1,33 @@
+====================================================================================================
+HistoFlow v2 | backend=hf_attn_dynamics | device=cuda | epochs=150
+Zero-Leakage Seed Audit: fit_seeds=206, cal_seeds=51, ood_seeds=328 | overlap(fit,cal)=0, overlap(fit,ood)=0, overlap(cal,ood)=0
+====================================================================================================
+Loading HF model for internal dynamics extraction: models/Qwen3-8B
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:02<00:10,  2.64s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:06<00:10,  3.44s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:07<00:04,  2.31s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:08<00:01,  1.89s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:09<00:00,  1.31s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:09<00:00,  1.82s/it]
+Extracting features for fit_clean (892 trajs)...
+Extracting features for cal_clean (229 trajs)...
+Extracting features for blind OOD (600 pairs / 1200 trajs)...
+Feature dims: behavior=42 (14 struct + 12 dynamics + 16 PCA), context=46 | fit_events=9860, cal_events=2571, ood_events=15500 (pos=1552)
+
+[Blind OOD Evaluation — Overall Results]
+Method                         | EvAUROC | EvAUPRC | BenRet90 | TrAUROC | TPR@10% |  Hit@1 |  Hit@3
+---------------------------------------------------------------------------------------------------
+HistoFlow v2.1 (PureFlowCal)   |  0.7843 |  0.3648 |    0.427 |  0.8337 |   0.560 |  70.2% |  88.2%
+Flow-CAD (Dual-Temporal)       |  0.7843 |  0.3648 |    0.427 |  0.8337 |   0.560 |  70.2% |  88.2%
+Flow-CAD (Current-Only)        |  0.7841 |  0.3655 |    0.417 |  0.8291 |   0.557 |  72.2% |  87.7%
+Flow-CAD (Origin-Only)         |  0.7677 |  0.3361 |    0.409 |  0.8372 |   0.553 |  66.0% |  87.2%
+TCCM (One-Step Contraction)    |  0.7511 |  0.2434 |    0.428 |  0.7352 |   0.232 |  54.3% |  82.2%
+Conditional-Mean MLP           |  0.6731 |  0.2311 |    0.237 |  0.7457 |   0.405 |  48.5% |  75.0%
+Conditional Mahalanobis        |  0.6674 |  0.1820 |    0.275 |  0.6797 |   0.152 |  39.3% |  68.5%
+Deterministic Rules Only       |  0.5524 |  0.1413 |    0.460 |  0.5504 |   0.000 |  32.3% |  74.0%
+
+[HistoFlow v2 — Per-Pollution-Type Breakdown]
+Pollution Type                 | PosEv | EvAUROC | EvAUPRC | TrAUROC | TPR@10% |  Hit@1 |  Hit@3
+------------------------------------------------------------------------------------------------
+insufficient                   |   844 |  0.7865 |  0.3052 |  0.7907 |   0.415 |  56.5% |  81.7%
+wrong                          |   708 |  0.7997 |  0.3142 |  0.8636 |   0.661 |  79.7% |  92.7%
+
+[Stage II Zero-OOD LOO Counterfactual (N=100)] Stage-I Hit@1=65.0% -> Stage-II LOO Hit@1=65.0% | Hit@3=88.0%
+
+Saved HistoFlow v2 checkpoint -> results/histoflow_v2_1_qwen8b/histoflow_v2_1_qwen8b_ckpt.pt
+Saved metrics JSON -> results/histoflow_v2_1_qwen8b/detector_ood600.json
