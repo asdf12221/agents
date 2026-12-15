@@ -1,0 +1,37 @@
+[INFO] Train clean=1121, Test=1200, Seed overlap=0
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:24<01:12, 24.32s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:35<00:33, 16.68s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:38<00:10, 10.21s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:38<00:00,  6.28s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:38<00:00,  9.61s/it]
+[INFO] Zero-Leakage Seed Audit: fit_seeds=206 (892 trajs), cal_seeds=51 (229 trajs), ood_seeds=328 | overlap(fit,cal)=0, overlap(fit,ood)=0, overlap(cal,ood)=0
+[INFO] Unified v3 single-pass extraction done in 2866.1s
+[INFO] Saved v3 feature cache to results/detector_v3_master_ablation_llama31_8b/v3_features_cache_llama31_8b.npz
+  [Phase 1/3] Feature ablations done in 864.5s
+  [Phase 2/3] Single algorithm ablations done in 248.3s
+  [Phase 3/3] Cross-method combinations done in 362.6s
+
+============================================================================================================================
+Master Detector v3 — 9-Module Individual & Cross-Method Ablation (/home/jingyue/icml2027/models/Llama-3.1-8B-Instruct)
+============================================================================================================================
+Arm                          |  EvAUC |   EvPR |  TrAUC | TPR@10 |      Hit@1 (d) |  Hit@3 | Wrong H@1 | Insuff H@1
+----------------------------------------------------------------------------------------------------------------------------
+00_baseline_v2_1             | 87.45% | 49.17% | 86.15% | 51.50% | 76.83% (   ---) | 96.17% |    82.20% |     69.11%
+01_zero_R3_2_leverage        | 29.86% |  7.55% | 30.19% |  0.50% | 16.50% (-60.33) | 33.67% |    24.01% |      5.69%
+02_zero_R3_5_accel           | 78.09% | 19.98% | 44.46% | 13.00% | 37.00% (-39.83) | 77.33% |    29.10% |     48.37%
+03_zero_R2_1_logitlens       | 70.16% | 16.01% | 39.01% |  5.17% | 26.67% (-50.17) | 75.33% |    25.99% |     27.64%
+04_feat_plus_R1_3_qk_ent     | 85.08% | 45.05% | 86.48% | 59.00% | 72.00% ( -4.83) | 92.83% |    82.77% |     56.50%
+05_feat_plus_R2_1_logitlens  | 82.52% | 43.53% | 84.82% | 53.50% | 70.50% ( -6.33) | 92.67% |    79.66% |     57.32%
+06_feat_plus_R2_5_head_sp    | 84.13% | 47.00% | 86.02% | 58.50% | 75.17% ( -1.67) | 94.17% |    86.16% |     59.35%
+07_feat_plus_R3_2_leverage   | 85.62% | 47.24% | 83.76% | 44.33% | 73.17% ( -3.67) | 94.67% |    80.79% |     62.20%
+08_feat_plus_R3_5_accel      | 86.37% | 47.69% | 83.05% | 44.50% | 71.67% ( -5.17) | 95.00% |    76.27% |     65.04%
+09_feat_ALL_5_blocks         | 85.92% | 47.86% | 84.75% | 56.50% | 71.50% ( -5.33) | 94.50% |    81.92% |     56.50%
+10_alg_R2_2_copula           | 85.21% | 43.93% | 84.43% | 49.67% | 71.33% ( -5.50) | 94.00% |    75.99% |     64.63%
+11_alg_R2_3_mondrian         | 86.23% | 40.55% | 81.91% | 47.67% | 68.17% ( -8.67) | 94.33% |    71.75% |     63.01%
+12_alg_R2_4_pullback         | 70.91% | 26.80% | 72.81% | 37.00% | 50.17% (-26.67) | 81.50% |    55.93% |     41.87%
+13_alg_R1_2_causal_seq       | 87.70% | 51.61% | 87.66% | 62.17% | 74.00% ( -2.83) | 94.83% |    76.27% |     70.73%
+14_cross_ALLf_Copula         | 85.71% | 47.00% | 83.76% | 49.33% | 71.67% ( -5.17) | 93.67% |    76.84% |     64.23%
+15_cross_ALLf_Mondrian       | 86.24% | 44.84% | 83.78% | 53.33% | 72.17% ( -4.67) | 94.17% |    81.64% |     58.54%
+16_cross_ALLf_Pullback       | 68.31% | 21.63% | 67.67% | 23.33% | 41.83% (-35.00) | 77.83% |    42.94% |     40.24%
+17_cross_ALLf_CausalSeq      | 90.05% | 50.23% | 89.22% | 62.50% | 73.00% ( -3.83) | 94.83% |    70.90% |     76.02%
+18_cross_ALLf_Cop_Mon_PB     | 81.64% | 36.28% | 78.97% | 38.33% | 60.00% (-16.83) | 89.17% |    65.82% |     51.63%
+19_cross_ALLf_Seq_Cop_Mon    | 86.27% | 36.47% | 83.32% | 39.00% | 61.17% (-15.67) | 91.67% |    60.17% |     62.60%
+20_cross_GRAND_ALL_9         | 85.72% | 37.25% | 82.98% | 44.00% | 62.83% (-14.00) | 92.83% |    62.99% |     62.60%
+
+[INFO] Saved master ablation JSON to results/detector_v3_master_ablation_llama31_8b/master_ablation_ood600.json
