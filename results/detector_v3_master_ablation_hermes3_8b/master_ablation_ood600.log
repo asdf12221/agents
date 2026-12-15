@@ -1,0 +1,37 @@
+[INFO] Train clean=1121, Test=1200, Seed overlap=0
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.09it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.02it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.02it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.39it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.24it/s]
+[INFO] Zero-Leakage Seed Audit: fit_seeds=206 (892 trajs), cal_seeds=51 (229 trajs), ood_seeds=328 | overlap(fit,cal)=0, overlap(fit,ood)=0, overlap(cal,ood)=0
+[INFO] Unified v3 single-pass extraction done in 3280.2s
+[INFO] Saved v3 feature cache to results/detector_v3_master_ablation_hermes3_8b/v3_features_cache_hermes3_8b.npz
+  [Phase 1/3] Feature ablations done in 762.1s
+  [Phase 2/3] Single algorithm ablations done in 216.8s
+  [Phase 3/3] Cross-method combinations done in 327.1s
+
+============================================================================================================================
+Master Detector v3 — 9-Module Individual & Cross-Method Ablation (models/Hermes-3-Llama-3.1-8B)
+============================================================================================================================
+Arm                          |  EvAUC |   EvPR |  TrAUC | TPR@10 |      Hit@1 (d) |  Hit@3 | Wrong H@1 | Insuff H@1
+----------------------------------------------------------------------------------------------------------------------------
+00_baseline_v2_1             | 87.35% | 50.43% | 87.09% | 64.17% | 76.00% (   ---) | 95.67% |    78.53% |     72.36%
+01_zero_R3_2_leverage        | 39.08% |  7.99% | 33.07% |  2.00% | 13.00% (-63.00) | 42.50% |     8.19% |     19.92%
+02_zero_R3_5_accel           | 69.22% | 16.42% | 64.63% | 26.50% | 32.67% (-43.33) | 64.17% |    32.20% |     33.33%
+03_zero_R2_1_logitlens       | 72.56% | 15.55% | 43.09% |  6.50% | 17.50% (-58.50) | 74.17% |    18.08% |     16.67%
+04_feat_plus_R1_3_qk_ent     | 85.94% | 44.73% | 81.80% | 43.17% | 67.83% ( -8.17) | 93.33% |    75.71% |     56.50%
+05_feat_plus_R2_1_logitlens  | 80.02% | 37.03% | 81.83% | 51.17% | 67.00% ( -9.00) | 87.83% |    79.10% |     49.59%
+06_feat_plus_R2_5_head_sp    | 84.00% | 42.22% | 81.31% | 41.67% | 70.50% ( -5.50) | 93.00% |    78.53% |     58.94%
+07_feat_plus_R3_2_leverage   | 83.77% | 43.96% | 83.37% | 57.33% | 69.67% ( -6.33) | 92.50% |    78.53% |     56.91%
+08_feat_plus_R3_5_accel      | 86.56% | 48.31% | 85.99% | 57.83% | 76.17% ( +0.17) | 94.83% |    82.77% |     66.67%
+09_feat_ALL_5_blocks         | 85.64% | 47.22% | 84.71% | 55.50% | 75.67% ( -0.33) | 94.00% |    80.79% |     68.29%
+10_alg_R2_2_copula           | 84.65% | 42.92% | 82.50% | 49.00% | 67.67% ( -8.33) | 92.50% |    69.21% |     65.45%
+11_alg_R2_3_mondrian         | 84.34% | 38.71% | 82.78% | 45.17% | 69.67% ( -6.33) | 92.83% |    75.14% |     61.79%
+12_alg_R2_4_pullback         | 70.69% | 27.91% | 74.55% | 40.17% | 53.17% (-22.83) | 80.33% |    55.37% |     50.00%
+13_alg_R1_2_causal_seq       | 89.36% | 52.85% | 91.19% | 74.67% | 76.50% ( +0.50) | 93.83% |    72.88% |     81.71%
+14_cross_ALLf_Copula         | 88.22% | 51.93% | 85.92% | 56.00% | 77.33% ( +1.33) | 95.50% |    80.23% |     73.17%
+15_cross_ALLf_Mondrian       | 84.28% | 39.08% | 82.41% | 53.33% | 71.83% ( -4.17) | 92.67% |    76.27% |     65.45%
+16_cross_ALLf_Pullback       | 70.41% | 25.87% | 70.79% | 29.17% | 47.33% (-28.67) | 80.50% |    52.26% |     40.24%
+17_cross_ALLf_CausalSeq      | 89.56% | 55.13% | 89.27% | 65.00% | 75.00% ( -1.00) | 95.83% |    68.64% |     84.15%
+18_cross_ALLf_Cop_Mon_PB     | 83.68% | 38.69% | 78.76% | 40.83% | 62.33% (-13.67) | 90.83% |    66.95% |     55.69%
+19_cross_ALLf_Seq_Cop_Mon    | 83.43% | 28.99% | 81.40% | 25.67% | 51.33% (-24.67) | 89.83% |    46.33% |     58.54%
+20_cross_GRAND_ALL_9         | 83.73% | 35.26% | 84.30% | 50.67% | 58.83% (-17.17) | 90.83% |    50.28% |     71.14%
+
+[INFO] Saved master ablation JSON to results/detector_v3_master_ablation_hermes3_8b/master_ablation_ood600.json
