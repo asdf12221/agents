@@ -1,0 +1,29 @@
+[INFO] Train clean trajs=1121, Test trajs=1200, Seed overlap=0
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:38<00:38, 38.67s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:38<00:00, 16.01s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:38<00:00, 19.41s/it]
+[INFO] Zero-Leakage Seed Audit: fit_seeds=206 (892 trajs), cal_seeds=51 (229 trajs), ood_seeds=328 | overlap(fit,cal)=0, overlap(fit,ood)=0, overlap(cal,ood)=0
+[INFO] Feature extraction done in 220.1s | behavior_dim=42
+[INFO] Saved feature cache to results/histoflow_fm_ablation_qwen1_7b/features_cache_qwen1_7b.npz
+[INFO] Running factorial FM ablation on cuda | b_dim=42 (dyn+struct=26, pca=16), c_dim=46
+  [1/4] Joint ReLU (Baseline + Upgrade A) done in 141.1s
+  [2/4] Factorized ReLU (B1 + A+B1) done in 271.0s
+  [3/4] Joint SiLU Exact CNF NLL (B2 + A+B2) done in 258.9s
+  [4/4] Factorized SiLU Exact CNF NLL (B1+B2 + ALL) done in 383.0s
+
+========================================================================================================================
+Flow Matching Math Upgrades Ablation (OOD-600) — models/Qwen3-1.7B
+========================================================================================================================
+Arm                        |  EvAUC |   EvPR |  TrAUC | TPR@10 |      Hit@1 (d) |  Hit@3 | Wrong H@1 | Insuff H@1
+------------------------------------------------------------------------------------------------------------------------
+0_baseline_u01             | 78.22% | 35.72% | 79.79% | 43.33% | 62.50% (   ---) | 86.83% |    75.42% |     43.90%
+1_A_near_t50_95            | 79.79% | 38.32% | 80.72% | 43.67% | 65.00% ( +2.50) | 89.33% |    78.25% |     45.93%
+2_A_near_t70_95            | 80.66% | 40.07% | 81.49% | 48.50% | 67.50% ( +5.00) | 90.17% |    79.94% |     49.59%
+3_B1_factorized_u01        | 79.01% | 37.46% | 82.01% | 51.17% | 71.00% ( +8.50) | 90.17% |    79.94% |     58.13%
+3a_B1_dyn_only_u01         | 81.51% | 38.53% | 80.06% | 43.50% | 67.00% ( +4.50) | 92.50% |    72.60% |     58.94%
+4_B2_exact_cnf_nll         | 78.83% | 34.49% | 76.99% | 40.17% | 58.50% ( -4.00) | 88.50% |    70.06% |     41.87%
+5_AB1_fact_near_t50        | 81.47% | 41.55% | 83.25% | 54.67% | 74.17% (+11.67) | 92.50% |    82.49% |     62.20%
+5a_AB1_dyn_only_t50        | 83.23% | 42.11% | 81.42% | 46.83% | 71.50% ( +9.00) | 92.83% |    75.42% |     65.85%
+6_B1B2_fact_exact_cnf      | 80.68% | 39.24% | 77.48% | 43.83% | 68.83% ( +6.33) | 92.67% |    80.79% |     51.63%
+7_AB2_near_plus_cnf        | 80.31% | 37.46% | 81.13% | 50.50% | 64.83% ( +2.33) | 89.00% |    78.53% |     45.12%
+8_ALL_fact_near_cnf        | 82.05% | 43.11% | 81.87% | 53.83% | 76.50% (+14.00) | 94.00% |    87.85% |     60.16%
+
+[INFO] Saved ablation JSON to results/histoflow_fm_ablation_qwen1_7b/fm_ablation_ood600.json
