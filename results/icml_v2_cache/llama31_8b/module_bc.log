@@ -1,0 +1,41 @@
+Console preview for first training seed 42
+
+=== Module B1-B4 Interaction I ===
+I = +19.36% ± 0.00%
+
+=== Module B5-B9 Venn (Point vs Seq) ===
+{
+  "all": {
+    "both": 394,
+    "only_A": 80,
+    "only_B": 86,
+    "neither": 40,
+    "total": 600
+  },
+  "wrong": {
+    "both": 255,
+    "only_A": 52,
+    "only_B": 36,
+    "neither": 11,
+    "total": 354
+  },
+  "insufficient": {
+    "both": 139,
+    "only_A": 28,
+    "only_B": 50,
+    "neither": 29,
+    "total": 246
+  }
+}
+
+=== Module B10 History Intervention ===
+  test_orig                 Hit@1=80.00%  W-H1=82.20%  I-H1=76.83%
+  test_shuffled             Hit@1=39.50%  W-H1=35.59%  I-H1=45.12%
+  test_reversed             Hit@1=46.17%  W-H1=47.74%  I-H1=43.90%
+  test_prev_only            Hit@1=54.50%  W-H1=51.13%  I-H1=59.35%
+  test_no_history           Hit@1=28.00%  W-H1=12.99%  I-H1=49.59%
+  train_and_test_shuffled   Hit@1=80.83%  W-H1=86.16%  I-H1=73.17%
+
+=== Module C Online Single-Request Latency (36d Dual) ===
+{'n_trajs_measured': 40, 'p50_ms': 4934.762579505332, 'p95_ms': 6827.228030876722, 'mean_ms': 5083.740026858868}
+Saved: results/icml_v2_cache/llama31_8b/module_bc_summary.json
