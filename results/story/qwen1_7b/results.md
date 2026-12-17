@@ -2,6 +2,45 @@
 
 表中概率转为 %，差值为百分点。缺失的运行不作推断。
 
+## M5 定位
+
+来源 results/icml_v2_cache/qwen1_7b/module_a_36d_summary.json
+
+| 方法 | Hit@1 | Traj AUC |
+| --- | --- | --- |
+| A0_Random | 21.39 | 54.58 |
+| A1_Recency | 0.00 | 50.00 |
+| A2_Mahalanobis | 44.33 | 65.42 |
+| A3_kNN | 60.78 | 71.44 |
+| A4_IsolationForest | 41.22 | 65.03 |
+| A5_GMM | 65.44 | 74.54 |
+| A6_Autoencoder | 69.83 | 77.74 |
+| A7_RealNVP | 66.00 | 77.13 |
+| A8_GRU_NextEvent | 60.17 | 75.45 |
+| A3_kNN_JointContext | 55.72 | 63.19 |
+| A6_Autoencoder_JointContext | 57.72 | 63.64 |
+| A7_RealNVP_JointContext | 45.39 | 63.96 |
+| A8_GRU_NextEvent_JointContext | 14.61 | 54.55 |
+| A9_PointFlow | 80.67 | 87.94 |
+| A10_SeqFlow | 76.61 | 90.00 |
+| A11_DualFlow | 84.00 | 91.28 |
+
+## M7 门控
+
+来源 results/icml_v2_cache/qwen1_7b/module_a_36d_summary.json
+
+| 种子 | 预算 | 校准组 | 干净触发 | 污染触发 |
+| --- | --- | --- | --- | --- |
+| 42 | alpha_01 | 25 | — | — |
+| 42 | alpha_05 | 25 | 6.40 | 75.00 |
+| 42 | alpha_10 | 25 | 10.98 | 91.46 |
+| 43 | alpha_01 | 25 | — | — |
+| 43 | alpha_05 | 25 | 3.35 | 52.74 |
+| 43 | alpha_10 | 25 | 6.10 | 75.00 |
+| 44 | alpha_01 | 25 | — | — |
+| 44 | alpha_05 | 25 | 2.13 | 53.05 |
+| 44 | alpha_10 | 25 | 3.05 | 62.50 |
+
 ## M2 匹配 99/1552
 
 来源 results/story/qwen1_7b/evidence/evidence.json
