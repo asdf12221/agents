@@ -160,8 +160,25 @@ def main():
                 def profile(ids,bounds,field):
                     ranges=[bounds[q[field]] for q in relevant]
                     if any(not 0<=a<b<=len(ids) for a,b in ranges): raise ValueError("invalid layer span")
-                    z=model(input_ids=torch.tensor([ids],device=dev),use_cache=False,output_hidden_states=True,logits_to_keep=1)
-                    return np.asarray(layer_features(z.hidden_states,ranges))
+                    if len(ids)<=1024:
+                        z=model(input_ids=torch.tensor([ids],device=dev),use_cache=False,output_hidden_states=True,logits_to_keep=1)
+                        return np.asarray(layer_features(z.hidden_states,ranges))
+                    kv=None; sums=None
+                    for s in range(0,len(ids),1024):
+                        e=min(len(ids),s+1024)
+                        z=model(input_ids=torch.tensor([ids[s:e]],device=dev),past_key_values=kv,use_cache=True,output_hidden_states=True,logits_to_keep=1)
+                        kv=z.past_key_values
+                        if sums is None:
+                            sums=[torch.zeros((len(ranges),l.size(-1)),device=dev,dtype=torch.float32) for l in z.hidden_states[1:]]
+                        for li,l in enumerate(z.hidden_states[1:]):
+                            for ri,(a,b) in enumerate(ranges):
+                                lo,hi=max(a,s),min(b,e)
+                                if lo<hi: sums[li][ri]+=l[0,lo-s:hi-s].float().sum(0)
+                        del z
+                    del kv
+                    lens=torch.tensor([b-a for a,b in ranges],device=dev,dtype=torch.float32).unsqueeze(-1)
+                    x=torch.nn.functional.normalize(torch.stack([sm/lens for sm in sums]),dim=-1)
+                    return torch.diff(x,n=2,dim=0).norm(dim=-1).T.cpu().numpy()
                 diff=profile(y,ys,"poll_msg")-profile(x,xs,"clean_msg")
                 layer_diffs.extend(diff)
                 layer_groups.extend([g]*len(diff))

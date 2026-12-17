@@ -38,10 +38,19 @@ def sync(device):
     if device.type=="cuda": torch.cuda.synchronize(device)
 
 
-def prefill(model, ids):
+def prefill(model, ids, chunk_size=1024):
     if len(ids)<2: raise ValueError("empty prefix")
-    return model(input_ids=torch.tensor([ids[:-1]],device=model.device),
-                 use_cache=True,logits_to_keep=1).past_key_values
+    prefix=ids[:-1]
+    if len(prefix)<=chunk_size:
+        return model(input_ids=torch.tensor([prefix],device=model.device),
+                     use_cache=True,logits_to_keep=1).past_key_values
+    kv=None
+    for s in range(0,len(prefix),chunk_size):
+        out=model(input_ids=torch.tensor([prefix[s:s+chunk_size]],device=model.device),
+                  past_key_values=kv,use_cache=True,logits_to_keep=1)
+        kv=out.past_key_values
+        del out
+    return kv
 
 
 def decode(model,tok,cache,suffix,limit,spans=(),op="vanilla",strength=1.0):
