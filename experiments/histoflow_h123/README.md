@@ -1,6 +1,8 @@
 # HistoFlow | H1–H3 跨数据实验
 
-**新一轮先读 [0.976 探针复核与行为诊断](PROBE976.md)**。旧运行可以直接补算绝对准确率。Controlled 拟合和校准现在为每个来源保留两条干净查询。
+**最新实验** [同一历史切换权威来源，区分冲突识别与决策失败](RESOLUTION.md)。从仓库根目录执行 `bash experiments/histoflow_h123/resolution_pilot.sh` 运行 Qwen3-1.7B 先导实验。
+
+**上轮复核见 [0.976 探针复核与行为诊断](PROBE976.md)**。旧运行可以直接补算绝对准确率。Controlled 拟合和校准现在为每个来源保留两条干净查询。
 
 从仓库根目录运行。建议 Python 3.11/3.12，单卡 BF16，Qwen3 全注意力模型目录。只读取本地权重。先按机器安装 torch 2.7.1，再安装依赖。旧版 ContextPollute 三项检验仍在 [legacy.md](legacy.md)。两套命令的输出目录分开。
 
