@@ -50,7 +50,7 @@ def tokenize(tok,r):
 
 
 def contribution(module,weights,cache,layer,index):
-    v=cache.value_cache[layer]
+    v=cache.layers[layer].values if hasattr(cache,"layers") else cache.value_cache[layer]
     ix=torch.as_tensor(index,device=v.device)
     a=weights.index_select(-1,ix)
     b=v.index_select(-2,ix).repeat_interleave(a.shape[1]//v.shape[1],dim=1)

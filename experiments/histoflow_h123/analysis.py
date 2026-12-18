@@ -7,7 +7,8 @@ from design import dump
 
 def summary(x,groups,B=10000):
     bins=defaultdict(list)
-    for v,g in zip(x,groups,strict=True): bins[g].append(v)
+    if len(x)!=len(groups): raise ValueError("length mismatch")
+    for v,g in zip(x,groups): bins[g].append(v)
     a=np.array([np.mean(v) for v in bins.values()])
     if not np.isfinite(a).all(): raise ValueError("nonfinite statistic")
     out=dict(n_groups=len(a),mean=float(a.mean()))

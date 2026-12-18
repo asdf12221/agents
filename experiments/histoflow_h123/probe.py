@@ -60,7 +60,7 @@ class Probe:
         stats={"base":score(o)} if gold else {}
         if not parts: return states,stats
         a=o.attentions[self.layer][0]
-        v=o.past_key_values.value_cache[self.layer][0]
+        v=(o.past_key_values.layers[self.layer].values if hasattr(o.past_key_values,"layers") else o.past_key_values.value_cache[self.layer])[0]
         v=v.repeat_interleave(a.shape[0]//v.shape[0],dim=0)
         def flatten(t): return t.transpose(0,1).reshape(1,q.size(1),-1)
         if not torch.allclose(flatten(a@v).float(),captured[0].float(),atol=.002,rtol=.02):

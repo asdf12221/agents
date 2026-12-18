@@ -89,7 +89,7 @@ def paired(values,g):
 
 def corr(x,y):
     if len(x)<3 or np.ptp(x)==0 or np.ptp(y)==0: return None
-    return float(spearmanr(x,y).statistic)
+    return float(spearmanr(x,y)[0])
 
 
 def geometry(data,view):
