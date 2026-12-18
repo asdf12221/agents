@@ -1,0 +1,49 @@
+{
+  "args": {
+    "input": "outputs/resolution/pilot_paired.jsonl",
+    "out": "outputs/resolution/qwen1_7b/pilot/run",
+    "model": "models/Qwen3-1.7B",
+    "device": "cuda",
+    "chunk": 512,
+    "decode": 64,
+    "seed": 42,
+    "layer": null,
+    "h3": 4,
+    "audit": false
+  },
+  "count": 384,
+  "design": {
+    "seed": 731,
+    "n": 24,
+    "loads": [
+      0,
+      6
+    ],
+    "counts": {
+      "agree": 96,
+      "missing": 96,
+      "other": 96,
+      "conflict": 96
+    },
+    "sha256": "bde19c39aee314188d382b04ccf6b0435ec6ad2044516b2af287a19924ecff7b"
+  },
+  "selected": [
+    "switch-731-20",
+    "switch-731-9",
+    "switch-731-13",
+    "switch-731-5"
+  ],
+  "template": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+  "hf": "4.56.2",
+  "torch": "2.6.0+cu124",
+  "code": {
+    "resolution_data": "aa0fffe8c9f4b6e51d11c5e6043062a5d6b68a681ff53989be33bc131db02444",
+    "resolution_run": "627626f872b728a0bfc97ef25d020c3ffb456a1a725ed80153baaa6616b5e3de",
+    "datasets_h123": "7c23ca95ec1cb4c34e2f679f38bcc62d170ce1b0a168a45f69bcf53ac28ec88c",
+    "measure": "9f776cfd90627bd86c25f3be24622418aaff8bfadc69e7b424ba9b0542a838b0",
+    "probe": "4bccc6c8c39b18965a16c8e9a038f4d817585da01e7809bfd8d3ac190fb1a294",
+    "design": "a29ee7e3a4560b62d071866da2be4b3a24b4a28ddab79eef6fcaff3aa1277fc4"
+  },
+  "layer": 14,
+  "layers": 28
+}
