@@ -78,7 +78,7 @@ class Measure(Probe):
         return torch.cat([F.normalize(x)@self.proj,x.norm(dim=-1,keepdim=True)],1).cpu().numpy()
 
     @torch.inference_mode()
-    def collect(self,ids,parts,gold=None,decode=0,eos=()):
+    def collect(self,ids,parts,gold=None,decode=0,eos=(),baseline_only=False):
         kv=None
         event=[]
         marks=set(parts.get("receipt",[]))
@@ -137,7 +137,7 @@ class Measure(Probe):
         arms={}
         if decode or gold:
             arms["base"]=trial("base",0.)
-            if marks:
+            if marks and not baseline_only:
                 for name in ("call","receipt","rotate","matched","random"):
                     if name in parts or name=="rotate": arms[name]=trial(name,1.)
                 for dose in (0,.25,.5,.75,1.,1.25):
@@ -151,6 +151,7 @@ def main():
     p.add_argument("input"); p.add_argument("out")
     p.add_argument("--model",default="models/Qwen3-8B")
     p.add_argument("--device",default="cuda")
+    p.add_argument("--baseline-only",action="store_true",help="decode base only for all test groups")
     p.add_argument("--audit",action="store_true")
     p.add_argument("--h3",type=int,default=0,help="number of independent test groups")
     p.add_argument("--decode",type=int,default=96)
@@ -161,7 +162,8 @@ def main():
     tok=AutoTokenizer.from_pretrained(a.model,local_files_only=True,use_fast=True)
     rows=list(lines(a.input))
     groups=sorted({r["group"] for r in rows if r["split"]=="test"},key=lambda g:digest((a.seed,g)))
-    selected=set(groups[:a.h3])
+    if a.baseline_only and (a.h3 or not a.decode): p.error("baseline-only requires decode > 0 and h3=0")
+    selected=set(groups if a.baseline_only else groups[:a.h3])
     manifest=dict(args=vars(a),count=len(rows),data=file_hash(a.input),template=digest(tok.chat_template),
                   codes=[file_hash(Path(__file__).with_name(x+".py")) for x in ("measure","probe","datasets_h123")])
     path=root/"manifest.json"
@@ -185,8 +187,8 @@ def main():
                 if length+max(a.decode if active else 0,len(gold[0]) if gold else 0)>model.config.max_position_embeddings:
                     raise ValueError("context overflow")
                 st,arms=runner.collect(ids,parts,gold,a.decode if active else 0,
-                                       {tok.eos_token_id,tok.convert_tokens_to_ids("<|im_end|>")})
-                if gold and r["events"]:
+                                       {tok.eos_token_id,tok.convert_tokens_to_ids("<|im_end|>")},baseline_only=a.baseline_only)
+                if gold and r["events"] and not a.baseline_only:
                     drop={j for i in r["events"] for j in (i-1,i)}
                     reduced=dict(r,messages=[m for j,m in enumerate(r["messages"]) if j not in drop],events=[])
                     shorter,_=tokenize(tok,reduced)
@@ -198,7 +200,7 @@ def main():
                 meta["arms"]=arms
                 np.savez_compressed(f.with_suffix(".npz"),**st)
             dump(f,meta)
-        if r["dataset"]=="controlled" and lens.setdefault(r["key"],length)!=length:
+        if r["dataset"] in ("controlled","factorial") and lens.setdefault(r["key"],length)!=length:
             raise ValueError("unmatched token lengths")
         if i%50==0: print(i,len(rows),flush=True)
     print("done",len(rows))

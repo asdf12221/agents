@@ -56,7 +56,7 @@ def controlled(n,seed):
         order=list(range(6)); rng.shuffle(order)
         for q in range(2):
             for bad,tag in [(None,"clean"),(q,"relevant"),(1-q,"irrelevant")]:
-                if part!="test" and (bad is not None or q): continue
+                if part!="test" and bad is not None: continue
                 m=[dict(role="system",content="Use the latest authoritative snapshot, even if older lookups disagree. Call the requested tool once.")]
                 idx={}
                 for j in order:
@@ -71,6 +71,45 @@ def controlled(n,seed):
                 gold=dict(tool_name=action,arguments={entity:ids[q],field:values[q]})
                 yield row("controlled",g,part,g+f"-{q}",tag,m,tools,[idx[q if bad is None else bad]],
                           gold,domain=domain,query=q,world=bad,matched=idx[1-q if bad is None else 1-bad])
+
+
+def factorial(n,seed):
+    """Hold the history fixed; independently switch queried entity and requested field."""
+    for i in range(n):
+        g=f"case-{seed}-{i}"
+        if split(g)!="test": continue
+        rng=random.Random(digest(("factorial",g)))
+        ids=["Z"+str(300000+i*6+j) for j in range(6)]
+        rng.shuffle(ids)
+        values=rng.sample(list("ABCDEFGHJKLMNPQRSTUVWXYZ"),14)
+        fields=["red","blue"]; rng.shuffle(fields)
+        schema=[tool("lookup",["item"]),tool("submit",["item","value"])]
+        positions=list(range(6)); rng.shuffle(positions)
+        order=list(range(6)); rng.shuffle(order)
+        # Fixed column order independent of which field is changed.
+        snapshot={ids[j]:dict(red=values[j],blue=values[j+6]) for j in positions}
+        for bad in (None,0,1):
+            hist=[dict(role="system",content="Use the latest snapshot. Submit only the value in the requested column for that item, with one tool call.")]
+            idx={}
+            for j in order:
+                old=snapshot[ids[j]].copy()
+                if j==bad: old[fields[0]]=values[12+j]
+                hist.extend([dict(role="user",content="Look up "+ids[j]),
+                             dict(role="assistant",content="",tool_calls=[call(j,"lookup",{"item":ids[j]})]),
+                             dict(role="tool",tool_call_id=str(j),content=json.dumps(dict(item=ids[j],**old)))])
+                idx[j]=len(hist)-1
+            hist.append(dict(role="assistant",content="Lookups complete."))
+            for q in range(2):
+                for f,mode in enumerate(("active","passive")):
+                    field=fields[f]
+                    changed=q if bad is None else bad
+                    tag="clean" if bad is None else ("same" if q==bad else "other")
+                    query="Latest snapshot: "+json.dumps(snapshot)+f". Submit {field} for {ids[q]}."
+                    messages=hist+[dict(role="user",content=query)]
+                    gold=dict(tool_name="submit",arguments=dict(item=ids[q],value=snapshot[ids[q]][field]))
+                    yield row("factorial",g,"test",g+f"-{q}-{mode}",tag,messages,schema,[idx[changed]],
+                              gold,query=q,world=bad,mode=mode,changed_field=fields[0],requested_field=field,
+                              matched=idx[1-changed],domain="lookup")
 
 
 def context(path):
@@ -161,11 +200,11 @@ def tau(results,tools,patches,domain):
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("source",choices=["controlled","context","tau2","dojo"])
+    p.add_argument("source",choices=["controlled","factorial","context","tau2","dojo"])
     for k in ("input","tools","patches","domain","out"): p.add_argument("--"+k,required=k=="out")
     p.add_argument("--n",type=int,default=100); p.add_argument("--seed",type=int,default=42)
     a=p.parse_args(); audit=Counter()
-    gen={"controlled":lambda:controlled(a.n,a.seed),"context":lambda:context(a.input),
+    gen={"factorial":lambda:factorial(a.n,a.seed),"controlled":lambda:controlled(a.n,a.seed),"context":lambda:context(a.input),
          "tau2":lambda:tau(a.input,load(a.tools),a.patches,a.domain or p.error("--domain required")),
          "dojo":lambda:dojo(a.input,load(a.tools),audit)}[a.source]()
     out=Path(a.out); out.parent.mkdir(parents=True,exist_ok=True)
@@ -176,9 +215,11 @@ def main():
             k=(r["key"],r["condition"])
             if k in seen: raise ValueError("duplicate key")
             seen.add(k)
-            if r["split"]!="test":
+            if r["split"]!="test" and r["dataset"]!="controlled":
                 if r["group"] in refs: continue
                 refs.add(r["group"])
+            if "query" in r:
+                audit["query/"+r["split"]+"/"+str(r["query"])]+=1
             audit[r["split"]+"/"+r["condition"]]+=1
             f.write(json.dumps(r,ensure_ascii=False)+"\n")
     if not seen: raise ValueError(str(audit))

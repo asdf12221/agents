@@ -199,7 +199,9 @@ def main():
         configs.add((m["args"]["model"],m["args"]["seed"],m["template"],m["args"]["layer"],m["args"]["decode"]))
         for i in range(m["count"]):
             f=path/f"{i:06d}.json"; r=load(f)
-            ds=r["dataset"]; k=(ds,r["key"],r["condition"])
+            ds=r["dataset"]
+            if ds=="factorial": raise ValueError("run decode976.py for factorial rows")
+            k=(ds,r["key"],r["condition"])
             if k in seen: raise ValueError("duplicate input")
             seen.add(k)
             if splits.setdefault((ds,r["group"]),r["split"])!=r["split"]: raise ValueError("split overlap")
@@ -209,7 +211,9 @@ def main():
                     if metric in external: vals[metric]=float(external[metric])
             with np.load(f.with_suffix(".npz")) as z: data[ds].append((r,dict(z)))
     if replay or len(configs)!=1: raise ValueError("unmatched scores or incompatible model settings")
+    from outcomes import report
     out=evaluate(data,args.flow)
+    out["outcomes"]=report(r for items in data.values() for r,_ in items)
     if not out["contrasts"]: raise ValueError("no test pairs")
     dump(args.out,out)
     print(len(out["contrasts"]),"contrasts,",len(out["transfer"]),"transfer entries")
