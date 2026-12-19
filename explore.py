@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import hashlib
 import importlib
 import json
 import subprocess
@@ -81,14 +82,17 @@ def report(folder):
 
 
 def hashes(part):
-    from design import file_hash
-
     files = [
-        Path(__file__),
+        Path(__file__).resolve(),
         *(ROOT / "explorations" / (s + ".py") for s in ("design_pairs", "metrics", PARTS[part])),
         *sorted(LAB.glob("*.py")),
     ]
-    return {p.relative_to(ROOT).as_posix(): file_hash(p) for p in files}
+    return {
+        p.relative_to(ROOT).as_posix(): hashlib.sha256(
+            p.read_text(encoding="utf8").encode("utf8")
+        ).hexdigest()
+        for p in files
+    }
 
 
 def run(a):
@@ -103,21 +107,26 @@ def run(a):
 
     tok = AutoTokenizer.from_pretrained(a.model, local_files_only=True, use_fast=True)
     cfg = AutoConfig.from_pretrained(a.model, local_files_only=True)
-    git = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True)
+    try:
+        git = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True)
+        revision = git.stdout.strip() or "unknown"
+    except FileNotFoundError:
+        revision = "unknown"
     model_dir = Path(a.model)
     meta = dict(
         torch=str(torch.__version__),
         hf=transformers.__version__,
-        git=git.stdout.strip() or "unknown",
+        git=revision,
         config=file_hash(model_dir / "config.json"),
         vocab=digest(sorted(tok.get_vocab().items())),
         template=digest(tok.chat_template),
     )
     tag = f"{a.stage}-{a.style}-g{a.gap}-s{a.seed}-n{a.n}" + ("-audit" if a.audit else "")
     out = a.out / model_dir.resolve().name / tag
-    context = None
+    model = None
     with torch.inference_mode():
         for part in dict.fromkeys(a.parts):
+            context = None
             mod = importlib.import_module("explorations." + PARTS[part])
             folder = out / part
             settings = {k: v for k, v in vars(a).items() if k not in ("out", "parts", "report")}
@@ -135,7 +144,9 @@ def run(a):
                 for chunk in chunks:
                     if not a.audit:
                         if context is None:
-                            context = Context(model_for(a.model, a.device), tok, a)
+                            if model is None:
+                                model = model_for(a.model, a.device)
+                            context = Context(model, tok, argparse.Namespace(**settings, part=part))
                         context.start(chunk[0][1], cut)
                     for row in chunk:
                         records.append(row[0] if a.audit else mod.collect(context, row))
