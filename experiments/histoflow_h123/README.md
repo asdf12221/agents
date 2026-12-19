@@ -1,6 +1,14 @@
 # HistoFlow | H1–H3 跨数据实验
 
-**最新探索** [参数值前的局部竞争与跨字段来源延续](DISCOVERY.md)。运行 `bash experiments/histoflow_h123/discover.sh`，不训练模型。
+**当前研究** [为什么正确证据会失去对大语言模型决策的控制力？](SOURCE_CONTROL.md) · [四项研究、统计协议与运行命令](SOURCE_CONTROL_RUN.md)。从仓库根目录运行以下命令，第一行只需 Python 标准库，后两行使用下文环境和本地模型。
+
+~~~bash
+python experiments/histoflow_h123/pollution_history.py
+python experiments/histoflow_h123/test_pollution.py models/Qwen3-1.7B --tiny
+python experiments/histoflow_h123/pollution_suite.py --model models/Qwen3-1.7B --stage pilot --parts s1 cue
+~~~
+
+**局部干预** [参数值前的局部竞争与跨字段来源延续](DISCOVERY.md)。运行 `bash experiments/histoflow_h123/discover.sh`，不训练模型。
 
 **来源解析实验** [实体、来源与位置的独立对照](SOURCE_STUDY.md)。从根目录运行 `bash experiments/histoflow_h123/source_study.sh`，无需训练。
 
