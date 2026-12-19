@@ -22,7 +22,7 @@ def python(*args):
 
 class Mainline(unittest.TestCase):
     def test_local_document_links(self):
-        docs = [*ROOT.glob("*.md"), *LAB.glob("*.md"), ROOT / "results/README.md"]
+        docs = [*ROOT.glob("*.md"), *LAB.glob("*.md"), *(ROOT / "results").glob("*.md")]
         for page in docs:
             for ref in re.findall(r"\]\(([^)]+)\)", page.read_text(encoding="utf8")):
                 link = urlsplit(ref)

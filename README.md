@@ -2,7 +2,7 @@
 
 *Why Does Correct Evidence Lose Control of LLM Decisions?*
 
-[当前进度](STATUS.md) · [研究主线](experiments/histoflow_h123/SOURCE_CONTROL.md) · [实验协议](experiments/histoflow_h123/SOURCE_CONTROL_RUN.md) · [证据索引](results/README.md) · [代码地图](experiments/histoflow_h123/README.md)
+[当前进度](STATUS.md) · [研究主线](experiments/histoflow_h123/SOURCE_CONTROL.md) · [实验协议](experiments/histoflow_h123/SOURCE_CONTROL_RUN.md) · [筛选后的发现](results/FINDINGS.md) · [证据索引](results/README.md) · [代码地图](experiments/histoflow_h123/README.md)
 
 同一个物品，较早的来源 B 给出 6，较晚的来源 A 给出 1。用户明确改问 B，模型对 1 的偏好减弱了，提交的参数却仍是 1。[查看这个真实样本](results/source_study/qwen4b/confirm/run/paired.csv)
 
@@ -37,7 +37,7 @@ python run.py --model models/Qwen3-1.7B --stage smoke --parts all --audit
 python run.py --model models/Qwen3-1.7B --stage smoke --parts core rival cue
 ~~~
 
-第一批先导、正式验证前的检查项和未完成工作以 [STATUS.md](STATUS.md) 为准。启动器支持按任务续跑，默认将本地输出写到 `outputs/source_control/`。提交实验结果时按[证据索引](results/README.md)保存出处。
+已完成的先导、正式验证前的检查项和未完成工作以 [STATUS.md](STATUS.md) 为准。启动器支持按任务续跑，默认将本地输出写到 `outputs/source_control/`。提交实验结果时按[证据索引](results/README.md)保存出处。
 
 ## 协作入口
 
