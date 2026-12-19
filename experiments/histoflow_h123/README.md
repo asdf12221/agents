@@ -1,6 +1,8 @@
 # HistoFlow | H1–H3 跨数据实验
 
-**当前实验** [条件 Flow Matching、反事实方向与恢复能力的逐项验证](COUNTERFLOW.md)。用 `bash experiments/histoflow_h123/counterflow.sh` 启动先导。加 `EDIT=1` 运行激活干预。
+**完整探索** [三项原假设与七个延伸问题的独立验证](DEEP_STUDY.md)。运行 `bash experiments/histoflow_h123/deep_suite.sh`，可沿用已有 Flow 目录。
+
+**基础实验** [条件 Flow Matching、反事实方向与恢复能力的逐项验证](COUNTERFLOW.md)。用 `bash experiments/histoflow_h123/counterflow.sh` 启动先导。加 `EDIT=1` 运行激活干预。
 
 **上轮实验** [同一历史切换权威来源，区分冲突识别与决策失败](RESOLUTION.md)。从仓库根目录执行 `bash experiments/histoflow_h123/resolution_pilot.sh` 运行 Qwen3-1.7B 先导实验。
 
