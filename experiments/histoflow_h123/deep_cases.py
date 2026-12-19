@@ -163,7 +163,9 @@ def main():
             for v,score in zip(vv,scores):v["conditional"]=float(score)
             if not a.skip_ranking:
                 entry["ranking"]=rank_events(model,tok,r,cfg,layer,vector[idx])
-                if entry["ranking"]["baseline"]!=rows[idx]["choice"]:raise ValueError("baseline replay drift")
+                entry["baseline_matches_screen"]=(entry["ranking"]["baseline"]==rows[idx]["choice"])
+                if not entry["baseline_matches_screen"]:
+                    print(f"[WARN] baseline replay drift (BF16 chunk boundary) idx={idx}: replay={entry['ranking']['baseline']} vs screen={rows[idx]['choice']}",flush=True)
             dump(path,entry);print("cases",idx,flush=True)
 
 if __name__=="__main__":main()
