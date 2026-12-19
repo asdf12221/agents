@@ -1,6 +1,8 @@
 # HistoFlow | H1–H3 跨数据实验
 
-**最新实验** [同一历史切换权威来源，区分冲突识别与决策失败](RESOLUTION.md)。从仓库根目录执行 `bash experiments/histoflow_h123/resolution_pilot.sh` 运行 Qwen3-1.7B 先导实验。
+**当前实验** [条件 Flow Matching、反事实方向与恢复能力的逐项验证](COUNTERFLOW.md)。用 `bash experiments/histoflow_h123/counterflow.sh` 启动先导。加 `EDIT=1` 运行激活干预。
+
+**上轮实验** [同一历史切换权威来源，区分冲突识别与决策失败](RESOLUTION.md)。从仓库根目录执行 `bash experiments/histoflow_h123/resolution_pilot.sh` 运行 Qwen3-1.7B 先导实验。
 
 **上轮复核见 [0.976 探针复核与行为诊断](PROBE976.md)**。旧运行可以直接补算绝对准确率。Controlled 拟合和校准现在为每个来源保留两条干净查询。
 
