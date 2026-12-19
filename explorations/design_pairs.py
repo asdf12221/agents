@@ -31,7 +31,9 @@ def anchor(task, first):
         middle.remove(z)
         blocks.append([z, x, y] if first else [y, x, z])
     order = blocks[0] + middle + blocks[1]
-    remap = dict(zip(order, ids, strict=True))
+    if len(order) != len(ids):
+        raise ValueError("order and ids length mismatch")
+    remap = dict(zip(order, ids))
     m[1:-2] = [msg for j in order for msg in triplets[j]]
     for k in ("trusted", "trusted_other", "matched"):
         task[k] = remap[task[k]]
@@ -117,12 +119,12 @@ def batch(tok, part, seed, i, gap, style):
         if cue in ("none", "neutral"):
             ref = selector.setdefault((v, o, alt, slot), ids)
             expected = int(d != 0 or q != 1)
-            if sum(a != b for a, b in zip(ref, ids, strict=True)) != expected:
+            if len(ref) != len(ids) or sum(a != b for a, b in zip(ref, ids)) != expected:
                 raise ValueError("Expected one selector edit")
         if part == "cue":
             key = (d, q, v, o, alt, slot)
             prev = hints.setdefault(key, [])
-            if any(sum(a != b for a, b in zip(ref, ids, strict=True)) != 1 for ref in prev):
+            if any(len(ref) != len(ids) or sum(a != b for a, b in zip(ref, ids)) != 1 for ref in prev):
                 raise ValueError("Expected one hint edit")
             prev.append(ids)
         m.update(

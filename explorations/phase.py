@@ -26,7 +26,7 @@ def move(ctx, spans, coords):
     early, late = sorted(spans, key=lambda e: e[0])
     a, b = coords
     delta = late[0] - early[0]
-    if delta <= 0 or any(y - x != delta for x, y in zip(early, late, strict=True)):
+    if delta <= 0 or len(early) != len(late) or any(y - x != delta for x, y in zip(early, late)):
         raise ValueError("The two events must be translations")
     if a != b and abs(a - b) * delta <= early[-1] - early[0]:
         raise ValueError("Noncoincident phase control overlaps. Increase gap.")
