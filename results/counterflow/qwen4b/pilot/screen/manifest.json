@@ -1,0 +1,40 @@
+{
+  "args": {
+    "input": "outputs/counterflow/qwen4b/pilot/input.jsonl",
+    "out": "outputs/counterflow/qwen4b/pilot/screen",
+    "model": "models/Qwen3-4B",
+    "device": "cuda",
+    "chunk": 512,
+    "limit": 80,
+    "audit": false
+  },
+  "design": {
+    "families": 12,
+    "seed": 8231,
+    "levels": [
+      "direct",
+      "similar",
+      "route",
+      "chain"
+    ],
+    "gap": 6,
+    "groups": {
+      "direct/copy": 12,
+      "direct/mapped": 12,
+      "similar/copy": 12,
+      "similar/mapped": 12,
+      "route/copy": 12,
+      "route/mapped": 12,
+      "chain/copy": 12,
+      "chain/mapped": 12
+    },
+    "sha256": "21f6d74318ebd210fbc1cb952f806d8840a95d5857d79547a0c92ab42edf50aa"
+  },
+  "template": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+  "hf": "4.56.2",
+  "code": {
+    "binding_data": "f2bff9d97f11eb0eda3b71a6e078e255bb26eed53bec453e664c7b9a7e870a04",
+    "binding_screen": "58c676883139a39ad323506fe777566a519641f4e6885e6fbddcb33a35eaf086",
+    "measure": "9f776cfd90627bd86c25f3be24622418aaff8bfadc69e7b424ba9b0542a838b0"
+  }
+}
