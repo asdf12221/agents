@@ -12,3 +12,10 @@ runs/
 *.safetensors
 *.sqlite
 *.sqlite3
+
+# Local inference, test runs, and projected hidden states
+/outputs/
+/third_party/
+.ruff_cache/
+*.npy
+*.partial

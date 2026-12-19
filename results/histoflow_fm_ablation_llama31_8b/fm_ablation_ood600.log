@@ -1,29 +1,0 @@
-[INFO] Train clean trajs=1121, Test trajs=1200, Seed overlap=0
-Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:24<01:13, 24.44s/it]Loading checkpoint shards:  50%|█████     | 2/4 [01:04<01:06, 33.40s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [01:26<00:28, 28.16s/it]Loading checkpoint shards: 100%|██████████| 4/4 [01:31<00:00, 19.24s/it]Loading checkpoint shards: 100%|██████████| 4/4 [01:31<00:00, 22.90s/it]
-[INFO] Zero-Leakage Seed Audit: fit_seeds=206 (892 trajs), cal_seeds=51 (229 trajs), ood_seeds=328 | overlap(fit,cal)=0, overlap(fit,ood)=0, overlap(cal,ood)=0
-[INFO] Feature extraction done in 584.2s | behavior_dim=42
-[INFO] Saved feature cache to results/histoflow_fm_ablation_llama31_8b/features_cache_llama31_8b.npz
-[INFO] Running factorial FM ablation on cuda | b_dim=42 (dyn+struct=26, pca=16), c_dim=46
-  [1/4] Joint ReLU (Baseline + Upgrade A) done in 139.7s
-  [2/4] Factorized ReLU (B1 + A+B1) done in 282.7s
-  [3/4] Joint SiLU Exact CNF NLL (B2 + A+B2) done in 231.3s
-  [4/4] Factorized SiLU Exact CNF NLL (B1+B2 + ALL) done in 379.5s
-
-========================================================================================================================
-Flow Matching Math Upgrades Ablation (OOD-600) — /home/jingyue/icml2027/models/Llama-3.1-8B-Instruct
-========================================================================================================================
-Arm                        |  EvAUC |   EvPR |  TrAUC | TPR@10 |      Hit@1 (d) |  Hit@3 | Wrong H@1 | Insuff H@1
-------------------------------------------------------------------------------------------------------------------------
-0_baseline_u01             | 78.41% | 38.52% | 81.46% | 55.00% | 68.33% (   ---) | 88.33% |    79.94% |     51.63%
-1_A_near_t50_95            | 80.60% | 40.99% | 82.39% | 54.50% | 71.50% ( +3.17) | 91.17% |    80.23% |     58.94%
-2_A_near_t70_95            | 82.24% | 43.14% | 83.19% | 53.50% | 74.33% ( +6.00) | 93.17% |    81.07% |     64.63%
-3_B1_factorized_u01        | 80.56% | 38.93% | 79.08% | 48.67% | 64.83% ( -3.50) | 90.17% |    75.14% |     50.00%
-3a_B1_dyn_only_u01         | 84.90% | 44.40% | 80.29% | 48.17% | 69.33% ( +1.00) | 92.17% |    74.58% |     61.79%
-4_B2_exact_cnf_nll         | 84.38% | 44.08% | 80.43% | 40.83% | 72.33% ( +4.00) | 92.83% |    80.23% |     60.98%
-5_AB1_fact_near_t50        | 82.33% | 41.85% | 80.97% | 49.00% | 68.33% ( +0.00) | 91.83% |    77.40% |     55.28%
-5a_AB1_dyn_only_t50        | 85.53% | 45.05% | 80.01% | 45.83% | 69.50% ( +1.17) | 94.17% |    73.73% |     63.41%
-6_B1B2_fact_exact_cnf      | 85.89% | 51.35% | 84.78% | 61.17% | 77.17% ( +8.83) | 94.00% |    87.29% |     62.60%
-7_AB2_near_plus_cnf        | 83.66% | 44.30% | 82.84% | 59.33% | 75.83% ( +7.50) | 93.33% |    85.59% |     61.79%
-8_ALL_fact_near_cnf        | 85.30% | 49.68% | 84.16% | 63.83% | 76.83% ( +8.50) | 93.67% |    86.44% |     63.01%
-
-[INFO] Saved ablation JSON to results/histoflow_fm_ablation_llama31_8b/fm_ablation_ood600.json

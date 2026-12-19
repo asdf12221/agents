@@ -2,11 +2,11 @@
 
 [研究问题和旧证据](SOURCE_CONTROL.md) · [启动程序](pollution_suite.py) · [生成与审计](pollution_design.py) · [干预](pollution_intervene.py) · [统计](pollution_report.py)
 
-这是一份提交到 Git 的前瞻性分析计划。先导用于检查实现、估算资源与方差。正式实验开始前记录提交号、权重版本、主模型、样本量与任何偏离。正式数据只在设计冻结后运行一次。当前没有新一轮预训练模型的实验结果。
+这是一份提交到 Git 的前瞻性分析计划。先导用于检查实现、估算资源与方差。正式实验开始前记录提交号、权重版本、主模型、样本量与任何偏离。正式数据只在设计冻结后运行一次。最新批次和结论见[进度页](../../STATUS.md)。
 
 ## 先跑哪一批
 
-从仓库根目录运行。沿用 Python 3.11 或 3.12、PyTorch 2.7.1、Transformers 4.53.3 和本地权重。默认单卡 BF16、eager attention、批量 1，CPU 用 FP32。合成任务在线生成，无需下载基准。主实验使用 Qwen3 完整注意力和原生 ChatML，关闭 thinking。为了节省开销，先用 1.7B 检查流程。
+从仓库根目录运行。下文的 `python "$E/pollution_suite.py"` 可等价替换为 `python run.py`。使用 Python 3.11 或 3.12、PyTorch 2.7.1、Transformers 4.53.3 和本地权重。默认单卡 BF16、eager attention、批量 1，CPU 用 FP32。合成任务在线生成，无需下载基准。主实验使用 Qwen3 完整注意力和原生 ChatML，关闭 thinking。为了节省开销，先用 1.7B 检查流程。
 
 ~~~bash
 E=experiments/histoflow_h123
@@ -125,6 +125,6 @@ python "$E/pollution_suite.py" --model "$M" --parts external --input outputs/cp_
 
 - `overview-<部件>.csv` 汇总本次选择的标量。`primary=1` 标出预设主对比，只有主设置的 confirm 用于正式推断。`reports-<部件>.zip` 收集本次命令的 JSON、CSV 和总览。不同部件组合各有自己的压缩包。
 - Study 1–3 各部件的 `paired.csv` 为逐条件信息，`family_stats.csv` 为逐任务标量，`summary.json` 含曲线及区间。逐任务 JSON 保存干预明细。`transfer` 与 `external` 用逐任务 JSON 和汇总。`trace/readouts.json` 与 `probe_oof.csv` 为跨折读数。投影 `.npy` 留在本地，未收入结果包，重算探针前需保留。
-- 离线复算可用 `python "$E/pollution_report.py" <部件目录>` 与 `python "$E/pollution_probe.py" <trace目录>`。`pollution_history.py` 读取原仓库 `results/source_study`，输出 12 行旧结果。已有模型的干预效果和本轮随机模型的测试日志必须分开保存。
+- 离线复算可用 `python "$E/pollution_report.py" <部件目录>` 与 `python "$E/pollution_probe.py" <trace目录>`。`pollution_history.py` 读取 `results/source_study`，输出 12 行旧结果。已有模型的干预效果和本轮随机模型的测试日志必须分开保存。
 
 回传时优先保留每批的 `reports-*.zip`、模型版本和命令。若个别部件中止，保留已完成的任务和异常信息，不用删除失败任务重建一批。

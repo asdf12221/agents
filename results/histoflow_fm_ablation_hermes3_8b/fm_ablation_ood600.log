@@ -1,29 +1,0 @@
-[INFO] Train clean trajs=1121, Test trajs=1200, Seed overlap=0
-Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [01:26<04:20, 86.73s/it]Loading checkpoint shards:  50%|█████     | 2/4 [01:45<01:33, 46.75s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [01:50<00:27, 27.56s/it]Loading checkpoint shards: 100%|██████████| 4/4 [01:50<00:00, 16.79s/it]Loading checkpoint shards: 100%|██████████| 4/4 [01:50<00:00, 27.62s/it]
-[INFO] Zero-Leakage Seed Audit: fit_seeds=206 (892 trajs), cal_seeds=51 (229 trajs), ood_seeds=328 | overlap(fit,cal)=0, overlap(fit,ood)=0, overlap(cal,ood)=0
-[INFO] Feature extraction done in 607.7s | behavior_dim=42
-[INFO] Saved feature cache to results/histoflow_fm_ablation_hermes3_8b/features_cache_hermes3_8b.npz
-[INFO] Running factorial FM ablation on cuda | b_dim=42 (dyn+struct=26, pca=16), c_dim=46
-  [1/4] Joint ReLU (Baseline + Upgrade A) done in 147.1s
-  [2/4] Factorized ReLU (B1 + A+B1) done in 280.7s
-  [3/4] Joint SiLU Exact CNF NLL (B2 + A+B2) done in 231.8s
-  [4/4] Factorized SiLU Exact CNF NLL (B1+B2 + ALL) done in 379.0s
-
-========================================================================================================================
-Flow Matching Math Upgrades Ablation (OOD-600) — models/Hermes-3-Llama-3.1-8B
-========================================================================================================================
-Arm                        |  EvAUC |   EvPR |  TrAUC | TPR@10 |      Hit@1 (d) |  Hit@3 | Wrong H@1 | Insuff H@1
-------------------------------------------------------------------------------------------------------------------------
-0_baseline_u01             | 78.09% | 38.42% | 82.07% | 55.83% | 66.00% (   ---) | 86.17% |    77.97% |     48.78%
-1_A_near_t50_95            | 81.16% | 41.56% | 81.55% | 55.17% | 68.17% ( +2.17) | 89.50% |    78.81% |     52.85%
-2_A_near_t70_95            | 82.64% | 43.43% | 82.21% | 54.00% | 70.00% ( +4.00) | 91.83% |    78.53% |     57.72%
-3_B1_factorized_u01        | 81.48% | 42.65% | 82.92% | 57.83% | 69.83% ( +3.83) | 91.33% |    80.79% |     54.07%
-3a_B1_dyn_only_u01         | 84.65% | 45.74% | 78.39% | 45.50% | 70.83% ( +4.83) | 91.83% |    76.27% |     63.01%
-4_B2_exact_cnf_nll         | 84.89% | 44.82% | 80.99% | 51.17% | 74.00% ( +8.00) | 92.83% |    81.36% |     63.41%
-5_AB1_fact_near_t50        | 83.23% | 46.17% | 84.02% | 61.67% | 74.50% ( +8.50) | 91.83% |    86.16% |     57.72%
-5a_AB1_dyn_only_t50        | 85.55% | 47.62% | 79.71% | 43.00% | 71.50% ( +5.50) | 94.17% |    78.81% |     60.98%
-6_B1B2_fact_exact_cnf      | 86.30% | 49.40% | 84.26% | 53.50% | 74.50% ( +8.50) | 94.67% |    83.90% |     60.98%
-7_AB2_near_plus_cnf        | 84.07% | 45.92% | 82.77% | 60.33% | 74.17% ( +8.17) | 92.17% |    84.46% |     59.35%
-8_ALL_fact_near_cnf        | 85.78% | 49.79% | 85.38% | 65.00% | 76.17% (+10.17) | 93.67% |    87.85% |     59.35%
-
-[INFO] Saved ablation JSON to results/histoflow_fm_ablation_hermes3_8b/fm_ablation_ood600.json
