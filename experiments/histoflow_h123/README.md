@@ -1,5 +1,7 @@
 # HistoFlow | H1–H3 跨数据实验
 
+**当前机理探究** [实体、来源与位置的独立对照](SOURCE_STUDY.md)。从根目录运行 `bash experiments/histoflow_h123/source_study.sh`，无需训练。
+
 **完整探索** [三项原假设与七个延伸问题的独立验证](DEEP_STUDY.md)。运行 `bash experiments/histoflow_h123/deep_suite.sh`，可沿用已有 Flow 目录。
 
 **基础实验** [条件 Flow Matching、反事实方向与恢复能力的逐项验证](COUNTERFLOW.md)。用 `bash experiments/histoflow_h123/counterflow.sh` 启动先导。加 `EDIT=1` 运行激活干预。
