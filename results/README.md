@@ -1,5 +1,7 @@
 # 证据索引
 
+[分支复算](../explorations/history/README.md)包含布局分组、相位干预和提示敏感性，记录来自同一批先导。分支假设和新增运行说明见[探索索引](../explorations/README.md)。
+
 [筛选后的历史发现](FINDINGS.md)只收录跨设置仍成立的评测结论。以下材料用于解释研究动机、查证先导和追溯原始记录。`confirm`、`pilot` 描述各自实验的批次。当前判断见 [STATUS.md](../STATUS.md)。
 
 ## 四项研究的先导结果

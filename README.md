@@ -2,7 +2,7 @@
 
 *Why Does Correct Evidence Lose Control of LLM Decisions?*
 
-[当前进度](STATUS.md) · [研究主线](experiments/histoflow_h123/SOURCE_CONTROL.md) · [实验协议](experiments/histoflow_h123/SOURCE_CONTROL_RUN.md) · [筛选后的发现](results/FINDINGS.md) · [证据索引](results/README.md) · [代码地图](experiments/histoflow_h123/README.md)
+[分支探索与候选](explorations/README.md) · [当前进度](STATUS.md) · [研究主线](experiments/histoflow_h123/SOURCE_CONTROL.md) · [实验协议](experiments/histoflow_h123/SOURCE_CONTROL_RUN.md) · [筛选后的发现](results/FINDINGS.md) · [证据索引](results/README.md) · [代码地图](experiments/histoflow_h123/README.md)
 
 同一个物品，较早的来源 B 给出 6，较晚的来源 A 给出 1。用户明确改问 B，模型对 1 的偏好减弱了，提交的参数却仍是 1。[查看这个真实样本](results/source_study/qwen4b/confirm/run/paired.csv)
 
