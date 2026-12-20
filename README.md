@@ -2,7 +2,23 @@
 
 *Why Does Correct Evidence Lose Control of LLM Decisions?*
 
-## 本轮实验 · 当答案逐渐确定时，请求还在控制选择吗？
+## 本轮实验 · 来源选择与后层干预
+
+[研究叙事、实验与反证](mechanisms/README.md) · [已有四批数据的跨模型配对结果](results/CROSS_MODEL.md) · [上轮复核](results/DYNAMICS_PILOT.md)
+
+优先运行自然前缀追踪。每个模型依次加载到同一张卡。先导后再决定独立复核样本量。
+
+~~~bash
+python -m pip install -r requirements.txt
+python cross_mechanisms.py models/Qwen3-8B models/Qwen3-4B --stage smoke --audit --parts track bridge joint
+python cross_mechanisms.py models/Qwen3-8B models/Qwen3-4B --stage smoke --parts track bridge joint
+python cross_mechanisms.py models/Qwen3-8B models/Qwen3-4B --stage pilot --parts track
+python run_mechanisms.py --model models/Qwen3-8B --stage pilot --parts bridge joint
+~~~
+
+三部件分别跟踪请求控制逐对变化、检验来源到数字的注意力路径、区分相邻层方向反转与实际抵消。原始 token、读数与干预明细都在 `outputs/mechanisms/` 下。新批次尚未使用预训练模型运行。
+
+## 上一轮实验 · 当答案逐渐确定时，请求还在控制选择吗？
 
 [H1–H4 叙事与实验协议](dynamics/README.md) · [上一轮复核](results/PILOT_REVIEW.md) · [运行入口](run_dynamics.py)
 
