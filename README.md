@@ -2,6 +2,23 @@
 
 *Why Does Correct Evidence Lose Control of LLM Decisions?*
 
+## 本轮实验 · 当答案逐渐确定时，请求还在控制选择吗？
+
+[H1–H4 叙事与实验协议](dynamics/README.md) · [上一轮复核](results/PILOT_REVIEW.md) · [运行入口](run_dynamics.py)
+
+本分支追踪逐层请求控制、生成数字与正确数字的读出差异、证据干预的可改变性、近期状态变化的预测价值。先从仓库根目录运行以下命令。使用本地模型目录。
+
+~~~bash
+python -m pip install -r requirements.txt
+python run_dynamics.py --model models/Qwen3-8B --stage smoke --audit
+python run_dynamics.py --model models/Qwen3-8B --stage smoke
+python run_dynamics.py --model models/Qwen3-8B --stage pilot
+~~~
+
+默认先导 32 个基础任务。只运行 H1、H2、H4 时加 `--parts trace`，单独运行 H3 时加 `--parts edit`。保留 `outputs/dynamics/Qwen3-8B/pilot-native-g6-s843101-n32/` 下的两份压缩包和原目录。
+
+## 原有研究与证据
+
 [分支探索与候选](explorations/README.md) · [当前进度](STATUS.md) · [研究主线](experiments/histoflow_h123/SOURCE_CONTROL.md) · [实验协议](experiments/histoflow_h123/SOURCE_CONTROL_RUN.md) · [筛选后的发现](results/FINDINGS.md) · [证据索引](results/README.md) · [代码地图](experiments/histoflow_h123/README.md)
 
 同一个物品，较早的来源 B 给出 6，较晚的来源 A 给出 1。用户明确改问 B，模型对 1 的偏好减弱了，提交的参数却仍是 1。[查看这个真实样本](results/source_study/qwen4b/confirm/run/paired.csv)
