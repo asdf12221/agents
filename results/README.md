@@ -2,6 +2,10 @@
 
 ## 最新复核
 
+[来源选择与相邻层干预先导](MECHANISMS_PILOT.md)使用 [ca09a29](https://github.com/asdf12221/agents/commit/ca09a29756b997f9de07211639cc1161c1ac78c2) 的 24 个共享基础任务（957202）。8B 减 4B 的零跳 G 为 +26.82 个百分点，98.75% 区间 [17.71, 36.20]。Hermes native 和统一 plain 主检验未通过覆盖要求。运行 [python results/review_mechanisms.py](review_mechanisms.py) 检查逐对转移和模型差表。单模型干预只有汇总。
+
+## 动力学先导及历史对照
+
 [四批既有结果的 8B 与 4B 同任务比较](CROSS_MODEL.md)检查零跳、三跳及两者的模型差。零跳第一位布局带来的正确率增益，8B 比 4B 高 17.19–20.83 个百分点。这里是四个点估计的范围。自然轨迹与干预的独立验证见[新协议](../mechanisms/README.md)。
 
 [动力学先导报告](DYNAMICS_PILOT.md)对应 [fe93f54](https://github.com/asdf12221/agents/commit/fe93f54b3f3796c250e4d2e9f10ac3f238768be7)，种子 843101。三个规模共享 32 个基础任务，H2 和 H4 有 16 个留出任务。8B 的 H2 生成数字与正确数字的读出增幅差为 +36.23 个百分点，98.75% 区间 [30.08, 43.07]。从仓库根目录执行 [`python results/review_dynamics.py`](review_dynamics.py) 可复算六张任务表的 10,482 个标量与区间。

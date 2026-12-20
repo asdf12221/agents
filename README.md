@@ -2,7 +2,19 @@
 
 *Why Does Correct Evidence Lose Control of LLM Decisions?*
 
-## 本轮实验 · 来源选择与后层干预
+## 本轮实验 · 控制的丧失、保持与恢复
+
+[研究叙事与四项检验](retention/README.md) · [运行、测量与交付](retention/RUN.md) · [上轮 24 任务复核](results/MECHANISMS_PILOT.md)
+
+在 4B 和 8B 到 L24 都呈现双向正确偏好的 47 对请求上，最后完整调用双对分别为 11 和 32 对。新实验交换当前位置的残差、保留接收请求的前文缓存，再检验注意力和 MLP 对最终选择的影响。最后测试消除两请求共有的来源偏好能否救回错误，单列原正确请求受到的损害。新一轮尚无预训练模型结论。
+
+~~~bash
+python -m pip install -r requirements.txt
+python cross_retention.py models/Qwen3-8B models/Qwen3-4B models/Hermes-3-Llama-3.1-8B --stage smoke --audit
+python cross_retention.py models/Qwen3-8B models/Qwen3-4B models/Hermes-3-Llama-3.1-8B --stage smoke
+~~~
+
+## 上一轮实验 · 来源选择与后层干预
 
 [研究叙事、实验与反证](mechanisms/README.md) · [已有四批数据的跨模型配对结果](results/CROSS_MODEL.md) · [上轮复核](results/DYNAMICS_PILOT.md)
 
@@ -16,7 +28,7 @@ python cross_mechanisms.py models/Qwen3-8B models/Qwen3-4B --stage pilot --parts
 python run_mechanisms.py --model models/Qwen3-8B --stage pilot --parts bridge joint
 ~~~
 
-三部件分别跟踪请求控制逐对变化、检验来源到数字的注意力路径、区分相邻层方向反转与实际抵消。原始 token、读数与干预明细都在 `outputs/mechanisms/` 下。新批次尚未使用预训练模型运行。
+三部件分别跟踪请求控制逐对变化、检验来源到数字的注意力路径、区分相邻层方向反转与实际抵消。完整运行会写入 `outputs/mechanisms/`。已上传的先导结果为精简报告。
 
 ## 上一轮实验 · 当答案逐渐确定时，请求还在控制选择吗？
 
