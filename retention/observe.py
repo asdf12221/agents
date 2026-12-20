@@ -134,7 +134,9 @@ class Observation:
         read = h.float() @ ctx.model.get_output_embeddings().weight[list(self.pair)].float().T
         mid = (read[:, 0] - read[:, 1]).tolist()
         path = [layer[p]]
-        for a, b in zip(mid, layer[p + 1 :], strict=True):
+        if len(mid) != len(layer[p + 1 :]):
+            raise ValueError("mid/layer length mismatch")
+        for a, b in zip(mid, layer[p + 1 :]):
             path.extend([a, b])
         y = out.logits[0, -1]
         row_score = score(ctx, y, self.pair)
