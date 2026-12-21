@@ -2,6 +2,8 @@
 
 ## 最新复核
 
+[自然竞争、来源布局、双向干预与头平移](COMPETITION_PILOT.md)复核 8e515d7 的 [competition](competition/) 和 [headshift](headshift/) 下 12 份先导与 18 份跨模型比较。运行 [python results/review_competition.py](review_competition.py) 复算主区间及探索对比，需 NumPy 和 pandas。缺少原始压缩记录。
+
 [后段写入与反转](WRITEPATHS_PILOT.md)核对[四模型紧凑结果](writepaths/)和 12 份跨模型报告。48 个发现任务、64 个留出任务。用 [python results/review_writepaths.py](review_writepaths.py) 复算均值、分母、主区间及偏好与移头对比，需 NumPy 和 pandas。缺少原始压缩记录与拟合方向文件。
 
 [自然恢复与人工纠错](RECOVERY_PILOT.md)复核[四模型数据](recovery/)和六份比较，48 个共享任务，种子 1217402。运行 [python results/review_recovery.py](review_recovery.py) 复算主检验、分段依赖和接口交叉结果。仅有紧凑报告。
