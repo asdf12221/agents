@@ -2,7 +2,18 @@
 
 *Why Does Correct Evidence Lose Control of LLM Decisions?*
 
-## 当前主线 · 偏好形成、放大与可逆性
+## 独立实验分支 · 循环平移与工具字段交互
+
+[研究假设、判据和命令](boundaries/README.md) · [实验入口](run_boundaries.py) · [上轮实测](results/COMPETITION_PILOT.md) · [返回自然机制主线](https://github.com/asdf12221/agents/tree/codex/bias-amplification)
+
+本分支使用独立种子与统计目录，验证原生调用的字段交互，拆分组内和边界重分配，并交叉工具定义、助手前缀与系数来源。
+
+~~~bash
+bash run_boundary_suite.sh smoke
+bash run_boundary_suite.sh pilot
+~~~
+
+## 自然机制主线 · 偏好形成、放大与可逆性
 
 [上轮先导复核](results/COMPETITION_PILOT.md) · [本轮叙事与 12 项预设检验](controlprobe/README.md) · [运行与结果交付](controlprobe/RUN.md) · [独立移头实验](https://github.com/asdf12221/agents/tree/codex/head-boundaries)
 
