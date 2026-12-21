@@ -2,6 +2,17 @@
 
 *Why Does Correct Evidence Lose Control of LLM Decisions?*
 
+## 独立实验分支 · 注意力头分配
+
+[移头假设、反证与运行说明](headshift/README.md) · [程序入口](run_headshift.py)
+
+本分支继承自然机制代码，独立实验使用新种子和单独的统计目录。先跑下列两条命令。自然机制主线请切回 codex/natural-competition，避免混用两个分支的运行清单。
+
+~~~bash
+bash run_headshift_suite.sh smoke
+bash run_headshift_suite.sh pilot
+~~~
+
 ## 本轮实验 · 自然选择、位置偏向与双向因果干预
 
 [上轮四模型复核](results/WRITEPATHS_PILOT.md) · [研究叙事与预定检验](competition/README.md) · [运行和结果归档](competition/RUN.md) · [独立循环移头实验](https://github.com/asdf12221/agents/tree/codex/head-permutation/headshift)

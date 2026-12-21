@@ -1,5 +1,7 @@
 # 研究进度
 
+**当前独立分支 codex/head-permutation**　[头分配协议](headshift/README.md)待真实权重先导。第一对比是统一文本下 4B 减 8B 的正向移一位相对原位收益。检查剂量、GQA 组和原生调用，不将它作为自然竞争的证据。
+
 **主线 codex/natural-competition**　[研究计划](competition/README.md)和[运行说明](competition/RUN.md)已就绪。下一轮先导测自然层间竞争、来源偏好成因和双向因果作用。移头实验在 codex/head-permutation 单独检验。
 
 **最近证据**　[四模型 64 任务先导复核](results/WRITEPATHS_PILOT.md)显示，去直接读出的秩四方向未稳定阻断人工救回。纠错路径中后段注意力写入使偏好相对向晚移动，后段 MLP 平均向早。4B 反转主要随头分配、符号和下游响应改变。一次循环移头在 4B、8B 反向，属探索观察。[原协议](writepaths/README.md)的正式验证未启动。
