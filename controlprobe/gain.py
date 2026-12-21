@@ -223,7 +223,7 @@ def evaluate(ctx, prepared, p):
     cut, data, _, _ = prepared
     out = []
     for k in CELLS:
-        row, pair = native(ctx, data["wide", *k], cut, p)
+        row, pair = native(ctx, data[("wide", *k)], cut, p)
         if pair and row["eligible"]:
             row["arms"], row["refs"] = experiment(pair)
         out.append(row)

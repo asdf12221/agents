@@ -187,7 +187,7 @@ def evaluate(ctx, prepared, p):
         fixed = {}
         rows = {}
         for loc in LAYOUTS:
-            ab = data[loc, *key]
+            ab = data[(loc, *key)]
             row, _ = native(ctx, ab, cut, p)
             rows[loc] = row
             out.append(row)
@@ -214,7 +214,7 @@ def metrics(row):
 def combine(table):
     """Each physical contrast contributes once. Positive gain transfers the donor layout."""
     for k in CELLS:
-        w, b, f, r, s, _ = [table[loc, *k] for loc in LAYOUTS]
+        w, b, f, r, s, _ = [table[(loc, *k)] for loc in LAYOUTS]
         w.update(
             loss=w["actual"] - b["actual"],
             rev_loss=r["actual"] - s["actual"],

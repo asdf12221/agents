@@ -41,9 +41,9 @@ class TestProtocol(TestCase):
                         z["F_" + nm + "_" + f] = (
                             1 - i if nm in ("joint", "target", "history") else i
                         )
-                t[loc, *key] = z
+                t[(loc, *key)] = z
         layout.combine(t)
-        z = t["wide", *CELLS[0]]
+        z = t[("wide", *CELLS[0])]
         self.assertEqual(
             (z["loss"], z["fixed_shift"], z["content_specific"], z["hist_interaction"]),
             (1, 1, 1, 0),

@@ -211,7 +211,7 @@ def evaluate(ctx, prepared, p):
     cut, data, _, _ = prepared
     out = []
     for k in CELLS:
-        ab = data["wide", *k]
+        ab = data[("wide", *k)]
         row, pair = native(ctx, ab, cut, p)
         out.append(row)
         if ctx is None:

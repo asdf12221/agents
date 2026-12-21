@@ -151,7 +151,7 @@ def main():
         for key, z in data.items():
             z["group"] = {1: "lost", -1: "gained"}.get(
                 z["loss"],
-                "maintained" if int(base[*key, "wide"]["actual"]) else "unchanged",
+                "maintained" if int(base[(*key, "wide")]["actual"]) else "unchanged",
             )
         dest = folder / (a.stage + "-joined")
         dest.mkdir(parents=True, exist_ok=True)

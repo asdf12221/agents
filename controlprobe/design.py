@@ -94,8 +94,8 @@ def prepare(tok, a, i, limit):
     donors = {}
     if a.study == "layout":
         for (layout, *k), ab in list(data.items()):
-            data["rev_" + layout, *k] = [
-                mirror(tok, row, ref) for row, ref in zip(data["wide", *k], ab)
+            data[("rev_" + layout, *k)] = [
+                mirror(tok, row, ref) for row, ref in zip(data[("wide", *k)], ab)
             ]
     if a.study == "separate":
         other = copy(a)

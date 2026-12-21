@@ -266,7 +266,7 @@ def metrics(row):
 
 def combine(table):
     for k in CELLS:
-        w, b = (table[loc, *k] for loc in LAYOUTS)
+        w, b = (table[(loc, *k)] for loc in LAYOUTS)
         w["layout_loss"] = w["actual"] - b["actual"]
         for tag, arm in [("joint", "pm"), ("S", "S_plus"), ("M", "M_minus")]:
             w[tag + "_closure"] = b[arm + "_net"] - w[arm + "_net"]
