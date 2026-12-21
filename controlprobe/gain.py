@@ -109,7 +109,7 @@ def intervene(
                     )
                 else:
                     dx = frozen[j]
-                new = out[0] + dx
+                new = (out[0].float() + dx.float()).to(out[0].dtype)
                 sent[j] = (new.float() - out[0].float()).clone()
                 return (new, *out[1:])
 
