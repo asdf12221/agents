@@ -2,11 +2,23 @@
 
 *Why Does Correct Evidence Lose Control of LLM Decisions?*
 
-## 本轮实验 · 哪些内部计算让控制恢复？
+## 本轮实验 · 哪些写入让错误消退，哪些计算抵消纠错？
+
+[上轮四模型复核](results/RECOVERY_PILOT.md) · [研究叙事、假设与反证](writepaths/README.md) · [运行与结果归档](writepaths/RUN.md) · [代码入口](run_writepaths.py)
+
+上轮定位到后段 MLP，新一轮在独立任务上检验自然恢复和人工纠错是否共享写入方向，逐项加回其余模块解释单独回放的收益，再拆分修正量与实际写入解释反转。先导检验可行性，正式验证使用不同种子。尚无新一轮实测结论。
+
+~~~bash
+python -m pip install -r requirements.txt
+bash run_writepaths_suite.sh smoke
+bash run_writepaths_suite.sh pilot
+~~~
+
+## 上一轮实验 · 哪些内部计算让控制恢复？
 
 [上轮 32 任务复核](results/RETENTION_PILOT.md) · [研究问题与预定检验](recovery/README.md) · [跨模型运行与交付](recovery/RUN.md) · [代码入口](run_recovery.py)
 
-同时在 L24 双对、L29 失去控制的 21 对请求中，4B 最终恢复 3 对，8B 恢复 14 对。这 21 对只来自 13 个任务。本轮在独立任务上检验后段 MLP 是否参与自然恢复，区分路由干预的作用，匹配错误余量，并交叉交换输入格式、答案前缀与注意力修正量。尚无本轮预训练模型结论。
+上一轮共同失控的 21 对请求中，4B 最终恢复 3 对，8B 恢复 14 对。[本轮 48 任务复核](results/RECOVERY_PILOT.md)中共同失控的 33 对分别恢复 0 和 17 对，只有 18 个任务。干预支持后段 MLP 参与两种恢复，尚不能判定为同一条回路。4B 的接口反转主要随修正量来源迁移。
 
 ~~~bash
 python -m pip install -r requirements.txt

@@ -2,6 +2,8 @@
 
 ## 最新复核
 
+[自然恢复与人工纠错](RECOVERY_PILOT.md)复核[四模型数据](recovery/)和六份比较，48 个共享任务，种子 1217402。运行 [python results/review_recovery.py](review_recovery.py) 复算主检验、分段依赖和接口交叉结果。仅有紧凑报告。
+
 [控制的丧失、保持与恢复](RETENTION_PILOT.md)复核[上传版本 8e8f1b0](https://github.com/asdf12221/agents/commit/8e8f1b0c9240f01fa98d104f1dda6735da835d99)中的[四模型紧凑报告](retention/)。32 个共享任务，种子 1064102。另有两份 24 任务 legacy 重放。运行 [python results/review_retention.py](review_retention.py) 复算汇总、主检验、共同中途丧失与协议交互。未上传逐任务 JSON。
 
 [来源选择与相邻层干预先导](MECHANISMS_PILOT.md)使用 [ca09a29](https://github.com/asdf12221/agents/commit/ca09a29756b997f9de07211639cc1161c1ac78c2) 的 24 个共享基础任务（957202）。8B 减 4B 的零跳 G 为 +26.82 个百分点，98.75% 区间 [17.71, 36.20]。Hermes native 和统一 plain 主检验未通过覆盖要求。运行 [python results/review_mechanisms.py](review_mechanisms.py) 检查逐对转移和模型差表。单模型干预只有汇总。
