@@ -2,11 +2,22 @@
 
 *Why Does Correct Evidence Lose Control of LLM Decisions?*
 
-## 本轮实验 · 哪些写入让错误消退，哪些计算抵消纠错？
+## 本轮实验 · 自然选择、位置偏向与双向因果干预
+
+[上轮四模型复核](results/WRITEPATHS_PILOT.md) · [研究叙事与预定检验](competition/README.md) · [运行和结果归档](competition/RUN.md) · [独立循环移头实验](https://github.com/asdf12221/agents/tree/codex/head-permutation/headshift)
+
+先在未经干预的生成中检验注意力与 MLP 写入的方向，再区分来源身份、数字、位置和相位。最后对顺序成分与请求成分分别做双向编辑。尚无本轮真实模型结果。
+
+~~~bash
+bash run_competition_suite.sh smoke
+bash run_competition_suite.sh pilot
+~~~
+
+## 上一轮实验 · 哪些写入让错误消退，哪些计算抵消纠错？
 
 [上轮四模型复核](results/RECOVERY_PILOT.md) · [研究叙事、假设与反证](writepaths/README.md) · [运行与结果归档](writepaths/RUN.md) · [代码入口](run_writepaths.py)
 
-上轮定位到后段 MLP，新一轮在独立任务上检验自然恢复和人工纠错是否共享写入方向，逐项加回其余模块解释单独回放的收益，再拆分修正量与实际写入解释反转。先导检验可行性，正式验证使用不同种子。尚无新一轮实测结论。
+上轮定位到后段 MLP。[本轮 64 任务先导复核](results/WRITEPATHS_PILOT.md)中，去直接读出的低维方向未稳定阻断人工纠错。后段注意力和 MLP 写入对早晚来源偏好呈相反影响。逐头修正量循环平移在 4B、8B 上反向，尚待独立验证。
 
 ~~~bash
 python -m pip install -r requirements.txt
