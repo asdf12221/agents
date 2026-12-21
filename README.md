@@ -2,22 +2,22 @@
 
 *Why Does Correct Evidence Lose Control of LLM Decisions?*
 
-## 独立实验分支 · 注意力头分配
+## 当前主线 · 偏好形成、放大与可逆性
 
-[移头假设、反证与运行说明](headshift/README.md) · [程序入口](run_headshift.py)
+[上轮先导复核](results/COMPETITION_PILOT.md) · [本轮叙事与 12 项预设检验](controlprobe/README.md) · [运行与结果交付](controlprobe/RUN.md) · [独立移头实验](https://github.com/asdf12221/agents/tree/codex/head-boundaries)
 
-本分支继承自然机制代码，独立实验使用新种子和单独的统计目录。先跑下列两条命令。自然机制主线请切回 codex/natural-competition，避免混用两个分支的运行清单。
+本轮对同一批任务实施双向偏好操纵、布局缓存互换、等剂量请求和顺序成分干预。先导与独立验证分开运行。原始记录和编辑后的完整调用均保留。
 
 ~~~bash
-bash run_headshift_suite.sh smoke
-bash run_headshift_suite.sh pilot
+bash run_control_suite.sh smoke
+bash run_control_suite.sh pilot
 ~~~
 
-## 本轮实验 · 自然选择、位置偏向与双向因果干预
+## 上轮实验 · 自然选择、位置偏向与双向因果干预
 
 [上轮四模型复核](results/WRITEPATHS_PILOT.md) · [研究叙事与预定检验](competition/README.md) · [运行和结果归档](competition/RUN.md) · [独立循环移头实验](https://github.com/asdf12221/agents/tree/codex/head-permutation/headshift)
 
-先在未经干预的生成中检验注意力与 MLP 写入的方向，再区分来源身份、数字、位置和相位。最后对顺序成分与请求成分分别做双向编辑。尚无本轮真实模型结果。
+上轮[自然实验](competition/README.md)与[头分配实验](headshift/README.md)已完成四模型 pilot。旧实验复现命令如下。
 
 ~~~bash
 bash run_competition_suite.sh smoke

@@ -1,5 +1,7 @@
 # 研究进度
 
+**当前主线 codex/bias-amplification**　[三组因果检验](controlprobe/README.md)与[运行说明](controlprobe/RUN.md)已就绪。优先核对偏好操纵第一阶段和缓存回放，随后检验请求与顺序成分在去答案轴后能否分离。等待新权重结果。移头与字段交互单独在 codex/head-boundaries 研究。
+
 **最近复核**　[四模型 64 任务先导](results/COMPETITION_PILOT.md)中，8B 后段 Attention 平均向早、MLP 向晚，与原预测相反。增强 MLP 请求差分救回 50 对，削弱诱错 71 对。固定晚记录移动早记录会显著改变选择。下一步用独立任务检验布局、偏向形成和恢复之间的因果联系，控制答案信息。尚未正式验证。
 
 **分支**　[主线协议](competition/README.md)和[独立移头协议](headshift/README.md)的先导均上传至 codex/head-permutation 的 8e515d7。统一文本正移收益 4B 减 8B 为 +52.73 个百分点，原生完整调用差为 +11.33 个百分点。独立复核字段交互和误伤。
