@@ -2,22 +2,23 @@
 
 *Why Does Correct Evidence Lose Control of LLM Decisions?*
 
-## 独立实验分支 · 循环平移与工具字段交互
+## 本轮主线 · 布局偏好何时形成，错误何时还可逆？
 
-[研究假设、判据和命令](boundaries/README.md) · [实验入口](run_boundaries.py) · [上轮实测](results/COMPETITION_PILOT.md) · [返回自然机制主线](https://github.com/asdf12221/agents/tree/codex/bias-amplification)
+[上轮四模型复核](results/CONTROL_PILOT.md) · [修正后的四格估计](results/LAYOUT_CORRECTED.csv) · [研究叙事与预设检验](layoutpath/README.md) · [运行和交付](layoutpath/RUN.md) · [实验入口](run_layoutpath.py)
 
-本分支使用独立种子与统计目录，验证原生调用的字段交互，拆分组内和边界重分配，并交叉工具定义、助手前缀与系数来源。
+8B 上轮有 221 对请求因布局变化从两问均正确变成两问均选晚记录。新一轮分开干预处理请求时和预测数字时的历史读取，在同一对输入上切断并回放候选方向，再用相同剂量检验四个深度的可逆性。正式权重结果待测。循环平移分支已归档。
 
 ~~~bash
-bash run_boundary_suite.sh smoke
-bash run_boundary_suite.sh pilot
+bash run_layoutpath_suite.sh smoke
+bash run_layoutpath_suite.sh pilot
+python pack_control.py --out outputs/layoutpath --stage pilot --dest layoutpath_pilot.zip
 ~~~
 
-## 自然机制主线 · 偏好形成、放大与可逆性
+## 历史轮次 · 偏好放大和请求控制
 
 [上轮先导复核](results/COMPETITION_PILOT.md) · [本轮叙事与 12 项预设检验](controlprobe/README.md) · [运行与结果交付](controlprobe/RUN.md) · [独立移头实验](https://github.com/asdf12221/agents/tree/codex/head-boundaries)
 
-本轮对同一批任务实施双向偏好操纵、布局缓存互换、等剂量请求和顺序成分干预。先导与独立验证分开运行。原始记录和编辑后的完整调用均保留。
+上轮对同一批任务实施双向偏好操纵、布局缓存互换、等剂量请求和顺序成分干预。[实测结果](results/CONTROL_PILOT.md)已复核。历史 hist_interaction 字段作废，使用 [repair_layout.py](repair_layout.py) 复算。
 
 ~~~bash
 bash run_control_suite.sh smoke

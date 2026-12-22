@@ -2,6 +2,8 @@
 
 ## 最新复核
 
+[布局测量修正表](LAYOUT_CORRECTED.csv)由 [repair_layout.py](../repair_layout.py) 从四份 pilot-layout/pairs.csv 独立复算，每模型 512 对、64 个任务。使用标准四格交互和分方向变化。历史 hist_interaction 作废，原始数据未改写。[新实验协议](../layoutpath/README.md)的正式结果尚未产生。
+
 [偏好放大、布局交换、成分可分离性与头边界](CONTROL_PILOT.md)复核 ae38cd8 的 [controlprobe](controlprobe/) 与 [boundaries](boundaries/)。用 [python results/review_control.py](review_control.py) 检查 86 个紧凑文件、16 个运行清单、30 份比较及四格交互，需 NumPy 与 pandas。逐任务原始压缩记录未上传。
 
 [自然竞争、来源布局、双向干预与头平移](COMPETITION_PILOT.md)复核 8e515d7 的 [competition](competition/) 和 [headshift](headshift/) 下 12 份先导与 18 份跨模型比较。运行 [python results/review_competition.py](review_competition.py) 复算主区间及探索对比，需 NumPy 和 pandas。缺少原始压缩记录。

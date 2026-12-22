@@ -1,8 +1,10 @@
 # 研究进度
 
+**当前分支 codex/layout-reversibility**　[布局形成和错误可逆性](layoutpath/README.md)聚焦历史读取的起点与错误的可逆深度区间。四模型共用独立新任务，先做[输入核验和 smoke](layoutpath/RUN.md)，再跑 pilot。已完成小模型管线核验，真实权重结果待测。循环移头停止探索，仅保留既有记录。
+
 **最新复核 ae38cd8**　[四模型偏好与布局先导](results/CONTROL_PILOT.md)显示后段 MLP 放大人为偏好变化，Attention 平均抵消。8B 的 221 对布局诱发错误中，固定前缀 L24 已有 205 对共同偏晚，联合干预救回 10 对。去答案轴后原选择性不保持。原 hist_interaction 对称平均恒为零，改用四格重算。优先在 L24 前定位并检验 Back 上的直接锁定。移头字段交互主要跟随接收状态。两组均未正式验证。
 
-**先导数据**　[三组因果检验](controlprobe/README.md)与[独立头边界实验](boundaries/README.md)的四模型结果都在 codex/head-boundaries。保留[主线协议和运行说明](controlprobe/RUN.md)用于独立验证，下一轮优先区分偏向的形成与放大。
+**先导数据**　[三组因果检验](controlprobe/README.md)与[独立头边界实验](boundaries/README.md)的四模型结果都在 codex/head-boundaries。旧目录冻结。[复算表](results/LAYOUT_CORRECTED.csv)覆盖四格交互、双向转移和共同变化。
 
 **最近复核**　[四模型 64 任务先导](results/COMPETITION_PILOT.md)中，8B 后段 Attention 平均向早、MLP 向晚，与原预测相反。增强 MLP 请求差分救回 50 对，削弱诱错 71 对。固定晚记录移动早记录会显著改变选择。下一步用独立任务检验布局、偏向形成和恢复之间的因果联系，控制答案信息。尚未正式验证。
 
