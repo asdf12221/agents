@@ -63,11 +63,9 @@ def test(folder, studies=(protocol,)):
                         out.logits[0, -1, tokens[i]] = 1000
 
             cells = (("code", 1, 1),)
-            with (
-                hook(net, force),
-                patch.object(study, "CELLS", cells),
-                patch.object(report, "CELLS", cells),
-            ):
+            with hook(net, force), \
+                    patch.object(study, "CELLS", cells), \
+                    patch.object(report, "CELLS", cells):
                 records = study.evaluate(ctx, bundle, 2)
                 meta = dict(layers=7, settings=dict(audit=False))
                 report.validate(records, 0, meta)
