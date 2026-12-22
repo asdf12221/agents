@@ -1,8 +1,8 @@
 # 研究进度
 
-**当前独立分支 codex/head-boundaries**　[字段交互、边界分解与前缀互换](boundaries/README.md)已完成小模型路径检查。等待四模型新先导。先读原生 field_gain 与 field_net，再读组边界、剂量和固定前缀对照。本分支不用于证明自然偏好机制。
+**最新复核 ae38cd8**　[四模型偏好与布局先导](results/CONTROL_PILOT.md)显示后段 MLP 放大人为偏好变化，Attention 平均抵消。8B 的 221 对布局诱发错误中，固定前缀 L24 已有 205 对共同偏晚，联合干预救回 10 对。去答案轴后原选择性不保持。原 hist_interaction 对称平均恒为零，改用四格重算。优先在 L24 前定位并检验 Back 上的直接锁定。移头字段交互主要跟随接收状态。两组均未正式验证。
 
-**当前主线 codex/bias-amplification**　[三组因果检验](controlprobe/README.md)与[运行说明](controlprobe/RUN.md)已就绪。优先核对偏好操纵第一阶段和缓存回放，随后检验请求与顺序成分在去答案轴后能否分离。等待新权重结果。移头与字段交互单独在 codex/head-boundaries 研究。
+**先导数据**　[三组因果检验](controlprobe/README.md)与[独立头边界实验](boundaries/README.md)的四模型结果都在 codex/head-boundaries。保留[主线协议和运行说明](controlprobe/RUN.md)用于独立验证，下一轮优先区分偏向的形成与放大。
 
 **最近复核**　[四模型 64 任务先导](results/COMPETITION_PILOT.md)中，8B 后段 Attention 平均向早、MLP 向晚，与原预测相反。增强 MLP 请求差分救回 50 对，削弱诱错 71 对。固定晚记录移动早记录会显著改变选择。下一步用独立任务检验布局、偏向形成和恢复之间的因果联系，控制答案信息。尚未正式验证。
 
