@@ -19,8 +19,8 @@ from histoflow_role.flow_model import (
 
 def _make_fake_event(event_idx: int, role_is_use: bool, rng: torch.Generator, rel_start: float = 0.2):
     shift = 2.0 if role_is_use else -2.0
-    sc_n = torch.randn(10, generator=rng) * 0.2
-    sc_d = torch.randn(10, generator=rng) * 0.2 + shift
+    sc_n = torch.randn(30, generator=rng) * 0.2
+    sc_d = torch.randn(30, generator=rng) * 0.2 + shift
     d0n = torch.randn(16, generator=rng)
     d0n = d0n / d0n.norm().clamp_min(1e-8)
     d0d = torch.randn(16, generator=rng) * 0.1 + (0.5 if role_is_use else -0.5)
@@ -192,7 +192,27 @@ class TestHistoFlowRole(unittest.TestCase):
         self.assertGreater(back_cnf["role_known_harm_auroc"], 0.85)
         self.assertEqual(len(table), 8*4*4)
         self.assertEqual(len(set(row["scorer"] for row in table)), 4)
+        from histoflow_role.methods import method_records, VARIANTS
+        for rec in train_records + test_records:
+            for side in rec["sides"]:
+                for ev in side["events"]:
+                    ev["response"] = torch.randn(36, generator=rng)
+        for variants in VARIANTS.values():
+            for variant in variants:
+                with self.subTest(method=variant):
+                    train = list(method_records(train_records, variant))
+                    test = list(method_records(test_records, variant))
+                    net, cal2, _ = fit_role_flow_and_calibrator(
+                        train, epochs=1, hidden=16, cnf_steps=2, use_pos_control=True)
+                    _, scored = evaluate_role_localization(test, net, cal2, cnf_steps=2)
+                    self.assertEqual(len(scored), 128)
+                    ev = test[0]["sides"][0]["events"][0]
+                    if variant.startswith("T") or variant == "CF_switch":
+                        changed = dict(ev, context=tuple(t + 1 for t in ev["context"]))
+                        self.assertTrue(torch.equal(net.proj.transform(ev), net.proj.transform(changed)))
+                        self.assertFalse(torch.equal(net._cond_for(ev,0,0), net._cond_for(changed,0,0)))
         test_records[0]["prefix_aligned"] = False
+        self.assertEqual(next(method_records(test_records, "CF_switch"))["sides"], [None, None])
         test_records[1]["sides"][0] = None
         out, table = evaluate_role_localization(test_records, model, cal, cnf_steps=2)
         view = out["views"]["back"]

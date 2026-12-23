@@ -19,10 +19,11 @@ from histoflow_role.eval_role import (
 )
 from histoflow_role.features import probe_layers
 from run_control import ROOT, hashes
+from histoflow_role.methods import VARIANTS, method_records
 
 
 def dest_role(a, model: str) -> Path:
-    tag = f"{a.stage}-roleflow"
+    tag = f"{a.stage}-roleflow-" + "-".join(a.methods)
     if a.wide_only:
         tag += "-wideonly"
     if a.with_pos_control:
@@ -55,6 +56,9 @@ def run_model(a, code: dict):
         raise ValueError("No local weights found")
     p = min(n - 4, max(1, round(2 * n / 3)))
     layers = probe_layers(n, count=a.num_layers)
+
+    if "T" in a.methods and len(layers) < 3:
+        raise ValueError("T requires at least three distinct probe layers")
 
     try:
         git_rev = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
@@ -117,7 +121,9 @@ def run_model(a, code: dict):
             else:
                 ensure_ctx()
                 with torch.inference_mode():
-                    batch = [collect_role_records_one(ctx, x, layers=layers) for x in samples]
+                    batch = [collect_role_records_one(
+                        ctx, x, layers=layers, with_intervention="I" in a.methods
+                    ) for x in samples]
                 learn.save(bf, batch)
                 print(folder, split, i+1, "/", count, flush=True)
             if ([r["meta"] for r in batch] != [sample[0] for sample in samples]
@@ -128,62 +134,34 @@ def run_model(a, code: dict):
 
     train_records = collect(True, train_n, train_seed)
     test_records = collect(False, test_n, test_seed)
-    # Fit both configurations on exactly the same task families.
-    model, calibrator, fit_info = fit_role_flow_and_calibrator(
-        train_records,
-        dir_dim=a.dir_dim,
-        hidden=a.hidden,
-        epochs=a.epochs,
-        cnf_steps=a.cnf_steps,
-        seed=a.fit_seed,
-        use_pos_control=False, wide_only=a.wide_only,
-    )
-    if model is None:
-        dump(folder / "summary.json", dict(status="insufficient_train_support", fit_info=fit_info))
-        print("Insufficient normal training support:", fit_info, flush=True)
-        return
-
-    eval_out, event_table = evaluate_role_localization(
-        test_records, model, calibrator, cnf_steps=a.cnf_steps
-    )
-    summary = dict(
-        model=Path(a.model).resolve().name,
-        stage=a.stage,
-        probed_layers=layers,
-        primary=dict(fit=fit_info, eval=eval_out),
-    )
-
-    # 4. Optional explicit position-conditioned control (Section 3 ablation)
-    if a.with_pos_control:
-        p_model, p_cal, p_info = fit_role_flow_and_calibrator(
-            train_records,
-            dir_dim=a.dir_dim,
-            hidden=a.hidden,
-            epochs=a.epochs,
-            cnf_steps=a.cnf_steps,
-            seed=a.fit_seed,
-            use_pos_control=True, wide_only=a.wide_only,
-        )
-        if p_model is not None:
-            p_eval, p_events = evaluate_role_localization(
-                test_records, p_model, p_cal, cnf_steps=a.cnf_steps
-            )
-            write_events_csv(folder / "events_pos.csv", p_events)
-            summary["pos_control"] = dict(fit=p_info, eval=p_eval)
-
+    summary = dict(model=path.name, stage=a.stage, probed_layers=layers, methods={})
+    for method in a.methods:
+        for variant in VARIANTS[method]:
+            root = folder / variant
+            root.mkdir(exist_ok=True)
+            train = list(method_records(train_records, variant))
+            test = list(method_records(test_records, variant))
+            report = dict(method=method, variant=variant)
+            for pos in ([False, True] if a.with_pos_control else [False]):
+                key = "pos_control" if pos else "primary"
+                model, cal, info = fit_role_flow_and_calibrator(
+                    train, dir_dim=a.dir_dim, hidden=a.hidden, epochs=a.epochs,
+                    cnf_steps=a.cnf_steps, seed=a.fit_seed, use_pos_control=pos,
+                    wide_only=a.wide_only)
+                if model is None:
+                    report[key] = dict(status="insufficient_train_support", fit=info)
+                    print(variant, key, "insufficient_train_support", flush=True)
+                    continue
+                results, events = evaluate_role_localization(test, model, cal, cnf_steps=a.cnf_steps)
+                report[key] = dict(status="ok", fit=info, eval=results)
+                write_events_csv(root / ("events_pos.csv" if pos else "events.csv"), events)
+                for view, metrics in results["views"].items():
+                    auc = metrics["scorers"]["cnf_nll"]["role_known_harm_auroc"]
+                    print(variant, key, view, "binary_calls", metrics["binary_calls"],
+                          "cnf_harm_auc", auc, flush=True)
+            dump(root / "summary.json", report)
+            summary["methods"][variant] = report
     dump(folder / "summary.json", summary)
-    write_events_csv(folder / "events.csv", event_table)
-    for vname in ("wide", "back"):
-        if vname in eval_out["views"]:
-            vm = eval_out["views"][vname]["scorers"]["vel_mid"]
-            cn = eval_out["views"][vname]["scorers"]["cnf_nll"]
-            print(
-                f"[{vname}] vel_mid harm_auc={vm['role_known_harm_auroc']} "
-                f"persist_auc={vm['role_free_persist_auroc']} | "
-                f"cnf_nll harm_auc={cn['role_known_harm_auroc']} "
-                f"persist_auc={cn['role_free_persist_auroc']}",
-                flush=True,
-            )
 
 
 def main():
@@ -191,6 +169,7 @@ def main():
     group = ap.add_mutually_exclusive_group(required=True)
     group.add_argument("--model")
     group.add_argument("--models", nargs="+")
+    ap.add_argument("--methods", nargs="+", choices=list(VARIANTS), default=list(VARIANTS))
     ap.add_argument("--out", type=Path, default=Path("outputs/histoflow_role"))
     ap.add_argument("--stage", choices=STAGES, default="pilot")
     ap.add_argument("--device", default="cuda")
@@ -200,6 +179,7 @@ def main():
     for k, v in dict(limit=80, chunk=512, epochs=60, dir_dim=8, hidden=128, num_layers=6, cnf_steps=12).items():
         ap.add_argument("--" + k.replace("_", "-"), dest=k, type=int, default=v)
     a = ap.parse_args()
+    a.methods = [m for m in VARIANTS if m in a.methods]
     if min(a.limit,a.chunk,a.epochs,a.dir_dim,a.hidden,a.num_layers,a.cnf_steps) < 1:
         ap.error("All numeric arguments must be positive")
     script = Path(__file__).resolve()
@@ -226,6 +206,7 @@ def main():
             a.stage,
             "--device",
             a.device,
+            "--methods", *a.methods,
         ]
         for k in ("limit", "chunk", "epochs", "dir_dim", "hidden", "num_layers", "cnf_steps"):
             cmd.extend(["--" + k.replace("_", "-"), str(getattr(a, k))])

@@ -24,6 +24,25 @@ class FeatureProjector:
             _, _, vh = torch.linalg.svd(centered, full_matrices=False)
             return mu, vh[:k_eff].T.contiguous()
 
+        if "target" in event_records[0]:
+            state = {"context_dim": 0}
+            for key in ("target", "context"):
+                if key not in event_records[0]:
+                    continue
+                columns = zip(*(r[key] for r in event_records), strict=True)
+                bases, parts = [], []
+                for i, vectors in enumerate(columns):
+                    mat = torch.stack(vectors).float()
+                    if i:
+                        mu, proj = _fit_basis(mat, dir_dim)
+                        bases.append((mu, proj))
+                        mat = (mat - mu) @ proj
+                    parts.append(mat)
+                raw = torch.cat(parts, 1)
+                state[key] = (bases, raw.mean(0), raw.std(0, unbiased=False).clamp_min(1e-4))
+                state["dim" if key == "target" else "context_dim"] = raw.shape[1]
+            return FeatureProjector(state)
+
         d0n = torch.stack([r["dir_s0_null"] for r in event_records]).float()
         d0d = torch.stack([r["dir_s0_delta"] for r in event_records]).float()
         d1n = torch.stack([r["dir_s1_null"] for r in event_records]).float()
@@ -63,7 +82,15 @@ class FeatureProjector:
         ]
         return torch.cat(parts, dim=0)
 
+    def encode(self, rec, key):
+        bases, mean, sd = self.s[key]
+        scalar, *dirs = rec[key]
+        parts = [(d.float()-mu) @ proj for d, (mu, proj) in zip(dirs, bases, strict=True)]
+        return (torch.cat([scalar.float(), *parts]) - mean) / sd
+
     def transform(self, rec: dict) -> torch.Tensor:
+        if "target" in self.s:
+            return self.encode(rec, "target")
         raw = self._encode_raw(rec, self.s["bases"])
         return ((raw - self.s["z_mu"]) / self.s["z_sd"]).float()
 
@@ -71,13 +98,13 @@ class FeatureProjector:
 class ConditionalVelocityNet(nn.Module):
     """Shared conditional velocity field v_theta(Z_t, t, r, c)."""
 
-    def __init__(self, z_dim: int, n_fields: int = 3, use_pos_control: bool = False, hidden: int = 128):
+    def __init__(self, z_dim: int, n_fields: int = 3, use_pos_control: bool = False, hidden: int = 128, context_dim: int = 0):
         super().__init__()
         self.z_dim = z_dim
         self.n_fields = n_fields
         self.use_pos_control = use_pos_control
         cond_dim = 2 + n_fields + (2 if use_pos_control else 0)  # role(2) + field(n_fields) [+ pos(2)]
-        in_dim = z_dim + 1 + cond_dim
+        in_dim = z_dim + 1 + cond_dim + context_dim
         self.net = nn.Sequential(
             nn.Linear(in_dim, hidden),
             nn.SiLU(),
@@ -207,6 +234,7 @@ class RoleFlowModel:
         self.n_fields = int(state.get("n_fields", len(FIELD_TO_ID)))
         self.net = ConditionalVelocityNet(
             z_dim=state["projector"]["dim"],
+            context_dim=self.proj.s.get("context_dim", 0),
             n_fields=self.n_fields,
             use_pos_control=self.use_pos_control,
             hidden=int(state.get("hidden", 128)),
@@ -249,7 +277,11 @@ class RoleFlowModel:
             ]
         ).float()
 
+        if proj.s.get("context_dim"):
+            extra = torch.stack([proj.encode(r["event_rec"], "context") for r in rows])
+            c_all = torch.cat([c_all, extra], 1)
         net = ConditionalVelocityNet(
+            context_dim=proj.s.get("context_dim", 0),
             z_dim=proj.s["dim"],
             n_fields=n_fields,
             use_pos_control=use_pos_control,
@@ -293,7 +325,7 @@ class RoleFlowModel:
         )
 
     def _cond_for(self, rec: dict, role: int, field_id: int) -> torch.Tensor:
-        return build_cond_vector(
+        base = build_cond_vector(
             role,
             field_id,
             n_fields=self.n_fields,
@@ -301,6 +333,10 @@ class RoleFlowModel:
             rel_start=rec.get("rel_start", 0.0),
             rel_len=rec.get("rel_len", 0.0),
         )
+
+        if self.proj.s.get("context_dim"):
+            return torch.cat([base, self.proj.encode(rec, "context")])
+        return base
 
     @torch.no_grad()
     def score_velocity_antithetic(

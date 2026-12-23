@@ -8,6 +8,8 @@ from transformers import AutoTokenizer, Qwen3Config, Qwen3ForCausalLM, LlamaConf
 
 from action_control.tasks import examples, STAGES
 from histoflow_role.eval_role import collect_role_records_one
+from histoflow_role.methods import perturb
+from discovery_carry import kv
 from io import BytesIO
 from pollution_run import Context
 
@@ -43,7 +45,24 @@ def run(folder):
 
         with net.register_forward_hook(force, with_kwargs=True):
             with torch.inference_mode():
-                row = collect_role_records_one(ctx, sample)
+                reference = collect_role_records_one(ctx, sample)
+                row = collect_role_records_one(ctx, sample, with_intervention=True)
+                assert ctx.cache.get_seq_length() == ctx.cut
+                for channel, step in ((0, 4), (1, .05)):
+                    saved_cache = kv(ctx.cache, 2)[channel].clone()
+                    try:
+                        with perturb(ctx, [2], list(events[0]), channel, step):
+                            assert not torch.equal(saved_cache, kv(ctx.cache, 2)[channel])
+                            ctx.forward([ids[0][ctx.cut]])
+                            raise InterruptedError
+                    except InterruptedError:
+                        ctx.cache.crop(ctx.cut)
+                    assert torch.equal(saved_cache, kv(ctx.cache, 2)[channel])
+                for a, b in zip(reference["sides"], row["sides"]):
+                    for x, y in zip(a["events"], b["events"]):
+                        assert torch.equal(x["scalar_delta"], y["scalar_delta"])
+                        assert y["response"].shape == (36,)
+                        assert torch.isfinite(y["response"]).all() and y["response"].norm() > 0
             assert row["prefix_aligned"] and row["both_correct_same_order"]
             buf = BytesIO()
             torch.save(row, buf)

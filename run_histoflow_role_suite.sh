@@ -18,7 +18,8 @@ else
   )
 fi
 
-EXTRA=()
+read -r -a SELECTED <<< "${METHODS:-R T CF I}"
+EXTRA=(--methods "${SELECTED[@]}")
 if [ "${WIDE_ONLY:-0}" = "1" ]; then
   EXTRA+=(--wide-only)
 fi

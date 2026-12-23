@@ -44,7 +44,7 @@ def compute_auroc(labels: list, scores: list):
     return float((sum_pos - n_pos * (n_pos + 1) / 2.0) / (n_pos * n_neg))
 
 
-def collect_role_records_one(ctx, sample, layers: list = None):
+def collect_role_records_one(ctx, sample, layers: list = None, with_intervention=False):
     """Extract pre-generation counterfactual event trajectories for one paired sample."""
     meta, ids, events, tasks = sample
     cut = meta["cut"]
@@ -71,6 +71,13 @@ def collect_role_records_one(ctx, sample, layers: list = None):
             layers=layers,
             temp_js=3.0,
         )
+        if with_intervention:
+            from .methods import intervention_response
+            from .features import probe_layers
+            responses = intervention_response(ctx, tail, st.pre, cand_events,
+                                              layers or probe_layers(len(ctx.blocks)))
+            for event, response in zip(tr["events"], responses, strict=True):
+                event["response"] = response
         sides.append(
             dict(
                 side=side,  # 0 = designated early event, 1 = designated late event
@@ -283,8 +290,9 @@ def evaluate_role_localization(
         eligible = [(s, ev) for s,ev in calls if s["choice"] in ("correct","rival")]
         labels = [int(s["choice"]=="rival") for s,_ in eligible]
         y = [p[0] for p in pairs]
-        out = dict(pairs=len(group), families=len({r["meta"]["family"] for r in group}),
-                   outcomes=dict(counts), missing_boundary=2*len(group)-len(calls),
+        excluded = sum(r.get("switch_excluded", 0) for r in group)
+        out = dict(switch_excluded_calls=excluded, pairs=len(group), families=len({r["meta"]["family"] for r in group}),
+                   outcomes=dict(counts), missing_boundary=2*len(group)-len(calls)-excluded,
                    aligned_pairs=sum(r["prefix_aligned"] for r in group),
                    scored_calls=len(calls), binary_calls=len(labels), persistent_pairs=len(y),
                    scorers={}, global_risk={})
