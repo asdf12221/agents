@@ -1,6 +1,6 @@
 # 研究进度
 
-**当前分支 codex/agent-control-feasibility**　[阶段复算](results/ACTION_CONTROL.md)汇总来源绑定、请求响应、回放和位置敏感性。[方案 3、4、5](action_control/README.md)分开验证写入解耦、失败轨迹监督及自适应 RoPE。已做离线核验和小模型管线测试。下一步在真实权重完成 smoke 和独立 pilot，检查 Back 双对增益、匹配无冲突误伤与 join 第二参数。未运行正式验证。
+**当前分支 codex/agent-control-feasibility**　[四模型 pilot-345](results/action_control/) 已上传至 a701473。[F1–F15 研究复核](results/SOURCE_CONTROL_FINDINGS.md)记录了实验操作、分母与反证。Back 上 Direct 四模型均有净增，Qwen3 三个规模的跨顺序全对仍为 0/128，Hermes 为 51 → 61 /128。该换序指标为事后分析。三个预设主臂均未通过整套筛选。仍须独立验证来源命名和排列的影响，尚不能确定自然因果中介或统一可逆窗口。
 
 **上轮 a5fc7c8**　[布局实验](layoutpath/README.md)已有[四模型 pilot](results/layoutpath/)。8B 的 512 对中，Wide 完整双对 243，Back 为 39。4B 和 Hermes 布局净效应反向。缓存换入仅作定位诊断，不能断言自然因果中介或统一的可逆窗口。循环移头已归档。
 

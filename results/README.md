@@ -2,7 +2,9 @@
 
 ## 最新复核
 
-[阶段总结与方法动机](ACTION_CONTROL.md)由 [review_action_control.py](review_action_control.py) 复算 [layoutpath](layoutpath/)、[writepaths](writepaths/) 和 [recovery](recovery/) 的四模型 pilot。保留自然完整调用、固定前缀、人工回放三类边界。[新一轮可行性协议](../action_control/README.md)另用未见任务，真实权重结果待测。
+[F1–F15 发现与操作总表](SOURCE_CONTROL_FINDINGS.md)贯穿提示、布局、相位、层间读出、推偏、锁定、缓存替换和在线纠错。运行 `python results/review_findings.py`，用 NumPy 从 [LayoutPath](layoutpath/) 与 [pilot-345](action_control/) 的紧凑表复核配对分差、候选覆盖、错误恢复和换序结果。最新数据截至 a701473，正式验证未完成。
+
+[阶段总结与方法动机](ACTION_CONTROL.md)由 [review_action_control.py](review_action_control.py) 复算 [layoutpath](layoutpath/)、[writepaths](writepaths/) 和 [recovery](recovery/) 的四模型 pilot。保留自然完整调用、固定前缀、人工回放三类边界。[后续可行性协议](../action_control/README.md)另用未见任务。
 
 [布局测量修正表](LAYOUT_CORRECTED.csv)由 [repair_layout.py](../repair_layout.py) 从四份 pilot-layout/pairs.csv 独立复算，每模型 512 对、64 个任务。使用标准四格交互和分方向变化。历史 hist_interaction 作废，原始数据未改写。[新实验协议](../layoutpath/README.md)的正式结果尚未产生。
 

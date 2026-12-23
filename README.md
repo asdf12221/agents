@@ -6,7 +6,9 @@
 
 [上一阶段四模型证据](results/ACTION_CONTROL.md) · [方案 3、4、5 和预设判据](action_control/README.md) · [实验入口](run_action_control.py) · [当前进度](STATUS.md)
 
-当前请求换了来源，工具参数是否跟着切换？分别检验 Attention 与 MLP 写入分离、从整体失败中学习局部纠错、自适应 RoPE 位移。用同一批任务比较完整调用，记录匹配无冲突误伤与第二参数保持。当前处于可行性阶段，真实权重效果待测。
+**[F1–F15 研究发现与实验操作](results/SOURCE_CONTROL_FINDINGS.md)** · [四模型 pilot-345](results/action_control/) · [只读复算](results/review_findings.py)
+
+当前请求换了来源，工具参数是否跟着切换？进一步交换历史中的来源顺序，成功还能保持吗？四模型先导已完成。在 Back 上，Qwen3-8B 的 Direct 将完整双对从 21 提高到 32 /256，事后配对的跨顺序全对仍为 0/128。Hermes 对应的跨顺序全对从 51 增至 61 /128。三个预设主臂均未通过整套筛选，尚未完成独立验证。
 
 ~~~bash
 bash run_action_control_suite.sh smoke
