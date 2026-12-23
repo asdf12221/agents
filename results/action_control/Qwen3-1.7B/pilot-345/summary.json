@@ -1,0 +1,3828 @@
+{
+  "stage": "pilot",
+  "families": 64,
+  "test_pairs": 1280,
+  "test_tasks": "71ac3242e67a6785782d2ad853514b60f87727fd6a55df02712a8af0fff78621",
+  "training": {
+    "identity": 763,
+    "full_success": 14,
+    "full_failure": 0,
+    "positive_families": 12,
+    "failure_families": 0,
+    "status": "low_support",
+    "methods": [
+      "mean",
+      "linear",
+      "mlp",
+      "flow",
+      "flow_gated"
+    ],
+    "fingerprint": "e3106919808fa186fb49600529530c765fb7312215d78ebbe4eaa04dc8d0007c",
+    "checkpoint": "8c07aee7c490bb77246bd1bf403ea7592983c153688742372950afa8016dae28"
+  },
+  "audit": false,
+  "views": {
+    "wide": {
+      "counts": {
+        "base": {
+          "pairs": 256,
+          "both_correct": 23,
+          "both_late": 107,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 279,
+          "other": 0,
+          "invalid": 0,
+          "rival": 233
+        },
+        "full": {
+          "pairs": 256,
+          "both_correct": 29,
+          "both_late": 95,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 284,
+          "other": 0,
+          "invalid": 0,
+          "rival": 228
+        },
+        "replay": {
+          "pairs": 256,
+          "both_correct": 26,
+          "both_late": 100,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 282,
+          "other": 0,
+          "invalid": 0,
+          "rival": 230
+        },
+        "bridge": {
+          "pairs": 256,
+          "both_correct": 26,
+          "both_late": 100,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 282,
+          "other": 0,
+          "invalid": 0,
+          "rival": 230
+        },
+        "direct": {
+          "pairs": 256,
+          "both_correct": 26,
+          "both_late": 104,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 282,
+          "other": 0,
+          "invalid": 0,
+          "rival": 230
+        },
+        "private": {
+          "pairs": 256,
+          "both_correct": 23,
+          "both_late": 100,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 278,
+          "other": 0,
+          "invalid": 0,
+          "rival": 234
+        },
+        "hybrid": {
+          "pairs": 256,
+          "both_correct": 25,
+          "both_late": 101,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 281,
+          "other": 0,
+          "invalid": 0,
+          "rival": 231
+        },
+        "sham": {
+          "pairs": 256,
+          "both_correct": 27,
+          "both_late": 105,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 283,
+          "other": 0,
+          "invalid": 0,
+          "rival": 229
+        },
+        "replay110": {
+          "pairs": 256,
+          "both_correct": 28,
+          "both_late": 98,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 284,
+          "other": 0,
+          "invalid": 0,
+          "rival": 228
+        },
+        "phase_neg": {
+          "pairs": 256,
+          "both_correct": 26,
+          "both_late": 110,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 281,
+          "other": 0,
+          "invalid": 0,
+          "rival": 231
+        },
+        "phase_pos": {
+          "pairs": 256,
+          "both_correct": 24,
+          "both_late": 101,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 278,
+          "other": 0,
+          "invalid": 0,
+          "rival": 234
+        },
+        "adaptive": {
+          "pairs": 256,
+          "both_correct": 26,
+          "both_late": 105,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 280,
+          "other": 0,
+          "invalid": 0,
+          "rival": 232
+        },
+        "phase_reverse": {
+          "pairs": 256,
+          "both_correct": 25,
+          "both_late": 105,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 280,
+          "other": 0,
+          "invalid": 0,
+          "rival": 232
+        },
+        "phase_other": {
+          "pairs": 256,
+          "both_correct": 25,
+          "both_late": 105,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 281,
+          "other": 0,
+          "invalid": 0,
+          "rival": 231
+        },
+        "phase_digit": {
+          "pairs": 256,
+          "both_correct": 23,
+          "both_late": 108,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 279,
+          "other": 0,
+          "invalid": 0,
+          "rival": 233
+        },
+        "mean": {
+          "pairs": 256,
+          "both_correct": 25,
+          "both_late": 106,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 281,
+          "other": 0,
+          "invalid": 0,
+          "rival": 231
+        },
+        "linear": {
+          "pairs": 256,
+          "both_correct": 23,
+          "both_late": 105,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 279,
+          "other": 0,
+          "invalid": 0,
+          "rival": 233
+        },
+        "mlp": {
+          "pairs": 256,
+          "both_correct": 24,
+          "both_late": 106,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 280,
+          "other": 0,
+          "invalid": 0,
+          "rival": 232
+        },
+        "flow": {
+          "pairs": 256,
+          "both_correct": 24,
+          "both_late": 106,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 280,
+          "other": 0,
+          "invalid": 0,
+          "rival": 232
+        },
+        "flow_gated": {
+          "pairs": 256,
+          "both_correct": 23,
+          "both_late": 107,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 279,
+          "other": 0,
+          "invalid": 0,
+          "rival": 233
+        }
+      },
+      "eligible_pairs": 256,
+      "boundaries": 512,
+      "paired": {
+        "full-base": {
+          "gain": 12,
+          "loss": 6,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0234375,
+          "ci95": [
+            -0.00390625,
+            0.0546875
+          ]
+        },
+        "replay-base": {
+          "gain": 7,
+          "loss": 4,
+          "n": 256,
+          "families": 64,
+          "delta": 0.01171875,
+          "ci95": [
+            -0.015625,
+            0.0390625
+          ]
+        },
+        "bridge-base": {
+          "gain": 7,
+          "loss": 4,
+          "n": 256,
+          "families": 64,
+          "delta": 0.01171875,
+          "ci95": [
+            -0.015625,
+            0.0390625
+          ]
+        },
+        "direct-base": {
+          "gain": 8,
+          "loss": 5,
+          "n": 256,
+          "families": 64,
+          "delta": 0.01171875,
+          "ci95": [
+            -0.015625,
+            0.0390625
+          ]
+        },
+        "private-base": {
+          "gain": 6,
+          "loss": 6,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            -0.02734375,
+            0.02734375
+          ]
+        },
+        "hybrid-base": {
+          "gain": 9,
+          "loss": 7,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0078125,
+          "ci95": [
+            -0.01953125,
+            0.03515625
+          ]
+        },
+        "sham-base": {
+          "gain": 4,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.015625,
+          "ci95": [
+            0.00390625,
+            0.03125
+          ]
+        },
+        "replay110-base": {
+          "gain": 11,
+          "loss": 6,
+          "n": 256,
+          "families": 64,
+          "delta": 0.01953125,
+          "ci95": [
+            -0.01171875,
+            0.05078125
+          ]
+        },
+        "phase_neg-base": {
+          "gain": 9,
+          "loss": 6,
+          "n": 256,
+          "families": 64,
+          "delta": 0.01171875,
+          "ci95": [
+            -0.015625,
+            0.04296875
+          ]
+        },
+        "phase_pos-base": {
+          "gain": 6,
+          "loss": 5,
+          "n": 256,
+          "families": 64,
+          "delta": 0.00390625,
+          "ci95": [
+            -0.01953125,
+            0.02734375
+          ]
+        },
+        "adaptive-base": {
+          "gain": 5,
+          "loss": 2,
+          "n": 256,
+          "families": 64,
+          "delta": 0.01171875,
+          "ci95": [
+            -0.0078125,
+            0.03515625
+          ]
+        },
+        "phase_reverse-base": {
+          "gain": 4,
+          "loss": 2,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0078125,
+          "ci95": [
+            -0.01171875,
+            0.02734375
+          ]
+        },
+        "phase_other-base": {
+          "gain": 4,
+          "loss": 2,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0078125,
+          "ci95": [
+            -0.01171875,
+            0.02734375
+          ]
+        },
+        "phase_digit-base": {
+          "gain": 2,
+          "loss": 2,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            -0.015625,
+            0.015625
+          ]
+        },
+        "mean-base": {
+          "gain": 2,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0078125,
+          "ci95": [
+            0.0,
+            0.01953125
+          ]
+        },
+        "linear-base": {
+          "gain": 3,
+          "loss": 3,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            -0.01953125,
+            0.01953125
+          ]
+        },
+        "mlp-base": {
+          "gain": 1,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.00390625,
+          "ci95": [
+            0.0,
+            0.01171875
+          ]
+        },
+        "flow-base": {
+          "gain": 1,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.00390625,
+          "ci95": [
+            0.0,
+            0.01171875
+          ]
+        },
+        "flow_gated-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "private-full": {
+          "gain": 6,
+          "loss": 12,
+          "n": 256,
+          "families": 64,
+          "delta": -0.0234375,
+          "ci95": [
+            -0.05478515624999997,
+            0.0078125
+          ]
+        },
+        "private-direct": {
+          "gain": 7,
+          "loss": 10,
+          "n": 256,
+          "families": 64,
+          "delta": -0.01171875,
+          "ci95": [
+            -0.04296875,
+            0.01953125
+          ]
+        },
+        "private-sham": {
+          "gain": 4,
+          "loss": 8,
+          "n": 256,
+          "families": 64,
+          "delta": -0.015625,
+          "ci95": [
+            -0.04296875,
+            0.01171875
+          ]
+        },
+        "hybrid-full": {
+          "gain": 0,
+          "loss": 4,
+          "n": 256,
+          "families": 64,
+          "delta": -0.015625,
+          "ci95": [
+            -0.03125,
+            -0.00390625
+          ]
+        },
+        "hybrid-private": {
+          "gain": 8,
+          "loss": 6,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0078125,
+          "ci95": [
+            -0.01953125,
+            0.03515625
+          ]
+        },
+        "replay110-full": {
+          "gain": 1,
+          "loss": 2,
+          "n": 256,
+          "families": 64,
+          "delta": -0.00390625,
+          "ci95": [
+            -0.01953125,
+            0.0078125
+          ]
+        },
+        "bridge-replay": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow-linear": {
+          "gain": 3,
+          "loss": 2,
+          "n": 256,
+          "families": 64,
+          "delta": 0.00390625,
+          "ci95": [
+            -0.01171875,
+            0.01962890624999858
+          ]
+        },
+        "flow-mlp": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow-mean": {
+          "gain": 0,
+          "loss": 1,
+          "n": 256,
+          "families": 64,
+          "delta": -0.00390625,
+          "ci95": [
+            -0.01171875,
+            0.0
+          ]
+        },
+        "flow_gated-flow": {
+          "gain": 0,
+          "loss": 1,
+          "n": 256,
+          "families": 64,
+          "delta": -0.00390625,
+          "ci95": [
+            -0.01171875,
+            0.0
+          ]
+        },
+        "adaptive-phase_neg": {
+          "gain": 4,
+          "loss": 4,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            -0.0234375,
+            0.0234375
+          ]
+        },
+        "adaptive-phase_pos": {
+          "gain": 7,
+          "loss": 5,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0078125,
+          "ci95": [
+            -0.01953125,
+            0.03515625
+          ]
+        },
+        "adaptive-phase_reverse": {
+          "gain": 4,
+          "loss": 3,
+          "n": 256,
+          "families": 64,
+          "delta": 0.00390625,
+          "ci95": [
+            -0.01953125,
+            0.02734375
+          ]
+        },
+        "adaptive-phase_other": {
+          "gain": 3,
+          "loss": 2,
+          "n": 256,
+          "families": 64,
+          "delta": 0.00390625,
+          "ci95": [
+            -0.01171875,
+            0.0234375
+          ]
+        },
+        "adaptive-phase_digit": {
+          "gain": 5,
+          "loss": 2,
+          "n": 256,
+          "families": 64,
+          "delta": 0.01171875,
+          "ci95": [
+            -0.007910156249999967,
+            0.03515625
+          ]
+        }
+      },
+      "phase_choices": {
+        "keep": 215,
+        "negative": 24,
+        "positive": 17
+      }
+    },
+    "back": {
+      "counts": {
+        "base": {
+          "pairs": 256,
+          "both_correct": 10,
+          "both_late": 177,
+          "calls": 512,
+          "flag_correct": 510,
+          "mark_correct": 510,
+          "correct": 241,
+          "other": 54,
+          "invalid": 2,
+          "rival": 215
+        },
+        "full": {
+          "pairs": 256,
+          "both_correct": 14,
+          "both_late": 156,
+          "calls": 512,
+          "flag_correct": 508,
+          "mark_correct": 508,
+          "correct": 238,
+          "other": 65,
+          "invalid": 4,
+          "rival": 205
+        },
+        "replay": {
+          "pairs": 256,
+          "both_correct": 13,
+          "both_late": 168,
+          "calls": 512,
+          "flag_correct": 510,
+          "mark_correct": 510,
+          "correct": 242,
+          "other": 59,
+          "invalid": 2,
+          "rival": 209
+        },
+        "bridge": {
+          "pairs": 256,
+          "both_correct": 14,
+          "both_late": 168,
+          "calls": 512,
+          "flag_correct": 510,
+          "mark_correct": 510,
+          "correct": 243,
+          "other": 59,
+          "invalid": 2,
+          "rival": 208
+        },
+        "direct": {
+          "pairs": 256,
+          "both_correct": 18,
+          "both_late": 154,
+          "calls": 512,
+          "flag_correct": 508,
+          "mark_correct": 508,
+          "correct": 241,
+          "other": 65,
+          "invalid": 4,
+          "rival": 202
+        },
+        "private": {
+          "pairs": 256,
+          "both_correct": 9,
+          "both_late": 176,
+          "calls": 512,
+          "flag_correct": 509,
+          "mark_correct": 509,
+          "correct": 239,
+          "other": 55,
+          "invalid": 3,
+          "rival": 215
+        },
+        "hybrid": {
+          "pairs": 256,
+          "both_correct": 14,
+          "both_late": 162,
+          "calls": 512,
+          "flag_correct": 508,
+          "mark_correct": 508,
+          "correct": 241,
+          "other": 61,
+          "invalid": 4,
+          "rival": 206
+        },
+        "sham": {
+          "pairs": 256,
+          "both_correct": 9,
+          "both_late": 178,
+          "calls": 512,
+          "flag_correct": 510,
+          "mark_correct": 510,
+          "correct": 240,
+          "other": 55,
+          "invalid": 2,
+          "rival": 215
+        },
+        "replay110": {
+          "pairs": 256,
+          "both_correct": 13,
+          "both_late": 158,
+          "calls": 512,
+          "flag_correct": 508,
+          "mark_correct": 508,
+          "correct": 237,
+          "other": 63,
+          "invalid": 4,
+          "rival": 208
+        },
+        "phase_neg": {
+          "pairs": 256,
+          "both_correct": 9,
+          "both_late": 184,
+          "calls": 512,
+          "flag_correct": 510,
+          "mark_correct": 510,
+          "correct": 244,
+          "other": 51,
+          "invalid": 2,
+          "rival": 215
+        },
+        "phase_pos": {
+          "pairs": 256,
+          "both_correct": 10,
+          "both_late": 177,
+          "calls": 512,
+          "flag_correct": 509,
+          "mark_correct": 509,
+          "correct": 244,
+          "other": 53,
+          "invalid": 3,
+          "rival": 212
+        },
+        "adaptive": {
+          "pairs": 256,
+          "both_correct": 11,
+          "both_late": 177,
+          "calls": 512,
+          "flag_correct": 510,
+          "mark_correct": 510,
+          "correct": 245,
+          "other": 55,
+          "invalid": 2,
+          "rival": 210
+        },
+        "phase_reverse": {
+          "pairs": 256,
+          "both_correct": 8,
+          "both_late": 183,
+          "calls": 512,
+          "flag_correct": 509,
+          "mark_correct": 509,
+          "correct": 241,
+          "other": 52,
+          "invalid": 3,
+          "rival": 216
+        },
+        "phase_other": {
+          "pairs": 256,
+          "both_correct": 10,
+          "both_late": 180,
+          "calls": 512,
+          "flag_correct": 510,
+          "mark_correct": 510,
+          "correct": 244,
+          "other": 51,
+          "invalid": 2,
+          "rival": 215
+        },
+        "phase_digit": {
+          "pairs": 256,
+          "both_correct": 11,
+          "both_late": 177,
+          "calls": 512,
+          "flag_correct": 509,
+          "mark_correct": 509,
+          "correct": 242,
+          "other": 53,
+          "invalid": 3,
+          "rival": 214
+        },
+        "mean": {
+          "pairs": 256,
+          "both_correct": 11,
+          "both_late": 177,
+          "calls": 512,
+          "flag_correct": 510,
+          "mark_correct": 510,
+          "correct": 243,
+          "other": 54,
+          "invalid": 2,
+          "rival": 213
+        },
+        "linear": {
+          "pairs": 256,
+          "both_correct": 11,
+          "both_late": 176,
+          "calls": 512,
+          "flag_correct": 509,
+          "mark_correct": 509,
+          "correct": 241,
+          "other": 56,
+          "invalid": 3,
+          "rival": 212
+        },
+        "mlp": {
+          "pairs": 256,
+          "both_correct": 11,
+          "both_late": 176,
+          "calls": 512,
+          "flag_correct": 510,
+          "mark_correct": 510,
+          "correct": 242,
+          "other": 55,
+          "invalid": 2,
+          "rival": 213
+        },
+        "flow": {
+          "pairs": 256,
+          "both_correct": 11,
+          "both_late": 176,
+          "calls": 512,
+          "flag_correct": 510,
+          "mark_correct": 510,
+          "correct": 241,
+          "other": 56,
+          "invalid": 2,
+          "rival": 213
+        },
+        "flow_gated": {
+          "pairs": 256,
+          "both_correct": 10,
+          "both_late": 177,
+          "calls": 512,
+          "flag_correct": 510,
+          "mark_correct": 510,
+          "correct": 240,
+          "other": 55,
+          "invalid": 2,
+          "rival": 215
+        }
+      },
+      "eligible_pairs": 256,
+      "boundaries": 512,
+      "paired": {
+        "full-base": {
+          "gain": 11,
+          "loss": 7,
+          "n": 256,
+          "families": 64,
+          "delta": 0.015625,
+          "ci95": [
+            -0.015625,
+            0.05078125
+          ]
+        },
+        "replay-base": {
+          "gain": 5,
+          "loss": 2,
+          "n": 256,
+          "families": 64,
+          "delta": 0.01171875,
+          "ci95": [
+            -0.0078125,
+            0.03125
+          ]
+        },
+        "bridge-base": {
+          "gain": 6,
+          "loss": 2,
+          "n": 256,
+          "families": 64,
+          "delta": 0.015625,
+          "ci95": [
+            -0.00390625,
+            0.0390625
+          ]
+        },
+        "direct-base": {
+          "gain": 10,
+          "loss": 2,
+          "n": 256,
+          "families": 64,
+          "delta": 0.03125,
+          "ci95": [
+            0.00390625,
+            0.0625
+          ]
+        },
+        "private-base": {
+          "gain": 0,
+          "loss": 1,
+          "n": 256,
+          "families": 64,
+          "delta": -0.00390625,
+          "ci95": [
+            -0.01171875,
+            0.0
+          ]
+        },
+        "hybrid-base": {
+          "gain": 8,
+          "loss": 4,
+          "n": 256,
+          "families": 64,
+          "delta": 0.015625,
+          "ci95": [
+            -0.01171875,
+            0.04296875
+          ]
+        },
+        "sham-base": {
+          "gain": 0,
+          "loss": 1,
+          "n": 256,
+          "families": 64,
+          "delta": -0.00390625,
+          "ci95": [
+            -0.01171875,
+            0.0
+          ]
+        },
+        "replay110-base": {
+          "gain": 9,
+          "loss": 6,
+          "n": 256,
+          "families": 64,
+          "delta": 0.01171875,
+          "ci95": [
+            -0.01953125,
+            0.04296875
+          ]
+        },
+        "phase_neg-base": {
+          "gain": 4,
+          "loss": 5,
+          "n": 256,
+          "families": 64,
+          "delta": -0.00390625,
+          "ci95": [
+            -0.02734375,
+            0.01953125
+          ]
+        },
+        "phase_pos-base": {
+          "gain": 1,
+          "loss": 1,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            -0.01171875,
+            0.01171875
+          ]
+        },
+        "adaptive-base": {
+          "gain": 2,
+          "loss": 1,
+          "n": 256,
+          "families": 64,
+          "delta": 0.00390625,
+          "ci95": [
+            -0.0078125,
+            0.015625
+          ]
+        },
+        "phase_reverse-base": {
+          "gain": 1,
+          "loss": 3,
+          "n": 256,
+          "families": 64,
+          "delta": -0.0078125,
+          "ci95": [
+            -0.0234375,
+            0.0078125
+          ]
+        },
+        "phase_other-base": {
+          "gain": 1,
+          "loss": 1,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            -0.01171875,
+            0.01171875
+          ]
+        },
+        "phase_digit-base": {
+          "gain": 1,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.00390625,
+          "ci95": [
+            0.0,
+            0.01171875
+          ]
+        },
+        "mean-base": {
+          "gain": 2,
+          "loss": 1,
+          "n": 256,
+          "families": 64,
+          "delta": 0.00390625,
+          "ci95": [
+            -0.0078125,
+            0.01953125
+          ]
+        },
+        "linear-base": {
+          "gain": 1,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.00390625,
+          "ci95": [
+            0.0,
+            0.01171875
+          ]
+        },
+        "mlp-base": {
+          "gain": 1,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.00390625,
+          "ci95": [
+            0.0,
+            0.01171875
+          ]
+        },
+        "flow-base": {
+          "gain": 1,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.00390625,
+          "ci95": [
+            0.0,
+            0.01171875
+          ]
+        },
+        "flow_gated-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "private-full": {
+          "gain": 6,
+          "loss": 11,
+          "n": 256,
+          "families": 64,
+          "delta": -0.01953125,
+          "ci95": [
+            -0.0546875,
+            0.01171875
+          ]
+        },
+        "private-direct": {
+          "gain": 1,
+          "loss": 10,
+          "n": 256,
+          "families": 64,
+          "delta": -0.03515625,
+          "ci95": [
+            -0.06640625,
+            -0.0078125
+          ]
+        },
+        "private-sham": {
+          "gain": 1,
+          "loss": 1,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            -0.01171875,
+            0.01171875
+          ]
+        },
+        "hybrid-full": {
+          "gain": 4,
+          "loss": 4,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            -0.02734375,
+            0.0234375
+          ]
+        },
+        "hybrid-private": {
+          "gain": 8,
+          "loss": 3,
+          "n": 256,
+          "families": 64,
+          "delta": 0.01953125,
+          "ci95": [
+            -0.0078125,
+            0.046875
+          ]
+        },
+        "replay110-full": {
+          "gain": 3,
+          "loss": 4,
+          "n": 256,
+          "families": 64,
+          "delta": -0.00390625,
+          "ci95": [
+            -0.0234375,
+            0.015625
+          ]
+        },
+        "bridge-replay": {
+          "gain": 1,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.00390625,
+          "ci95": [
+            0.0,
+            0.01171875
+          ]
+        },
+        "flow-linear": {
+          "gain": 1,
+          "loss": 1,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            -0.01171875,
+            0.01171875
+          ]
+        },
+        "flow-mlp": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow-mean": {
+          "gain": 1,
+          "loss": 1,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            -0.01171875,
+            0.01171875
+          ]
+        },
+        "flow_gated-flow": {
+          "gain": 0,
+          "loss": 1,
+          "n": 256,
+          "families": 64,
+          "delta": -0.00390625,
+          "ci95": [
+            -0.01171875,
+            0.0
+          ]
+        },
+        "adaptive-phase_neg": {
+          "gain": 5,
+          "loss": 3,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0078125,
+          "ci95": [
+            -0.01171875,
+            0.02734375
+          ]
+        },
+        "adaptive-phase_pos": {
+          "gain": 2,
+          "loss": 1,
+          "n": 256,
+          "families": 64,
+          "delta": 0.00390625,
+          "ci95": [
+            -0.0078125,
+            0.01953125
+          ]
+        },
+        "adaptive-phase_reverse": {
+          "gain": 5,
+          "loss": 2,
+          "n": 256,
+          "families": 64,
+          "delta": 0.01171875,
+          "ci95": [
+            -0.0078125,
+            0.03125
+          ]
+        },
+        "adaptive-phase_other": {
+          "gain": 2,
+          "loss": 1,
+          "n": 256,
+          "families": 64,
+          "delta": 0.00390625,
+          "ci95": [
+            -0.0078125,
+            0.015625
+          ]
+        },
+        "adaptive-phase_digit": {
+          "gain": 2,
+          "loss": 2,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            -0.015625,
+            0.015625
+          ]
+        }
+      },
+      "phase_choices": {
+        "keep": 205,
+        "negative": 16,
+        "positive": 35
+      }
+    },
+    "clean0": {
+      "counts": {
+        "base": {
+          "pairs": 256,
+          "both_correct": 227,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 511,
+          "mark_correct": 511,
+          "correct": 466,
+          "other": 45,
+          "invalid": 1,
+          "rival": 0
+        },
+        "full": {
+          "pairs": 256,
+          "both_correct": 225,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 511,
+          "mark_correct": 511,
+          "correct": 463,
+          "other": 48,
+          "invalid": 1,
+          "rival": 0
+        },
+        "replay": {
+          "pairs": 256,
+          "both_correct": 227,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 511,
+          "mark_correct": 511,
+          "correct": 466,
+          "other": 45,
+          "invalid": 1,
+          "rival": 0
+        },
+        "bridge": {
+          "pairs": 256,
+          "both_correct": 227,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 511,
+          "mark_correct": 511,
+          "correct": 466,
+          "other": 45,
+          "invalid": 1,
+          "rival": 0
+        },
+        "direct": {
+          "pairs": 256,
+          "both_correct": 228,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 511,
+          "mark_correct": 511,
+          "correct": 466,
+          "other": 45,
+          "invalid": 1,
+          "rival": 0
+        },
+        "private": {
+          "pairs": 256,
+          "both_correct": 227,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 511,
+          "mark_correct": 511,
+          "correct": 466,
+          "other": 45,
+          "invalid": 1,
+          "rival": 0
+        },
+        "hybrid": {
+          "pairs": 256,
+          "both_correct": 224,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 511,
+          "mark_correct": 511,
+          "correct": 462,
+          "other": 49,
+          "invalid": 1,
+          "rival": 0
+        },
+        "sham": {
+          "pairs": 256,
+          "both_correct": 227,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 511,
+          "mark_correct": 511,
+          "correct": 466,
+          "other": 45,
+          "invalid": 1,
+          "rival": 0
+        },
+        "replay110": {
+          "pairs": 256,
+          "both_correct": 226,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 511,
+          "mark_correct": 511,
+          "correct": 464,
+          "other": 47,
+          "invalid": 1,
+          "rival": 0
+        },
+        "phase_neg": {
+          "pairs": 256,
+          "both_correct": 229,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 511,
+          "mark_correct": 511,
+          "correct": 470,
+          "other": 41,
+          "invalid": 1,
+          "rival": 0
+        },
+        "phase_pos": {
+          "pairs": 256,
+          "both_correct": 227,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 511,
+          "mark_correct": 511,
+          "correct": 466,
+          "other": 45,
+          "invalid": 1,
+          "rival": 0
+        },
+        "adaptive": {
+          "pairs": 256,
+          "both_correct": 225,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 511,
+          "mark_correct": 511,
+          "correct": 463,
+          "other": 48,
+          "invalid": 1,
+          "rival": 0
+        },
+        "phase_reverse": {
+          "pairs": 256,
+          "both_correct": 227,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 511,
+          "mark_correct": 511,
+          "correct": 466,
+          "other": 45,
+          "invalid": 1,
+          "rival": 0
+        },
+        "phase_other": {
+          "pairs": 256,
+          "both_correct": 227,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 465,
+          "other": 47,
+          "invalid": 0,
+          "rival": 0
+        },
+        "phase_digit": {
+          "pairs": 256,
+          "both_correct": 227,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 511,
+          "mark_correct": 511,
+          "correct": 465,
+          "other": 46,
+          "invalid": 1,
+          "rival": 0
+        },
+        "mean": {
+          "pairs": 256,
+          "both_correct": 227,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 511,
+          "mark_correct": 511,
+          "correct": 466,
+          "other": 45,
+          "invalid": 1,
+          "rival": 0
+        },
+        "linear": {
+          "pairs": 256,
+          "both_correct": 224,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 511,
+          "mark_correct": 511,
+          "correct": 463,
+          "other": 48,
+          "invalid": 1,
+          "rival": 0
+        },
+        "mlp": {
+          "pairs": 256,
+          "both_correct": 227,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 511,
+          "mark_correct": 511,
+          "correct": 466,
+          "other": 45,
+          "invalid": 1,
+          "rival": 0
+        },
+        "flow": {
+          "pairs": 256,
+          "both_correct": 226,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 511,
+          "mark_correct": 511,
+          "correct": 465,
+          "other": 46,
+          "invalid": 1,
+          "rival": 0
+        },
+        "flow_gated": {
+          "pairs": 256,
+          "both_correct": 227,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 511,
+          "mark_correct": 511,
+          "correct": 466,
+          "other": 45,
+          "invalid": 1,
+          "rival": 0
+        }
+      },
+      "eligible_pairs": 256,
+      "boundaries": 512,
+      "paired": {
+        "full-base": {
+          "gain": 1,
+          "loss": 3,
+          "n": 256,
+          "families": 64,
+          "delta": -0.0078125,
+          "ci95": [
+            -0.0234375,
+            0.0078125
+          ]
+        },
+        "replay-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "bridge-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "direct-base": {
+          "gain": 1,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.00390625,
+          "ci95": [
+            0.0,
+            0.01171875
+          ]
+        },
+        "private-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "hybrid-base": {
+          "gain": 1,
+          "loss": 4,
+          "n": 256,
+          "families": 64,
+          "delta": -0.01171875,
+          "ci95": [
+            -0.02734375,
+            0.0
+          ]
+        },
+        "sham-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "replay110-base": {
+          "gain": 1,
+          "loss": 2,
+          "n": 256,
+          "families": 64,
+          "delta": -0.00390625,
+          "ci95": [
+            -0.01171875,
+            0.0
+          ]
+        },
+        "phase_neg-base": {
+          "gain": 3,
+          "loss": 1,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0078125,
+          "ci95": [
+            -0.0078125,
+            0.0234375
+          ]
+        },
+        "phase_pos-base": {
+          "gain": 1,
+          "loss": 1,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            -0.01171875,
+            0.01171875
+          ]
+        },
+        "adaptive-base": {
+          "gain": 0,
+          "loss": 2,
+          "n": 256,
+          "families": 64,
+          "delta": -0.0078125,
+          "ci95": [
+            -0.01953125,
+            0.0
+          ]
+        },
+        "phase_reverse-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "phase_other-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "phase_digit-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean-base": {
+          "gain": 1,
+          "loss": 1,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            -0.01171875,
+            0.01171875
+          ]
+        },
+        "linear-base": {
+          "gain": 1,
+          "loss": 4,
+          "n": 256,
+          "families": 64,
+          "delta": -0.01171875,
+          "ci95": [
+            -0.03125,
+            0.00390625
+          ]
+        },
+        "mlp-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow-base": {
+          "gain": 0,
+          "loss": 1,
+          "n": 256,
+          "families": 64,
+          "delta": -0.00390625,
+          "ci95": [
+            -0.01171875,
+            0.0
+          ]
+        },
+        "flow_gated-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "private-full": {
+          "gain": 3,
+          "loss": 1,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0078125,
+          "ci95": [
+            -0.0078125,
+            0.0234375
+          ]
+        },
+        "private-direct": {
+          "gain": 0,
+          "loss": 1,
+          "n": 256,
+          "families": 64,
+          "delta": -0.00390625,
+          "ci95": [
+            -0.01171875,
+            0.0
+          ]
+        },
+        "private-sham": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "hybrid-full": {
+          "gain": 1,
+          "loss": 2,
+          "n": 256,
+          "families": 64,
+          "delta": -0.00390625,
+          "ci95": [
+            -0.015625,
+            0.0078125
+          ]
+        },
+        "hybrid-private": {
+          "gain": 1,
+          "loss": 4,
+          "n": 256,
+          "families": 64,
+          "delta": -0.01171875,
+          "ci95": [
+            -0.02734375,
+            0.0
+          ]
+        },
+        "replay110-full": {
+          "gain": 2,
+          "loss": 1,
+          "n": 256,
+          "families": 64,
+          "delta": 0.00390625,
+          "ci95": [
+            -0.0078125,
+            0.015625
+          ]
+        },
+        "bridge-replay": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow-linear": {
+          "gain": 3,
+          "loss": 1,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0078125,
+          "ci95": [
+            -0.0078125,
+            0.0234375
+          ]
+        },
+        "flow-mlp": {
+          "gain": 0,
+          "loss": 1,
+          "n": 256,
+          "families": 64,
+          "delta": -0.00390625,
+          "ci95": [
+            -0.01171875,
+            0.0
+          ]
+        },
+        "flow-mean": {
+          "gain": 1,
+          "loss": 2,
+          "n": 256,
+          "families": 64,
+          "delta": -0.00390625,
+          "ci95": [
+            -0.015625,
+            0.0078125
+          ]
+        },
+        "flow_gated-flow": {
+          "gain": 1,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.00390625,
+          "ci95": [
+            0.0,
+            0.01171875
+          ]
+        },
+        "adaptive-phase_neg": {
+          "gain": 0,
+          "loss": 4,
+          "n": 256,
+          "families": 64,
+          "delta": -0.015625,
+          "ci95": [
+            -0.03515625,
+            0.0
+          ]
+        },
+        "adaptive-phase_pos": {
+          "gain": 0,
+          "loss": 2,
+          "n": 256,
+          "families": 64,
+          "delta": -0.0078125,
+          "ci95": [
+            -0.01953125,
+            0.0
+          ]
+        },
+        "adaptive-phase_reverse": {
+          "gain": 0,
+          "loss": 2,
+          "n": 256,
+          "families": 64,
+          "delta": -0.0078125,
+          "ci95": [
+            -0.01953125,
+            0.0
+          ]
+        },
+        "adaptive-phase_other": {
+          "gain": 0,
+          "loss": 2,
+          "n": 256,
+          "families": 64,
+          "delta": -0.0078125,
+          "ci95": [
+            -0.01953125,
+            0.0
+          ]
+        },
+        "adaptive-phase_digit": {
+          "gain": 0,
+          "loss": 2,
+          "n": 256,
+          "families": 64,
+          "delta": -0.0078125,
+          "ci95": [
+            -0.01953125,
+            0.0
+          ]
+        }
+      },
+      "phase_choices": {
+        "keep": 230,
+        "negative": 12,
+        "positive": 14
+      }
+    },
+    "clean1": {
+      "counts": {
+        "base": {
+          "pairs": 256,
+          "both_correct": 228,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 470,
+          "other": 42,
+          "invalid": 0,
+          "rival": 0
+        },
+        "full": {
+          "pairs": 256,
+          "both_correct": 228,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 468,
+          "other": 44,
+          "invalid": 0,
+          "rival": 0
+        },
+        "replay": {
+          "pairs": 256,
+          "both_correct": 228,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 470,
+          "other": 42,
+          "invalid": 0,
+          "rival": 0
+        },
+        "bridge": {
+          "pairs": 256,
+          "both_correct": 228,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 470,
+          "other": 42,
+          "invalid": 0,
+          "rival": 0
+        },
+        "direct": {
+          "pairs": 256,
+          "both_correct": 228,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 468,
+          "other": 44,
+          "invalid": 0,
+          "rival": 0
+        },
+        "private": {
+          "pairs": 256,
+          "both_correct": 228,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 470,
+          "other": 42,
+          "invalid": 0,
+          "rival": 0
+        },
+        "hybrid": {
+          "pairs": 256,
+          "both_correct": 228,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 468,
+          "other": 44,
+          "invalid": 0,
+          "rival": 0
+        },
+        "sham": {
+          "pairs": 256,
+          "both_correct": 228,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 470,
+          "other": 42,
+          "invalid": 0,
+          "rival": 0
+        },
+        "replay110": {
+          "pairs": 256,
+          "both_correct": 228,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 468,
+          "other": 44,
+          "invalid": 0,
+          "rival": 0
+        },
+        "phase_neg": {
+          "pairs": 256,
+          "both_correct": 227,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 467,
+          "other": 45,
+          "invalid": 0,
+          "rival": 0
+        },
+        "phase_pos": {
+          "pairs": 256,
+          "both_correct": 230,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 470,
+          "other": 42,
+          "invalid": 0,
+          "rival": 0
+        },
+        "adaptive": {
+          "pairs": 256,
+          "both_correct": 229,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 470,
+          "other": 42,
+          "invalid": 0,
+          "rival": 0
+        },
+        "phase_reverse": {
+          "pairs": 256,
+          "both_correct": 228,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 467,
+          "other": 45,
+          "invalid": 0,
+          "rival": 0
+        },
+        "phase_other": {
+          "pairs": 256,
+          "both_correct": 229,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 470,
+          "other": 42,
+          "invalid": 0,
+          "rival": 0
+        },
+        "phase_digit": {
+          "pairs": 256,
+          "both_correct": 229,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 470,
+          "other": 42,
+          "invalid": 0,
+          "rival": 0
+        },
+        "mean": {
+          "pairs": 256,
+          "both_correct": 229,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 511,
+          "mark_correct": 511,
+          "correct": 471,
+          "other": 40,
+          "invalid": 1,
+          "rival": 0
+        },
+        "linear": {
+          "pairs": 256,
+          "both_correct": 228,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 511,
+          "mark_correct": 511,
+          "correct": 469,
+          "other": 42,
+          "invalid": 1,
+          "rival": 0
+        },
+        "mlp": {
+          "pairs": 256,
+          "both_correct": 229,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 471,
+          "other": 41,
+          "invalid": 0,
+          "rival": 0
+        },
+        "flow": {
+          "pairs": 256,
+          "both_correct": 229,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 471,
+          "other": 41,
+          "invalid": 0,
+          "rival": 0
+        },
+        "flow_gated": {
+          "pairs": 256,
+          "both_correct": 228,
+          "both_late": null,
+          "calls": 512,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 470,
+          "other": 42,
+          "invalid": 0,
+          "rival": 0
+        }
+      },
+      "eligible_pairs": 256,
+      "boundaries": 512,
+      "paired": {
+        "full-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "replay-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "bridge-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "direct-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "private-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "hybrid-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "sham-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "replay110-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "phase_neg-base": {
+          "gain": 2,
+          "loss": 3,
+          "n": 256,
+          "families": 64,
+          "delta": -0.00390625,
+          "ci95": [
+            -0.01953125,
+            0.01171875
+          ]
+        },
+        "phase_pos-base": {
+          "gain": 3,
+          "loss": 1,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0078125,
+          "ci95": [
+            -0.0078125,
+            0.0234375
+          ]
+        },
+        "adaptive-base": {
+          "gain": 2,
+          "loss": 1,
+          "n": 256,
+          "families": 64,
+          "delta": 0.00390625,
+          "ci95": [
+            -0.0078125,
+            0.015625
+          ]
+        },
+        "phase_reverse-base": {
+          "gain": 1,
+          "loss": 1,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            -0.01171875,
+            0.01171875
+          ]
+        },
+        "phase_other-base": {
+          "gain": 2,
+          "loss": 1,
+          "n": 256,
+          "families": 64,
+          "delta": 0.00390625,
+          "ci95": [
+            -0.0078125,
+            0.015625
+          ]
+        },
+        "phase_digit-base": {
+          "gain": 1,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.00390625,
+          "ci95": [
+            0.0,
+            0.01171875
+          ]
+        },
+        "mean-base": {
+          "gain": 1,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.00390625,
+          "ci95": [
+            0.0,
+            0.01171875
+          ]
+        },
+        "linear-base": {
+          "gain": 1,
+          "loss": 1,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            -0.01171875,
+            0.01171875
+          ]
+        },
+        "mlp-base": {
+          "gain": 1,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.00390625,
+          "ci95": [
+            0.0,
+            0.01171875
+          ]
+        },
+        "flow-base": {
+          "gain": 1,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.00390625,
+          "ci95": [
+            0.0,
+            0.01171875
+          ]
+        },
+        "flow_gated-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "private-full": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "private-direct": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "private-sham": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "hybrid-full": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "hybrid-private": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "replay110-full": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "bridge-replay": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow-linear": {
+          "gain": 1,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.00390625,
+          "ci95": [
+            0.0,
+            0.01171875
+          ]
+        },
+        "flow-mlp": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow-mean": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_gated-flow": {
+          "gain": 0,
+          "loss": 1,
+          "n": 256,
+          "families": 64,
+          "delta": -0.00390625,
+          "ci95": [
+            -0.01171875,
+            0.0
+          ]
+        },
+        "adaptive-phase_neg": {
+          "gain": 3,
+          "loss": 1,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0078125,
+          "ci95": [
+            -0.0078125,
+            0.0234375
+          ]
+        },
+        "adaptive-phase_pos": {
+          "gain": 0,
+          "loss": 1,
+          "n": 256,
+          "families": 64,
+          "delta": -0.00390625,
+          "ci95": [
+            -0.01171875,
+            0.0
+          ]
+        },
+        "adaptive-phase_reverse": {
+          "gain": 1,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.00390625,
+          "ci95": [
+            0.0,
+            0.01171875
+          ]
+        },
+        "adaptive-phase_other": {
+          "gain": 1,
+          "loss": 1,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            -0.01171875,
+            0.01171875
+          ]
+        },
+        "adaptive-phase_digit": {
+          "gain": 1,
+          "loss": 1,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            -0.01171875,
+            0.01171875
+          ]
+        }
+      },
+      "phase_choices": {
+        "keep": 230,
+        "negative": 9,
+        "positive": 17
+      }
+    },
+    "join": {
+      "counts": {
+        "base": {
+          "pairs": 256,
+          "both_correct": 0,
+          "both_late": 14,
+          "calls": 512,
+          "flag_correct": 133,
+          "mark_correct": 505,
+          "correct": 19,
+          "other": 465,
+          "invalid": 7,
+          "rival": 21
+        },
+        "full": {
+          "pairs": 256,
+          "both_correct": 0,
+          "both_late": 13,
+          "calls": 512,
+          "flag_correct": 134,
+          "mark_correct": 504,
+          "correct": 18,
+          "other": 465,
+          "invalid": 8,
+          "rival": 21
+        },
+        "replay": {
+          "pairs": 256,
+          "both_correct": 0,
+          "both_late": 13,
+          "calls": 512,
+          "flag_correct": 134,
+          "mark_correct": 505,
+          "correct": 18,
+          "other": 466,
+          "invalid": 7,
+          "rival": 21
+        },
+        "bridge": {
+          "pairs": 256,
+          "both_correct": 0,
+          "both_late": 13,
+          "calls": 512,
+          "flag_correct": 134,
+          "mark_correct": 505,
+          "correct": 18,
+          "other": 466,
+          "invalid": 7,
+          "rival": 21
+        },
+        "direct": {
+          "pairs": 256,
+          "both_correct": 0,
+          "both_late": 13,
+          "calls": 512,
+          "flag_correct": 134,
+          "mark_correct": 504,
+          "correct": 18,
+          "other": 465,
+          "invalid": 8,
+          "rival": 21
+        },
+        "private": {
+          "pairs": 256,
+          "both_correct": 0,
+          "both_late": 14,
+          "calls": 512,
+          "flag_correct": 133,
+          "mark_correct": 504,
+          "correct": 19,
+          "other": 464,
+          "invalid": 8,
+          "rival": 21
+        },
+        "hybrid": {
+          "pairs": 256,
+          "both_correct": 0,
+          "both_late": 13,
+          "calls": 512,
+          "flag_correct": 135,
+          "mark_correct": 504,
+          "correct": 18,
+          "other": 465,
+          "invalid": 8,
+          "rival": 21
+        },
+        "sham": {
+          "pairs": 256,
+          "both_correct": 0,
+          "both_late": 14,
+          "calls": 512,
+          "flag_correct": 133,
+          "mark_correct": 504,
+          "correct": 19,
+          "other": 464,
+          "invalid": 8,
+          "rival": 21
+        },
+        "replay110": {
+          "pairs": 256,
+          "both_correct": 0,
+          "both_late": 13,
+          "calls": 512,
+          "flag_correct": 134,
+          "mark_correct": 504,
+          "correct": 18,
+          "other": 465,
+          "invalid": 8,
+          "rival": 21
+        },
+        "phase_neg": {
+          "pairs": 256,
+          "both_correct": 0,
+          "both_late": 15,
+          "calls": 512,
+          "flag_correct": 131,
+          "mark_correct": 502,
+          "correct": 20,
+          "other": 461,
+          "invalid": 10,
+          "rival": 21
+        },
+        "phase_pos": {
+          "pairs": 256,
+          "both_correct": 0,
+          "both_late": 14,
+          "calls": 512,
+          "flag_correct": 129,
+          "mark_correct": 504,
+          "correct": 18,
+          "other": 465,
+          "invalid": 8,
+          "rival": 21
+        },
+        "adaptive": {
+          "pairs": 256,
+          "both_correct": 0,
+          "both_late": 14,
+          "calls": 512,
+          "flag_correct": 132,
+          "mark_correct": 504,
+          "correct": 19,
+          "other": 464,
+          "invalid": 8,
+          "rival": 21
+        },
+        "phase_reverse": {
+          "pairs": 256,
+          "both_correct": 0,
+          "both_late": 14,
+          "calls": 512,
+          "flag_correct": 129,
+          "mark_correct": 504,
+          "correct": 19,
+          "other": 464,
+          "invalid": 8,
+          "rival": 21
+        },
+        "phase_other": {
+          "pairs": 256,
+          "both_correct": 0,
+          "both_late": 14,
+          "calls": 512,
+          "flag_correct": 133,
+          "mark_correct": 507,
+          "correct": 19,
+          "other": 467,
+          "invalid": 5,
+          "rival": 21
+        },
+        "phase_digit": {
+          "pairs": 256,
+          "both_correct": 0,
+          "both_late": 14,
+          "calls": 512,
+          "flag_correct": 135,
+          "mark_correct": 504,
+          "correct": 19,
+          "other": 464,
+          "invalid": 8,
+          "rival": 21
+        },
+        "mean": {
+          "pairs": 256,
+          "both_correct": 0,
+          "both_late": 14,
+          "calls": 512,
+          "flag_correct": 132,
+          "mark_correct": 504,
+          "correct": 19,
+          "other": 464,
+          "invalid": 8,
+          "rival": 21
+        },
+        "linear": {
+          "pairs": 256,
+          "both_correct": 0,
+          "both_late": 14,
+          "calls": 512,
+          "flag_correct": 135,
+          "mark_correct": 505,
+          "correct": 20,
+          "other": 464,
+          "invalid": 7,
+          "rival": 21
+        },
+        "mlp": {
+          "pairs": 256,
+          "both_correct": 0,
+          "both_late": 14,
+          "calls": 512,
+          "flag_correct": 137,
+          "mark_correct": 505,
+          "correct": 19,
+          "other": 465,
+          "invalid": 7,
+          "rival": 21
+        },
+        "flow": {
+          "pairs": 256,
+          "both_correct": 0,
+          "both_late": 14,
+          "calls": 512,
+          "flag_correct": 136,
+          "mark_correct": 505,
+          "correct": 19,
+          "other": 465,
+          "invalid": 7,
+          "rival": 21
+        },
+        "flow_gated": {
+          "pairs": 256,
+          "both_correct": 0,
+          "both_late": 14,
+          "calls": 512,
+          "flag_correct": 133,
+          "mark_correct": 505,
+          "correct": 19,
+          "other": 465,
+          "invalid": 7,
+          "rival": 21
+        }
+      },
+      "eligible_pairs": 240,
+      "boundaries": 512,
+      "paired": {
+        "full-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "replay-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "bridge-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "direct-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "private-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "hybrid-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "sham-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "replay110-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "phase_neg-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "phase_pos-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "adaptive-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "phase_reverse-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "phase_other-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "phase_digit-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "linear-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "mlp-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_gated-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "private-full": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "private-direct": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "private-sham": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "hybrid-full": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "hybrid-private": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "replay110-full": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "bridge-replay": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow-linear": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow-mlp": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow-mean": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "flow_gated-flow": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "adaptive-phase_neg": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "adaptive-phase_pos": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "adaptive-phase_reverse": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "adaptive-phase_other": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "adaptive-phase_digit": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "phase_choices": {
+        "keep": 177,
+        "negative": 39,
+        "positive": 40
+      }
+    }
+  },
+  "matched": {
+    "calls": 512,
+    "clean_correct": 467,
+    "induced_rivals": 208,
+    "induced_families": 63,
+    "join_flag_correct": 133,
+    "arms": {
+      "base": {
+        "rescued": 0,
+        "clean_harm": 0,
+        "flag_harm": 0,
+        "clean_effect": {
+          "gain": 0,
+          "loss": 0,
+          "n": 512,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "flag_effect": {
+          "gain": 0,
+          "loss": 0,
+          "n": 512,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "full": {
+        "rescued": 13,
+        "clean_harm": 4,
+        "flag_harm": 0,
+        "clean_effect": {
+          "gain": 0,
+          "loss": 4,
+          "n": 512,
+          "families": 64,
+          "delta": -0.0078125,
+          "ci95": [
+            -0.015625,
+            -0.001953125
+          ]
+        },
+        "flag_effect": {
+          "gain": 1,
+          "loss": 0,
+          "n": 512,
+          "families": 64,
+          "delta": 0.001953125,
+          "ci95": [
+            0.0,
+            0.005859375
+          ]
+        }
+      },
+      "replay": {
+        "rescued": 6,
+        "clean_harm": 0,
+        "flag_harm": 0,
+        "clean_effect": {
+          "gain": 0,
+          "loss": 0,
+          "n": 512,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "flag_effect": {
+          "gain": 1,
+          "loss": 0,
+          "n": 512,
+          "families": 64,
+          "delta": 0.001953125,
+          "ci95": [
+            0.0,
+            0.005859375
+          ]
+        }
+      },
+      "bridge": {
+        "rescued": 7,
+        "clean_harm": 0,
+        "flag_harm": 0,
+        "clean_effect": {
+          "gain": 0,
+          "loss": 0,
+          "n": 512,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "flag_effect": {
+          "gain": 1,
+          "loss": 0,
+          "n": 512,
+          "families": 64,
+          "delta": 0.001953125,
+          "ci95": [
+            0.0,
+            0.005859375
+          ]
+        }
+      },
+      "direct": {
+        "rescued": 13,
+        "clean_harm": 2,
+        "flag_harm": 0,
+        "clean_effect": {
+          "gain": 0,
+          "loss": 2,
+          "n": 512,
+          "families": 64,
+          "delta": -0.00390625,
+          "ci95": [
+            -0.009765625,
+            0.0
+          ]
+        },
+        "flag_effect": {
+          "gain": 1,
+          "loss": 0,
+          "n": 512,
+          "families": 64,
+          "delta": 0.001953125,
+          "ci95": [
+            0.0,
+            0.005859375
+          ]
+        }
+      },
+      "private": {
+        "rescued": 0,
+        "clean_harm": 0,
+        "flag_harm": 0,
+        "clean_effect": {
+          "gain": 0,
+          "loss": 0,
+          "n": 512,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "flag_effect": {
+          "gain": 0,
+          "loss": 0,
+          "n": 512,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "hybrid": {
+        "rescued": 10,
+        "clean_harm": 3,
+        "flag_harm": 0,
+        "clean_effect": {
+          "gain": 0,
+          "loss": 3,
+          "n": 512,
+          "families": 64,
+          "delta": -0.005859375,
+          "ci95": [
+            -0.013671875,
+            0.0
+          ]
+        },
+        "flag_effect": {
+          "gain": 2,
+          "loss": 0,
+          "n": 512,
+          "families": 64,
+          "delta": 0.00390625,
+          "ci95": [
+            0.0,
+            0.009765625
+          ]
+        }
+      },
+      "sham": {
+        "rescued": 0,
+        "clean_harm": 0,
+        "flag_harm": 0,
+        "clean_effect": {
+          "gain": 0,
+          "loss": 0,
+          "n": 512,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "flag_effect": {
+          "gain": 0,
+          "loss": 0,
+          "n": 512,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "replay110": {
+        "rescued": 11,
+        "clean_harm": 3,
+        "flag_harm": 0,
+        "clean_effect": {
+          "gain": 0,
+          "loss": 3,
+          "n": 512,
+          "families": 64,
+          "delta": -0.005859375,
+          "ci95": [
+            -0.013671875,
+            0.0
+          ]
+        },
+        "flag_effect": {
+          "gain": 1,
+          "loss": 0,
+          "n": 512,
+          "families": 64,
+          "delta": 0.001953125,
+          "ci95": [
+            0.0,
+            0.005859375
+          ]
+        }
+      },
+      "phase_neg": {
+        "rescued": 6,
+        "clean_harm": 3,
+        "flag_harm": 7,
+        "clean_effect": {
+          "gain": 2,
+          "loss": 3,
+          "n": 512,
+          "families": 64,
+          "delta": -0.001953125,
+          "ci95": [
+            -0.013671875,
+            0.0078125
+          ]
+        },
+        "flag_effect": {
+          "gain": 5,
+          "loss": 7,
+          "n": 512,
+          "families": 64,
+          "delta": -0.00390625,
+          "ci95": [
+            -0.015625,
+            0.0078125
+          ]
+        }
+      },
+      "phase_pos": {
+        "rescued": 2,
+        "clean_harm": 3,
+        "flag_harm": 10,
+        "clean_effect": {
+          "gain": 4,
+          "loss": 3,
+          "n": 512,
+          "families": 64,
+          "delta": 0.001953125,
+          "ci95": [
+            -0.0078125,
+            0.01171875
+          ]
+        },
+        "flag_effect": {
+          "gain": 6,
+          "loss": 10,
+          "n": 512,
+          "families": 64,
+          "delta": -0.0078125,
+          "ci95": [
+            -0.0234375,
+            0.0078125
+          ]
+        }
+      },
+      "adaptive": {
+        "rescued": 4,
+        "clean_harm": 2,
+        "flag_harm": 3,
+        "clean_effect": {
+          "gain": 1,
+          "loss": 2,
+          "n": 512,
+          "families": 64,
+          "delta": -0.001953125,
+          "ci95": [
+            -0.0078125,
+            0.00390625
+          ]
+        },
+        "flag_effect": {
+          "gain": 2,
+          "loss": 3,
+          "n": 512,
+          "families": 64,
+          "delta": -0.001953125,
+          "ci95": [
+            -0.01171875,
+            0.005859375
+          ]
+        }
+      },
+      "phase_reverse": {
+        "rescued": 2,
+        "clean_harm": 3,
+        "flag_harm": 4,
+        "clean_effect": {
+          "gain": 0,
+          "loss": 3,
+          "n": 512,
+          "families": 64,
+          "delta": -0.005859375,
+          "ci95": [
+            -0.015625,
+            0.0
+          ]
+        },
+        "flag_effect": {
+          "gain": 0,
+          "loss": 4,
+          "n": 512,
+          "families": 64,
+          "delta": -0.0078125,
+          "ci95": [
+            -0.017578125,
+            0.0
+          ]
+        }
+      },
+      "phase_other": {
+        "rescued": 1,
+        "clean_harm": 0,
+        "flag_harm": 5,
+        "clean_effect": {
+          "gain": 1,
+          "loss": 0,
+          "n": 512,
+          "families": 64,
+          "delta": 0.001953125,
+          "ci95": [
+            0.0,
+            0.005859375
+          ]
+        },
+        "flag_effect": {
+          "gain": 5,
+          "loss": 5,
+          "n": 512,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            -0.01171875,
+            0.01171875
+          ]
+        }
+      },
+      "phase_digit": {
+        "rescued": 1,
+        "clean_harm": 1,
+        "flag_harm": 0,
+        "clean_effect": {
+          "gain": 0,
+          "loss": 1,
+          "n": 512,
+          "families": 64,
+          "delta": -0.001953125,
+          "ci95": [
+            -0.005859375,
+            0.0
+          ]
+        },
+        "flag_effect": {
+          "gain": 2,
+          "loss": 0,
+          "n": 512,
+          "families": 64,
+          "delta": 0.00390625,
+          "ci95": [
+            0.0,
+            0.009765625
+          ]
+        }
+      },
+      "mean": {
+        "rescued": 2,
+        "clean_harm": 1,
+        "flag_harm": 1,
+        "clean_effect": {
+          "gain": 1,
+          "loss": 1,
+          "n": 512,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            -0.005859375,
+            0.005859375
+          ]
+        },
+        "flag_effect": {
+          "gain": 0,
+          "loss": 1,
+          "n": 512,
+          "families": 64,
+          "delta": -0.001953125,
+          "ci95": [
+            -0.005859375,
+            0.0
+          ]
+        }
+      },
+      "linear": {
+        "rescued": 2,
+        "clean_harm": 3,
+        "flag_harm": 3,
+        "clean_effect": {
+          "gain": 1,
+          "loss": 3,
+          "n": 512,
+          "families": 64,
+          "delta": -0.00390625,
+          "ci95": [
+            -0.01171875,
+            0.00390625
+          ]
+        },
+        "flag_effect": {
+          "gain": 5,
+          "loss": 3,
+          "n": 512,
+          "families": 64,
+          "delta": 0.00390625,
+          "ci95": [
+            -0.009765625,
+            0.017578125
+          ]
+        }
+      },
+      "mlp": {
+        "rescued": 1,
+        "clean_harm": 0,
+        "flag_harm": 0,
+        "clean_effect": {
+          "gain": 0,
+          "loss": 0,
+          "n": 512,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "flag_effect": {
+          "gain": 4,
+          "loss": 0,
+          "n": 512,
+          "families": 64,
+          "delta": 0.0078125,
+          "ci95": [
+            0.0,
+            0.01953125
+          ]
+        }
+      },
+      "flow": {
+        "rescued": 1,
+        "clean_harm": 0,
+        "flag_harm": 0,
+        "clean_effect": {
+          "gain": 0,
+          "loss": 0,
+          "n": 512,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "flag_effect": {
+          "gain": 3,
+          "loss": 0,
+          "n": 512,
+          "families": 64,
+          "delta": 0.005859375,
+          "ci95": [
+            0.0,
+            0.015625
+          ]
+        }
+      },
+      "flow_gated": {
+        "rescued": 0,
+        "clean_harm": 0,
+        "flag_harm": 0,
+        "clean_effect": {
+          "gain": 0,
+          "loss": 0,
+          "n": 512,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "flag_effect": {
+          "gain": 0,
+          "loss": 0,
+          "n": 512,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "phase_risk_rival_vs_correct": {
+      "positive": 208,
+      "negative": 238,
+      "auc": 0.46272018422753713
+    },
+    "teacher_pairs_back": {
+      "base_failures": 246,
+      "replay_rescued": 5,
+      "bridge_retained": 5,
+      "full_still_wrong": 1
+    }
+  },
+  "cost": {
+    "base_cost": [
+      83433,
+      1675497
+    ],
+    "writes_cost": [
+      512988,
+      576988
+    ],
+    "phase_cost": [
+      233298,
+      1284910
+    ],
+    "seconds": 24606.017541392706
+  },
+  "screen": {
+    "3": {
+      "status": "review",
+      "checks": {
+        "full": false,
+        "direct": false,
+        "sham": false,
+        "gain": false,
+        "induced_rescue": false,
+        "clean": true,
+        "flag": true
+      }
+    },
+    "4": {
+      "status": "insufficient_support",
+      "reasons": [
+        "limited_supervision"
+      ]
+    },
+    "5": {
+      "status": "review",
+      "checks": {
+        "phase_pos": true,
+        "phase_neg": true,
+        "phase_reverse": true,
+        "phase_other": true,
+        "gain": false,
+        "induced_rescue": true,
+        "clean": true,
+        "flag": true
+      }
+    },
+    "failed_supervision": {
+      "delta": null,
+      "support": false
+    }
+  }
+}
