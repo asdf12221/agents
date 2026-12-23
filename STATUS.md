@@ -1,6 +1,10 @@
 # 研究进度
 
-**当前分支 codex/agent-control-feasibility**　[四模型 pilot-345](results/action_control/) 已上传至 a701473。[F1–F15 研究复核](results/SOURCE_CONTROL_FINDINGS.md)记录了实验操作、分母与反证。Back 上 Direct 四模型均有净增，Qwen3 三个规模的跨顺序全对仍为 0/128，Hermes 为 51 → 61 /128。该换序指标为事后分析。三个预设主臂均未通过整套筛选。仍须独立验证来源命名和排列的影响，尚不能确定自然因果中介或统一可逆窗口。
+**当前分支 exp/action-methods-v2-small-models**　[第二轮代码](action_methods_v2/README.md)基于 [V1 双模型 pilot](results/action_methods/) 的 26ecc7b，默认 Qwen3-4B、1.7B。V2 结果待跑。用 `ALPHA_SWEEP=1 bash run_action_methods_v2_suite.sh pilot` 启用四档对称位移。该扫描仅在处理请求后缀时临时旋转中前层 K，与 V1 M3 重算整段历史的操作不同。镜像平均能否抵消共同偏向仍需验证。
+
+固定强度 M7 用全词表 logits 相减，比较 λ=1 和 1.5。T=1、3 的 JS 仅用于诊断。当前逐例输出缺少 F5 所需的候选原始分差，无法单凭 JS 确认低响应失败中保留了多大的请求信号。保留 `test/*.json.gz` 用于追踪各臂行为与诊断。
+
+**前期分支 codex/agent-control-feasibility**　[四模型 pilot-345](results/action_control/) 已上传至 a701473。[F1–F15 研究复核](results/SOURCE_CONTROL_FINDINGS.md)记录了实验操作、分母与反证。Back 上 Direct 四模型均有净增，Qwen3 三个规模的跨顺序全对仍为 0/128，Hermes 为 51 → 61 /128。该换序指标为事后分析。三个预设主臂均未通过整套筛选。仍须独立验证来源命名和排列的影响，尚不能确定自然因果中介或统一可逆窗口。
 
 **上轮 a5fc7c8**　[布局实验](layoutpath/README.md)已有[四模型 pilot](results/layoutpath/)。8B 的 512 对中，Wide 完整双对 243，Back 为 39。4B 和 Hermes 布局净效应反向。缓存换入仅作定位诊断，不能断言自然因果中介或统一的可逆窗口。循环移头已归档。
 
