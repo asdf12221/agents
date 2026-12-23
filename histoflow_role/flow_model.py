@@ -29,7 +29,7 @@ class FeatureProjector:
             for key in ("target", "context"):
                 if key not in event_records[0]:
                     continue
-                columns = zip(*(r[key] for r in event_records), strict=True)
+                columns = zip(*(r[key] for r in event_records))
                 bases, parts = [], []
                 for i, vectors in enumerate(columns):
                     mat = torch.stack(vectors).float()
@@ -85,7 +85,8 @@ class FeatureProjector:
     def encode(self, rec, key):
         bases, mean, sd = self.s[key]
         scalar, *dirs = rec[key]
-        parts = [(d.float()-mu) @ proj for d, (mu, proj) in zip(dirs, bases, strict=True)]
+        assert len(dirs) == len(bases)
+        parts = [(d.float()-mu) @ proj for d, (mu, proj) in zip(dirs, bases)]
         return (torch.cat([scalar.float(), *parts]) - mean) / sd
 
     def transform(self, rec: dict) -> torch.Tensor:

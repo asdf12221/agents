@@ -51,7 +51,8 @@ def method_records(records, name):
                 result.append(None)
                 continue
             other = sides[1-i]["events"] if name == "CF_switch" else [None, None]
-            events = [view_event(e, name, o) for e, o in zip(side["events"], other, strict=True)]
+            assert len(side["events"]) == len(other)
+            events = [view_event(e, name, o) for e, o in zip(side["events"], other)]
             result.append(dict(side, events=events))
         yield dict(rec, sides=result)
 

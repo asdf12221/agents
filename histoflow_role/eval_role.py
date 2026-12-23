@@ -76,7 +76,8 @@ def collect_role_records_one(ctx, sample, layers: list = None, with_intervention
             from .features import probe_layers
             responses = intervention_response(ctx, tail, st.pre, cand_events,
                                               layers or probe_layers(len(ctx.blocks)))
-            for event, response in zip(tr["events"], responses, strict=True):
+            assert len(tr["events"]) == len(responses)
+            for event, response in zip(tr["events"], responses):
                 event["response"] = response
         sides.append(
             dict(
