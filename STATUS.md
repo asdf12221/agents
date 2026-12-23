@@ -1,6 +1,8 @@
 # 研究进度
 
-**当前分支 exp/action-methods-v2-small-models**　[第二轮代码](action_methods_v2/README.md)基于 [V1 双模型 pilot](results/action_methods/) 的 26ecc7b，默认 Qwen3-4B、1.7B。V2 结果待跑。用 `ALPHA_SWEEP=1 bash run_action_methods_v2_suite.sh pilot` 启用四档对称位移。该扫描仅在处理请求后缀时临时旋转中前层 K，与 V1 M3 重算整段历史的操作不同。镜像平均能否抵消共同偏向仍需验证。
+**当前分支 exp/histoflow-role-small-models**　[角色条件流实验](histoflow_role/README.md)实现[方法提案](docs/HISTOFLOW_ROLE.md)的两来源 code 检测。先核对各布局与来源顺序下的训练及校准支持。持续占优预测固定选择，尚无多来源因果定位结果。
+
+**前期分支 exp/action-methods-v2-small-models**　[第二轮代码](action_methods_v2/README.md)基于 [V1 双模型 pilot](results/action_methods/) 的 26ecc7b，默认 Qwen3-4B、1.7B。V2 结果待跑。用 `ALPHA_SWEEP=1 bash run_action_methods_v2_suite.sh pilot` 启用四档对称位移。该扫描仅在处理请求后缀时临时旋转中前层 K，与 V1 M3 重算整段历史的操作不同。镜像平均能否抵消共同偏向仍需验证。
 
 固定强度 M7 用全词表 logits 相减，比较 λ=1 和 1.5。T=1、3 的 JS 仅用于诊断。当前逐例输出缺少 F5 所需的候选原始分差，无法单凭 JS 确认低响应失败中保留了多大的请求信号。保留 `test/*.json.gz` 用于追踪各臂行为与诊断。
 
