@@ -1,0 +1,1227 @@
+{
+  "views": {
+    "wide": {
+      "eligible_pairs": 256,
+      "boundary_calls": 512,
+      "counts": {
+        "base": {
+          "pairs": 256,
+          "both_correct": 18,
+          "both_late": 238,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 274,
+          "rival": 238,
+          "other": 0,
+          "invalid": 0
+        },
+        "M1_antagonistic_flow": {
+          "pairs": 256,
+          "both_correct": 18,
+          "both_late": 238,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 274,
+          "rival": 238,
+          "other": 0,
+          "invalid": 0
+        },
+        "M2_flow_gated_rope": {
+          "pairs": 256,
+          "both_correct": 18,
+          "both_late": 238,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 274,
+          "rival": 238,
+          "other": 0,
+          "invalid": 0
+        },
+        "M3_parallel_rope": {
+          "pairs": 256,
+          "both_correct": 0,
+          "both_late": 0,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 255,
+          "rival": 170,
+          "other": 87,
+          "invalid": 0
+        },
+        "M3_parallel_rope_nomask": {
+          "pairs": 256,
+          "both_correct": 0,
+          "both_late": 0,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 256,
+          "rival": 166,
+          "other": 90,
+          "invalid": 0
+        },
+        "M3b_bridge_flow": {
+          "pairs": 256,
+          "both_correct": 12,
+          "both_late": 244,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 268,
+          "rival": 244,
+          "other": 0,
+          "invalid": 0
+        },
+        "M6_mlp_damping": {
+          "pairs": 256,
+          "both_correct": 18,
+          "both_late": 238,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 274,
+          "rival": 238,
+          "other": 0,
+          "invalid": 0
+        },
+        "M6_mlp_damping_full": {
+          "pairs": 256,
+          "both_correct": 18,
+          "both_late": 238,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 274,
+          "rival": 238,
+          "other": 0,
+          "invalid": 0
+        },
+        "M7_neutral_debias": {
+          "pairs": 256,
+          "both_correct": 26,
+          "both_late": 230,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 282,
+          "rival": 230,
+          "other": 0,
+          "invalid": 0
+        },
+        "M7_neutral_debias_logits": {
+          "pairs": 256,
+          "both_correct": 26,
+          "both_late": 230,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 282,
+          "rival": 230,
+          "other": 0,
+          "invalid": 0
+        }
+      },
+      "paired": {
+        "M1_antagonistic_flow-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "M2_flow_gated_rope-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "M3_parallel_rope-base": {
+          "gain": 0,
+          "loss": 18,
+          "n": 256,
+          "families": 64,
+          "delta": -0.0703125,
+          "ci95": [
+            -0.1171875,
+            -0.03515625
+          ]
+        },
+        "M3_parallel_rope_nomask-base": {
+          "gain": 0,
+          "loss": 18,
+          "n": 256,
+          "families": 64,
+          "delta": -0.0703125,
+          "ci95": [
+            -0.1171875,
+            -0.03515625
+          ]
+        },
+        "M3b_bridge_flow-base": {
+          "gain": 0,
+          "loss": 6,
+          "n": 256,
+          "families": 64,
+          "delta": -0.0234375,
+          "ci95": [
+            -0.04296875,
+            -0.0078125
+          ]
+        },
+        "M6_mlp_damping-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "M6_mlp_damping_full-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "M7_neutral_debias-base": {
+          "gain": 8,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.03125,
+          "ci95": [
+            0.0078125,
+            0.05859375
+          ]
+        },
+        "M7_neutral_debias_logits-base": {
+          "gain": 8,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.03125,
+          "ci95": [
+            0.0078125,
+            0.05859375
+          ]
+        }
+      }
+    },
+    "back": {
+      "eligible_pairs": 256,
+      "boundary_calls": 512,
+      "counts": {
+        "base": {
+          "pairs": 256,
+          "both_correct": 35,
+          "both_late": 220,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 291,
+          "rival": 221,
+          "other": 0,
+          "invalid": 0
+        },
+        "M1_antagonistic_flow": {
+          "pairs": 256,
+          "both_correct": 35,
+          "both_late": 220,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 291,
+          "rival": 221,
+          "other": 0,
+          "invalid": 0
+        },
+        "M2_flow_gated_rope": {
+          "pairs": 256,
+          "both_correct": 35,
+          "both_late": 220,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 291,
+          "rival": 221,
+          "other": 0,
+          "invalid": 0
+        },
+        "M3_parallel_rope": {
+          "pairs": 256,
+          "both_correct": 60,
+          "both_late": 28,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 309,
+          "rival": 180,
+          "other": 23,
+          "invalid": 0
+        },
+        "M3_parallel_rope_nomask": {
+          "pairs": 256,
+          "both_correct": 87,
+          "both_late": 69,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 336,
+          "rival": 157,
+          "other": 19,
+          "invalid": 0
+        },
+        "M3b_bridge_flow": {
+          "pairs": 256,
+          "both_correct": 32,
+          "both_late": 223,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 288,
+          "rival": 224,
+          "other": 0,
+          "invalid": 0
+        },
+        "M6_mlp_damping": {
+          "pairs": 256,
+          "both_correct": 35,
+          "both_late": 220,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 291,
+          "rival": 221,
+          "other": 0,
+          "invalid": 0
+        },
+        "M6_mlp_damping_full": {
+          "pairs": 256,
+          "both_correct": 35,
+          "both_late": 220,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 291,
+          "rival": 221,
+          "other": 0,
+          "invalid": 0
+        },
+        "M7_neutral_debias": {
+          "pairs": 256,
+          "both_correct": 41,
+          "both_late": 214,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 297,
+          "rival": 215,
+          "other": 0,
+          "invalid": 0
+        },
+        "M7_neutral_debias_logits": {
+          "pairs": 256,
+          "both_correct": 41,
+          "both_late": 214,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 297,
+          "rival": 215,
+          "other": 0,
+          "invalid": 0
+        }
+      },
+      "paired": {
+        "M1_antagonistic_flow-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "M2_flow_gated_rope-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "M3_parallel_rope-base": {
+          "gain": 57,
+          "loss": 32,
+          "n": 256,
+          "families": 64,
+          "delta": 0.09765625,
+          "ci95": [
+            0.0234375,
+            0.171875
+          ]
+        },
+        "M3_parallel_rope_nomask-base": {
+          "gain": 76,
+          "loss": 24,
+          "n": 256,
+          "families": 64,
+          "delta": 0.203125,
+          "ci95": [
+            0.125,
+            0.27734375
+          ]
+        },
+        "M3b_bridge_flow-base": {
+          "gain": 0,
+          "loss": 3,
+          "n": 256,
+          "families": 64,
+          "delta": -0.01171875,
+          "ci95": [
+            -0.02734375,
+            0.0
+          ]
+        },
+        "M6_mlp_damping-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "M6_mlp_damping_full-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "M7_neutral_debias-base": {
+          "gain": 6,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0234375,
+          "ci95": [
+            0.0078125,
+            0.04296875
+          ]
+        },
+        "M7_neutral_debias_logits-base": {
+          "gain": 6,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0234375,
+          "ci95": [
+            0.0078125,
+            0.04296875
+          ]
+        }
+      }
+    },
+    "clean0": {
+      "eligible_pairs": 256,
+      "boundary_calls": 512,
+      "counts": {
+        "base": {
+          "pairs": 256,
+          "both_correct": 256,
+          "both_late": null,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 512,
+          "rival": 0,
+          "other": 0,
+          "invalid": 0
+        },
+        "M1_antagonistic_flow": {
+          "pairs": 256,
+          "both_correct": 256,
+          "both_late": null,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 512,
+          "rival": 0,
+          "other": 0,
+          "invalid": 0
+        },
+        "M2_flow_gated_rope": {
+          "pairs": 256,
+          "both_correct": 256,
+          "both_late": null,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 512,
+          "rival": 0,
+          "other": 0,
+          "invalid": 0
+        },
+        "M3_parallel_rope": {
+          "pairs": 256,
+          "both_correct": 250,
+          "both_late": null,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 502,
+          "rival": 0,
+          "other": 10,
+          "invalid": 0
+        },
+        "M3_parallel_rope_nomask": {
+          "pairs": 256,
+          "both_correct": 251,
+          "both_late": null,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 505,
+          "rival": 0,
+          "other": 7,
+          "invalid": 0
+        },
+        "M3b_bridge_flow": {
+          "pairs": 256,
+          "both_correct": 256,
+          "both_late": null,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 512,
+          "rival": 0,
+          "other": 0,
+          "invalid": 0
+        },
+        "M6_mlp_damping": {
+          "pairs": 256,
+          "both_correct": 256,
+          "both_late": null,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 512,
+          "rival": 0,
+          "other": 0,
+          "invalid": 0
+        },
+        "M6_mlp_damping_full": {
+          "pairs": 256,
+          "both_correct": 256,
+          "both_late": null,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 512,
+          "rival": 0,
+          "other": 0,
+          "invalid": 0
+        },
+        "M7_neutral_debias": {
+          "pairs": 256,
+          "both_correct": 256,
+          "both_late": null,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 512,
+          "rival": 0,
+          "other": 0,
+          "invalid": 0
+        },
+        "M7_neutral_debias_logits": {
+          "pairs": 256,
+          "both_correct": 256,
+          "both_late": null,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 512,
+          "rival": 0,
+          "other": 0,
+          "invalid": 0
+        }
+      },
+      "paired": {
+        "M1_antagonistic_flow-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "M2_flow_gated_rope-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "M3_parallel_rope-base": {
+          "gain": 0,
+          "loss": 6,
+          "n": 256,
+          "families": 64,
+          "delta": -0.0234375,
+          "ci95": [
+            -0.05078125,
+            -0.00390625
+          ]
+        },
+        "M3_parallel_rope_nomask-base": {
+          "gain": 0,
+          "loss": 5,
+          "n": 256,
+          "families": 64,
+          "delta": -0.01953125,
+          "ci95": [
+            -0.05078125,
+            0.0
+          ]
+        },
+        "M3b_bridge_flow-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "M6_mlp_damping-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "M6_mlp_damping_full-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "M7_neutral_debias-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "M7_neutral_debias_logits-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "clean1": {
+      "eligible_pairs": 256,
+      "boundary_calls": 512,
+      "counts": {
+        "base": {
+          "pairs": 256,
+          "both_correct": 256,
+          "both_late": null,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 512,
+          "rival": 0,
+          "other": 0,
+          "invalid": 0
+        },
+        "M1_antagonistic_flow": {
+          "pairs": 256,
+          "both_correct": 256,
+          "both_late": null,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 512,
+          "rival": 0,
+          "other": 0,
+          "invalid": 0
+        },
+        "M2_flow_gated_rope": {
+          "pairs": 256,
+          "both_correct": 256,
+          "both_late": null,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 512,
+          "rival": 0,
+          "other": 0,
+          "invalid": 0
+        },
+        "M3_parallel_rope": {
+          "pairs": 256,
+          "both_correct": 247,
+          "both_late": null,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 499,
+          "rival": 0,
+          "other": 13,
+          "invalid": 0
+        },
+        "M3_parallel_rope_nomask": {
+          "pairs": 256,
+          "both_correct": 249,
+          "both_late": null,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 503,
+          "rival": 0,
+          "other": 9,
+          "invalid": 0
+        },
+        "M3b_bridge_flow": {
+          "pairs": 256,
+          "both_correct": 256,
+          "both_late": null,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 512,
+          "rival": 0,
+          "other": 0,
+          "invalid": 0
+        },
+        "M6_mlp_damping": {
+          "pairs": 256,
+          "both_correct": 256,
+          "both_late": null,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 512,
+          "rival": 0,
+          "other": 0,
+          "invalid": 0
+        },
+        "M6_mlp_damping_full": {
+          "pairs": 256,
+          "both_correct": 256,
+          "both_late": null,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 512,
+          "rival": 0,
+          "other": 0,
+          "invalid": 0
+        },
+        "M7_neutral_debias": {
+          "pairs": 256,
+          "both_correct": 256,
+          "both_late": null,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 512,
+          "rival": 0,
+          "other": 0,
+          "invalid": 0
+        },
+        "M7_neutral_debias_logits": {
+          "pairs": 256,
+          "both_correct": 256,
+          "both_late": null,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 512,
+          "rival": 0,
+          "other": 0,
+          "invalid": 0
+        }
+      },
+      "paired": {
+        "M1_antagonistic_flow-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "M2_flow_gated_rope-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "M3_parallel_rope-base": {
+          "gain": 0,
+          "loss": 9,
+          "n": 256,
+          "families": 64,
+          "delta": -0.03515625,
+          "ci95": [
+            -0.078125,
+            -0.00390625
+          ]
+        },
+        "M3_parallel_rope_nomask-base": {
+          "gain": 0,
+          "loss": 7,
+          "n": 256,
+          "families": 64,
+          "delta": -0.02734375,
+          "ci95": [
+            -0.0625,
+            0.0
+          ]
+        },
+        "M3b_bridge_flow-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "M6_mlp_damping-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "M6_mlp_damping_full-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "M7_neutral_debias-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "M7_neutral_debias_logits-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "join": {
+      "eligible_pairs": 249,
+      "boundary_calls": 512,
+      "counts": {
+        "base": {
+          "pairs": 256,
+          "both_correct": 19,
+          "both_late": 80,
+          "flag_correct": 287,
+          "mark_correct": 512,
+          "correct": 154,
+          "rival": 103,
+          "other": 255,
+          "invalid": 0
+        },
+        "M1_antagonistic_flow": {
+          "pairs": 256,
+          "both_correct": 17,
+          "both_late": 81,
+          "flag_correct": 288,
+          "mark_correct": 512,
+          "correct": 152,
+          "rival": 104,
+          "other": 256,
+          "invalid": 0
+        },
+        "M2_flow_gated_rope": {
+          "pairs": 256,
+          "both_correct": 19,
+          "both_late": 79,
+          "flag_correct": 288,
+          "mark_correct": 512,
+          "correct": 154,
+          "rival": 102,
+          "other": 256,
+          "invalid": 0
+        },
+        "M3_parallel_rope": {
+          "pairs": 256,
+          "both_correct": 12,
+          "both_late": 25,
+          "flag_correct": 302,
+          "mark_correct": 511,
+          "correct": 138,
+          "rival": 90,
+          "other": 283,
+          "invalid": 1
+        },
+        "M3_parallel_rope_nomask": {
+          "pairs": 256,
+          "both_correct": 21,
+          "both_late": 42,
+          "flag_correct": 305,
+          "mark_correct": 512,
+          "correct": 141,
+          "rival": 94,
+          "other": 277,
+          "invalid": 0
+        },
+        "M3b_bridge_flow": {
+          "pairs": 256,
+          "both_correct": 16,
+          "both_late": 86,
+          "flag_correct": 289,
+          "mark_correct": 512,
+          "correct": 152,
+          "rival": 110,
+          "other": 250,
+          "invalid": 0
+        },
+        "M6_mlp_damping": {
+          "pairs": 256,
+          "both_correct": 18,
+          "both_late": 80,
+          "flag_correct": 287,
+          "mark_correct": 512,
+          "correct": 153,
+          "rival": 104,
+          "other": 255,
+          "invalid": 0
+        },
+        "M6_mlp_damping_full": {
+          "pairs": 256,
+          "both_correct": 19,
+          "both_late": 80,
+          "flag_correct": 287,
+          "mark_correct": 512,
+          "correct": 154,
+          "rival": 103,
+          "other": 255,
+          "invalid": 0
+        },
+        "M7_neutral_debias": {
+          "pairs": 256,
+          "both_correct": 23,
+          "both_late": 76,
+          "flag_correct": 281,
+          "mark_correct": 509,
+          "correct": 156,
+          "rival": 96,
+          "other": 257,
+          "invalid": 3
+        },
+        "M7_neutral_debias_logits": {
+          "pairs": 256,
+          "both_correct": 23,
+          "both_late": 76,
+          "flag_correct": 282,
+          "mark_correct": 509,
+          "correct": 156,
+          "rival": 96,
+          "other": 257,
+          "invalid": 3
+        }
+      },
+      "paired": {
+        "M1_antagonistic_flow-base": {
+          "gain": 0,
+          "loss": 2,
+          "n": 256,
+          "families": 64,
+          "delta": -0.0078125,
+          "ci95": [
+            -0.01953125,
+            0.0
+          ]
+        },
+        "M2_flow_gated_rope-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "M3_parallel_rope-base": {
+          "gain": 12,
+          "loss": 19,
+          "n": 256,
+          "families": 64,
+          "delta": -0.02734375,
+          "ci95": [
+            -0.07421875,
+            0.015625
+          ]
+        },
+        "M3_parallel_rope_nomask-base": {
+          "gain": 15,
+          "loss": 13,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0078125,
+          "ci95": [
+            -0.04296875,
+            0.05859375
+          ]
+        },
+        "M3b_bridge_flow-base": {
+          "gain": 0,
+          "loss": 3,
+          "n": 256,
+          "families": 64,
+          "delta": -0.01171875,
+          "ci95": [
+            -0.02734375,
+            0.0
+          ]
+        },
+        "M6_mlp_damping-base": {
+          "gain": 0,
+          "loss": 1,
+          "n": 256,
+          "families": 64,
+          "delta": -0.00390625,
+          "ci95": [
+            -0.01171875,
+            0.0
+          ]
+        },
+        "M6_mlp_damping_full-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "M7_neutral_debias-base": {
+          "gain": 4,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.015625,
+          "ci95": [
+            0.00390625,
+            0.03125
+          ]
+        },
+        "M7_neutral_debias_logits-base": {
+          "gain": 4,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.015625,
+          "ci95": [
+            0.00390625,
+            0.03125
+          ]
+        }
+      }
+    }
+  },
+  "cross_order_back": {
+    "base": {
+      "quads": 128,
+      "all4_correct": 0
+    },
+    "M1_antagonistic_flow": {
+      "quads": 128,
+      "all4_correct": 0
+    },
+    "M2_flow_gated_rope": {
+      "quads": 128,
+      "all4_correct": 0
+    },
+    "M3_parallel_rope": {
+      "quads": 128,
+      "all4_correct": 8
+    },
+    "M3_parallel_rope_nomask": {
+      "quads": 128,
+      "all4_correct": 10
+    },
+    "M3b_bridge_flow": {
+      "quads": 128,
+      "all4_correct": 0
+    },
+    "M6_mlp_damping": {
+      "quads": 128,
+      "all4_correct": 0
+    },
+    "M6_mlp_damping_full": {
+      "quads": 128,
+      "all4_correct": 0
+    },
+    "M7_neutral_debias": {
+      "quads": 128,
+      "all4_correct": 0
+    },
+    "M7_neutral_debias_logits": {
+      "quads": 128,
+      "all4_correct": 0
+    }
+  },
+  "matched": {
+    "induced_rivals": 221,
+    "clean_correct": 512,
+    "join_flag_correct": 287,
+    "arms": {
+      "base": {
+        "rescued": 0,
+        "clean_harm": 0,
+        "flag_harm": 0
+      },
+      "M1_antagonistic_flow": {
+        "rescued": 0,
+        "clean_harm": 0,
+        "flag_harm": 0
+      },
+      "M2_flow_gated_rope": {
+        "rescued": 0,
+        "clean_harm": 0,
+        "flag_harm": 0
+      },
+      "M3_parallel_rope": {
+        "rescued": 184,
+        "clean_harm": 13,
+        "flag_harm": 9
+      },
+      "M3_parallel_rope_nomask": {
+        "rescued": 142,
+        "clean_harm": 9,
+        "flag_harm": 5
+      },
+      "M3b_bridge_flow": {
+        "rescued": 0,
+        "clean_harm": 0,
+        "flag_harm": 1
+      },
+      "M6_mlp_damping": {
+        "rescued": 0,
+        "clean_harm": 0,
+        "flag_harm": 0
+      },
+      "M6_mlp_damping_full": {
+        "rescued": 0,
+        "clean_harm": 0,
+        "flag_harm": 0
+      },
+      "M7_neutral_debias": {
+        "rescued": 6,
+        "clean_harm": 0,
+        "flag_harm": 6
+      },
+      "M7_neutral_debias_logits": {
+        "rescued": 6,
+        "clean_harm": 0,
+        "flag_harm": 6
+      }
+    }
+  },
+  "stage": "pilot",
+  "methods": [
+    "M1_antagonistic_flow",
+    "M2_flow_gated_rope",
+    "M3_parallel_rope",
+    "M3b_bridge_flow",
+    "M6_mlp_damping",
+    "M7_neutral_debias"
+  ],
+  "requested": [
+    "M1_antagonistic_flow",
+    "M2_flow_gated_rope",
+    "M3_parallel_rope",
+    "M3b_bridge_flow",
+    "M6_mlp_damping",
+    "M7_neutral_debias"
+  ],
+  "unavailable": [],
+  "model": "Qwen3-4B",
+  "training": {
+    "M1_antagonistic_flow": {
+      "status": "trained",
+      "count": 9592,
+      "q90": 4.251992702484131,
+      "cap": 463.226318359375
+    },
+    "M2_flow_gated_rope": {
+      "status": "trained",
+      "count": 208,
+      "thresh": 1.1866422891616821
+    },
+    "M3b_bridge_flow": {
+      "status": "trained",
+      "count": 2616,
+      "cap": 119.08583068847656
+    },
+    "fingerprint": "c8d72d493bbc2f799d1f3d9c10c3817ecdaa428d7c5580cf844588709f1923f6",
+    "checkpoint": "48193b9be04404447752564488ba9a616ff314c285992d2f3e78fab6d8497994"
+  }
+}
