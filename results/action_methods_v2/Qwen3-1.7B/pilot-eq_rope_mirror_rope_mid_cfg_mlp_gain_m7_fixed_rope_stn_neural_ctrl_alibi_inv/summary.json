@@ -1,0 +1,1349 @@
+{
+  "views": {
+    "wide": {
+      "eligible_pairs": 256,
+      "boundary_calls": 512,
+      "counts": {
+        "base": {
+          "pairs": 256,
+          "both_correct": 23,
+          "both_late": 107,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 279,
+          "rival": 233,
+          "other": 0,
+          "invalid": 0
+        },
+        "V2_eq_rope": {
+          "pairs": 256,
+          "both_correct": 22,
+          "both_late": 113,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 276,
+          "rival": 236,
+          "other": 0,
+          "invalid": 0
+        },
+        "V2_mirror_rope": {
+          "pairs": 256,
+          "both_correct": 20,
+          "both_late": 98,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 275,
+          "rival": 237,
+          "other": 0,
+          "invalid": 0
+        },
+        "V2_mid_cfg": {
+          "pairs": 256,
+          "both_correct": 8,
+          "both_late": 50,
+          "flag_correct": 351,
+          "mark_correct": 351,
+          "correct": 171,
+          "rival": 180,
+          "other": 0,
+          "invalid": 161
+        },
+        "V2_mlp_gain": {
+          "pairs": 256,
+          "both_correct": 28,
+          "both_late": 108,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 284,
+          "rival": 228,
+          "other": 0,
+          "invalid": 0
+        },
+        "V2_skip_anchor": {
+          "pairs": 256,
+          "both_correct": 23,
+          "both_late": 106,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 279,
+          "rival": 233,
+          "other": 0,
+          "invalid": 0
+        },
+        "V2_m7_fixed": {
+          "pairs": 256,
+          "both_correct": 1,
+          "both_late": 0,
+          "flag_correct": 136,
+          "mark_correct": 136,
+          "correct": 70,
+          "rival": 14,
+          "other": 52,
+          "invalid": 376
+        },
+        "V2_m7_fixed_15": {
+          "pairs": 256,
+          "both_correct": 0,
+          "both_late": 0,
+          "flag_correct": 2,
+          "mark_correct": 2,
+          "correct": 0,
+          "rival": 0,
+          "other": 2,
+          "invalid": 510
+        },
+        "V2_rope_stn": {
+          "pairs": 256,
+          "both_correct": 23,
+          "both_late": 111,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 277,
+          "rival": 235,
+          "other": 0,
+          "invalid": 0
+        },
+        "V2_neural_ctrl": {
+          "pairs": 256,
+          "both_correct": 26,
+          "both_late": 118,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 282,
+          "rival": 228,
+          "other": 2,
+          "invalid": 0
+        },
+        "V2_alibi_inv": {
+          "pairs": 256,
+          "both_correct": 29,
+          "both_late": 111,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 281,
+          "rival": 231,
+          "other": 0,
+          "invalid": 0
+        }
+      },
+      "paired": {
+        "V2_eq_rope-base": {
+          "gain": 6,
+          "loss": 7,
+          "n": 256,
+          "families": 64,
+          "delta": -0.00390625,
+          "ci95": [
+            -0.03515625,
+            0.0234375
+          ]
+        },
+        "V2_mirror_rope-base": {
+          "gain": 6,
+          "loss": 9,
+          "n": 256,
+          "families": 64,
+          "delta": -0.01171875,
+          "ci95": [
+            -0.0390625,
+            0.015625
+          ]
+        },
+        "V2_mid_cfg-base": {
+          "gain": 4,
+          "loss": 19,
+          "n": 256,
+          "families": 64,
+          "delta": -0.05859375,
+          "ci95": [
+            -0.09765625,
+            -0.01953125
+          ]
+        },
+        "V2_mlp_gain-base": {
+          "gain": 10,
+          "loss": 5,
+          "n": 256,
+          "families": 64,
+          "delta": 0.01953125,
+          "ci95": [
+            -0.01171875,
+            0.0546875
+          ]
+        },
+        "V2_skip_anchor-base": {
+          "gain": 3,
+          "loss": 3,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            -0.01953125,
+            0.0234375
+          ]
+        },
+        "V2_m7_fixed-base": {
+          "gain": 0,
+          "loss": 22,
+          "n": 256,
+          "families": 64,
+          "delta": -0.0859375,
+          "ci95": [
+            -0.12109375,
+            -0.05078125
+          ]
+        },
+        "V2_m7_fixed_15-base": {
+          "gain": 0,
+          "loss": 23,
+          "n": 256,
+          "families": 64,
+          "delta": -0.08984375,
+          "ci95": [
+            -0.125,
+            -0.0546875
+          ]
+        },
+        "V2_rope_stn-base": {
+          "gain": 7,
+          "loss": 7,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            -0.03125,
+            0.03125
+          ]
+        },
+        "V2_neural_ctrl-base": {
+          "gain": 12,
+          "loss": 9,
+          "n": 256,
+          "families": 64,
+          "delta": 0.01171875,
+          "ci95": [
+            -0.0234375,
+            0.046875
+          ]
+        },
+        "V2_alibi_inv-base": {
+          "gain": 12,
+          "loss": 6,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0234375,
+          "ci95": [
+            -0.0078125,
+            0.0546875
+          ]
+        }
+      }
+    },
+    "back": {
+      "eligible_pairs": 256,
+      "boundary_calls": 512,
+      "counts": {
+        "base": {
+          "pairs": 256,
+          "both_correct": 10,
+          "both_late": 177,
+          "flag_correct": 510,
+          "mark_correct": 510,
+          "correct": 241,
+          "rival": 215,
+          "other": 54,
+          "invalid": 2
+        },
+        "V2_eq_rope": {
+          "pairs": 256,
+          "both_correct": 15,
+          "both_late": 172,
+          "flag_correct": 510,
+          "mark_correct": 510,
+          "correct": 247,
+          "rival": 207,
+          "other": 56,
+          "invalid": 2
+        },
+        "V2_mirror_rope": {
+          "pairs": 256,
+          "both_correct": 9,
+          "both_late": 177,
+          "flag_correct": 510,
+          "mark_correct": 510,
+          "correct": 242,
+          "rival": 213,
+          "other": 55,
+          "invalid": 2
+        },
+        "V2_mid_cfg": {
+          "pairs": 256,
+          "both_correct": 8,
+          "both_late": 74,
+          "flag_correct": 339,
+          "mark_correct": 339,
+          "correct": 154,
+          "rival": 140,
+          "other": 45,
+          "invalid": 173
+        },
+        "V2_mlp_gain": {
+          "pairs": 256,
+          "both_correct": 12,
+          "both_late": 181,
+          "flag_correct": 509,
+          "mark_correct": 509,
+          "correct": 243,
+          "rival": 212,
+          "other": 54,
+          "invalid": 3
+        },
+        "V2_skip_anchor": {
+          "pairs": 256,
+          "both_correct": 10,
+          "both_late": 177,
+          "flag_correct": 509,
+          "mark_correct": 509,
+          "correct": 243,
+          "rival": 216,
+          "other": 50,
+          "invalid": 3
+        },
+        "V2_m7_fixed": {
+          "pairs": 256,
+          "both_correct": 2,
+          "both_late": 1,
+          "flag_correct": 150,
+          "mark_correct": 150,
+          "correct": 38,
+          "rival": 3,
+          "other": 109,
+          "invalid": 362
+        },
+        "V2_m7_fixed_15": {
+          "pairs": 256,
+          "both_correct": 0,
+          "both_late": 0,
+          "flag_correct": 0,
+          "mark_correct": 0,
+          "correct": 0,
+          "rival": 0,
+          "other": 0,
+          "invalid": 512
+        },
+        "V2_rope_stn": {
+          "pairs": 256,
+          "both_correct": 14,
+          "both_late": 171,
+          "flag_correct": 510,
+          "mark_correct": 510,
+          "correct": 246,
+          "rival": 206,
+          "other": 58,
+          "invalid": 2
+        },
+        "V2_neural_ctrl": {
+          "pairs": 256,
+          "both_correct": 12,
+          "both_late": 182,
+          "flag_correct": 509,
+          "mark_correct": 509,
+          "correct": 244,
+          "rival": 216,
+          "other": 49,
+          "invalid": 3
+        },
+        "V2_alibi_inv": {
+          "pairs": 256,
+          "both_correct": 10,
+          "both_late": 168,
+          "flag_correct": 511,
+          "mark_correct": 511,
+          "correct": 246,
+          "rival": 215,
+          "other": 50,
+          "invalid": 1
+        }
+      },
+      "paired": {
+        "V2_eq_rope-base": {
+          "gain": 7,
+          "loss": 2,
+          "n": 256,
+          "families": 64,
+          "delta": 0.01953125,
+          "ci95": [
+            -0.00390625,
+            0.046875
+          ]
+        },
+        "V2_mirror_rope-base": {
+          "gain": 0,
+          "loss": 1,
+          "n": 256,
+          "families": 64,
+          "delta": -0.00390625,
+          "ci95": [
+            -0.01171875,
+            0.0
+          ]
+        },
+        "V2_mid_cfg-base": {
+          "gain": 1,
+          "loss": 3,
+          "n": 256,
+          "families": 64,
+          "delta": -0.0078125,
+          "ci95": [
+            -0.0234375,
+            0.0078125
+          ]
+        },
+        "V2_mlp_gain-base": {
+          "gain": 3,
+          "loss": 1,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0078125,
+          "ci95": [
+            -0.0078125,
+            0.0234375
+          ]
+        },
+        "V2_skip_anchor-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "V2_m7_fixed-base": {
+          "gain": 0,
+          "loss": 8,
+          "n": 256,
+          "families": 64,
+          "delta": -0.03125,
+          "ci95": [
+            -0.0546875,
+            -0.01171875
+          ]
+        },
+        "V2_m7_fixed_15-base": {
+          "gain": 0,
+          "loss": 10,
+          "n": 256,
+          "families": 64,
+          "delta": -0.0390625,
+          "ci95": [
+            -0.06640625,
+            -0.015625
+          ]
+        },
+        "V2_rope_stn-base": {
+          "gain": 6,
+          "loss": 2,
+          "n": 256,
+          "families": 64,
+          "delta": 0.015625,
+          "ci95": [
+            -0.0078125,
+            0.04296875
+          ]
+        },
+        "V2_neural_ctrl-base": {
+          "gain": 6,
+          "loss": 4,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0078125,
+          "ci95": [
+            -0.01171875,
+            0.02734375
+          ]
+        },
+        "V2_alibi_inv-base": {
+          "gain": 4,
+          "loss": 4,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            -0.01953125,
+            0.01953125
+          ]
+        }
+      }
+    },
+    "clean0": {
+      "eligible_pairs": 256,
+      "boundary_calls": 512,
+      "counts": {
+        "base": {
+          "pairs": 256,
+          "both_correct": 227,
+          "both_late": null,
+          "flag_correct": 511,
+          "mark_correct": 511,
+          "correct": 466,
+          "rival": 0,
+          "other": 45,
+          "invalid": 1
+        },
+        "V2_eq_rope": {
+          "pairs": 256,
+          "both_correct": 227,
+          "both_late": null,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 466,
+          "rival": 0,
+          "other": 46,
+          "invalid": 0
+        },
+        "V2_mirror_rope": {
+          "pairs": 256,
+          "both_correct": 226,
+          "both_late": null,
+          "flag_correct": 510,
+          "mark_correct": 510,
+          "correct": 466,
+          "rival": 0,
+          "other": 44,
+          "invalid": 2
+        },
+        "V2_mid_cfg": {
+          "pairs": 256,
+          "both_correct": 109,
+          "both_late": null,
+          "flag_correct": 345,
+          "mark_correct": 345,
+          "correct": 308,
+          "rival": 0,
+          "other": 37,
+          "invalid": 167
+        },
+        "V2_mlp_gain": {
+          "pairs": 256,
+          "both_correct": 229,
+          "both_late": null,
+          "flag_correct": 511,
+          "mark_correct": 511,
+          "correct": 467,
+          "rival": 0,
+          "other": 44,
+          "invalid": 1
+        },
+        "V2_skip_anchor": {
+          "pairs": 256,
+          "both_correct": 228,
+          "both_late": null,
+          "flag_correct": 510,
+          "mark_correct": 510,
+          "correct": 467,
+          "rival": 0,
+          "other": 43,
+          "invalid": 2
+        },
+        "V2_m7_fixed": {
+          "pairs": 256,
+          "both_correct": 1,
+          "both_late": null,
+          "flag_correct": 103,
+          "mark_correct": 103,
+          "correct": 11,
+          "rival": 0,
+          "other": 92,
+          "invalid": 409
+        },
+        "V2_m7_fixed_15": {
+          "pairs": 256,
+          "both_correct": 0,
+          "both_late": null,
+          "flag_correct": 0,
+          "mark_correct": 0,
+          "correct": 0,
+          "rival": 0,
+          "other": 0,
+          "invalid": 512
+        },
+        "V2_rope_stn": {
+          "pairs": 256,
+          "both_correct": 225,
+          "both_late": null,
+          "flag_correct": 511,
+          "mark_correct": 511,
+          "correct": 464,
+          "rival": 0,
+          "other": 47,
+          "invalid": 1
+        },
+        "V2_neural_ctrl": {
+          "pairs": 256,
+          "both_correct": 233,
+          "both_late": null,
+          "flag_correct": 511,
+          "mark_correct": 511,
+          "correct": 475,
+          "rival": 0,
+          "other": 36,
+          "invalid": 1
+        },
+        "V2_alibi_inv": {
+          "pairs": 256,
+          "both_correct": 228,
+          "both_late": null,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 468,
+          "rival": 0,
+          "other": 44,
+          "invalid": 0
+        }
+      },
+      "paired": {
+        "V2_eq_rope-base": {
+          "gain": 2,
+          "loss": 2,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            -0.015625,
+            0.015625
+          ]
+        },
+        "V2_mirror_rope-base": {
+          "gain": 1,
+          "loss": 2,
+          "n": 256,
+          "families": 64,
+          "delta": -0.00390625,
+          "ci95": [
+            -0.01171875,
+            0.0
+          ]
+        },
+        "V2_mid_cfg-base": {
+          "gain": 1,
+          "loss": 119,
+          "n": 256,
+          "families": 64,
+          "delta": -0.4609375,
+          "ci95": [
+            -0.5196289062499999,
+            -0.3984375
+          ]
+        },
+        "V2_mlp_gain-base": {
+          "gain": 5,
+          "loss": 3,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0078125,
+          "ci95": [
+            -0.015625,
+            0.03515625
+          ]
+        },
+        "V2_skip_anchor-base": {
+          "gain": 1,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.00390625,
+          "ci95": [
+            0.0,
+            0.01171875
+          ]
+        },
+        "V2_m7_fixed-base": {
+          "gain": 0,
+          "loss": 226,
+          "n": 256,
+          "families": 64,
+          "delta": -0.8828125,
+          "ci95": [
+            -0.9296875,
+            -0.828125
+          ]
+        },
+        "V2_m7_fixed_15-base": {
+          "gain": 0,
+          "loss": 227,
+          "n": 256,
+          "families": 64,
+          "delta": -0.88671875,
+          "ci95": [
+            -0.93359375,
+            -0.83203125
+          ]
+        },
+        "V2_rope_stn-base": {
+          "gain": 0,
+          "loss": 2,
+          "n": 256,
+          "families": 64,
+          "delta": -0.0078125,
+          "ci95": [
+            -0.01953125,
+            0.0
+          ]
+        },
+        "V2_neural_ctrl-base": {
+          "gain": 8,
+          "loss": 2,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0234375,
+          "ci95": [
+            0.0,
+            0.05078125
+          ]
+        },
+        "V2_alibi_inv-base": {
+          "gain": 3,
+          "loss": 2,
+          "n": 256,
+          "families": 64,
+          "delta": 0.00390625,
+          "ci95": [
+            -0.01171875,
+            0.01953125
+          ]
+        }
+      }
+    },
+    "clean1": {
+      "eligible_pairs": 256,
+      "boundary_calls": 512,
+      "counts": {
+        "base": {
+          "pairs": 256,
+          "both_correct": 228,
+          "both_late": null,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 470,
+          "rival": 0,
+          "other": 42,
+          "invalid": 0
+        },
+        "V2_eq_rope": {
+          "pairs": 256,
+          "both_correct": 228,
+          "both_late": null,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 468,
+          "rival": 0,
+          "other": 44,
+          "invalid": 0
+        },
+        "V2_mirror_rope": {
+          "pairs": 256,
+          "both_correct": 229,
+          "both_late": null,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 469,
+          "rival": 0,
+          "other": 43,
+          "invalid": 0
+        },
+        "V2_mid_cfg": {
+          "pairs": 256,
+          "both_correct": 108,
+          "both_late": null,
+          "flag_correct": 351,
+          "mark_correct": 351,
+          "correct": 312,
+          "rival": 0,
+          "other": 39,
+          "invalid": 161
+        },
+        "V2_mlp_gain": {
+          "pairs": 256,
+          "both_correct": 229,
+          "both_late": null,
+          "flag_correct": 511,
+          "mark_correct": 511,
+          "correct": 468,
+          "rival": 0,
+          "other": 43,
+          "invalid": 1
+        },
+        "V2_skip_anchor": {
+          "pairs": 256,
+          "both_correct": 229,
+          "both_late": null,
+          "flag_correct": 511,
+          "mark_correct": 511,
+          "correct": 471,
+          "rival": 0,
+          "other": 40,
+          "invalid": 1
+        },
+        "V2_m7_fixed": {
+          "pairs": 256,
+          "both_correct": 1,
+          "both_late": null,
+          "flag_correct": 103,
+          "mark_correct": 103,
+          "correct": 10,
+          "rival": 0,
+          "other": 93,
+          "invalid": 409
+        },
+        "V2_m7_fixed_15": {
+          "pairs": 256,
+          "both_correct": 0,
+          "both_late": null,
+          "flag_correct": 0,
+          "mark_correct": 0,
+          "correct": 0,
+          "rival": 0,
+          "other": 0,
+          "invalid": 512
+        },
+        "V2_rope_stn": {
+          "pairs": 256,
+          "both_correct": 230,
+          "both_late": null,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 469,
+          "rival": 0,
+          "other": 43,
+          "invalid": 0
+        },
+        "V2_neural_ctrl": {
+          "pairs": 256,
+          "both_correct": 234,
+          "both_late": null,
+          "flag_correct": 511,
+          "mark_correct": 511,
+          "correct": 478,
+          "rival": 0,
+          "other": 33,
+          "invalid": 1
+        },
+        "V2_alibi_inv": {
+          "pairs": 256,
+          "both_correct": 229,
+          "both_late": null,
+          "flag_correct": 512,
+          "mark_correct": 512,
+          "correct": 469,
+          "rival": 0,
+          "other": 43,
+          "invalid": 0
+        }
+      },
+      "paired": {
+        "V2_eq_rope-base": {
+          "gain": 1,
+          "loss": 1,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            -0.01171875,
+            0.01171875
+          ]
+        },
+        "V2_mirror_rope-base": {
+          "gain": 1,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.00390625,
+          "ci95": [
+            0.0,
+            0.01171875
+          ]
+        },
+        "V2_mid_cfg-base": {
+          "gain": 1,
+          "loss": 121,
+          "n": 256,
+          "families": 64,
+          "delta": -0.46875,
+          "ci95": [
+            -0.5390625,
+            -0.3984375
+          ]
+        },
+        "V2_mlp_gain-base": {
+          "gain": 3,
+          "loss": 2,
+          "n": 256,
+          "families": 64,
+          "delta": 0.00390625,
+          "ci95": [
+            -0.015625,
+            0.02734375
+          ]
+        },
+        "V2_skip_anchor-base": {
+          "gain": 1,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.00390625,
+          "ci95": [
+            0.0,
+            0.01171875
+          ]
+        },
+        "V2_m7_fixed-base": {
+          "gain": 0,
+          "loss": 227,
+          "n": 256,
+          "families": 64,
+          "delta": -0.88671875,
+          "ci95": [
+            -0.9375,
+            -0.828125
+          ]
+        },
+        "V2_m7_fixed_15-base": {
+          "gain": 0,
+          "loss": 228,
+          "n": 256,
+          "families": 64,
+          "delta": -0.890625,
+          "ci95": [
+            -0.94140625,
+            -0.83203125
+          ]
+        },
+        "V2_rope_stn-base": {
+          "gain": 2,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0078125,
+          "ci95": [
+            0.0,
+            0.01953125
+          ]
+        },
+        "V2_neural_ctrl-base": {
+          "gain": 8,
+          "loss": 2,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0234375,
+          "ci95": [
+            -0.00390625,
+            0.0546875
+          ]
+        },
+        "V2_alibi_inv-base": {
+          "gain": 3,
+          "loss": 2,
+          "n": 256,
+          "families": 64,
+          "delta": 0.00390625,
+          "ci95": [
+            -0.01171875,
+            0.01953125
+          ]
+        }
+      }
+    },
+    "join": {
+      "eligible_pairs": 240,
+      "boundary_calls": 512,
+      "counts": {
+        "base": {
+          "pairs": 256,
+          "both_correct": 0,
+          "both_late": 14,
+          "flag_correct": 133,
+          "mark_correct": 505,
+          "correct": 19,
+          "rival": 21,
+          "other": 465,
+          "invalid": 7
+        },
+        "V2_eq_rope": {
+          "pairs": 256,
+          "both_correct": 0,
+          "both_late": 15,
+          "flag_correct": 132,
+          "mark_correct": 504,
+          "correct": 21,
+          "rival": 20,
+          "other": 463,
+          "invalid": 8
+        },
+        "V2_mirror_rope": {
+          "pairs": 256,
+          "both_correct": 0,
+          "both_late": 15,
+          "flag_correct": 134,
+          "mark_correct": 506,
+          "correct": 20,
+          "rival": 21,
+          "other": 465,
+          "invalid": 6
+        },
+        "V2_mid_cfg": {
+          "pairs": 256,
+          "both_correct": 0,
+          "both_late": 10,
+          "flag_correct": 114,
+          "mark_correct": 446,
+          "correct": 17,
+          "rival": 17,
+          "other": 412,
+          "invalid": 66
+        },
+        "V2_mlp_gain": {
+          "pairs": 256,
+          "both_correct": 0,
+          "both_late": 16,
+          "flag_correct": 129,
+          "mark_correct": 502,
+          "correct": 22,
+          "rival": 21,
+          "other": 459,
+          "invalid": 10
+        },
+        "V2_skip_anchor": {
+          "pairs": 256,
+          "both_correct": 0,
+          "both_late": 15,
+          "flag_correct": 135,
+          "mark_correct": 505,
+          "correct": 20,
+          "rival": 21,
+          "other": 464,
+          "invalid": 7
+        },
+        "V2_m7_fixed": {
+          "pairs": 256,
+          "both_correct": 0,
+          "both_late": 0,
+          "flag_correct": 34,
+          "mark_correct": 134,
+          "correct": 2,
+          "rival": 3,
+          "other": 129,
+          "invalid": 378
+        },
+        "V2_m7_fixed_15": {
+          "pairs": 256,
+          "both_correct": 0,
+          "both_late": 0,
+          "flag_correct": 0,
+          "mark_correct": 0,
+          "correct": 0,
+          "rival": 0,
+          "other": 0,
+          "invalid": 512
+        },
+        "V2_rope_stn": {
+          "pairs": 256,
+          "both_correct": 0,
+          "both_late": 14,
+          "flag_correct": 134,
+          "mark_correct": 505,
+          "correct": 19,
+          "rival": 20,
+          "other": 466,
+          "invalid": 7
+        },
+        "V2_neural_ctrl": {
+          "pairs": 256,
+          "both_correct": 0,
+          "both_late": 17,
+          "flag_correct": 126,
+          "mark_correct": 503,
+          "correct": 22,
+          "rival": 22,
+          "other": 459,
+          "invalid": 9
+        },
+        "V2_alibi_inv": {
+          "pairs": 256,
+          "both_correct": 0,
+          "both_late": 15,
+          "flag_correct": 138,
+          "mark_correct": 499,
+          "correct": 19,
+          "rival": 20,
+          "other": 460,
+          "invalid": 13
+        }
+      },
+      "paired": {
+        "V2_eq_rope-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "V2_mirror_rope-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "V2_mid_cfg-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "V2_mlp_gain-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "V2_skip_anchor-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "V2_m7_fixed-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "V2_m7_fixed_15-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "V2_rope_stn-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "V2_neural_ctrl-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "V2_alibi_inv-base": {
+          "gain": 0,
+          "loss": 0,
+          "n": 256,
+          "families": 64,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "cross_order_back": {
+    "base": {
+      "quads": 128,
+      "all4_correct": 0
+    },
+    "V2_eq_rope": {
+      "quads": 128,
+      "all4_correct": 0
+    },
+    "V2_mirror_rope": {
+      "quads": 128,
+      "all4_correct": 0
+    },
+    "V2_mid_cfg": {
+      "quads": 128,
+      "all4_correct": 0
+    },
+    "V2_mlp_gain": {
+      "quads": 128,
+      "all4_correct": 0
+    },
+    "V2_skip_anchor": {
+      "quads": 128,
+      "all4_correct": 0
+    },
+    "V2_m7_fixed": {
+      "quads": 128,
+      "all4_correct": 0
+    },
+    "V2_m7_fixed_15": {
+      "quads": 128,
+      "all4_correct": 0
+    },
+    "V2_rope_stn": {
+      "quads": 128,
+      "all4_correct": 0
+    },
+    "V2_neural_ctrl": {
+      "quads": 128,
+      "all4_correct": 0
+    },
+    "V2_alibi_inv": {
+      "quads": 128,
+      "all4_correct": 0
+    }
+  },
+  "matched": {
+    "induced_rivals": 208,
+    "clean_correct": 467,
+    "join_flag_correct": 133,
+    "arms": {
+      "base": {
+        "rescued": 0,
+        "clean_harm": 0,
+        "flag_harm": 0
+      },
+      "V2_eq_rope": {
+        "rescued": 8,
+        "clean_harm": 4,
+        "flag_harm": 8
+      },
+      "V2_mirror_rope": {
+        "rescued": 1,
+        "clean_harm": 3,
+        "flag_harm": 1
+      },
+      "V2_mid_cfg": {
+        "rescued": 1,
+        "clean_harm": 154,
+        "flag_harm": 27
+      },
+      "V2_mlp_gain": {
+        "rescued": 4,
+        "clean_harm": 7,
+        "flag_harm": 5
+      },
+      "V2_skip_anchor": {
+        "rescued": 0,
+        "clean_harm": 1,
+        "flag_harm": 0
+      },
+      "V2_m7_fixed": {
+        "rescued": 11,
+        "clean_harm": 456,
+        "flag_harm": 106
+      },
+      "V2_m7_fixed_15": {
+        "rescued": 0,
+        "clean_harm": 467,
+        "flag_harm": 133
+      },
+      "V2_rope_stn": {
+        "rescued": 6,
+        "clean_harm": 3,
+        "flag_harm": 7
+      },
+      "V2_neural_ctrl": {
+        "rescued": 5,
+        "clean_harm": 4,
+        "flag_harm": 10
+      },
+      "V2_alibi_inv": {
+        "rescued": 8,
+        "clean_harm": 2,
+        "flag_harm": 9
+      }
+    }
+  },
+  "stage": "pilot",
+  "methods": [
+    "V2_eq_rope",
+    "V2_mirror_rope",
+    "V2_mid_cfg",
+    "V2_mlp_gain",
+    "V2_m7_fixed",
+    "V2_rope_stn",
+    "V2_neural_ctrl",
+    "V2_alibi_inv"
+  ],
+  "requested": [
+    "V2_eq_rope",
+    "V2_mirror_rope",
+    "V2_mid_cfg",
+    "V2_mlp_gain",
+    "V2_m7_fixed",
+    "V2_rope_stn",
+    "V2_neural_ctrl",
+    "V2_alibi_inv"
+  ],
+  "unavailable": [],
+  "alpha_sweep": false,
+  "model": "Qwen3-1.7B",
+  "training": {
+    "V2_rope_stn": {
+      "status": "trained",
+      "count": 1536,
+      "mean_alpha": 0.3469528257846832
+    },
+    "V2_neural_ctrl": {
+      "status": "trained",
+      "count": 1536
+    },
+    "V2_alibi_inv": {
+      "status": "trained",
+      "count": 768,
+      "mean_bias": 0.1645146757364273
+    },
+    "fingerprint": "47a37d1f78b34a2f0d7c80c8958b4f13def39a49a58e2e50880f1c82e061225e",
+    "checkpoint": "99faf84004929fd578ccdbf20dbdc7678af5b0cebc02eba6fac756f4d11c3a65"
+  }
+}
