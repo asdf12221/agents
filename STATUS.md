@@ -1,6 +1,8 @@
 # 研究进度
 
-**当前分支 codex/layout-reversibility**　[布局形成和错误可逆性](layoutpath/README.md)聚焦历史读取的起点与错误的可逆深度区间。四模型共用独立新任务，先做[输入核验和 smoke](layoutpath/RUN.md)，再跑 pilot。已完成小模型管线核验，真实权重结果待测。循环移头停止探索，仅保留既有记录。
+**当前分支 codex/agent-control-feasibility**　[阶段复算](results/ACTION_CONTROL.md)汇总来源绑定、请求响应、回放和位置敏感性。[方案 3、4、5](action_control/README.md)分开验证写入解耦、失败轨迹监督及自适应 RoPE。已做离线核验和小模型管线测试。下一步在真实权重完成 smoke 和独立 pilot，检查 Back 双对增益、匹配无冲突误伤与 join 第二参数。未运行正式验证。
+
+**上轮 a5fc7c8**　[布局实验](layoutpath/README.md)已有[四模型 pilot](results/layoutpath/)。8B 的 512 对中，Wide 完整双对 243，Back 为 39。4B 和 Hermes 布局净效应反向。缓存换入仅作定位诊断，不能断言自然因果中介或统一的可逆窗口。循环移头已归档。
 
 **最新复核 ae38cd8**　[四模型偏好与布局先导](results/CONTROL_PILOT.md)显示后段 MLP 放大人为偏好变化，Attention 平均抵消。8B 的 221 对布局诱发错误中，固定前缀 L24 已有 205 对共同偏晚，联合干预救回 10 对。去答案轴后原选择性不保持。原 hist_interaction 对称平均恒为零，改用四格重算。优先在 L24 前定位并检验 Back 上的直接锁定。移头字段交互主要跟随接收状态。两组均未正式验证。
 

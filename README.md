@@ -2,11 +2,24 @@
 
 *Why Does Correct Evidence Lose Control of LLM Decisions?*
 
-## 本轮主线 · 布局偏好何时形成，错误何时还可逆？
+## 本轮主线 · 恢复 Agent 对证据来源的控制
+
+[上一阶段四模型证据](results/ACTION_CONTROL.md) · [方案 3、4、5 和预设判据](action_control/README.md) · [实验入口](run_action_control.py) · [当前进度](STATUS.md)
+
+当前请求换了来源，工具参数是否跟着切换？分别检验 Attention 与 MLP 写入分离、从整体失败中学习局部纠错、自适应 RoPE 位移。用同一批任务比较完整调用，记录匹配无冲突误伤与第二参数保持。当前处于可行性阶段，真实权重效果待测。
+
+~~~bash
+bash run_action_control_suite.sh smoke
+bash run_action_control_suite.sh pilot
+~~~
+
+默认按四个模型顺序执行，紧凑结果为 `outputs/action_control/pilot-345.zip`。先在一个模型检查可在命令末尾加 `models/Qwen3-8B`。
+
+## 历史轮次 · 布局偏好何时形成，错误何时还可逆？
 
 [上轮四模型复核](results/CONTROL_PILOT.md) · [修正后的四格估计](results/LAYOUT_CORRECTED.csv) · [研究叙事与预设检验](layoutpath/README.md) · [运行和交付](layoutpath/RUN.md) · [实验入口](run_layoutpath.py)
 
-8B 上轮有 221 对请求因布局变化从两问均正确变成两问均选晚记录。新一轮分开干预处理请求时和预测数字时的历史读取，在同一对输入上切断并回放候选方向，再用相同剂量检验四个深度的可逆性。正式权重结果待测。循环平移分支已归档。
+该轮分开干预处理请求时和预测数字时的历史读取，在同一对输入上切断并回放候选方向，再用相同剂量检验四个深度的可逆性。[四模型 pilot](results/layoutpath/) 已上传。循环平移分支已归档。
 
 ~~~bash
 bash run_layoutpath_suite.sh smoke

@@ -2,6 +2,8 @@
 
 ## 最新复核
 
+[阶段总结与方法动机](ACTION_CONTROL.md)由 [review_action_control.py](review_action_control.py) 复算 [layoutpath](layoutpath/)、[writepaths](writepaths/) 和 [recovery](recovery/) 的四模型 pilot。保留自然完整调用、固定前缀、人工回放三类边界。[新一轮可行性协议](../action_control/README.md)另用未见任务，真实权重结果待测。
+
 [布局测量修正表](LAYOUT_CORRECTED.csv)由 [repair_layout.py](../repair_layout.py) 从四份 pilot-layout/pairs.csv 独立复算，每模型 512 对、64 个任务。使用标准四格交互和分方向变化。历史 hist_interaction 作废，原始数据未改写。[新实验协议](../layoutpath/README.md)的正式结果尚未产生。
 
 [偏好放大、布局交换、成分可分离性与头边界](CONTROL_PILOT.md)复核 ae38cd8 的 [controlprobe](controlprobe/) 与 [boundaries](boundaries/)。用 [python results/review_control.py](review_control.py) 检查 86 个紧凑文件、16 个运行清单、30 份比较及四格交互，需 NumPy 与 pandas。逐任务原始压缩记录未上传。
