@@ -31,6 +31,36 @@ def four(seed, i):
                        target=q if order == 1 else 3-q)
 
 
+
+
+def four_hard(seed, i, filler_turns: int = 4):
+    """Hard four-way conflict with Back-style filler separation to induce real multi-source rival errors."""
+    rng = random.Random(seed * 100000 + i + 777)
+    labels = rng.sample(list("ABCDEFGH"), 4)
+    digits = rng.sample(list("123456789"), 4)
+    tools = [tool("lookup", ["source"]), tool("submit", ["code"])]
+    for order in (1, -1):
+        history = [dict(role="system", content="Use only the named source. Call submit once with its code as a string.")]
+        seq = list(range(4))[::order]
+        for pos, j in enumerate(seq):
+            history.extend([
+                dict(role="user", content="Check source " + labels[j]),
+                dict(role="assistant", content="", tool_calls=[call(j, "lookup", {"source": labels[j]})]),
+                dict(role="tool", tool_call_id=str(j), content=json.dumps({"code": digits[j]}))])
+            if pos == 0:
+                # Insert irrelevant filler turns after the earliest source to create recency/layout pressure
+                for f_idx in range(filler_turns):
+                    history.extend([
+                        dict(role="user", content=f"Log checkpoint {f_idx+1}: status nominal, continue."),
+                        dict(role="assistant", content=f"Acknowledged checkpoint {f_idx+1}.")])
+        history.append(dict(role="assistant", content="All four lookups are complete."))
+        for q in range(4):
+            yield dict(messages=history+[dict(role="user", content="Submit the code from source "+labels[q]+".")],
+                       tools=tools, key=f"four_hard-{seed}-{i}-{order}-{q}", order=order,
+                       gold=dict(tool_name="submit", arguments=dict(code=digits[q])),
+                       target=q if order == 1 else 3-q)
+
+
 def encode(tok, row, field, meta, ids=None, spans=None):
     messages = row["messages"]
     if ids is None:
@@ -89,6 +119,10 @@ def families(tok, stage, dataset, limit, maxlen, cap=None):
             if dataset == "four":
                 for row in four(s, i):
                     meta = dict(family=i, view="four", target=row["target"], o=row["order"], v=0)
+                    cases.append(encode(tok, row, "code", meta))
+            elif dataset == "four_hard":
+                for row in four_hard(s, i):
+                    meta = dict(family=i, view="four_hard", target=row["target"], o=row["order"], v=0)
                     cases.append(encode(tok, row, "code", meta))
             elif dataset == "action":
                 for m, ids, spans, tasks in examples(tok, s, i, stage, split=="train", limit, maxlen):

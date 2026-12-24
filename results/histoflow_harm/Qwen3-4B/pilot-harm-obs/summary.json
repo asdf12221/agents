@@ -1,0 +1,616 @@
+{
+  "status": "complete",
+  "layers": [
+    12,
+    17,
+    21,
+    26,
+    30,
+    35
+  ],
+  "late_layers": [
+    26,
+    30,
+    35
+  ],
+  "value_only_train": {
+    "status": "trained",
+    "count": 332,
+    "z_dim": 38,
+    "final_loss": 1.135044236977895,
+    "use_pos_control": false
+  },
+  "harm_flow_train": {
+    "n_train": 2752,
+    "c_dim": 95,
+    "h_dim": 3,
+    "final_fm_loss": 0.7374642491340637,
+    "final_reg_loss": 0.045385655015707016
+  },
+  "calibration": {
+    "tau_usage": 0.0,
+    "tau_harm": 0.3945515751838684,
+    "n_clean_ref": 0,
+    "n_normal_rival_ref": 101,
+    "target_clean_fpr": 0.05
+  },
+  "datasets": {
+    "action": {
+      "back": {
+        "total": 512,
+        "families": 64,
+        "outcomes": {
+          "rival": 221,
+          "correct": 291
+        },
+        "binary": 512,
+        "rivals": 221,
+        "is_clean_view": false,
+        "methods": {
+          "value_only": {
+            "known_auc": 0.9874516023697346,
+            "blind_auc": 0.627497628710485,
+            "copied_hit1": null,
+            "copied_n": 0,
+            "cls": {
+              "n": 512,
+              "correct_cls": 481,
+              "tp": 201,
+              "fp": 11,
+              "fn": 20,
+              "tn": 280,
+              "accuracy": 0.939453125,
+              "precision": 0.9481132075471698,
+              "recall": 0.9095022624434389,
+              "f1": 0.928406466512702
+            }
+          },
+          "harm_gated": {
+            "known_auc": 0.7218905008474444,
+            "blind_auc": 0.5598342429755407,
+            "copied_hit1": null,
+            "copied_n": 0,
+            "cls": {
+              "n": 512,
+              "correct_cls": 305,
+              "tp": 16,
+              "fp": 2,
+              "fn": 205,
+              "tn": 289,
+              "accuracy": 0.595703125,
+              "precision": 0.8888888888888888,
+              "recall": 0.07239819004524888,
+              "f1": 0.13389121338912136
+            }
+          },
+          "pred_harm": {
+            "known_auc": 0.6530920060331825,
+            "blind_auc": 0.5620655875355693,
+            "copied_hit1": null,
+            "copied_n": 0,
+            "cls": {
+              "n": 512,
+              "correct_cls": 305,
+              "tp": 16,
+              "fp": 2,
+              "fn": 205,
+              "tn": 289,
+              "accuracy": 0.595703125,
+              "precision": 0.8888888888888888,
+              "recall": 0.07239819004524888,
+              "f1": 0.13389121338912136
+            }
+          },
+          "logit_margin_tool": {
+            "blind_auc": 0.4842017695262086,
+            "mean_rival": -22.147058823529413,
+            "mean_correct": -22.13487972508591
+          },
+          "logit_margin_field": {
+            "blind_auc": 0.4895119030958934,
+            "mean_rival": -25.505090497737555,
+            "mean_correct": -25.483676975945016
+          },
+          "logit_margin_value": {
+            "blind_auc": 0.6563496135964298,
+            "mean_rival": -19.228506787330318,
+            "mean_correct": -21.329037800687285
+          }
+        }
+      },
+      "clean0": {
+        "total": 512,
+        "families": 64,
+        "outcomes": {
+          "correct": 512
+        },
+        "binary": 512,
+        "rivals": 0,
+        "is_clean_view": true,
+        "methods": {
+          "value_only": {
+            "known_auc": null,
+            "blind_auc": null,
+            "copied_hit1": null,
+            "copied_n": 0,
+            "clean_alarms": 164,
+            "clean_total": 512,
+            "clean_fpr": 0.3203125
+          },
+          "harm_gated": {
+            "known_auc": null,
+            "blind_auc": null,
+            "copied_hit1": null,
+            "copied_n": 0,
+            "clean_alarms": 7,
+            "clean_total": 512,
+            "clean_fpr": 0.013671875
+          },
+          "pred_harm": {
+            "known_auc": null,
+            "blind_auc": null,
+            "copied_hit1": null,
+            "copied_n": 0,
+            "clean_alarms": 7,
+            "clean_total": 512,
+            "clean_fpr": 0.013671875
+          },
+          "logit_margin_tool": {
+            "blind_auc": null,
+            "mean_rival": null,
+            "mean_correct": -22.16748046875
+          },
+          "logit_margin_field": {
+            "blind_auc": null,
+            "mean_rival": null,
+            "mean_correct": -25.473876953125
+          },
+          "logit_margin_value": {
+            "blind_auc": null,
+            "mean_rival": null,
+            "mean_correct": -23.3759765625
+          }
+        }
+      },
+      "clean1": {
+        "total": 512,
+        "families": 64,
+        "outcomes": {
+          "correct": 512
+        },
+        "binary": 512,
+        "rivals": 0,
+        "is_clean_view": true,
+        "methods": {
+          "value_only": {
+            "known_auc": null,
+            "blind_auc": null,
+            "copied_hit1": null,
+            "copied_n": 0,
+            "clean_alarms": 167,
+            "clean_total": 512,
+            "clean_fpr": 0.326171875
+          },
+          "harm_gated": {
+            "known_auc": null,
+            "blind_auc": null,
+            "copied_hit1": null,
+            "copied_n": 0,
+            "clean_alarms": 5,
+            "clean_total": 512,
+            "clean_fpr": 0.009765625
+          },
+          "pred_harm": {
+            "known_auc": null,
+            "blind_auc": null,
+            "copied_hit1": null,
+            "copied_n": 0,
+            "clean_alarms": 5,
+            "clean_total": 512,
+            "clean_fpr": 0.009765625
+          },
+          "logit_margin_tool": {
+            "blind_auc": null,
+            "mean_rival": null,
+            "mean_correct": -22.173828125
+          },
+          "logit_margin_field": {
+            "blind_auc": null,
+            "mean_rival": null,
+            "mean_correct": -25.483154296875
+          },
+          "logit_margin_value": {
+            "blind_auc": null,
+            "mean_rival": null,
+            "mean_correct": -23.41015625
+          }
+        }
+      },
+      "join": {
+        "total": 512,
+        "families": 64,
+        "outcomes": {
+          "other": 256,
+          "correct": 153,
+          "rival": 103
+        },
+        "binary": 256,
+        "rivals": 103,
+        "is_clean_view": false,
+        "methods": {
+          "value_only": {
+            "known_auc": 0.9060854115108826,
+            "blind_auc": 0.6043530680880767,
+            "copied_hit1": null,
+            "copied_n": 0,
+            "cls": {
+              "n": 256,
+              "correct_cls": 198,
+              "tp": 47,
+              "fp": 2,
+              "fn": 56,
+              "tn": 151,
+              "accuracy": 0.7734375,
+              "precision": 0.9591836734693877,
+              "recall": 0.4563106796116505,
+              "f1": 0.618421052631579
+            }
+          },
+          "harm_gated": {
+            "known_auc": 0.6561330033631576,
+            "blind_auc": 0.579097658480868,
+            "copied_hit1": null,
+            "copied_n": 0,
+            "cls": {
+              "n": 256,
+              "correct_cls": 161,
+              "tp": 8,
+              "fp": 0,
+              "fn": 95,
+              "tn": 153,
+              "accuracy": 0.62890625,
+              "precision": 1.0,
+              "recall": 0.07766990291262135,
+              "f1": 0.14414414414414414
+            }
+          },
+          "pred_harm": {
+            "known_auc": 0.5789707468748017,
+            "blind_auc": 0.5989593248302557,
+            "copied_hit1": null,
+            "copied_n": 0,
+            "cls": {
+              "n": 256,
+              "correct_cls": 161,
+              "tp": 8,
+              "fp": 0,
+              "fn": 95,
+              "tn": 153,
+              "accuracy": 0.62890625,
+              "precision": 1.0,
+              "recall": 0.07766990291262135,
+              "f1": 0.14414414414414414
+            }
+          },
+          "logit_margin_tool": {
+            "blind_auc": 0.4793768640142141,
+            "mean_rival": -22.648058252427184,
+            "mean_correct": -22.62908496732026
+          },
+          "logit_margin_field": {
+            "blind_auc": 0.5029506948410433,
+            "mean_rival": -25.54733009708738,
+            "mean_correct": -25.548202614379086
+          },
+          "logit_margin_value": {
+            "blind_auc": 0.605653912050257,
+            "mean_rival": -13.54368932038835,
+            "mean_correct": -15.874183006535947
+          }
+        }
+      },
+      "wide": {
+        "total": 512,
+        "families": 64,
+        "outcomes": {
+          "rival": 239,
+          "correct": 273
+        },
+        "binary": 512,
+        "rivals": 239,
+        "is_clean_view": false,
+        "methods": {
+          "value_only": {
+            "known_auc": 0.9835701258295401,
+            "blind_auc": 0.8563612120097476,
+            "copied_hit1": null,
+            "copied_n": 0,
+            "cls": {
+              "n": 512,
+              "correct_cls": 455,
+              "tp": 185,
+              "fp": 3,
+              "fn": 54,
+              "tn": 270,
+              "accuracy": 0.888671875,
+              "precision": 0.9840425531914894,
+              "recall": 0.7740585774058577,
+              "f1": 0.8665105386416861
+            }
+          },
+          "harm_gated": {
+            "known_auc": 0.6580685702024615,
+            "blind_auc": 0.5426762916302665,
+            "copied_hit1": null,
+            "copied_n": 0,
+            "cls": {
+              "n": 512,
+              "correct_cls": 290,
+              "tp": 19,
+              "fp": 2,
+              "fn": 220,
+              "tn": 271,
+              "accuracy": 0.56640625,
+              "precision": 0.9047619047619048,
+              "recall": 0.0794979079497908,
+              "f1": 0.14615384615384613
+            }
+          },
+          "pred_harm": {
+            "known_auc": 0.5177249528713964,
+            "blind_auc": 0.5421858476251782,
+            "copied_hit1": null,
+            "copied_n": 0,
+            "cls": {
+              "n": 512,
+              "correct_cls": 290,
+              "tp": 19,
+              "fp": 2,
+              "fn": 220,
+              "tn": 271,
+              "accuracy": 0.56640625,
+              "precision": 0.9047619047619048,
+              "recall": 0.0794979079497908,
+              "f1": 0.14615384615384613
+            }
+          },
+          "logit_margin_tool": {
+            "blind_auc": 0.48863549281959323,
+            "mean_rival": -22.10774058577406,
+            "mean_correct": -22.0989010989011
+          },
+          "logit_margin_field": {
+            "blind_auc": 0.5111346115530216,
+            "mean_rival": -25.373430962343097,
+            "mean_correct": -25.377289377289376
+          },
+          "logit_margin_value": {
+            "blind_auc": 0.8515793829601361,
+            "mean_rival": -15.657949790794978,
+            "mean_correct": -21.337912087912088
+          }
+        }
+      }
+    },
+    "four_hard": {
+      "four_hard": {
+        "total": 512,
+        "families": 64,
+        "outcomes": {
+          "correct": 512
+        },
+        "binary": 512,
+        "rivals": 0,
+        "is_clean_view": true,
+        "methods": {
+          "value_only": {
+            "known_auc": null,
+            "blind_auc": null,
+            "copied_hit1": null,
+            "copied_n": 0,
+            "clean_alarms": 10,
+            "clean_total": 512,
+            "clean_fpr": 0.01953125
+          },
+          "harm_gated": {
+            "known_auc": null,
+            "blind_auc": null,
+            "copied_hit1": null,
+            "copied_n": 0,
+            "clean_alarms": 2,
+            "clean_total": 512,
+            "clean_fpr": 0.00390625
+          },
+          "pred_harm": {
+            "known_auc": null,
+            "blind_auc": null,
+            "copied_hit1": null,
+            "copied_n": 0,
+            "clean_alarms": 2,
+            "clean_total": 512,
+            "clean_fpr": 0.00390625
+          },
+          "logit_margin_tool": {
+            "blind_auc": null,
+            "mean_rival": null,
+            "mean_correct": -21.5751953125
+          },
+          "logit_margin_field": {
+            "blind_auc": null,
+            "mean_rival": null,
+            "mean_correct": -23.522216796875
+          },
+          "logit_margin_value": {
+            "blind_auc": null,
+            "mean_rival": null,
+            "mean_correct": -25.0791015625
+          }
+        }
+      }
+    },
+    "snapshot": {
+      "clean": {
+        "total": 128,
+        "families": 64,
+        "outcomes": {
+          "correct": 128
+        },
+        "binary": 128,
+        "rivals": 0,
+        "is_clean_view": true,
+        "methods": {
+          "value_only": {
+            "known_auc": null,
+            "blind_auc": null,
+            "copied_hit1": null,
+            "copied_n": 0,
+            "clean_alarms": 0,
+            "clean_total": 128,
+            "clean_fpr": 0.0
+          },
+          "harm_gated": {
+            "known_auc": null,
+            "blind_auc": null,
+            "copied_hit1": null,
+            "copied_n": 0,
+            "clean_alarms": 0,
+            "clean_total": 128,
+            "clean_fpr": 0.0
+          },
+          "pred_harm": {
+            "known_auc": null,
+            "blind_auc": null,
+            "copied_hit1": null,
+            "copied_n": 0,
+            "clean_alarms": 0,
+            "clean_total": 128,
+            "clean_fpr": 0.0
+          },
+          "logit_margin_tool": {
+            "blind_auc": null,
+            "mean_rival": null,
+            "mean_correct": -22.66015625
+          },
+          "logit_margin_field": {
+            "blind_auc": null,
+            "mean_rival": null,
+            "mean_correct": -24.142578125
+          },
+          "logit_margin_value": {
+            "blind_auc": null,
+            "mean_rival": null,
+            "mean_correct": -32.5693359375
+          }
+        }
+      },
+      "irrelevant": {
+        "total": 128,
+        "families": 64,
+        "outcomes": {
+          "correct": 128
+        },
+        "binary": 128,
+        "rivals": 0,
+        "is_clean_view": true,
+        "methods": {
+          "value_only": {
+            "known_auc": null,
+            "blind_auc": null,
+            "copied_hit1": null,
+            "copied_n": 0,
+            "clean_alarms": 0,
+            "clean_total": 128,
+            "clean_fpr": 0.0
+          },
+          "harm_gated": {
+            "known_auc": null,
+            "blind_auc": null,
+            "copied_hit1": null,
+            "copied_n": 0,
+            "clean_alarms": 0,
+            "clean_total": 128,
+            "clean_fpr": 0.0
+          },
+          "pred_harm": {
+            "known_auc": null,
+            "blind_auc": null,
+            "copied_hit1": null,
+            "copied_n": 0,
+            "clean_alarms": 0,
+            "clean_total": 128,
+            "clean_fpr": 0.0
+          },
+          "logit_margin_tool": {
+            "blind_auc": null,
+            "mean_rival": null,
+            "mean_correct": -22.70703125
+          },
+          "logit_margin_field": {
+            "blind_auc": null,
+            "mean_rival": null,
+            "mean_correct": -24.1708984375
+          },
+          "logit_margin_value": {
+            "blind_auc": null,
+            "mean_rival": null,
+            "mean_correct": -27.501953125
+          }
+        }
+      },
+      "relevant": {
+        "total": 128,
+        "families": 64,
+        "outcomes": {
+          "correct": 128
+        },
+        "binary": 128,
+        "rivals": 0,
+        "is_clean_view": true,
+        "methods": {
+          "value_only": {
+            "known_auc": null,
+            "blind_auc": null,
+            "copied_hit1": null,
+            "copied_n": 0,
+            "clean_alarms": 0,
+            "clean_total": 128,
+            "clean_fpr": 0.0
+          },
+          "harm_gated": {
+            "known_auc": null,
+            "blind_auc": null,
+            "copied_hit1": null,
+            "copied_n": 0,
+            "clean_alarms": 0,
+            "clean_total": 128,
+            "clean_fpr": 0.0
+          },
+          "pred_harm": {
+            "known_auc": null,
+            "blind_auc": null,
+            "copied_hit1": null,
+            "copied_n": 0,
+            "clean_alarms": 0,
+            "clean_total": 128,
+            "clean_fpr": 0.0
+          },
+          "logit_margin_tool": {
+            "blind_auc": null,
+            "mean_rival": null,
+            "mean_correct": -22.6640625
+          },
+          "logit_margin_field": {
+            "blind_auc": null,
+            "mean_rival": null,
+            "mean_correct": -24.2978515625
+          },
+          "logit_margin_value": {
+            "blind_auc": null,
+            "mean_rival": null,
+            "mean_correct": -28.3212890625
+          }
+        }
+      }
+    }
+  }
+}

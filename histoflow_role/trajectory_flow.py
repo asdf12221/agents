@@ -169,11 +169,17 @@ def evaluate(rows, snapshot=False):
                 if w:
                     total += w*compute_auroc(y,x)
                     weight += w
+            alarms_zero = [int(k > 0.0) for k in known]
+            clean_fpr_zero = float(np.mean(alarms_zero)) if stats["rivals"] == 0 else None
+            acc_zero = float(np.mean([int(a == y) for a, y in zip(alarms_zero, labels)])) if stats["rivals"] > 0 else None
             stats["methods"][name] = dict(
                 known_auc=None if snapshot else compute_auroc(labels,known),
                 stratified_auc=total/weight if weight and not snapshot else None,
                 comparable_pairs=None if snapshot else weight,
                 second_highest_auc=compute_auroc(labels,blind),
+                acc_at_zero=None if snapshot else acc_zero,
+                clean_fpr_at_zero=None if snapshot else clean_fpr_zero,
+                clean_alarms_at_zero=int(sum(alarms_zero)) if (stats["rivals"] == 0 and not snapshot) else None,
                 copied_hit1=float(np.mean(hits)) if hits else None, copied_n=len(hits),
                 changed_hit1=float(np.mean(changed)) if changed else None, changed_n=len(changed))
     return report

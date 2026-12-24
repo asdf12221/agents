@@ -371,5 +371,72 @@ class TestFeedbackDynamics(unittest.TestCase):
         self.assertLess(nll_in, nll_out)
 
 
+    def test_direction3_conditional_transition_flow_and_logit_margin_baseline(self):
+        from feedback_dynamics.flow_transfer import ConditionalFeedbackFlowModel
+        rng = np.random.default_rng(321)
+        # Healthy transition law: dD_a ~ -0.25 * D_pre, dD_m ~ +0.15 * D_pa (damped)
+        # Hijacked transition law: same D_pre range, but MLP strongly amplifies dD_m ~ +1.4 * D_pa
+        def _make_signed(hijacked: bool, n_layers: int = 5):
+            rows = []
+            d_cur = float(rng.normal(2.0, 0.5))
+            for _ in range(n_layers):
+                dm_a = -0.25 * d_cur + float(rng.normal(0.0, 0.08))
+                d_pa = d_cur + dm_a
+                beta = 1.40 if hijacked else 0.15
+                dm_m = beta * d_pa + float(rng.normal(0.0, 0.08))
+                d_pm = d_pa + dm_m
+                a_norm, m_norm = abs(dm_a) + 0.5, abs(dm_m) + 0.5
+                cos_am = -0.7 if hijacked else -0.2
+                opp = (-dm_a * dm_m) / (abs(dm_a) * abs(dm_m) + 1e-6)
+                net_g = (d_pm - d_cur) / (abs(d_cur) + 1.0)
+                rows.append([d_cur, dm_a, d_pa, dm_m, d_pm, a_norm, m_norm, cos_am, opp, net_g, m_norm / a_norm])
+                d_cur = d_pm
+            obs10 = [[abs(r[0]), r[1], r[3], r[8], r[9], r[5], r[6], r[7], r[10], abs(r[2])] for r in rows]
+            return obs10, rows
+
+        traj_recs = []
+        for i in range(24):
+            o0, s0 = _make_signed(False)
+            o1, s1 = _make_signed(False)
+            traj_recs.append({
+                "layout": "wide", "eligible": True, "outcome": "both_correct",
+                "far_layers": [2, 3, 4], "meta": {"family": i // 3},
+                "traces": [
+                    {"choice": "correct", "side": 0, "obs_features": o0, "obs_signed": s0, "top2_margin": 4.5},
+                    {"choice": "correct", "side": 1, "obs_features": o1, "obs_signed": s1, "top2_margin": 4.5},
+                ],
+            })
+        for i in range(12):
+            o0, s0 = _make_signed(False)
+            o1, s1 = _make_signed(False)
+            traj_recs.append({
+                "layout": "back", "eligible": True, "outcome": "both_correct",
+                "far_layers": [2, 3, 4], "meta": {"family": 8 + i // 3},
+                "traces": [
+                    {"choice": "correct", "side": 0, "obs_features": o0, "obs_signed": s0, "top2_margin": 4.2},
+                    {"choice": "correct", "side": 1, "obs_features": o1, "obs_signed": s1, "top2_margin": 4.2},
+                ],
+            })
+        for i in range(12):
+            o0, s0 = _make_signed(True)
+            o1, s1 = _make_signed(True)
+            traj_recs.append({
+                "layout": "back", "eligible": True, "outcome": "both_late",
+                "far_layers": [2, 3, 4], "meta": {"family": 12 + i // 3},
+                "traces": [
+                    {"choice": "foil", "side": 0, "obs_features": o0, "obs_signed": s0, "top2_margin": 1.2},
+                    {"choice": "correct", "side": 1, "obs_features": o1, "obs_signed": s1, "top2_margin": 1.2},
+                ],
+            })
+
+        res_a, flow = run_transfer_a_cross_layout(traj_recs, seed=88)
+        self.assertEqual(res_a["status"], "ok")
+        self.assertIsInstance(flow.cond_flow, ConditionalFeedbackFlowModel)
+        self.assertGreater(res_a["pair_hijack_metrics"]["cond_flow_mlp_vel_mid"]["auroc"], 0.95)
+        self.assertGreater(res_a["pair_hijack_metrics"]["cond_flow_mlp_cnf_nll"]["auroc"], 0.95)
+        self.assertIn("logit_margin_final", res_a["pair_hijack_metrics"])
+        self.assertIn("logit_margin_early_far", res_a["early_warning_pair_hijack_metrics"])
+        self.assertGreater(res_a["early_warning_pair_hijack_metrics"]["cond_flow_mlp_vel_mid_early"]["auroc"], 0.90)
+
 if __name__ == "__main__":
     unittest.main()

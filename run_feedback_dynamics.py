@@ -171,7 +171,7 @@ def run_for_model(args: argparse.Namespace, model_path_str: str) -> dict:
     if want_s3 and not args.audit:
         transfer_a, flow_model = run_transfer_a_cross_layout(traj_records, seed=base_seed + 100)
         transfer_b = run_transfer_b_causal_sensitivity([r for r in hyp_records if r["meta"]["family"] >= split], flow_model)
-        tau = transfer_a.get("healthy_tau_p90")
+        tau = transfer_a.get("healthy_cond_tau_p90") or transfer_a.get("healthy_tau_p90")
         with torch.inference_mode():
             transfer_c = run_transfer_c_flow_gated_steering(
                 ctx,

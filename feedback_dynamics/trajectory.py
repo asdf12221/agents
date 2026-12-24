@@ -89,6 +89,53 @@ def observable(ctx, y, ref_scale, pre, attn, mlp, layers):
     return layer_features
 
 
+def observable_transitions(ctx, y, ref_scale, pre, attn, mlp, layers):
+    """Signed label-free sub-layer transition features along top-1 minus top-2 axis.
+
+    Preserves signed (m_pre, dm_a, m_pa, dm_m, m_pm) so ConditionalFeedbackFlowModel
+    can model p(dD_l^A | D_l) and p(dD_l^M | D_l^A, dD_l^A) without gold leakage.
+    Also returns scalar final top2_margin for the mandatory logit-margin baseline.
+    """
+    norm = ctx.model.model.norm
+    top2_vals, top2_idx = torch.topk(y.float(), k=2)
+    top2_margin = float(top2_vals[0] - top2_vals[1])
+    emb_top2 = ctx.model.get_output_embeddings().weight[top2_idx.tolist()].detach().float()
+    obs_axis = (emb_top2[0] - emb_top2[1]) * norm.weight.detach().float() * ref_scale
+
+    signed_features = []
+    for j in layers:
+        h_j, a_j, m_j = pre[j], attn[j], mlp[j]
+        m_pre = float(h_j @ obs_axis)
+        dm_a = float(a_j @ obs_axis)
+        dm_m = float(m_j @ obs_axis)
+        m_pa = m_pre + dm_a
+        m_pm = m_pa + dm_m
+
+        a_norm = float(a_j.norm())
+        m_norm = float(m_j.norm())
+        cos_am = float((a_j @ m_j) / max(a_norm * m_norm, 1e-12))
+        opp_ratio = float((-dm_a * dm_m) / (abs(dm_a) * abs(dm_m) + 1e-6))
+        net_gain = float((m_pm - m_pre) / (abs(m_pre) + 1.0))
+        norm_ratio = float(m_norm / (a_norm + 1e-6))
+
+        signed_features.append(
+            [
+                m_pre,      # 0: signed D_l
+                dm_a,       # 1: signed dD_l^A
+                m_pa,       # 2: signed D_l^A
+                dm_m,       # 3: signed dD_l^M
+                m_pm,       # 4: signed D_{l+1}
+                a_norm,     # 5: ||a_l||
+                m_norm,     # 6: ||m_l||
+                cos_am,     # 7: cos(a_l, m_l)
+                opp_ratio,  # 8: opposing sign ratio
+                net_gain,   # 9: relative net gain
+                norm_ratio, # 10: ||m_l|| / ||a_l||
+            ]
+        )
+    return signed_features, top2_margin
+
+
 def trace_sublayers(obs, side: int) -> dict:
     """Record exact pre-block, post-Attn, and post-MLP states across all layers.
 
@@ -165,6 +212,7 @@ def trace_sublayers(obs, side: int) -> dict:
         dD_m.append(dm)
 
     layer_features = observable(ctx, y, ref_scale, raw_pre, raw_attn, raw_mlp, range(n_layers))
+    obs_signed, top2_margin = observable_transitions(ctx, y, ref_scale, raw_pre, raw_attn, raw_mlp, range(n_layers))
     final_D = float(h_end @ axis)
     signed_margin = float(obs.r["margin"]) * (-1.0 if side == 0 else 1.0)
     return {
@@ -181,6 +229,8 @@ def trace_sublayers(obs, side: int) -> dict:
         "dD_a": dD_a,
         "dD_m": dD_m,
         "obs_features": layer_features,
+        "obs_signed": obs_signed,
+        "top2_margin": top2_margin,
     }
 
 
