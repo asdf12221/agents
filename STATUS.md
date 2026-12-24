@@ -1,5 +1,7 @@
 # 研究进度
 
+**exp/multisource-event-rescue**　[四来源定位与纠错](EVENT_RESCUE.md) 从 4795e9b 分出。主看 Back 全部完整调用的联合定位相对随机削弱收益，并核对一致历史正确后新增的竞争误选。小模型 pilot 待运行。入口为 run_event_rescue_suite.sh。
+
 **exp/paired-module-checks**　[后段模块复算及补实验](attention_mlp_checks/README.md)从 8ed7a0c 分出。已有 Competition、ControlProbe 和四来源记录复算完成。模块干预新实验待跑。四来源两模型各 512 次全对，只能检验指定回执排名。
 
 **当前分支 exp/feedback-dynamics**　从 af55143 分出。[实验协议](feedback_dynamics/README.md) 记录后段 Attention 与 MLP 在偏好减半、归零、换向、等强推对及推错时的响应，单独评估 Flow。生成记录保存在 outputs/feedback_dynamics。已完成离线与微型模型流程检查，真实双模型 pilot 待运行。先核对有效覆盖、实际干预幅度及具体方向，再解释各臂差异。
