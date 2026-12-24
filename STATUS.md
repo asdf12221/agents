@@ -1,5 +1,7 @@
 # 研究进度
 
+**exp/paired-module-checks**　[后段模块复算及补实验](attention_mlp_checks/README.md)从 8ed7a0c 分出。已有 Competition、ControlProbe 和四来源记录复算完成。模块干预新实验待跑。四来源两模型各 512 次全对，只能检验指定回执排名。
+
 **当前分支 exp/feedback-dynamics**　从 af55143 分出。[实验协议](feedback_dynamics/README.md) 记录后段 Attention 与 MLP 在偏好减半、归零、换向、等强推对及推错时的响应，单独评估 Flow。生成记录保存在 outputs/feedback_dynamics。已完成离线与微型模型流程检查，真实双模型 pilot 待运行。先核对有效覆盖、实际干预幅度及具体方向，再解释各臂差异。
 
 **上一轮 exp/histoflow-t-dynamics**　[五阶段 HistoFlow-T 协议](histoflow_role/TRAJECTORY.md) 从 8f74ff8 分出。上轮 [双模型 pilot](results/histoflow_role/) 已上传。新一轮按事件定位异常阶段，在双来源、四来源和多轮快照上检验，并区分 MLP 局部增益、候选投影和固定前缀干预。路径检查已通过，真实模型效果待测。

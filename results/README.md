@@ -1,5 +1,7 @@
 # 证据索引
 
+[后段模块与事件排名](../attention_mlp_checks/README.md)　原始数据来自 competition、controlprobe、histoflow_t。复算与待运行的补实验分开报告。
+
 ## 最新复核
 
 [F1–F15 发现与操作总表](SOURCE_CONTROL_FINDINGS.md)贯穿提示、布局、相位、层间读出、推偏、锁定、缓存替换和在线纠错。运行 `python results/review_findings.py`，用 NumPy 从 [LayoutPath](layoutpath/) 与 [pilot-345](action_control/) 的紧凑表复核配对分差、候选覆盖、错误恢复和换序结果。最新数据截至 a701473，正式验证未完成。
