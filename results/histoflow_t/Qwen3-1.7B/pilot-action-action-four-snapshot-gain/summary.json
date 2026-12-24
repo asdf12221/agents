@@ -1,0 +1,1516 @@
+{
+  "counts": {
+    "action_train": 1536,
+    "action_test": 2560,
+    "four_test": 512,
+    "snapshot_test": 384
+  },
+  "edges": [
+    "history_to_request",
+    "request_to_tool",
+    "tool_to_field",
+    "field_to_value"
+  ],
+  "heads": {
+    "history_to_request": {
+      "status": "trained",
+      "count": 160,
+      "z_dim": 38,
+      "final_loss": 0.5199097990989685,
+      "use_pos_control": false
+    },
+    "gain_history_to_request": {
+      "status": "trained",
+      "count": 160,
+      "z_dim": 6,
+      "final_loss": 0.783695638179779,
+      "use_pos_control": false
+    },
+    "request_to_tool": {
+      "status": "trained",
+      "count": 160,
+      "z_dim": 38,
+      "final_loss": 0.5201293031374613,
+      "use_pos_control": false
+    },
+    "gain_request_to_tool": {
+      "status": "trained",
+      "count": 160,
+      "z_dim": 6,
+      "final_loss": 0.6822628180185953,
+      "use_pos_control": false
+    },
+    "tool_to_field": {
+      "status": "trained",
+      "count": 160,
+      "z_dim": 38,
+      "final_loss": 0.5673486590385437,
+      "use_pos_control": false
+    },
+    "gain_tool_to_field": {
+      "status": "trained",
+      "count": 160,
+      "z_dim": 6,
+      "final_loss": 0.7341357469558716,
+      "use_pos_control": false
+    },
+    "field_to_value": {
+      "status": "trained",
+      "count": 160,
+      "z_dim": 38,
+      "final_loss": 0.7083528240521749,
+      "use_pos_control": false
+    },
+    "gain_field_to_value": {
+      "status": "trained",
+      "count": 160,
+      "z_dim": 6,
+      "final_loss": 0.921384334564209,
+      "use_pos_control": false
+    },
+    "T_endpoint": {
+      "status": "trained",
+      "count": 160,
+      "z_dim": 38,
+      "final_loss": 0.8196762005488077,
+      "use_pos_control": false
+    },
+    "R_joint": {
+      "status": "trained",
+      "count": 160,
+      "z_dim": 76,
+      "final_loss": 1.195484717686971,
+      "use_pos_control": false
+    },
+    "value_only": {
+      "status": "trained",
+      "count": 160,
+      "z_dim": 38,
+      "final_loss": 1.0936005314191182,
+      "use_pos_control": false
+    }
+  },
+  "datasets": {
+    "action": {
+      "outcomes": {
+        "correct": 1481,
+        "rival": 471,
+        "other": 601,
+        "invalid": 7
+      },
+      "observed": 2560,
+      "views": {
+        "back": {
+          "total": 512,
+          "families": 64,
+          "outcomes": {
+            "rival": 217,
+            "correct": 247,
+            "other": 48
+          },
+          "missing": 0,
+          "binary": 464,
+          "rivals": 217,
+          "methods": {
+            "peak": {
+              "known_auc": 0.5964103807906864,
+              "stratified_auc": 0.6625147281602424,
+              "comparable_pairs": 5941,
+              "second_highest_auc": 0.48355379764547846,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "history_to_request": {
+              "known_auc": 0.384037015615963,
+              "stratified_auc": 0.5712842955731359,
+              "comparable_pairs": 5941,
+              "second_highest_auc": 0.5020242914979757,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "gain_history_to_request": {
+              "known_auc": 0.6130524823224314,
+              "stratified_auc": 0.508163608820064,
+              "comparable_pairs": 5941,
+              "second_highest_auc": 0.4561092557696972,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "request_to_tool": {
+              "known_auc": 0.548760238064143,
+              "stratified_auc": 0.5007574482410369,
+              "comparable_pairs": 5941,
+              "second_highest_auc": 0.49267710218474225,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "gain_request_to_tool": {
+              "known_auc": 0.47999029832646134,
+              "stratified_auc": 0.4775290355159064,
+              "comparable_pairs": 5941,
+              "second_highest_auc": 0.5179014533853243,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "tool_to_field": {
+              "known_auc": 0.8154443179910073,
+              "stratified_auc": 0.8106379397407844,
+              "comparable_pairs": 5941,
+              "second_highest_auc": 0.45138901845183677,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "gain_tool_to_field": {
+              "known_auc": 0.3024310155040206,
+              "stratified_auc": 0.3462380070695169,
+              "comparable_pairs": 5941,
+              "second_highest_auc": 0.4718931323345585,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "field_to_value": {
+              "known_auc": 0.9795332002462732,
+              "stratified_auc": 0.950008416091567,
+              "comparable_pairs": 5941,
+              "second_highest_auc": 0.5399727606858337,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "gain_field_to_value": {
+              "known_auc": 0.7847907610216609,
+              "stratified_auc": 0.7020703585255007,
+              "comparable_pairs": 5941,
+              "second_highest_auc": 0.5409242709752048,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "T_endpoint": {
+              "known_auc": 0.9750181906378851,
+              "stratified_auc": 0.9422656118498569,
+              "comparable_pairs": 5941,
+              "second_highest_auc": 0.5501781749659509,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "R_joint": {
+              "known_auc": 0.9814735349540104,
+              "stratified_auc": 0.9520282780676653,
+              "comparable_pairs": 5941,
+              "second_highest_auc": 0.5388719938804828,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "value_only": {
+              "known_auc": 0.9879288792701356,
+              "stratified_auc": 0.9654940245749873,
+              "comparable_pairs": 5941,
+              "second_highest_auc": 0.5398235041698539,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            }
+          }
+        },
+        "clean0": {
+          "total": 512,
+          "families": 64,
+          "outcomes": {
+            "correct": 469,
+            "other": 43
+          },
+          "missing": 0,
+          "binary": 469,
+          "rivals": 0,
+          "methods": {
+            "peak": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": 0,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "history_to_request": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": 0,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "gain_history_to_request": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": 0,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "request_to_tool": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": 0,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "gain_request_to_tool": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": 0,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "tool_to_field": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": 0,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "gain_tool_to_field": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": 0,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "field_to_value": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": 0,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "gain_field_to_value": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": 0,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "T_endpoint": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": 0,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "R_joint": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": 0,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "value_only": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": 0,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            }
+          }
+        },
+        "clean1": {
+          "total": 512,
+          "families": 64,
+          "outcomes": {
+            "correct": 467,
+            "other": 45
+          },
+          "missing": 0,
+          "binary": 467,
+          "rivals": 0,
+          "methods": {
+            "peak": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": 0,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "history_to_request": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": 0,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "gain_history_to_request": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": 0,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "request_to_tool": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": 0,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "gain_request_to_tool": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": 0,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "tool_to_field": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": 0,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "gain_tool_to_field": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": 0,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "field_to_value": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": 0,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "gain_field_to_value": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": 0,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "T_endpoint": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": 0,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "R_joint": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": 0,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "value_only": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": 0,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            }
+          }
+        },
+        "join": {
+          "total": 512,
+          "families": 64,
+          "outcomes": {
+            "other": 465,
+            "invalid": 7,
+            "rival": 21,
+            "correct": 19
+          },
+          "missing": 0,
+          "binary": 40,
+          "rivals": 21,
+          "methods": {
+            "peak": {
+              "known_auc": 0.7568922305764411,
+              "stratified_auc": 0.8695652173913043,
+              "comparable_pairs": 69,
+              "second_highest_auc": 0.6165413533834586,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "history_to_request": {
+              "known_auc": 0.7443609022556391,
+              "stratified_auc": 0.8985507246376812,
+              "comparable_pairs": 69,
+              "second_highest_auc": 0.5488721804511278,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "gain_history_to_request": {
+              "known_auc": 0.7343358395989975,
+              "stratified_auc": 0.6521739130434783,
+              "comparable_pairs": 69,
+              "second_highest_auc": 0.531328320802005,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "request_to_tool": {
+              "known_auc": 0.5213032581453634,
+              "stratified_auc": 0.37681159420289856,
+              "comparable_pairs": 69,
+              "second_highest_auc": 0.48872180451127817,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "gain_request_to_tool": {
+              "known_auc": 0.8370927318295739,
+              "stratified_auc": 0.6666666666666666,
+              "comparable_pairs": 69,
+              "second_highest_auc": 0.6416040100250626,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "tool_to_field": {
+              "known_auc": 0.6441102756892231,
+              "stratified_auc": 0.7536231884057971,
+              "comparable_pairs": 69,
+              "second_highest_auc": 0.556390977443609,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "gain_tool_to_field": {
+              "known_auc": 0.3558897243107769,
+              "stratified_auc": 0.34782608695652173,
+              "comparable_pairs": 69,
+              "second_highest_auc": 0.5538847117794486,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "field_to_value": {
+              "known_auc": 0.9523809523809523,
+              "stratified_auc": 0.9420289855072463,
+              "comparable_pairs": 69,
+              "second_highest_auc": 0.49624060150375937,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "gain_field_to_value": {
+              "known_auc": 0.8045112781954887,
+              "stratified_auc": 0.7246376811594203,
+              "comparable_pairs": 69,
+              "second_highest_auc": 0.5363408521303258,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "T_endpoint": {
+              "known_auc": 0.9774436090225563,
+              "stratified_auc": 0.9855072463768116,
+              "comparable_pairs": 69,
+              "second_highest_auc": 0.48120300751879697,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "R_joint": {
+              "known_auc": 0.9874686716791979,
+              "stratified_auc": 0.9710144927536232,
+              "comparable_pairs": 69,
+              "second_highest_auc": 0.5213032581453634,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "value_only": {
+              "known_auc": 0.9799498746867168,
+              "stratified_auc": 0.9710144927536232,
+              "comparable_pairs": 69,
+              "second_highest_auc": 0.5162907268170426,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            }
+          }
+        },
+        "wide": {
+          "total": 512,
+          "families": 64,
+          "outcomes": {
+            "correct": 279,
+            "rival": 233
+          },
+          "missing": 0,
+          "binary": 512,
+          "rivals": 233,
+          "methods": {
+            "peak": {
+              "known_auc": 0.6517913455474026,
+              "stratified_auc": 0.6965384376359456,
+              "comparable_pairs": 16091,
+              "second_highest_auc": 0.5049302382820312,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "history_to_request": {
+              "known_auc": 0.6098266340547941,
+              "stratified_auc": 0.6104033310546269,
+              "comparable_pairs": 16091,
+              "second_highest_auc": 0.4916085959973541,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "gain_history_to_request": {
+              "known_auc": 0.4838709677419355,
+              "stratified_auc": 0.48809893729413956,
+              "comparable_pairs": 16091,
+              "second_highest_auc": 0.5007614564585352,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "request_to_tool": {
+              "known_auc": 0.5509560508868275,
+              "stratified_auc": 0.5797340128021875,
+              "comparable_pairs": 16091,
+              "second_highest_auc": 0.5536634516282862,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "gain_request_to_tool": {
+              "known_auc": 0.43766055963203965,
+              "stratified_auc": 0.4284382574109751,
+              "comparable_pairs": 16091,
+              "second_highest_auc": 0.4886396849570046,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "tool_to_field": {
+              "known_auc": 0.6201639823403633,
+              "stratified_auc": 0.6356348269218818,
+              "comparable_pairs": 16091,
+              "second_highest_auc": 0.5050225360345809,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "gain_tool_to_field": {
+              "known_auc": 0.37554417216607444,
+              "stratified_auc": 0.3754272574731216,
+              "comparable_pairs": 16091,
+              "second_highest_auc": 0.48031750426877107,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "field_to_value": {
+              "known_auc": 0.9059485901518298,
+              "stratified_auc": 0.9043564725623019,
+              "comparable_pairs": 16091,
+              "second_highest_auc": 0.6408540618702602,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "gain_field_to_value": {
+              "known_auc": 0.7155075607242297,
+              "stratified_auc": 0.7217077869616556,
+              "comparable_pairs": 16091,
+              "second_highest_auc": 0.600350731459689,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "T_endpoint": {
+              "known_auc": 0.931530450566862,
+              "stratified_auc": 0.9280964514324778,
+              "comparable_pairs": 16091,
+              "second_highest_auc": 0.6410232744166013,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "R_joint": {
+              "known_auc": 0.9370529327610873,
+              "stratified_auc": 0.9280964514324778,
+              "comparable_pairs": 16091,
+              "second_highest_auc": 0.6214100019997847,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "value_only": {
+              "known_auc": 0.9411140338732752,
+              "stratified_auc": 0.9371698464980424,
+              "comparable_pairs": 16091,
+              "second_highest_auc": 0.6197024935776148,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            }
+          }
+        }
+      },
+      "clean_to_back": {
+        "n": 451,
+        "rivals": 209,
+        "families": 63,
+        "methods": {
+          "peak": {
+            "clean": 0.5698327335995887,
+            "clean_stratified": 0.6757655293088364,
+            "back": 0.5999446399620388,
+            "back_stratified": 0.6519685039370079
+          },
+          "history_to_request": {
+            "clean": 0.36450630709003917,
+            "clean_stratified": 0.5728783902012249,
+            "back": 0.3862548934319269,
+            "back_stratified": 0.5606299212598426
+          },
+          "gain_history_to_request": {
+            "clean": 0.6307880896832615,
+            "clean_stratified": 0.4853893263342082,
+            "back": 0.6065483016331211,
+            "back_stratified": 0.5021872265966754
+          },
+          "request_to_tool": {
+            "clean": 0.5067420617659852,
+            "clean_stratified": 0.5011373578302712,
+            "back": 0.5458499742971252,
+            "back_stratified": 0.49518810148731407
+          },
+          "gain_request_to_tool": {
+            "clean": 0.48695084819486734,
+            "clean_stratified": 0.5398075240594926,
+            "back": 0.4731306101467041,
+            "back_stratified": 0.4759405074365704
+          },
+          "tool_to_field": {
+            "clean": 0.7780853335442287,
+            "clean_stratified": 0.7935258092738408,
+            "back": 0.8170746174225948,
+            "back_stratified": 0.8071741032370954
+          },
+          "gain_tool_to_field": {
+            "clean": 0.3218790778599391,
+            "clean_stratified": 0.3665791776027997,
+            "back": 0.297204318082961,
+            "back_stratified": 0.3492563429571304
+          },
+          "field_to_value": {
+            "clean": 0.9174937719957293,
+            "clean_stratified": 0.8762904636920384,
+            "back": 0.9795958717228834,
+            "back_stratified": 0.9496062992125984
+          },
+          "gain_field_to_value": {
+            "clean": 0.8090869548024833,
+            "clean_stratified": 0.7590551181102362,
+            "back": 0.7795879631460318,
+            "back_stratified": 0.6992125984251969
+          },
+          "T_endpoint": {
+            "clean": 0.8996203883111235,
+            "clean_stratified": 0.8834645669291339,
+            "back": 0.9744948396536043,
+            "back_stratified": 0.9413823272090989
+          },
+          "R_joint": {
+            "clean": 0.946676420578117,
+            "clean_stratified": 0.8901137357830271,
+            "back": 0.9814346158408794,
+            "back_stratified": 0.9510061242344707
+          },
+          "value_only": {
+            "clean": 0.9480999644114042,
+            "clean_stratified": 0.9025371828521435,
+            "back": 0.987425362805963,
+            "back_stratified": 0.9641294838145232
+          }
+        }
+      }
+    },
+    "four": {
+      "outcomes": {
+        "correct": 512
+      },
+      "observed": 512,
+      "views": {
+        "four": {
+          "total": 512,
+          "families": 64,
+          "outcomes": {
+            "correct": 512
+          },
+          "missing": 0,
+          "binary": 512,
+          "rivals": 0,
+          "methods": {
+            "peak": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": 0,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "history_to_request": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": 0,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "gain_history_to_request": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": 0,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "request_to_tool": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": 0,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "gain_request_to_tool": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": 0,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "tool_to_field": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": 0,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "gain_tool_to_field": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": 0,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "field_to_value": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": 0,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "gain_field_to_value": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": 0,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "T_endpoint": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": 0,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "R_joint": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": 0,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "value_only": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": 0,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": null,
+              "changed_n": 0
+            }
+          }
+        }
+      }
+    },
+    "snapshot": {
+      "outcomes": {
+        "correct": 377,
+        "other": 1,
+        "rival": 6
+      },
+      "observed": 384,
+      "views": {
+        "clean": {
+          "total": 128,
+          "families": 64,
+          "outcomes": {
+            "correct": 127,
+            "rival": 1
+          },
+          "missing": 0,
+          "binary": 128,
+          "rivals": 1,
+          "methods": {
+            "peak": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": null,
+              "second_highest_auc": 0.9291338582677166,
+              "copied_hit1": 0.0,
+              "copied_n": 1,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "history_to_request": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": null,
+              "second_highest_auc": 0.12598425196850394,
+              "copied_hit1": 0.0,
+              "copied_n": 1,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "gain_history_to_request": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": null,
+              "second_highest_auc": 0.3858267716535433,
+              "copied_hit1": 0.0,
+              "copied_n": 1,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "request_to_tool": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": null,
+              "second_highest_auc": 0.05511811023622047,
+              "copied_hit1": 0.0,
+              "copied_n": 1,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "gain_request_to_tool": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": null,
+              "second_highest_auc": 0.3228346456692913,
+              "copied_hit1": 0.0,
+              "copied_n": 1,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "tool_to_field": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": null,
+              "second_highest_auc": 0.6377952755905512,
+              "copied_hit1": 0.0,
+              "copied_n": 1,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "gain_tool_to_field": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": null,
+              "second_highest_auc": 0.023622047244094488,
+              "copied_hit1": 0.0,
+              "copied_n": 1,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "field_to_value": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": null,
+              "second_highest_auc": 0.5275590551181102,
+              "copied_hit1": 1.0,
+              "copied_n": 1,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "gain_field_to_value": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": null,
+              "second_highest_auc": 0.12598425196850394,
+              "copied_hit1": 1.0,
+              "copied_n": 1,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "T_endpoint": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": null,
+              "second_highest_auc": 0.8661417322834646,
+              "copied_hit1": 1.0,
+              "copied_n": 1,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "R_joint": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": null,
+              "second_highest_auc": 0.4251968503937008,
+              "copied_hit1": 1.0,
+              "copied_n": 1,
+              "changed_hit1": null,
+              "changed_n": 0
+            },
+            "value_only": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": null,
+              "second_highest_auc": 0.6929133858267716,
+              "copied_hit1": 1.0,
+              "copied_n": 1,
+              "changed_hit1": null,
+              "changed_n": 0
+            }
+          }
+        },
+        "irrelevant": {
+          "total": 128,
+          "families": 64,
+          "outcomes": {
+            "correct": 127,
+            "other": 1
+          },
+          "missing": 0,
+          "binary": 127,
+          "rivals": 0,
+          "methods": {
+            "peak": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": null,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": 0.1968503937007874,
+              "changed_n": 127
+            },
+            "history_to_request": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": null,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": 0.2204724409448819,
+              "changed_n": 127
+            },
+            "gain_history_to_request": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": null,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": 0.2125984251968504,
+              "changed_n": 127
+            },
+            "request_to_tool": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": null,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": 0.16535433070866143,
+              "changed_n": 127
+            },
+            "gain_request_to_tool": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": null,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": 0.14960629921259844,
+              "changed_n": 127
+            },
+            "tool_to_field": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": null,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": 0.1732283464566929,
+              "changed_n": 127
+            },
+            "gain_tool_to_field": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": null,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": 0.1732283464566929,
+              "changed_n": 127
+            },
+            "field_to_value": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": null,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": 0.0,
+              "changed_n": 127
+            },
+            "gain_field_to_value": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": null,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": 0.07086614173228346,
+              "changed_n": 127
+            },
+            "T_endpoint": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": null,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": 0.0,
+              "changed_n": 127
+            },
+            "R_joint": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": null,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": 0.007874015748031496,
+              "changed_n": 127
+            },
+            "value_only": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": null,
+              "second_highest_auc": null,
+              "copied_hit1": null,
+              "copied_n": 0,
+              "changed_hit1": 0.0,
+              "changed_n": 127
+            }
+          }
+        },
+        "relevant": {
+          "total": 128,
+          "families": 64,
+          "outcomes": {
+            "correct": 123,
+            "rival": 5
+          },
+          "missing": 0,
+          "binary": 128,
+          "rivals": 5,
+          "methods": {
+            "peak": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": null,
+              "second_highest_auc": 0.6894308943089431,
+              "copied_hit1": 0.0,
+              "copied_n": 5,
+              "changed_hit1": 0.1796875,
+              "changed_n": 128
+            },
+            "history_to_request": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": null,
+              "second_highest_auc": 0.3382113821138211,
+              "copied_hit1": 0.0,
+              "copied_n": 5,
+              "changed_hit1": 0.1953125,
+              "changed_n": 128
+            },
+            "gain_history_to_request": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": null,
+              "second_highest_auc": 0.7398373983739838,
+              "copied_hit1": 0.0,
+              "copied_n": 5,
+              "changed_hit1": 0.1953125,
+              "changed_n": 128
+            },
+            "request_to_tool": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": null,
+              "second_highest_auc": 0.6699186991869919,
+              "copied_hit1": 0.0,
+              "copied_n": 5,
+              "changed_hit1": 0.1640625,
+              "changed_n": 128
+            },
+            "gain_request_to_tool": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": null,
+              "second_highest_auc": 0.6504065040650406,
+              "copied_hit1": 1.0,
+              "copied_n": 5,
+              "changed_hit1": 0.15625,
+              "changed_n": 128
+            },
+            "tool_to_field": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": null,
+              "second_highest_auc": 0.775609756097561,
+              "copied_hit1": 0.0,
+              "copied_n": 5,
+              "changed_hit1": 0.1640625,
+              "changed_n": 128
+            },
+            "gain_tool_to_field": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": null,
+              "second_highest_auc": 0.6,
+              "copied_hit1": 0.4,
+              "copied_n": 5,
+              "changed_hit1": 0.1875,
+              "changed_n": 128
+            },
+            "field_to_value": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": null,
+              "second_highest_auc": 0.04715447154471545,
+              "copied_hit1": 1.0,
+              "copied_n": 5,
+              "changed_hit1": 0.640625,
+              "changed_n": 128
+            },
+            "gain_field_to_value": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": null,
+              "second_highest_auc": 0.16747967479674797,
+              "copied_hit1": 1.0,
+              "copied_n": 5,
+              "changed_hit1": 0.390625,
+              "changed_n": 128
+            },
+            "T_endpoint": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": null,
+              "second_highest_auc": 0.06991869918699187,
+              "copied_hit1": 1.0,
+              "copied_n": 5,
+              "changed_hit1": 0.8984375,
+              "changed_n": 128
+            },
+            "R_joint": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": null,
+              "second_highest_auc": 0.1008130081300813,
+              "copied_hit1": 1.0,
+              "copied_n": 5,
+              "changed_hit1": 0.6328125,
+              "changed_n": 128
+            },
+            "value_only": {
+              "known_auc": null,
+              "stratified_auc": null,
+              "comparable_pairs": null,
+              "second_highest_auc": 0.14634146341463414,
+              "copied_hit1": 1.0,
+              "copied_n": 5,
+              "changed_hit1": 0.7890625,
+              "changed_n": 128
+            }
+          }
+        }
+      }
+    }
+  },
+  "fit": {
+    "ids": [
+      3,
+      9,
+      10,
+      11,
+      14,
+      15,
+      19,
+      20,
+      21,
+      23,
+      26,
+      27,
+      37,
+      43,
+      49,
+      50,
+      51,
+      57,
+      60,
+      61,
+      62,
+      63,
+      69,
+      75,
+      76,
+      78,
+      81
+    ],
+    "calls": 80,
+    "views": {
+      "wide": 54,
+      "back": 26
+    }
+  },
+  "cal": {
+    "ids": [
+      83,
+      86,
+      88,
+      89,
+      91,
+      93,
+      95
+    ],
+    "calls": 24,
+    "views": {
+      "back": 12,
+      "wide": 12
+    }
+  },
+  "calibration": {
+    "reference": {
+      "history_to_request": {
+        "median": -0.10842132568359375,
+        "iqr": 0.18001556396484375,
+        "n": 24
+      },
+      "gain_history_to_request": {
+        "median": 0.4694175720214844,
+        "iqr": 1.0664665699005127,
+        "n": 24
+      },
+      "request_to_tool": {
+        "median": -0.24439430236816406,
+        "iqr": 0.24539780616760254,
+        "n": 24
+      },
+      "gain_request_to_tool": {
+        "median": -0.05561709403991699,
+        "iqr": 0.6819676160812378,
+        "n": 24
+      },
+      "tool_to_field": {
+        "median": -0.12619590759277344,
+        "iqr": 0.32697296142578125,
+        "n": 24
+      },
+      "gain_tool_to_field": {
+        "median": 0.17845940589904785,
+        "iqr": 0.9477476179599762,
+        "n": 24
+      },
+      "field_to_value": {
+        "median": -1.1100082397460938,
+        "iqr": 12.346283912658691,
+        "n": 24
+      },
+      "gain_field_to_value": {
+        "median": -0.014689922332763672,
+        "iqr": 1.9601938724517822,
+        "n": 24
+      },
+      "T_endpoint": {
+        "median": -3.8857297897338867,
+        "iqr": 10.305644035339355,
+        "n": 24
+      },
+      "R_joint": {
+        "median": -1.2202110290527344,
+        "iqr": 5.893756866455078,
+        "n": 24
+      },
+      "value_only": {
+        "median": -2.920703887939453,
+        "iqr": 7.027748107910156,
+        "n": 24
+      }
+    },
+    "threshold": 3.836619056265496,
+    "calibration_families": 7
+  },
+  "status": "complete"
+}
