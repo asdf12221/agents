@@ -1,0 +1,1241 @@
+{
+  "wide0": {
+    "families": 32,
+    "pairs": 128,
+    "matched": 128,
+    "arms": {
+      "base": {
+        "calls_correct": 143,
+        "calls_rescued": 0,
+        "calls_harmed": 0,
+        "invalid": 0,
+        "other": 0,
+        "both": 15,
+        "both_orders": 0,
+        "rescued": 0,
+        "harmed": 0,
+        "net_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "identity": {
+        "calls_correct": 143,
+        "calls_rescued": 0,
+        "calls_harmed": 0,
+        "invalid": 0,
+        "other": 0,
+        "both": 15,
+        "both_orders": 0,
+        "rescued": 0,
+        "harmed": 0,
+        "net_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "zero_A": {
+        "calls_correct": 140,
+        "calls_rescued": 1,
+        "calls_harmed": 4,
+        "invalid": 0,
+        "other": 0,
+        "both": 12,
+        "both_orders": 0,
+        "rescued": 1,
+        "harmed": 4,
+        "net_pp": -2.344,
+        "ci95_pp": [
+          -6.25,
+          0.801
+        ]
+      },
+      "zero_M": {
+        "calls_correct": 145,
+        "calls_rescued": 5,
+        "calls_harmed": 3,
+        "invalid": 0,
+        "other": 0,
+        "both": 17,
+        "both_orders": 0,
+        "rescued": 4,
+        "harmed": 2,
+        "net_pp": 1.562,
+        "ci95_pp": [
+          -2.344,
+          5.469
+        ]
+      },
+      "order_A": {
+        "calls_correct": 145,
+        "calls_rescued": 2,
+        "calls_harmed": 0,
+        "invalid": 0,
+        "other": 0,
+        "both": 17,
+        "both_orders": 0,
+        "rescued": 2,
+        "harmed": 0,
+        "net_pp": 1.562,
+        "ci95_pp": [
+          0.0,
+          3.906
+        ]
+      },
+      "order_M": {
+        "calls_correct": 141,
+        "calls_rescued": 5,
+        "calls_harmed": 7,
+        "invalid": 0,
+        "other": 0,
+        "both": 13,
+        "both_orders": 0,
+        "rescued": 4,
+        "harmed": 6,
+        "net_pp": -1.562,
+        "ci95_pp": [
+          -6.25,
+          2.344
+        ]
+      },
+      "order_both": {
+        "calls_correct": 141,
+        "calls_rescued": 5,
+        "calls_harmed": 7,
+        "invalid": 0,
+        "other": 0,
+        "both": 13,
+        "both_orders": 0,
+        "rescued": 4,
+        "harmed": 6,
+        "net_pp": -1.562,
+        "ci95_pp": [
+          -6.25,
+          2.344
+        ]
+      },
+      "request": {
+        "calls_correct": 151,
+        "calls_rescued": 8,
+        "calls_harmed": 0,
+        "invalid": 0,
+        "other": 0,
+        "both": 23,
+        "both_orders": 0,
+        "rescued": 8,
+        "harmed": 0,
+        "net_pp": 6.25,
+        "ci95_pp": [
+          2.344,
+          10.156
+        ]
+      },
+      "request_lock_A": {
+        "calls_correct": 151,
+        "calls_rescued": 8,
+        "calls_harmed": 0,
+        "invalid": 0,
+        "other": 0,
+        "both": 23,
+        "both_orders": 0,
+        "rescued": 8,
+        "harmed": 0,
+        "net_pp": 6.25,
+        "ci95_pp": [
+          2.344,
+          10.156
+        ]
+      },
+      "shared_M": {
+        "calls_correct": 175,
+        "calls_rescued": 34,
+        "calls_harmed": 2,
+        "invalid": 0,
+        "other": 0,
+        "both": 47,
+        "both_orders": 3,
+        "rescued": 33,
+        "harmed": 1,
+        "net_pp": 25.0,
+        "ci95_pp": [
+          18.75,
+          32.031
+        ]
+      },
+      "reverse_shared_M": {
+        "calls_correct": 137,
+        "calls_rescued": 1,
+        "calls_harmed": 7,
+        "invalid": 0,
+        "other": 0,
+        "both": 9,
+        "both_orders": 0,
+        "rescued": 0,
+        "harmed": 6,
+        "net_pp": -4.688,
+        "ci95_pp": [
+          -8.594,
+          -1.562
+        ]
+      },
+      "random_M": {
+        "calls_correct": 145,
+        "calls_rescued": 2,
+        "calls_harmed": 0,
+        "invalid": 0,
+        "other": 0,
+        "both": 17,
+        "both_orders": 0,
+        "rescued": 2,
+        "harmed": 0,
+        "net_pp": 1.562,
+        "ci95_pp": [
+          0.0,
+          3.906
+        ]
+      },
+      "logit_matched": {
+        "calls_correct": 160,
+        "calls_rescued": 18,
+        "calls_harmed": 1,
+        "invalid": 0,
+        "other": 0,
+        "both": 32,
+        "both_orders": 0,
+        "rescued": 18,
+        "harmed": 1,
+        "net_pp": 13.281,
+        "ci95_pp": [
+          7.812,
+          18.75
+        ]
+      },
+      "logit_request": {
+        "calls_correct": 250,
+        "calls_rescued": 110,
+        "calls_harmed": 3,
+        "invalid": 0,
+        "other": 0,
+        "both": 125,
+        "both_orders": 61,
+        "rescued": 110,
+        "harmed": 0,
+        "net_pp": 85.938,
+        "ci95_pp": [
+          78.906,
+          92.188
+        ]
+      },
+      "M_gate": {
+        "calls_correct": 146,
+        "calls_rescued": 5,
+        "calls_harmed": 2,
+        "invalid": 0,
+        "other": 0,
+        "both": 18,
+        "both_orders": 0,
+        "rescued": 4,
+        "harmed": 1,
+        "net_pp": 2.344,
+        "ci95_pp": [
+          -0.781,
+          5.469
+        ]
+      },
+      "output_gate": {
+        "calls_correct": 149,
+        "calls_rescued": 6,
+        "calls_harmed": 0,
+        "invalid": 0,
+        "other": 0,
+        "both": 21,
+        "both_orders": 0,
+        "rescued": 6,
+        "harmed": 0,
+        "net_pp": 4.688,
+        "ci95_pp": [
+          1.562,
+          7.812
+        ]
+      },
+      "output_skip": {
+        "calls_correct": 147,
+        "calls_rescued": 4,
+        "calls_harmed": 0,
+        "invalid": 0,
+        "other": 0,
+        "both": 19,
+        "both_orders": 0,
+        "rescued": 4,
+        "harmed": 0,
+        "net_pp": 3.125,
+        "ci95_pp": [
+          0.781,
+          6.25
+        ]
+      }
+    },
+    "paired_contrasts": {
+      "M_gate minus output_gate": {
+        "net": -3,
+        "gained": 0,
+        "lost": 3,
+        "ci95_pp": [
+          -4.688,
+          0.0
+        ]
+      },
+      "M_gate minus order_both": {
+        "net": 5,
+        "gained": 5,
+        "lost": 0,
+        "ci95_pp": [
+          0.781,
+          8.594
+        ]
+      },
+      "M_gate minus request": {
+        "net": -5,
+        "gained": 1,
+        "lost": 6,
+        "ci95_pp": [
+          -7.812,
+          0.0
+        ]
+      },
+      "shared_M minus logit_matched": {
+        "net": 15,
+        "gained": 16,
+        "lost": 1,
+        "ci95_pp": [
+          5.469,
+          18.75
+        ]
+      },
+      "shared_M minus random_M": {
+        "net": 30,
+        "gained": 32,
+        "lost": 2,
+        "ci95_pp": [
+          16.406,
+          31.25
+        ]
+      },
+      "shared_M minus logit_request": {
+        "net": -78,
+        "gained": 0,
+        "lost": 78,
+        "ci95_pp": [
+          -69.531,
+          -52.344
+        ]
+      },
+      "request_lock_A minus request": {
+        "net": 0,
+        "gained": 0,
+        "lost": 0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "order_both minus order_M": {
+        "net": 0,
+        "gained": 1,
+        "lost": 1,
+        "ci95_pp": [
+          -2.344,
+          2.344
+        ]
+      }
+    },
+    "effect_by_natural_M": {
+      "same": {
+        "pairs": 116,
+        "families": 32,
+        "base": {
+          "both": 3,
+          "rescued": 0,
+          "harmed": 0
+        },
+        "order_both": {
+          "both": 6,
+          "rescued": 4,
+          "harmed": 1
+        },
+        "request": {
+          "both": 11,
+          "rescued": 8,
+          "harmed": 0
+        },
+        "shared_M": {
+          "both": 35,
+          "rescued": 33,
+          "harmed": 1
+        },
+        "request_lock_A": {
+          "both": 11,
+          "rescued": 8,
+          "harmed": 0
+        }
+      },
+      "different_or_tie": {
+        "pairs": 12,
+        "families": 11,
+        "base": {
+          "both": 12,
+          "rescued": 0,
+          "harmed": 0
+        },
+        "order_both": {
+          "both": 7,
+          "rescued": 0,
+          "harmed": 5
+        },
+        "request": {
+          "both": 12,
+          "rescued": 0,
+          "harmed": 0
+        },
+        "shared_M": {
+          "both": 12,
+          "rescued": 0,
+          "harmed": 0
+        },
+        "request_lock_A": {
+          "both": 12,
+          "rescued": 0,
+          "harmed": 0
+        }
+      }
+    }
+  },
+  "back0": {
+    "families": 32,
+    "pairs": 128,
+    "matched": 128,
+    "arms": {
+      "base": {
+        "calls_correct": 116,
+        "calls_rescued": 0,
+        "calls_harmed": 0,
+        "invalid": 0,
+        "other": 40,
+        "both": 7,
+        "both_orders": 0,
+        "rescued": 0,
+        "harmed": 0,
+        "net_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "identity": {
+        "calls_correct": 116,
+        "calls_rescued": 0,
+        "calls_harmed": 0,
+        "invalid": 0,
+        "other": 40,
+        "both": 7,
+        "both_orders": 0,
+        "rescued": 0,
+        "harmed": 0,
+        "net_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "zero_A": {
+        "calls_correct": 118,
+        "calls_rescued": 4,
+        "calls_harmed": 2,
+        "invalid": 0,
+        "other": 40,
+        "both": 10,
+        "both_orders": 0,
+        "rescued": 3,
+        "harmed": 0,
+        "net_pp": 2.344,
+        "ci95_pp": [
+          0.0,
+          5.469
+        ]
+      },
+      "zero_M": {
+        "calls_correct": 120,
+        "calls_rescued": 5,
+        "calls_harmed": 1,
+        "invalid": 0,
+        "other": 32,
+        "both": 6,
+        "both_orders": 0,
+        "rescued": 0,
+        "harmed": 1,
+        "net_pp": -0.781,
+        "ci95_pp": [
+          -2.344,
+          0.0
+        ]
+      },
+      "order_A": {
+        "calls_correct": 117,
+        "calls_rescued": 2,
+        "calls_harmed": 1,
+        "invalid": 0,
+        "other": 37,
+        "both": 7,
+        "both_orders": 0,
+        "rescued": 1,
+        "harmed": 1,
+        "net_pp": 0.0,
+        "ci95_pp": [
+          -2.344,
+          2.344
+        ]
+      },
+      "order_M": {
+        "calls_correct": 121,
+        "calls_rescued": 8,
+        "calls_harmed": 3,
+        "invalid": 0,
+        "other": 34,
+        "both": 8,
+        "both_orders": 0,
+        "rescued": 4,
+        "harmed": 3,
+        "net_pp": 0.781,
+        "ci95_pp": [
+          -3.906,
+          5.469
+        ]
+      },
+      "order_both": {
+        "calls_correct": 122,
+        "calls_rescued": 8,
+        "calls_harmed": 2,
+        "invalid": 0,
+        "other": 30,
+        "both": 9,
+        "both_orders": 0,
+        "rescued": 4,
+        "harmed": 2,
+        "net_pp": 1.562,
+        "ci95_pp": [
+          -2.344,
+          5.469
+        ]
+      },
+      "request": {
+        "calls_correct": 117,
+        "calls_rescued": 1,
+        "calls_harmed": 0,
+        "invalid": 0,
+        "other": 42,
+        "both": 8,
+        "both_orders": 0,
+        "rescued": 1,
+        "harmed": 0,
+        "net_pp": 0.781,
+        "ci95_pp": [
+          0.0,
+          2.344
+        ]
+      },
+      "request_lock_A": {
+        "calls_correct": 118,
+        "calls_rescued": 2,
+        "calls_harmed": 0,
+        "invalid": 0,
+        "other": 42,
+        "both": 9,
+        "both_orders": 0,
+        "rescued": 2,
+        "harmed": 0,
+        "net_pp": 1.562,
+        "ci95_pp": [
+          0.0,
+          3.906
+        ]
+      },
+      "shared_M": {
+        "calls_correct": 123,
+        "calls_rescued": 7,
+        "calls_harmed": 0,
+        "invalid": 0,
+        "other": 41,
+        "both": 14,
+        "both_orders": 1,
+        "rescued": 7,
+        "harmed": 0,
+        "net_pp": 5.469,
+        "ci95_pp": [
+          0.781,
+          10.938
+        ]
+      },
+      "reverse_shared_M": {
+        "calls_correct": 116,
+        "calls_rescued": 3,
+        "calls_harmed": 3,
+        "invalid": 0,
+        "other": 38,
+        "both": 4,
+        "both_orders": 0,
+        "rescued": 0,
+        "harmed": 3,
+        "net_pp": -2.344,
+        "ci95_pp": [
+          -6.25,
+          0.0
+        ]
+      },
+      "random_M": {
+        "calls_correct": 117,
+        "calls_rescued": 1,
+        "calls_harmed": 0,
+        "invalid": 0,
+        "other": 40,
+        "both": 7,
+        "both_orders": 0,
+        "rescued": 0,
+        "harmed": 0,
+        "net_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "logit_matched": {
+        "calls_correct": 121,
+        "calls_rescued": 5,
+        "calls_harmed": 0,
+        "invalid": 0,
+        "other": 41,
+        "both": 12,
+        "both_orders": 0,
+        "rescued": 5,
+        "harmed": 0,
+        "net_pp": 3.906,
+        "ci95_pp": [
+          0.781,
+          7.812
+        ]
+      },
+      "logit_request": {
+        "calls_correct": 160,
+        "calls_rescued": 71,
+        "calls_harmed": 27,
+        "invalid": 2,
+        "other": 47,
+        "both": 74,
+        "both_orders": 19,
+        "rescued": 67,
+        "harmed": 0,
+        "net_pp": 52.344,
+        "ci95_pp": [
+          44.531,
+          60.156
+        ]
+      },
+      "M_gate": {
+        "calls_correct": 121,
+        "calls_rescued": 6,
+        "calls_harmed": 1,
+        "invalid": 0,
+        "other": 35,
+        "both": 9,
+        "both_orders": 0,
+        "rescued": 3,
+        "harmed": 1,
+        "net_pp": 1.562,
+        "ci95_pp": [
+          -1.562,
+          4.688
+        ]
+      },
+      "output_gate": {
+        "calls_correct": 118,
+        "calls_rescued": 2,
+        "calls_harmed": 0,
+        "invalid": 0,
+        "other": 40,
+        "both": 9,
+        "both_orders": 0,
+        "rescued": 2,
+        "harmed": 0,
+        "net_pp": 1.562,
+        "ci95_pp": [
+          0.0,
+          3.906
+        ]
+      },
+      "output_skip": {
+        "calls_correct": 118,
+        "calls_rescued": 2,
+        "calls_harmed": 0,
+        "invalid": 0,
+        "other": 40,
+        "both": 9,
+        "both_orders": 0,
+        "rescued": 2,
+        "harmed": 0,
+        "net_pp": 1.562,
+        "ci95_pp": [
+          0.0,
+          3.906
+        ]
+      }
+    },
+    "paired_contrasts": {
+      "M_gate minus output_gate": {
+        "net": 0,
+        "gained": 1,
+        "lost": 1,
+        "ci95_pp": [
+          -2.344,
+          2.344
+        ]
+      },
+      "M_gate minus order_both": {
+        "net": 0,
+        "gained": 1,
+        "lost": 1,
+        "ci95_pp": [
+          -2.344,
+          2.344
+        ]
+      },
+      "M_gate minus request": {
+        "net": 1,
+        "gained": 2,
+        "lost": 1,
+        "ci95_pp": [
+          -1.562,
+          3.906
+        ]
+      },
+      "shared_M minus logit_matched": {
+        "net": 2,
+        "gained": 2,
+        "lost": 0,
+        "ci95_pp": [
+          0.0,
+          3.906
+        ]
+      },
+      "shared_M minus random_M": {
+        "net": 7,
+        "gained": 7,
+        "lost": 0,
+        "ci95_pp": [
+          0.781,
+          10.938
+        ]
+      },
+      "shared_M minus logit_request": {
+        "net": -60,
+        "gained": 0,
+        "lost": 60,
+        "ci95_pp": [
+          -55.469,
+          -38.281
+        ]
+      },
+      "request_lock_A minus request": {
+        "net": 1,
+        "gained": 1,
+        "lost": 0,
+        "ci95_pp": [
+          0.0,
+          2.344
+        ]
+      },
+      "order_both minus order_M": {
+        "net": 1,
+        "gained": 1,
+        "lost": 0,
+        "ci95_pp": [
+          0.0,
+          2.344
+        ]
+      }
+    },
+    "effect_by_natural_M": {
+      "same": {
+        "pairs": 111,
+        "families": 32,
+        "base": {
+          "both": 1,
+          "rescued": 0,
+          "harmed": 0
+        },
+        "order_both": {
+          "both": 3,
+          "rescued": 3,
+          "harmed": 1
+        },
+        "request": {
+          "both": 2,
+          "rescued": 1,
+          "harmed": 0
+        },
+        "shared_M": {
+          "both": 8,
+          "rescued": 7,
+          "harmed": 0
+        },
+        "request_lock_A": {
+          "both": 3,
+          "rescued": 2,
+          "harmed": 0
+        }
+      },
+      "different_or_tie": {
+        "pairs": 17,
+        "families": 14,
+        "base": {
+          "both": 6,
+          "rescued": 0,
+          "harmed": 0
+        },
+        "order_both": {
+          "both": 6,
+          "rescued": 1,
+          "harmed": 1
+        },
+        "request": {
+          "both": 6,
+          "rescued": 0,
+          "harmed": 0
+        },
+        "shared_M": {
+          "both": 6,
+          "rescued": 0,
+          "harmed": 0
+        },
+        "request_lock_A": {
+          "both": 6,
+          "rescued": 0,
+          "harmed": 0
+        }
+      }
+    }
+  },
+  "wide3": {
+    "families": 32,
+    "pairs": 128,
+    "matched": 128,
+    "arms": {
+      "base": {
+        "calls_correct": 127,
+        "calls_rescued": 0,
+        "calls_harmed": 0,
+        "invalid": 0,
+        "other": 0,
+        "both": 4,
+        "both_orders": 0,
+        "rescued": 0,
+        "harmed": 0,
+        "net_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "identity": {
+        "calls_correct": 127,
+        "calls_rescued": 0,
+        "calls_harmed": 0,
+        "invalid": 0,
+        "other": 0,
+        "both": 4,
+        "both_orders": 0,
+        "rescued": 0,
+        "harmed": 0,
+        "net_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "zero_A": {
+        "calls_correct": 128,
+        "calls_rescued": 4,
+        "calls_harmed": 3,
+        "invalid": 0,
+        "other": 0,
+        "both": 4,
+        "both_orders": 0,
+        "rescued": 1,
+        "harmed": 1,
+        "net_pp": 0.0,
+        "ci95_pp": [
+          -2.344,
+          2.344
+        ]
+      },
+      "zero_M": {
+        "calls_correct": 129,
+        "calls_rescued": 5,
+        "calls_harmed": 3,
+        "invalid": 0,
+        "other": 0,
+        "both": 4,
+        "both_orders": 0,
+        "rescued": 1,
+        "harmed": 1,
+        "net_pp": 0.0,
+        "ci95_pp": [
+          -2.344,
+          2.344
+        ]
+      },
+      "order_A": {
+        "calls_correct": 127,
+        "calls_rescued": 1,
+        "calls_harmed": 1,
+        "invalid": 0,
+        "other": 0,
+        "both": 4,
+        "both_orders": 0,
+        "rescued": 0,
+        "harmed": 0,
+        "net_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "order_M": {
+        "calls_correct": 130,
+        "calls_rescued": 6,
+        "calls_harmed": 3,
+        "invalid": 0,
+        "other": 0,
+        "both": 6,
+        "both_orders": 0,
+        "rescued": 3,
+        "harmed": 1,
+        "net_pp": 1.562,
+        "ci95_pp": [
+          -1.562,
+          5.469
+        ]
+      },
+      "order_both": {
+        "calls_correct": 130,
+        "calls_rescued": 7,
+        "calls_harmed": 4,
+        "invalid": 0,
+        "other": 0,
+        "both": 5,
+        "both_orders": 0,
+        "rescued": 2,
+        "harmed": 1,
+        "net_pp": 0.781,
+        "ci95_pp": [
+          -2.344,
+          4.688
+        ]
+      },
+      "request": {
+        "calls_correct": 127,
+        "calls_rescued": 1,
+        "calls_harmed": 1,
+        "invalid": 0,
+        "other": 0,
+        "both": 5,
+        "both_orders": 0,
+        "rescued": 1,
+        "harmed": 0,
+        "net_pp": 0.781,
+        "ci95_pp": [
+          0.0,
+          2.344
+        ]
+      },
+      "request_lock_A": {
+        "calls_correct": 127,
+        "calls_rescued": 1,
+        "calls_harmed": 1,
+        "invalid": 0,
+        "other": 0,
+        "both": 5,
+        "both_orders": 0,
+        "rescued": 1,
+        "harmed": 0,
+        "net_pp": 0.781,
+        "ci95_pp": [
+          0.0,
+          2.344
+        ]
+      },
+      "shared_M": {
+        "calls_correct": 134,
+        "calls_rescued": 19,
+        "calls_harmed": 12,
+        "invalid": 0,
+        "other": 0,
+        "both": 18,
+        "both_orders": 1,
+        "rescued": 14,
+        "harmed": 0,
+        "net_pp": 10.938,
+        "ci95_pp": [
+          5.469,
+          17.188
+        ]
+      },
+      "reverse_shared_M": {
+        "calls_correct": 130,
+        "calls_rescued": 5,
+        "calls_harmed": 2,
+        "invalid": 0,
+        "other": 0,
+        "both": 3,
+        "both_orders": 0,
+        "rescued": 1,
+        "harmed": 2,
+        "net_pp": -0.781,
+        "ci95_pp": [
+          -3.906,
+          1.562
+        ]
+      },
+      "random_M": {
+        "calls_correct": 128,
+        "calls_rescued": 1,
+        "calls_harmed": 0,
+        "invalid": 0,
+        "other": 0,
+        "both": 4,
+        "both_orders": 0,
+        "rescued": 0,
+        "harmed": 0,
+        "net_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "logit_matched": {
+        "calls_correct": 138,
+        "calls_rescued": 14,
+        "calls_harmed": 3,
+        "invalid": 0,
+        "other": 0,
+        "both": 15,
+        "both_orders": 1,
+        "rescued": 11,
+        "harmed": 0,
+        "net_pp": 8.594,
+        "ci95_pp": [
+          3.125,
+          15.625
+        ]
+      },
+      "logit_request": {
+        "calls_correct": 126,
+        "calls_rescued": 57,
+        "calls_harmed": 58,
+        "invalid": 0,
+        "other": 0,
+        "both": 61,
+        "both_orders": 9,
+        "rescued": 57,
+        "harmed": 0,
+        "net_pp": 44.531,
+        "ci95_pp": [
+          35.156,
+          53.906
+        ]
+      },
+      "M_gate": {
+        "calls_correct": 130,
+        "calls_rescued": 6,
+        "calls_harmed": 3,
+        "invalid": 0,
+        "other": 0,
+        "both": 6,
+        "both_orders": 0,
+        "rescued": 2,
+        "harmed": 0,
+        "net_pp": 1.562,
+        "ci95_pp": [
+          0.0,
+          4.688
+        ]
+      },
+      "output_gate": {
+        "calls_correct": 129,
+        "calls_rescued": 5,
+        "calls_harmed": 3,
+        "invalid": 0,
+        "other": 0,
+        "both": 6,
+        "both_orders": 0,
+        "rescued": 2,
+        "harmed": 0,
+        "net_pp": 1.562,
+        "ci95_pp": [
+          0.0,
+          4.688
+        ]
+      },
+      "output_skip": {
+        "calls_correct": 129,
+        "calls_rescued": 5,
+        "calls_harmed": 3,
+        "invalid": 0,
+        "other": 0,
+        "both": 6,
+        "both_orders": 0,
+        "rescued": 2,
+        "harmed": 0,
+        "net_pp": 1.562,
+        "ci95_pp": [
+          0.0,
+          4.688
+        ]
+      }
+    },
+    "paired_contrasts": {
+      "M_gate minus output_gate": {
+        "net": 0,
+        "gained": 0,
+        "lost": 0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "M_gate minus order_both": {
+        "net": 1,
+        "gained": 1,
+        "lost": 0,
+        "ci95_pp": [
+          0.0,
+          2.344
+        ]
+      },
+      "M_gate minus request": {
+        "net": 1,
+        "gained": 1,
+        "lost": 0,
+        "ci95_pp": [
+          0.0,
+          2.344
+        ]
+      },
+      "shared_M minus logit_matched": {
+        "net": 3,
+        "gained": 4,
+        "lost": 1,
+        "ci95_pp": [
+          -0.781,
+          5.469
+        ]
+      },
+      "shared_M minus random_M": {
+        "net": 14,
+        "gained": 14,
+        "lost": 0,
+        "ci95_pp": [
+          5.469,
+          17.188
+        ]
+      },
+      "shared_M minus logit_request": {
+        "net": -43,
+        "gained": 0,
+        "lost": 43,
+        "ci95_pp": [
+          -42.969,
+          -24.219
+        ]
+      },
+      "request_lock_A minus request": {
+        "net": 0,
+        "gained": 0,
+        "lost": 0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "order_both minus order_M": {
+        "net": -1,
+        "gained": 0,
+        "lost": 1,
+        "ci95_pp": [
+          -2.344,
+          0.0
+        ]
+      }
+    },
+    "effect_by_natural_M": {
+      "same": {
+        "pairs": 121,
+        "families": 32,
+        "base": {
+          "both": 0,
+          "rescued": 0,
+          "harmed": 0
+        },
+        "order_both": {
+          "both": 2,
+          "rescued": 2,
+          "harmed": 0
+        },
+        "request": {
+          "both": 1,
+          "rescued": 1,
+          "harmed": 0
+        },
+        "shared_M": {
+          "both": 14,
+          "rescued": 14,
+          "harmed": 0
+        },
+        "request_lock_A": {
+          "both": 1,
+          "rescued": 1,
+          "harmed": 0
+        }
+      },
+      "different_or_tie": {
+        "pairs": 7,
+        "families": 6,
+        "base": {
+          "both": 4,
+          "rescued": 0,
+          "harmed": 0
+        },
+        "order_both": {
+          "both": 3,
+          "rescued": 0,
+          "harmed": 1
+        },
+        "request": {
+          "both": 4,
+          "rescued": 0,
+          "harmed": 0
+        },
+        "shared_M": {
+          "both": 4,
+          "rescued": 0,
+          "harmed": 0
+        },
+        "request_lock_A": {
+          "both": 4,
+          "rescued": 0,
+          "harmed": 0
+        }
+      }
+    }
+  }
+}
