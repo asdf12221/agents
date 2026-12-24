@@ -41,8 +41,7 @@ def _write_gz_json(path: Path, obj) -> None:
 
 
 def _read_gz_json(path: Path):
-    temp = path.with_suffix(".tmp")
-    with gzip.open(temp, "rt", encoding="utf8") as f:
+    with gzip.open(path, "rt", encoding="utf8") as f:
         return json.load(f)
 
 
