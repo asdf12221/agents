@@ -1,0 +1,1717 @@
+{
+  "method": "T",
+  "variant": "T_early_mid",
+  "primary": {
+    "status": "ok",
+    "fit": {
+      "support": {
+        "total_rows": 224,
+        "cross_order_normal_groups": {
+          "wide": 1
+        },
+        "families_by_view": {
+          "back": 15,
+          "wide": 27
+        },
+        "families_by_view_order": {
+          "back_o-1": 12,
+          "back_o1": 3,
+          "wide_o-1": 6,
+          "wide_o1": 22
+        },
+        "wide_to_back_ood": false,
+        "train_ids": [
+          3,
+          10,
+          11,
+          15,
+          19,
+          20,
+          21,
+          23,
+          24,
+          25,
+          26,
+          27,
+          37,
+          41,
+          43,
+          50,
+          51,
+          55,
+          57,
+          61,
+          62,
+          63,
+          67,
+          69,
+          75,
+          76,
+          78,
+          81
+        ],
+        "train_by_view_order": {
+          "wide_o-1": 5,
+          "back_o-1": 7,
+          "wide_o1": 16,
+          "back_o1": 3
+        },
+        "cal_ids": [
+          83,
+          86,
+          87,
+          89,
+          91,
+          93,
+          95
+        ],
+        "cal_by_view_order": {
+          "wide_o-1": 1,
+          "back_o-1": 5,
+          "wide_o1": 6
+        }
+      },
+      "train": {
+        "status": "trained",
+        "count": 164,
+        "z_dim": 10,
+        "final_loss": 0.5776622096697489,
+        "use_pos_control": false
+      },
+      "train_families": 28,
+      "cal_families": 7,
+      "cal_events": 60,
+      "history_thresholds": {
+        "vel_mid": {
+          "known": 0.2666666666666667,
+          "dual": 0.033333333333333326,
+          "persistent": 0.2666666666666667
+        },
+        "vel_data": {
+          "known": 0.1333333333333333,
+          "dual": -0.033333333333333326,
+          "persistent": 0.1333333333333333
+        },
+        "cnf_nll": {
+          "known": 0.10000000000000003,
+          "dual": 0.0,
+          "persistent": 0.10000000000000003
+        },
+        "latent_norm": {
+          "known": 0.06666666666666665,
+          "dual": 0.033333333333333326,
+          "persistent": 0.06666666666666665
+        }
+      }
+    },
+    "eval": {
+      "views": {
+        "back": {
+          "switch_excluded_calls": 0,
+          "pairs": 256,
+          "families": 64,
+          "outcomes": {
+            "rival": 215,
+            "correct": 241,
+            "other": 54,
+            "invalid": 2
+          },
+          "missing_boundary": 0,
+          "aligned_pairs": 256,
+          "scored_calls": 512,
+          "binary_calls": 456,
+          "persistent_pairs": 218,
+          "scorers": {
+            "vel_mid": {
+              "role_known_harm_auroc": 0.7877545112419183,
+              "raw_gap_auroc": 0.9836147833638907,
+              "role_known_n_harm": 215,
+              "role_known_n_benign": 241,
+              "role_free_single_auroc": 0.4972691305606485,
+              "role_free_persist_auroc": 0.5033653846153846,
+              "role_free_n_fixed": 208,
+              "role_free_n_switch": 10,
+              "layout_drift_correct_use_mean": 0.861549100968188,
+              "quad_use": {
+                "ood": 316,
+                "like_compete_high_use_resid": 56,
+                "typical_or_uncertain": 116,
+                "like_use_high_compete_resid": 24
+              },
+              "layout_drift_correct_compete_mean": 0.8327800829875518,
+              "quad_compete": {
+                "ood": 318,
+                "like_compete_high_use_resid": 70,
+                "typical_or_uncertain": 115,
+                "like_use_high_compete_resid": 9
+              },
+              "alert_histories": {
+                "known_alert": 8,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 3,
+                "persistent_alert_eligible": 256
+              }
+            },
+            "vel_data": {
+              "role_known_harm_auroc": 0.7753063784618354,
+              "raw_gap_auroc": 0.9790794171571938,
+              "role_known_n_harm": 215,
+              "role_known_n_benign": 241,
+              "role_free_single_auroc": 0.5150246067741001,
+              "role_free_persist_auroc": 0.5932692307692308,
+              "role_free_n_fixed": 208,
+              "role_free_n_switch": 10,
+              "layout_drift_correct_use_mean": 0.8735822959889351,
+              "quad_use": {
+                "typical_or_uncertain": 131,
+                "ood": 292,
+                "like_compete_high_use_resid": 73,
+                "like_use_high_compete_resid": 16
+              },
+              "layout_drift_correct_compete_mean": 0.7917012448132781,
+              "quad_compete": {
+                "ood": 294,
+                "typical_or_uncertain": 120,
+                "like_compete_high_use_resid": 92,
+                "like_use_high_compete_resid": 6
+              },
+              "alert_histories": {
+                "known_alert": 6,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 0,
+                "persistent_alert_eligible": 256
+              }
+            },
+            "cnf_nll": {
+              "role_known_harm_auroc": 0.7780661970471872,
+              "raw_gap_auroc": 0.9697963910064653,
+              "role_known_n_harm": 215,
+              "role_known_n_benign": 241,
+              "role_free_single_auroc": 0.5359837884782399,
+              "role_free_persist_auroc": 0.7451923076923077,
+              "role_free_n_fixed": 208,
+              "role_free_n_switch": 10,
+              "layout_drift_correct_use_mean": 0.8443983402489627,
+              "quad_use": {
+                "ood": 332,
+                "like_compete_high_use_resid": 38,
+                "typical_or_uncertain": 131,
+                "like_use_high_compete_resid": 11
+              },
+              "layout_drift_correct_compete_mean": 0.8391424619640387,
+              "quad_compete": {
+                "ood": 320,
+                "typical_or_uncertain": 127,
+                "like_compete_high_use_resid": 62,
+                "like_use_high_compete_resid": 3
+              },
+              "alert_histories": {
+                "known_alert": 3,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 0,
+                "persistent_alert_eligible": 256
+              }
+            },
+            "latent_norm": {
+              "role_known_harm_auroc": 0.7960725658593072,
+              "raw_gap_auroc": 0.9720737238251471,
+              "role_known_n_harm": 215,
+              "role_known_n_benign": 241,
+              "role_free_single_auroc": 0.5207082891054714,
+              "role_free_persist_auroc": 0.6923076923076923,
+              "role_free_n_fixed": 208,
+              "role_free_n_switch": 10,
+              "layout_drift_correct_use_mean": 0.8203319502074691,
+              "quad_use": {
+                "ood": 336,
+                "like_compete_high_use_resid": 40,
+                "typical_or_uncertain": 122,
+                "like_use_high_compete_resid": 14
+              },
+              "layout_drift_correct_compete_mean": 0.8131396957123098,
+              "quad_compete": {
+                "ood": 323,
+                "typical_or_uncertain": 115,
+                "like_compete_high_use_resid": 69,
+                "like_use_high_compete_resid": 5
+              },
+              "alert_histories": {
+                "known_alert": 5,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 1,
+                "persistent_alert_eligible": 256
+              }
+            }
+          },
+          "global_risk": {
+            "mlp_attn_ratio_auroc": 0.43981472546559874,
+            "neg_js_t3_auroc": 0.5611888449290746,
+            "neg_js_t1_auroc": 0.5399208723342661
+          }
+        },
+        "clean0": {
+          "switch_excluded_calls": 0,
+          "pairs": 256,
+          "families": 64,
+          "outcomes": {
+            "correct": 466,
+            "other": 45,
+            "invalid": 1
+          },
+          "missing_boundary": 0,
+          "aligned_pairs": 256,
+          "scored_calls": 512,
+          "binary_calls": 466,
+          "persistent_pairs": 0,
+          "scorers": {
+            "vel_mid": {
+              "role_known_harm_auroc": null,
+              "raw_gap_auroc": null,
+              "role_known_n_harm": 0,
+              "role_known_n_benign": 466,
+              "role_free_single_auroc": null,
+              "role_free_persist_auroc": null,
+              "role_free_n_fixed": 0,
+              "role_free_n_switch": 0,
+              "layout_drift_correct_use_mean": 0.8721745350500717,
+              "quad_use": {
+                "ood": 279,
+                "like_compete_high_use_resid": 69,
+                "typical_or_uncertain": 136,
+                "like_use_high_compete_resid": 28
+              },
+              "layout_drift_correct_compete_mean": 0.8530758226037196,
+              "quad_compete": {
+                "ood": 292,
+                "typical_or_uncertain": 116,
+                "like_compete_high_use_resid": 81,
+                "like_use_high_compete_resid": 23
+              },
+              "alert_histories": {
+                "known_alert": 22,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 0,
+                "persistent_alert_eligible": 0
+              }
+            },
+            "vel_data": {
+              "role_known_harm_auroc": null,
+              "raw_gap_auroc": null,
+              "role_known_n_harm": 0,
+              "role_known_n_benign": 466,
+              "role_free_single_auroc": null,
+              "role_free_persist_auroc": null,
+              "role_free_n_fixed": 0,
+              "role_free_n_switch": 0,
+              "layout_drift_correct_use_mean": 0.8670958512160228,
+              "quad_use": {
+                "typical_or_uncertain": 152,
+                "like_compete_high_use_resid": 84,
+                "ood": 251,
+                "like_use_high_compete_resid": 25
+              },
+              "layout_drift_correct_compete_mean": 0.8295422031473534,
+              "quad_compete": {
+                "like_compete_high_use_resid": 105,
+                "typical_or_uncertain": 136,
+                "ood": 258,
+                "like_use_high_compete_resid": 13
+              },
+              "alert_histories": {
+                "known_alert": 13,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 0,
+                "persistent_alert_eligible": 0
+              }
+            },
+            "cnf_nll": {
+              "role_known_harm_auroc": null,
+              "raw_gap_auroc": null,
+              "role_known_n_harm": 0,
+              "role_known_n_benign": 466,
+              "role_free_single_auroc": null,
+              "role_free_persist_auroc": null,
+              "role_free_n_fixed": 0,
+              "role_free_n_switch": 0,
+              "layout_drift_correct_use_mean": 0.8398426323319027,
+              "quad_use": {
+                "ood": 298,
+                "typical_or_uncertain": 162,
+                "like_compete_high_use_resid": 43,
+                "like_use_high_compete_resid": 9
+              },
+              "layout_drift_correct_compete_mean": 0.8512160228898427,
+              "quad_compete": {
+                "ood": 300,
+                "typical_or_uncertain": 152,
+                "like_compete_high_use_resid": 54,
+                "like_use_high_compete_resid": 6
+              },
+              "alert_histories": {
+                "known_alert": 6,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 0,
+                "persistent_alert_eligible": 0
+              }
+            },
+            "latent_norm": {
+              "role_known_harm_auroc": null,
+              "raw_gap_auroc": null,
+              "role_known_n_harm": 0,
+              "role_known_n_benign": 466,
+              "role_free_single_auroc": null,
+              "role_free_persist_auroc": null,
+              "role_free_n_fixed": 0,
+              "role_free_n_switch": 0,
+              "layout_drift_correct_use_mean": 0.8122317596566524,
+              "quad_use": {
+                "ood": 303,
+                "typical_or_uncertain": 145,
+                "like_compete_high_use_resid": 49,
+                "like_use_high_compete_resid": 15
+              },
+              "layout_drift_correct_compete_mean": 0.8208154506437769,
+              "quad_compete": {
+                "ood": 303,
+                "typical_or_uncertain": 131,
+                "like_use_high_compete_resid": 12,
+                "like_compete_high_use_resid": 66
+              },
+              "alert_histories": {
+                "known_alert": 12,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 0,
+                "persistent_alert_eligible": 0
+              }
+            }
+          },
+          "global_risk": {
+            "mlp_attn_ratio_auroc": null,
+            "neg_js_t3_auroc": null,
+            "neg_js_t1_auroc": null
+          }
+        },
+        "clean1": {
+          "switch_excluded_calls": 0,
+          "pairs": 256,
+          "families": 64,
+          "outcomes": {
+            "correct": 470,
+            "other": 42
+          },
+          "missing_boundary": 0,
+          "aligned_pairs": 256,
+          "scored_calls": 512,
+          "binary_calls": 470,
+          "persistent_pairs": 0,
+          "scorers": {
+            "vel_mid": {
+              "role_known_harm_auroc": null,
+              "raw_gap_auroc": null,
+              "role_known_n_harm": 0,
+              "role_known_n_benign": 470,
+              "role_free_single_auroc": null,
+              "role_free_persist_auroc": null,
+              "role_free_n_fixed": 0,
+              "role_free_n_switch": 0,
+              "layout_drift_correct_use_mean": 0.8673758865248228,
+              "quad_use": {
+                "ood": 276,
+                "like_compete_high_use_resid": 71,
+                "typical_or_uncertain": 128,
+                "like_use_high_compete_resid": 37
+              },
+              "layout_drift_correct_compete_mean": 0.8514184397163121,
+              "quad_compete": {
+                "ood": 286,
+                "like_compete_high_use_resid": 87,
+                "typical_or_uncertain": 121,
+                "like_use_high_compete_resid": 18
+              },
+              "alert_histories": {
+                "known_alert": 18,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 0,
+                "persistent_alert_eligible": 0
+              }
+            },
+            "vel_data": {
+              "role_known_harm_auroc": null,
+              "raw_gap_auroc": null,
+              "role_known_n_harm": 0,
+              "role_known_n_benign": 470,
+              "role_free_single_auroc": null,
+              "role_free_persist_auroc": null,
+              "role_free_n_fixed": 0,
+              "role_free_n_switch": 0,
+              "layout_drift_correct_use_mean": 0.8617021276595744,
+              "quad_use": {
+                "ood": 250,
+                "typical_or_uncertain": 159,
+                "like_use_high_compete_resid": 27,
+                "like_compete_high_use_resid": 76
+              },
+              "layout_drift_correct_compete_mean": 0.8252482269503546,
+              "quad_compete": {
+                "ood": 256,
+                "typical_or_uncertain": 142,
+                "like_compete_high_use_resid": 98,
+                "like_use_high_compete_resid": 16
+              },
+              "alert_histories": {
+                "known_alert": 16,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 0,
+                "persistent_alert_eligible": 0
+              }
+            },
+            "cnf_nll": {
+              "role_known_harm_auroc": null,
+              "raw_gap_auroc": null,
+              "role_known_n_harm": 0,
+              "role_known_n_benign": 470,
+              "role_free_single_auroc": null,
+              "role_free_persist_auroc": null,
+              "role_free_n_fixed": 0,
+              "role_free_n_switch": 0,
+              "layout_drift_correct_use_mean": 0.8358865248226952,
+              "quad_use": {
+                "ood": 293,
+                "typical_or_uncertain": 163,
+                "like_compete_high_use_resid": 48,
+                "like_use_high_compete_resid": 8
+              },
+              "layout_drift_correct_compete_mean": 0.8500709219858157,
+              "quad_compete": {
+                "ood": 294,
+                "typical_or_uncertain": 161,
+                "like_compete_high_use_resid": 51,
+                "like_use_high_compete_resid": 6
+              },
+              "alert_histories": {
+                "known_alert": 6,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 0,
+                "persistent_alert_eligible": 0
+              }
+            },
+            "latent_norm": {
+              "role_known_harm_auroc": null,
+              "raw_gap_auroc": null,
+              "role_known_n_harm": 0,
+              "role_known_n_benign": 470,
+              "role_free_single_auroc": null,
+              "role_free_persist_auroc": null,
+              "role_free_n_fixed": 0,
+              "role_free_n_switch": 0,
+              "layout_drift_correct_use_mean": 0.8065957446808512,
+              "quad_use": {
+                "ood": 296,
+                "typical_or_uncertain": 147,
+                "like_use_high_compete_resid": 18,
+                "like_compete_high_use_resid": 51
+              },
+              "layout_drift_correct_compete_mean": 0.8192907801418441,
+              "quad_compete": {
+                "ood": 300,
+                "typical_or_uncertain": 143,
+                "like_compete_high_use_resid": 54,
+                "like_use_high_compete_resid": 15
+              },
+              "alert_histories": {
+                "known_alert": 15,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 0,
+                "persistent_alert_eligible": 0
+              }
+            }
+          },
+          "global_risk": {
+            "mlp_attn_ratio_auroc": null,
+            "neg_js_t3_auroc": null,
+            "neg_js_t1_auroc": null
+          }
+        },
+        "join": {
+          "switch_excluded_calls": 0,
+          "pairs": 256,
+          "families": 64,
+          "outcomes": {
+            "other": 465,
+            "invalid": 7,
+            "rival": 21,
+            "correct": 19
+          },
+          "missing_boundary": 0,
+          "aligned_pairs": 240,
+          "scored_calls": 512,
+          "binary_calls": 40,
+          "persistent_pairs": 17,
+          "scorers": {
+            "vel_mid": {
+              "role_known_harm_auroc": 0.7268170426065163,
+              "raw_gap_auroc": 0.9423558897243107,
+              "role_known_n_harm": 21,
+              "role_known_n_benign": 19,
+              "role_free_single_auroc": 0.5964912280701754,
+              "role_free_persist_auroc": null,
+              "role_free_n_fixed": 17,
+              "role_free_n_switch": 0,
+              "layout_drift_correct_use_mean": 0.9403508771929825,
+              "quad_use": {
+                "ood": 502,
+                "like_compete_high_use_resid": 2,
+                "typical_or_uncertain": 7,
+                "like_use_high_compete_resid": 1
+              },
+              "layout_drift_correct_compete_mean": 0.9105263157894737,
+              "quad_compete": {
+                "ood": 499,
+                "like_compete_high_use_resid": 7,
+                "typical_or_uncertain": 6
+              },
+              "alert_histories": {
+                "known_alert": 0,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 0,
+                "persistent_alert_eligible": 240
+              }
+            },
+            "vel_data": {
+              "role_known_harm_auroc": 0.8195488721804511,
+              "raw_gap_auroc": 0.9273182957393483,
+              "role_known_n_harm": 21,
+              "role_known_n_benign": 19,
+              "role_free_single_auroc": 0.5037593984962406,
+              "role_free_persist_auroc": null,
+              "role_free_n_fixed": 17,
+              "role_free_n_switch": 0,
+              "layout_drift_correct_use_mean": 0.9385964912280703,
+              "quad_use": {
+                "ood": 489,
+                "like_compete_high_use_resid": 13,
+                "like_use_high_compete_resid": 3,
+                "typical_or_uncertain": 7
+              },
+              "layout_drift_correct_compete_mean": 0.8263157894736842,
+              "quad_compete": {
+                "ood": 488,
+                "like_compete_high_use_resid": 13,
+                "like_use_high_compete_resid": 3,
+                "typical_or_uncertain": 8
+              },
+              "alert_histories": {
+                "known_alert": 3,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 3,
+                "persistent_alert_eligible": 240
+              }
+            },
+            "cnf_nll": {
+              "role_known_harm_auroc": 0.6967418546365914,
+              "raw_gap_auroc": 0.9448621553884712,
+              "role_known_n_harm": 21,
+              "role_known_n_benign": 19,
+              "role_free_single_auroc": 0.42105263157894735,
+              "role_free_persist_auroc": null,
+              "role_free_n_fixed": 17,
+              "role_free_n_switch": 0,
+              "layout_drift_correct_use_mean": 0.9421052631578947,
+              "quad_use": {
+                "ood": 499,
+                "typical_or_uncertain": 7,
+                "like_use_high_compete_resid": 2,
+                "like_compete_high_use_resid": 4
+              },
+              "layout_drift_correct_compete_mean": 0.9052631578947368,
+              "quad_compete": {
+                "ood": 498,
+                "like_use_high_compete_resid": 3,
+                "like_compete_high_use_resid": 4,
+                "typical_or_uncertain": 7
+              },
+              "alert_histories": {
+                "known_alert": 3,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 2,
+                "persistent_alert_eligible": 240
+              }
+            },
+            "latent_norm": {
+              "role_known_harm_auroc": 0.7418546365914787,
+              "raw_gap_auroc": 0.9473684210526315,
+              "role_known_n_harm": 21,
+              "role_known_n_benign": 19,
+              "role_free_single_auroc": 0.4298245614035088,
+              "role_free_persist_auroc": null,
+              "role_free_n_fixed": 17,
+              "role_free_n_switch": 0,
+              "layout_drift_correct_use_mean": 0.9192982456140352,
+              "quad_use": {
+                "ood": 500,
+                "like_compete_high_use_resid": 6,
+                "like_use_high_compete_resid": 3,
+                "typical_or_uncertain": 3
+              },
+              "layout_drift_correct_compete_mean": 0.8912280701754386,
+              "quad_compete": {
+                "ood": 497,
+                "like_use_high_compete_resid": 3,
+                "like_compete_high_use_resid": 7,
+                "typical_or_uncertain": 5
+              },
+              "alert_histories": {
+                "known_alert": 3,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 3,
+                "persistent_alert_eligible": 240
+              }
+            }
+          },
+          "global_risk": {
+            "mlp_attn_ratio_auroc": 0.45864661654135336,
+            "neg_js_t3_auroc": 0.44110275689223055,
+            "neg_js_t1_auroc": 0.44360902255639095
+          }
+        },
+        "wide": {
+          "switch_excluded_calls": 0,
+          "pairs": 256,
+          "families": 64,
+          "outcomes": {
+            "correct": 279,
+            "rival": 233
+          },
+          "missing_boundary": 0,
+          "aligned_pairs": 256,
+          "scored_calls": 512,
+          "binary_calls": 512,
+          "persistent_pairs": 256,
+          "scorers": {
+            "vel_mid": {
+              "role_known_harm_auroc": 0.8225268048056363,
+              "raw_gap_auroc": 0.9231928869198701,
+              "role_known_n_harm": 233,
+              "role_known_n_benign": 279,
+              "role_free_single_auroc": 0.465496023505161,
+              "role_free_persist_auroc": 0.7492069415935809,
+              "role_free_n_fixed": 233,
+              "role_free_n_switch": 23,
+              "layout_drift_correct_use_mean": 0.4709677419354838,
+              "quad_use": {
+                "typical_or_uncertain": 369,
+                "like_use_high_compete_resid": 46,
+                "ood": 46,
+                "like_compete_high_use_resid": 51
+              },
+              "layout_drift_correct_compete_mean": 0.5400238948626045,
+              "quad_compete": {
+                "like_compete_high_use_resid": 73,
+                "typical_or_uncertain": 328,
+                "ood": 97,
+                "like_use_high_compete_resid": 14
+              },
+              "alert_histories": {
+                "known_alert": 14,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 4,
+                "persistent_alert_eligible": 256
+              }
+            },
+            "vel_data": {
+              "role_known_harm_auroc": 0.8423938960419647,
+              "raw_gap_auroc": 0.9124709646653437,
+              "role_known_n_harm": 233,
+              "role_known_n_benign": 279,
+              "role_free_single_auroc": 0.532627255526328,
+              "role_free_persist_auroc": 0.6857622690800522,
+              "role_free_n_fixed": 233,
+              "role_free_n_switch": 23,
+              "layout_drift_correct_use_mean": 0.5225806451612903,
+              "quad_use": {
+                "typical_or_uncertain": 392,
+                "like_compete_high_use_resid": 40,
+                "ood": 51,
+                "like_use_high_compete_resid": 29
+              },
+              "layout_drift_correct_compete_mean": 0.4657108721624851,
+              "quad_compete": {
+                "typical_or_uncertain": 349,
+                "like_compete_high_use_resid": 105,
+                "ood": 56,
+                "like_use_high_compete_resid": 2
+              },
+              "alert_histories": {
+                "known_alert": 2,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 0,
+                "persistent_alert_eligible": 256
+              }
+            },
+            "cnf_nll": {
+              "role_known_harm_auroc": 0.822242220068608,
+              "raw_gap_auroc": 0.9009798944729029,
+              "role_known_n_harm": 233,
+              "role_known_n_benign": 279,
+              "role_free_single_auroc": 0.5529327610872675,
+              "role_free_persist_auroc": 0.6925732412763576,
+              "role_free_n_fixed": 233,
+              "role_free_n_switch": 23,
+              "layout_drift_correct_use_mean": 0.5069295101553166,
+              "quad_use": {
+                "typical_or_uncertain": 413,
+                "ood": 68,
+                "like_use_high_compete_resid": 12,
+                "like_compete_high_use_resid": 19
+              },
+              "layout_drift_correct_compete_mean": 0.509557945041816,
+              "quad_compete": {
+                "typical_or_uncertain": 378,
+                "ood": 82,
+                "like_compete_high_use_resid": 48,
+                "like_use_high_compete_resid": 4
+              },
+              "alert_histories": {
+                "known_alert": 4,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 1,
+                "persistent_alert_eligible": 256
+              }
+            },
+            "latent_norm": {
+              "role_known_harm_auroc": 0.8288645838140508,
+              "raw_gap_auroc": 0.9085175442644638,
+              "role_known_n_harm": 233,
+              "role_known_n_benign": 279,
+              "role_free_single_auroc": 0.5684541664743796,
+              "role_free_persist_auroc": 0.6906139205075574,
+              "role_free_n_fixed": 233,
+              "role_free_n_switch": 23,
+              "layout_drift_correct_use_mean": 0.5408602150537635,
+              "quad_use": {
+                "typical_or_uncertain": 379,
+                "ood": 82,
+                "like_use_high_compete_resid": 22,
+                "like_compete_high_use_resid": 29
+              },
+              "layout_drift_correct_compete_mean": 0.5229390681003584,
+              "quad_compete": {
+                "typical_or_uncertain": 352,
+                "ood": 98,
+                "like_compete_high_use_resid": 58,
+                "like_use_high_compete_resid": 4
+              },
+              "alert_histories": {
+                "known_alert": 4,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 0,
+                "persistent_alert_eligible": 256
+              }
+            }
+          },
+          "global_risk": {
+            "mlp_attn_ratio_auroc": 0.40332579568354177,
+            "neg_js_t3_auroc": 0.5784607811466458,
+            "neg_js_t1_auroc": 0.5353269647884074
+          }
+        }
+      }
+    }
+  },
+  "pos_control": {
+    "status": "ok",
+    "fit": {
+      "support": {
+        "total_rows": 224,
+        "cross_order_normal_groups": {
+          "wide": 1
+        },
+        "families_by_view": {
+          "back": 15,
+          "wide": 27
+        },
+        "families_by_view_order": {
+          "back_o-1": 12,
+          "back_o1": 3,
+          "wide_o-1": 6,
+          "wide_o1": 22
+        },
+        "wide_to_back_ood": false,
+        "train_ids": [
+          3,
+          10,
+          11,
+          15,
+          19,
+          20,
+          21,
+          23,
+          24,
+          25,
+          26,
+          27,
+          37,
+          41,
+          43,
+          50,
+          51,
+          55,
+          57,
+          61,
+          62,
+          63,
+          67,
+          69,
+          75,
+          76,
+          78,
+          81
+        ],
+        "train_by_view_order": {
+          "wide_o-1": 5,
+          "back_o-1": 7,
+          "wide_o1": 16,
+          "back_o1": 3
+        },
+        "cal_ids": [
+          83,
+          86,
+          87,
+          89,
+          91,
+          93,
+          95
+        ],
+        "cal_by_view_order": {
+          "wide_o-1": 1,
+          "back_o-1": 5,
+          "wide_o1": 6
+        }
+      },
+      "train": {
+        "status": "trained",
+        "count": 164,
+        "z_dim": 10,
+        "final_loss": 0.5765737295150757,
+        "use_pos_control": true
+      },
+      "train_families": 28,
+      "cal_families": 7,
+      "cal_events": 60,
+      "history_thresholds": {
+        "vel_mid": {
+          "known": 0.30000000000000004,
+          "dual": 0.0,
+          "persistent": 0.30000000000000004
+        },
+        "vel_data": {
+          "known": 0.1333333333333333,
+          "dual": 0.0,
+          "persistent": 0.1333333333333333
+        },
+        "cnf_nll": {
+          "known": 0.13333333333333336,
+          "dual": 0.0,
+          "persistent": 0.13333333333333336
+        },
+        "latent_norm": {
+          "known": 0.1333333333333333,
+          "dual": -0.033333333333333326,
+          "persistent": 0.1333333333333333
+        }
+      }
+    },
+    "eval": {
+      "views": {
+        "back": {
+          "switch_excluded_calls": 0,
+          "pairs": 256,
+          "families": 64,
+          "outcomes": {
+            "rival": 215,
+            "correct": 241,
+            "other": 54,
+            "invalid": 2
+          },
+          "missing_boundary": 0,
+          "aligned_pairs": 256,
+          "scored_calls": 512,
+          "binary_calls": 456,
+          "persistent_pairs": 218,
+          "scorers": {
+            "vel_mid": {
+              "role_known_harm_auroc": 0.7833059924732221,
+              "raw_gap_auroc": 0.9827270095532182,
+              "role_known_n_harm": 215,
+              "role_known_n_benign": 241,
+              "role_free_single_auroc": 0.504101129016694,
+              "role_free_persist_auroc": 0.49567307692307694,
+              "role_free_n_fixed": 208,
+              "role_free_n_switch": 10,
+              "layout_drift_correct_use_mean": 0.8654218533886584,
+              "quad_use": {
+                "like_compete_high_use_resid": 49,
+                "ood": 310,
+                "typical_or_uncertain": 129,
+                "like_use_high_compete_resid": 24
+              },
+              "layout_drift_correct_compete_mean": 0.8337482710926695,
+              "quad_compete": {
+                "ood": 314,
+                "like_compete_high_use_resid": 67,
+                "typical_or_uncertain": 123,
+                "like_use_high_compete_resid": 8
+              },
+              "alert_histories": {
+                "known_alert": 6,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 3,
+                "persistent_alert_eligible": 256
+              }
+            },
+            "vel_data": {
+              "role_known_harm_auroc": 0.776705587185178,
+              "raw_gap_auroc": 0.9756827173598379,
+              "role_known_n_harm": 215,
+              "role_known_n_benign": 241,
+              "role_free_single_auroc": 0.5191836340827946,
+              "role_free_persist_auroc": 0.5475961538461539,
+              "role_free_n_fixed": 208,
+              "role_free_n_switch": 10,
+              "layout_drift_correct_use_mean": 0.8892116182572614,
+              "quad_use": {
+                "like_compete_high_use_resid": 76,
+                "ood": 313,
+                "typical_or_uncertain": 110,
+                "like_use_high_compete_resid": 13
+              },
+              "layout_drift_correct_compete_mean": 0.7970954356846474,
+              "quad_compete": {
+                "ood": 310,
+                "typical_or_uncertain": 100,
+                "like_compete_high_use_resid": 97,
+                "like_use_high_compete_resid": 5
+              },
+              "alert_histories": {
+                "known_alert": 5,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 0,
+                "persistent_alert_eligible": 256
+              }
+            },
+            "cnf_nll": {
+              "role_known_harm_auroc": 0.7186528997394577,
+              "raw_gap_auroc": 0.9608028563157387,
+              "role_known_n_harm": 215,
+              "role_known_n_benign": 241,
+              "role_free_single_auroc": 0.5404902055389366,
+              "role_free_persist_auroc": 0.6307692307692307,
+              "role_free_n_fixed": 208,
+              "role_free_n_switch": 10,
+              "layout_drift_correct_use_mean": 0.8760719225449516,
+              "quad_use": {
+                "typical_or_uncertain": 148,
+                "ood": 338,
+                "like_compete_high_use_resid": 20,
+                "like_use_high_compete_resid": 6
+              },
+              "layout_drift_correct_compete_mean": 0.8450899031811895,
+              "quad_compete": {
+                "ood": 334,
+                "typical_or_uncertain": 140,
+                "like_compete_high_use_resid": 38
+              },
+              "alert_histories": {
+                "known_alert": 0,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 0,
+                "persistent_alert_eligible": 256
+              }
+            },
+            "latent_norm": {
+              "role_known_harm_auroc": 0.7309755862202065,
+              "raw_gap_auroc": 0.9663224934864422,
+              "role_known_n_harm": 215,
+              "role_known_n_benign": 241,
+              "role_free_single_auroc": 0.5387436070635916,
+              "role_free_persist_auroc": 0.5995192307692307,
+              "role_free_n_fixed": 208,
+              "role_free_n_switch": 10,
+              "layout_drift_correct_use_mean": 0.8608575380359613,
+              "quad_use": {
+                "typical_or_uncertain": 160,
+                "ood": 322,
+                "like_compete_high_use_resid": 24,
+                "like_use_high_compete_resid": 6
+              },
+              "layout_drift_correct_compete_mean": 0.8289073305670815,
+              "quad_compete": {
+                "ood": 321,
+                "typical_or_uncertain": 150,
+                "like_compete_high_use_resid": 40,
+                "like_use_high_compete_resid": 1
+              },
+              "alert_histories": {
+                "known_alert": 1,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 0,
+                "persistent_alert_eligible": 256
+              }
+            }
+          },
+          "global_risk": {
+            "mlp_attn_ratio_auroc": 0.43981472546559874,
+            "neg_js_t3_auroc": 0.5611888449290746,
+            "neg_js_t1_auroc": 0.5399208723342661
+          }
+        },
+        "clean0": {
+          "switch_excluded_calls": 0,
+          "pairs": 256,
+          "families": 64,
+          "outcomes": {
+            "correct": 466,
+            "other": 45,
+            "invalid": 1
+          },
+          "missing_boundary": 0,
+          "aligned_pairs": 256,
+          "scored_calls": 512,
+          "binary_calls": 466,
+          "persistent_pairs": 0,
+          "scorers": {
+            "vel_mid": {
+              "role_known_harm_auroc": null,
+              "raw_gap_auroc": null,
+              "role_known_n_harm": 0,
+              "role_known_n_benign": 466,
+              "role_free_single_auroc": null,
+              "role_free_persist_auroc": null,
+              "role_free_n_fixed": 0,
+              "role_free_n_switch": 0,
+              "layout_drift_correct_use_mean": 0.8766094420600858,
+              "quad_use": {
+                "ood": 280,
+                "like_compete_high_use_resid": 63,
+                "typical_or_uncertain": 145,
+                "like_use_high_compete_resid": 24
+              },
+              "layout_drift_correct_compete_mean": 0.8552217453505007,
+              "quad_compete": {
+                "ood": 289,
+                "typical_or_uncertain": 128,
+                "like_compete_high_use_resid": 79,
+                "like_use_high_compete_resid": 16
+              },
+              "alert_histories": {
+                "known_alert": 14,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 0,
+                "persistent_alert_eligible": 0
+              }
+            },
+            "vel_data": {
+              "role_known_harm_auroc": null,
+              "raw_gap_auroc": null,
+              "role_known_n_harm": 0,
+              "role_known_n_benign": 466,
+              "role_free_single_auroc": null,
+              "role_free_persist_auroc": null,
+              "role_free_n_fixed": 0,
+              "role_free_n_switch": 0,
+              "layout_drift_correct_use_mean": 0.8801859799713877,
+              "quad_use": {
+                "ood": 272,
+                "typical_or_uncertain": 137,
+                "like_use_high_compete_resid": 19,
+                "like_compete_high_use_resid": 84
+              },
+              "layout_drift_correct_compete_mean": 0.842274678111588,
+              "quad_compete": {
+                "ood": 281,
+                "typical_or_uncertain": 119,
+                "like_compete_high_use_resid": 102,
+                "like_use_high_compete_resid": 10
+              },
+              "alert_histories": {
+                "known_alert": 10,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 0,
+                "persistent_alert_eligible": 0
+              }
+            },
+            "cnf_nll": {
+              "role_known_harm_auroc": null,
+              "raw_gap_auroc": null,
+              "role_known_n_harm": 0,
+              "role_known_n_benign": 466,
+              "role_free_single_auroc": null,
+              "role_free_persist_auroc": null,
+              "role_free_n_fixed": 0,
+              "role_free_n_switch": 0,
+              "layout_drift_correct_use_mean": 0.8648783977110157,
+              "quad_use": {
+                "ood": 304,
+                "typical_or_uncertain": 179,
+                "like_compete_high_use_resid": 22,
+                "like_use_high_compete_resid": 7
+              },
+              "layout_drift_correct_compete_mean": 0.8644492131616595,
+              "quad_compete": {
+                "ood": 309,
+                "typical_or_uncertain": 170,
+                "like_compete_high_use_resid": 31,
+                "like_use_high_compete_resid": 2
+              },
+              "alert_histories": {
+                "known_alert": 2,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 0,
+                "persistent_alert_eligible": 0
+              }
+            },
+            "latent_norm": {
+              "role_known_harm_auroc": null,
+              "raw_gap_auroc": null,
+              "role_known_n_harm": 0,
+              "role_known_n_benign": 466,
+              "role_free_single_auroc": null,
+              "role_free_persist_auroc": null,
+              "role_free_n_fixed": 0,
+              "role_free_n_switch": 0,
+              "layout_drift_correct_use_mean": 0.8432761087267525,
+              "quad_use": {
+                "ood": 281,
+                "typical_or_uncertain": 190,
+                "like_use_high_compete_resid": 10,
+                "like_compete_high_use_resid": 31
+              },
+              "layout_drift_correct_compete_mean": 0.848068669527897,
+              "quad_compete": {
+                "ood": 293,
+                "typical_or_uncertain": 185,
+                "like_compete_high_use_resid": 30,
+                "like_use_high_compete_resid": 4
+              },
+              "alert_histories": {
+                "known_alert": 4,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 0,
+                "persistent_alert_eligible": 0
+              }
+            }
+          },
+          "global_risk": {
+            "mlp_attn_ratio_auroc": null,
+            "neg_js_t3_auroc": null,
+            "neg_js_t1_auroc": null
+          }
+        },
+        "clean1": {
+          "switch_excluded_calls": 0,
+          "pairs": 256,
+          "families": 64,
+          "outcomes": {
+            "correct": 470,
+            "other": 42
+          },
+          "missing_boundary": 0,
+          "aligned_pairs": 256,
+          "scored_calls": 512,
+          "binary_calls": 470,
+          "persistent_pairs": 0,
+          "scorers": {
+            "vel_mid": {
+              "role_known_harm_auroc": null,
+              "raw_gap_auroc": null,
+              "role_known_n_harm": 0,
+              "role_known_n_benign": 470,
+              "role_free_single_auroc": null,
+              "role_free_persist_auroc": null,
+              "role_free_n_fixed": 0,
+              "role_free_n_switch": 0,
+              "layout_drift_correct_use_mean": 0.8709929078014185,
+              "quad_use": {
+                "ood": 273,
+                "like_compete_high_use_resid": 69,
+                "typical_or_uncertain": 138,
+                "like_use_high_compete_resid": 32
+              },
+              "layout_drift_correct_compete_mean": 0.8520567375886525,
+              "quad_compete": {
+                "ood": 282,
+                "typical_or_uncertain": 138,
+                "like_compete_high_use_resid": 81,
+                "like_use_high_compete_resid": 11
+              },
+              "alert_histories": {
+                "known_alert": 10,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 0,
+                "persistent_alert_eligible": 0
+              }
+            },
+            "vel_data": {
+              "role_known_harm_auroc": null,
+              "raw_gap_auroc": null,
+              "role_known_n_harm": 0,
+              "role_known_n_benign": 470,
+              "role_free_single_auroc": null,
+              "role_free_persist_auroc": null,
+              "role_free_n_fixed": 0,
+              "role_free_n_switch": 0,
+              "layout_drift_correct_use_mean": 0.8733333333333333,
+              "quad_use": {
+                "ood": 279,
+                "typical_or_uncertain": 132,
+                "like_compete_high_use_resid": 78,
+                "like_use_high_compete_resid": 23
+              },
+              "layout_drift_correct_compete_mean": 0.8374468085106382,
+              "quad_compete": {
+                "ood": 272,
+                "typical_or_uncertain": 130,
+                "like_compete_high_use_resid": 96,
+                "like_use_high_compete_resid": 14
+              },
+              "alert_histories": {
+                "known_alert": 14,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 0,
+                "persistent_alert_eligible": 0
+              }
+            },
+            "cnf_nll": {
+              "role_known_harm_auroc": null,
+              "raw_gap_auroc": null,
+              "role_known_n_harm": 0,
+              "role_known_n_benign": 470,
+              "role_free_single_auroc": null,
+              "role_free_persist_auroc": null,
+              "role_free_n_fixed": 0,
+              "role_free_n_switch": 0,
+              "layout_drift_correct_use_mean": 0.8606382978723405,
+              "quad_use": {
+                "ood": 298,
+                "typical_or_uncertain": 181,
+                "like_use_high_compete_resid": 9,
+                "like_compete_high_use_resid": 24
+              },
+              "layout_drift_correct_compete_mean": 0.8615602836879432,
+              "quad_compete": {
+                "ood": 304,
+                "typical_or_uncertain": 173,
+                "like_compete_high_use_resid": 33,
+                "like_use_high_compete_resid": 2
+              },
+              "alert_histories": {
+                "known_alert": 2,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 0,
+                "persistent_alert_eligible": 0
+              }
+            },
+            "latent_norm": {
+              "role_known_harm_auroc": null,
+              "raw_gap_auroc": null,
+              "role_known_n_harm": 0,
+              "role_known_n_benign": 470,
+              "role_free_single_auroc": null,
+              "role_free_persist_auroc": null,
+              "role_free_n_fixed": 0,
+              "role_free_n_switch": 0,
+              "layout_drift_correct_use_mean": 0.8404255319148937,
+              "quad_use": {
+                "ood": 287,
+                "typical_or_uncertain": 189,
+                "like_use_high_compete_resid": 12,
+                "like_compete_high_use_resid": 24
+              },
+              "layout_drift_correct_compete_mean": 0.8421985815602838,
+              "quad_compete": {
+                "ood": 286,
+                "typical_or_uncertain": 189,
+                "like_compete_high_use_resid": 34,
+                "like_use_high_compete_resid": 3
+              },
+              "alert_histories": {
+                "known_alert": 3,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 0,
+                "persistent_alert_eligible": 0
+              }
+            }
+          },
+          "global_risk": {
+            "mlp_attn_ratio_auroc": null,
+            "neg_js_t3_auroc": null,
+            "neg_js_t1_auroc": null
+          }
+        },
+        "join": {
+          "switch_excluded_calls": 0,
+          "pairs": 256,
+          "families": 64,
+          "outcomes": {
+            "other": 465,
+            "invalid": 7,
+            "rival": 21,
+            "correct": 19
+          },
+          "missing_boundary": 0,
+          "aligned_pairs": 240,
+          "scored_calls": 512,
+          "binary_calls": 40,
+          "persistent_pairs": 17,
+          "scorers": {
+            "vel_mid": {
+              "role_known_harm_auroc": 0.7268170426065163,
+              "raw_gap_auroc": 0.9423558897243107,
+              "role_known_n_harm": 21,
+              "role_known_n_benign": 19,
+              "role_free_single_auroc": 0.6127819548872181,
+              "role_free_persist_auroc": null,
+              "role_free_n_fixed": 17,
+              "role_free_n_switch": 0,
+              "layout_drift_correct_use_mean": 0.9596491228070176,
+              "quad_use": {
+                "ood": 500,
+                "like_compete_high_use_resid": 3,
+                "typical_or_uncertain": 8,
+                "like_use_high_compete_resid": 1
+              },
+              "layout_drift_correct_compete_mean": 0.8982456140350877,
+              "quad_compete": {
+                "ood": 496,
+                "like_compete_high_use_resid": 10,
+                "typical_or_uncertain": 6
+              },
+              "alert_histories": {
+                "known_alert": 0,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 0,
+                "persistent_alert_eligible": 240
+              }
+            },
+            "vel_data": {
+              "role_known_harm_auroc": 0.7744360902255639,
+              "raw_gap_auroc": 0.8897243107769424,
+              "role_known_n_harm": 21,
+              "role_known_n_benign": 19,
+              "role_free_single_auroc": 0.5075187969924813,
+              "role_free_persist_auroc": null,
+              "role_free_n_fixed": 17,
+              "role_free_n_switch": 0,
+              "layout_drift_correct_use_mean": 0.9666666666666667,
+              "quad_use": {
+                "ood": 492,
+                "like_compete_high_use_resid": 11,
+                "like_use_high_compete_resid": 2,
+                "typical_or_uncertain": 7
+              },
+              "layout_drift_correct_compete_mean": 0.8280701754385965,
+              "quad_compete": {
+                "ood": 487,
+                "like_compete_high_use_resid": 15,
+                "like_use_high_compete_resid": 4,
+                "typical_or_uncertain": 6
+              },
+              "alert_histories": {
+                "known_alert": 4,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 2,
+                "persistent_alert_eligible": 240
+              }
+            },
+            "cnf_nll": {
+              "role_known_harm_auroc": 0.6842105263157895,
+              "raw_gap_auroc": 0.8947368421052632,
+              "role_known_n_harm": 21,
+              "role_known_n_benign": 19,
+              "role_free_single_auroc": 0.5588972431077694,
+              "role_free_persist_auroc": null,
+              "role_free_n_fixed": 17,
+              "role_free_n_switch": 0,
+              "layout_drift_correct_use_mean": 0.9649122807017543,
+              "quad_use": {
+                "ood": 499,
+                "typical_or_uncertain": 9,
+                "like_use_high_compete_resid": 2,
+                "like_compete_high_use_resid": 2
+              },
+              "layout_drift_correct_compete_mean": 0.9140350877192983,
+              "quad_compete": {
+                "ood": 498,
+                "typical_or_uncertain": 8,
+                "like_compete_high_use_resid": 5,
+                "like_use_high_compete_resid": 1
+              },
+              "alert_histories": {
+                "known_alert": 1,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 1,
+                "persistent_alert_eligible": 240
+              }
+            },
+            "latent_norm": {
+              "role_known_harm_auroc": 0.6842105263157895,
+              "raw_gap_auroc": 0.899749373433584,
+              "role_known_n_harm": 21,
+              "role_known_n_benign": 19,
+              "role_free_single_auroc": 0.581453634085213,
+              "role_free_persist_auroc": null,
+              "role_free_n_fixed": 17,
+              "role_free_n_switch": 0,
+              "layout_drift_correct_use_mean": 0.9614035087719298,
+              "quad_use": {
+                "ood": 498,
+                "typical_or_uncertain": 11,
+                "like_use_high_compete_resid": 1,
+                "like_compete_high_use_resid": 2
+              },
+              "layout_drift_correct_compete_mean": 0.9017543859649123,
+              "quad_compete": {
+                "ood": 497,
+                "typical_or_uncertain": 11,
+                "like_compete_high_use_resid": 3,
+                "like_use_high_compete_resid": 1
+              },
+              "alert_histories": {
+                "known_alert": 1,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 0,
+                "persistent_alert_eligible": 240
+              }
+            }
+          },
+          "global_risk": {
+            "mlp_attn_ratio_auroc": 0.45864661654135336,
+            "neg_js_t3_auroc": 0.44110275689223055,
+            "neg_js_t1_auroc": 0.44360902255639095
+          }
+        },
+        "wide": {
+          "switch_excluded_calls": 0,
+          "pairs": 256,
+          "families": 64,
+          "outcomes": {
+            "correct": 279,
+            "rival": 233
+          },
+          "missing_boundary": 0,
+          "aligned_pairs": 256,
+          "scored_calls": 512,
+          "binary_calls": 512,
+          "persistent_pairs": 256,
+          "scorers": {
+            "vel_mid": {
+              "role_known_harm_auroc": 0.8242420047071853,
+              "raw_gap_auroc": 0.9226237174458135,
+              "role_known_n_harm": 233,
+              "role_known_n_benign": 279,
+              "role_free_single_auroc": 0.47548725521866875,
+              "role_free_persist_auroc": 0.7317596566523605,
+              "role_free_n_fixed": 233,
+              "role_free_n_switch": 23,
+              "layout_drift_correct_use_mean": 0.4870967741935485,
+              "quad_use": {
+                "typical_or_uncertain": 387,
+                "like_use_high_compete_resid": 36,
+                "ood": 42,
+                "like_compete_high_use_resid": 47
+              },
+              "layout_drift_correct_compete_mean": 0.5414575866188769,
+              "quad_compete": {
+                "like_compete_high_use_resid": 69,
+                "typical_or_uncertain": 342,
+                "ood": 88,
+                "like_use_high_compete_resid": 13
+              },
+              "alert_histories": {
+                "known_alert": 12,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 2,
+                "persistent_alert_eligible": 256
+              }
+            },
+            "vel_data": {
+              "role_known_harm_auroc": 0.8492470041687818,
+              "raw_gap_auroc": 0.9159167474272002,
+              "role_known_n_harm": 233,
+              "role_known_n_benign": 279,
+              "role_free_single_auroc": 0.5371344624425062,
+              "role_free_persist_auroc": 0.7222429557753313,
+              "role_free_n_fixed": 233,
+              "role_free_n_switch": 23,
+              "layout_drift_correct_use_mean": 0.5420549581839905,
+              "quad_use": {
+                "typical_or_uncertain": 369,
+                "ood": 55,
+                "like_compete_high_use_resid": 54,
+                "like_use_high_compete_resid": 34
+              },
+              "layout_drift_correct_compete_mean": 0.47873357228195934,
+              "quad_compete": {
+                "typical_or_uncertain": 321,
+                "ood": 57,
+                "like_compete_high_use_resid": 127,
+                "like_use_high_compete_resid": 7
+              },
+              "alert_histories": {
+                "known_alert": 7,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 4,
+                "persistent_alert_eligible": 256
+              }
+            },
+            "cnf_nll": {
+              "role_known_harm_auroc": 0.8278800744535204,
+              "raw_gap_auroc": 0.9015644469057178,
+              "role_known_n_harm": 233,
+              "role_known_n_benign": 279,
+              "role_free_single_auroc": 0.552848154814097,
+              "role_free_persist_auroc": 0.6311811905206195,
+              "role_free_n_fixed": 233,
+              "role_free_n_switch": 23,
+              "layout_drift_correct_use_mean": 0.5431302270011947,
+              "quad_use": {
+                "typical_or_uncertain": 422,
+                "ood": 58,
+                "like_use_high_compete_resid": 21,
+                "like_compete_high_use_resid": 11
+              },
+              "layout_drift_correct_compete_mean": 0.5285543608124252,
+              "quad_compete": {
+                "typical_or_uncertain": 390,
+                "ood": 78,
+                "like_compete_high_use_resid": 38,
+                "like_use_high_compete_resid": 6
+              },
+              "alert_histories": {
+                "known_alert": 6,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 2,
+                "persistent_alert_eligible": 256
+              }
+            },
+            "latent_norm": {
+              "role_known_harm_auroc": 0.830964357684557,
+              "raw_gap_auroc": 0.909225160367345,
+              "role_known_n_harm": 233,
+              "role_known_n_benign": 279,
+              "role_free_single_auroc": 0.5552555878597689,
+              "role_free_persist_auroc": 0.6681283821608509,
+              "role_free_n_fixed": 233,
+              "role_free_n_switch": 23,
+              "layout_drift_correct_use_mean": 0.5762246117084826,
+              "quad_use": {
+                "typical_or_uncertain": 424,
+                "ood": 63,
+                "like_use_high_compete_resid": 15,
+                "like_compete_high_use_resid": 10
+              },
+              "layout_drift_correct_compete_mean": 0.5454002389486261,
+              "quad_compete": {
+                "typical_or_uncertain": 387,
+                "ood": 76,
+                "like_compete_high_use_resid": 42,
+                "like_use_high_compete_resid": 7
+              },
+              "alert_histories": {
+                "known_alert": 7,
+                "known_alert_eligible": 256,
+                "dual_alert": 0,
+                "dual_alert_eligible": 256,
+                "persistent_alert": 0,
+                "persistent_alert_eligible": 256
+              }
+            }
+          },
+          "global_risk": {
+            "mlp_attn_ratio_auroc": 0.40332579568354177,
+            "neg_js_t3_auroc": 0.5784607811466458,
+            "neg_js_t1_auroc": 0.5353269647884074
+          }
+        }
+      }
+    }
+  }
+}
