@@ -1,8 +1,10 @@
 # 研究进度
 
-本轮 [R、T、CF、I 四路线协议](histoflow_role/README.md) 共用两来源任务，增加层段转移、相反请求条件和局部 K/V 扰动。真实小模型 pilot 待跑。比较时核对 CF_switch 的前缀筛选与各布局有效分母。I 只测固定前缀敏感性。
+**当前分支 exp/histoflow-t-dynamics**　[五阶段 HistoFlow-T 协议](histoflow_role/TRAJECTORY.md) 从 8f74ff8 分出。上轮 [双模型 pilot](results/histoflow_role/) 已上传。新一轮按事件定位异常阶段，在双来源、四来源和多轮快照上检验，并区分 MLP 局部增益、候选投影和固定前缀干预。路径检查已通过，真实模型效果待测。
 
-**当前分支 exp/histoflow-role-small-models**　[角色条件流实验](histoflow_role/README.md)实现[方法提案](docs/HISTOFLOW_ROLE.md)的两来源 code 检测。先核对各布局与来源顺序下的训练及校准支持。持续占优预测固定选择，尚无多来源因果定位结果。
+上轮 [R、T、CF、I 四路线协议](histoflow_role/README.md) 共用两来源任务，增加层段转移、相反请求条件和局部 K/V 扰动。比较时核对 CF_switch 的前缀筛选与各布局有效分母。I 只测固定前缀敏感性。
+
+**前期分支 exp/histoflow-role-small-models**　[角色条件流实验](histoflow_role/README.md)实现[方法提案](docs/HISTOFLOW_ROLE.md)的两来源 code 检测。先核对各布局与来源顺序下的训练及校准支持。持续占优预测固定选择，尚无多来源因果定位结果。
 
 **前期分支 exp/action-methods-v2-small-models**　[第二轮代码](action_methods_v2/README.md)基于 [V1 双模型 pilot](results/action_methods/) 的 26ecc7b，默认 Qwen3-4B、1.7B。V2 结果待跑。用 `ALPHA_SWEEP=1 bash run_action_methods_v2_suite.sh pilot` 启用四档对称位移。该扫描仅在处理请求后缀时临时旋转中前层 K，与 V1 M3 重算整段历史的操作不同。镜像平均能否抵消共同偏向仍需验证。
 
