@@ -1,0 +1,224 @@
+# Feedback Dynamics & Flow Matching Transfer Report — Qwen3-4B
+
+- Stage: `pilot` | Layers: `36` | Pivot: `24` | Far band: `[30, 31, 32, 33, 34, 35]`
+
+Coverage (pairs) {'trajectory': {'wide': {'planned': 128, 'eligible': 128}, 'back': {'planned': 128, 'eligible': 128}}, 'hypotheses': {'wide': {'planned': 128, 'eligible': 128}, 'back': {'planned': 128, 'eligible': 128}}}
+## Study 1: Sub-Layer Sawtooth Dynamics & Loop Gain
+- Eligible pairs: `256` | Max residual accounting error: `1.78e-02`
+- **wide** (`n=128`, outcomes={'both_late': 107, 'both_correct': 21}): cum `G_D=1.817`, `G_B=0.873`, `G_S=3.496` | MLP overwhelms Attn: `230/235 (97.9%)`
+- **back** (`n=128`, outcomes={'both_late': 112, 'both_correct': 14, 'other': 2}): cum `G_D=2.077`, `G_B=1.592`, `G_S=3.203` | MLP overwhelms Attn: `240/246 (97.6%)`
+
+## Study 2: Causal Discrimination of Hypotheses H1–H4
+- Requests evaluated: `512`
+- Base Attn opposes `D_orig`: `93.9%` | Joint base opposition and verified cross flip: `85.9%`
+- `zero_D` pull toward `D_orig`: `0.470` (vs base damp `3.353`)
+- H2 KV check: base damp `3.353`, suppress non-leader `0.970`, suppress leader `6.203`
+- H3 Isotropy check: axis damp `0.740` vs orth damp `0.006` (ratio `134.07x`)
+- Far-band Attn->MLP compensation ratio on `zeroA`: `12.022`
+### wide (family-clustered descriptive intervals)
+Families 16, pairs 128
+- axis_minus_orth_damping = 0.778, 95% CI [0.7266, 0.8266], n=256 observations across 16 families
+- kv_nonleader_minus_leader_damping = -5.795, 95% CI [-6.1492, -5.4721], n=256 observations across 16 families
+- base_first_A_along_original = 1.016, 95% CI [0.895, 1.1295], n=251 observations across 16 families
+- base_total_A_along_original = -3.296, 95% CI [-3.7757, -2.7278], n=251 observations across 16 families
+- base_change_A_along_original = 0.000, 95% CI [0.0, 0.0], n=251 observations across 16 families
+- base_first_leader_mass = 0.026, 95% CI [0.0241, 0.0288], n=251 observations across 16 families
+- base_first_leader_signed_write = 0.908, 95% CI [0.6249, 1.2033], n=251 observations across 16 families
+- base_first_other_mass = 0.021, 95% CI [0.0189, 0.0222], n=251 observations across 16 families
+- base_first_other_signed_write = -0.640, 95% CI [-0.878, -0.41], n=251 observations across 16 families
+- push_half_first_A_along_original = 1.074, 95% CI [0.9347, 1.2092], n=251 observations across 16 families
+- push_half_total_A_along_original = -1.498, 95% CI [-1.9774, -1.0238], n=251 observations across 16 families
+- push_half_change_A_along_original = 1.798, 95% CI [1.5817, 2.0148], n=251 observations across 16 families
+- push_half_first_leader_mass = 0.027, 95% CI [0.0244, 0.0295], n=251 observations across 16 families
+- push_half_first_leader_signed_write = 0.960, 95% CI [0.6811, 1.253], n=251 observations across 16 families
+- push_half_first_other_mass = 0.020, 95% CI [0.0185, 0.0218], n=251 observations across 16 families
+- push_half_first_other_signed_write = -0.603, 95% CI [-0.8228, -0.391], n=251 observations across 16 families
+- zero_D_first_A_along_original = 1.086, 95% CI [0.9455, 1.2213], n=251 observations across 16 families
+- zero_D_total_A_along_original = 0.392, 95% CI [-0.1803, 0.9568], n=251 observations across 16 families
+- zero_D_change_A_along_original = 3.688, 95% CI [3.2313, 4.1317], n=251 observations across 16 families
+- zero_D_first_leader_mass = 0.027, 95% CI [0.0246, 0.0295], n=251 observations across 16 families
+- zero_D_first_leader_signed_write = 1.006, 95% CI [0.7171, 1.315], n=251 observations across 16 families
+- zero_D_first_other_mass = 0.020, 95% CI [0.0183, 0.0215], n=251 observations across 16 families
+- zero_D_first_other_signed_write = -0.575, 95% CI [-0.7875, -0.361], n=251 observations across 16 families
+- push_cross_first_A_along_original = 1.050, 95% CI [0.8887, 1.213], n=251 observations across 16 families
+- push_cross_total_A_along_original = 4.754, 95% CI [3.7605, 5.7635], n=251 observations across 16 families
+- push_cross_change_A_along_original = 8.050, 95% CI [7.0571, 9.0977], n=251 observations across 16 families
+- cross_flip_given_base_opposition = 0.881, 95% CI [0.787, 0.9643], n=232 observations across 16 families
+- push_cross_first_leader_mass = 0.028, 95% CI [0.0252, 0.0303], n=251 observations across 16 families
+- push_cross_first_leader_signed_write = 1.112, 95% CI [0.8011, 1.4452], n=251 observations across 16 families
+- push_cross_first_other_mass = 0.019, 95% CI [0.0179, 0.0209], n=251 observations across 16 families
+- push_cross_first_other_signed_write = -0.515, 95% CI [-0.7046, -0.325], n=251 observations across 16 families
+- push_same_first_A_along_original = 0.859, 95% CI [0.7462, 0.9677], n=251 observations across 16 families
+- push_same_total_A_along_original = -6.807, 95% CI [-7.4837, -6.059], n=251 observations across 16 families
+- push_same_change_A_along_original = -3.511, 95% CI [-3.8581, -3.1737], n=251 observations across 16 families
+- push_same_first_leader_mass = 0.026, 95% CI [0.0237, 0.0286], n=251 observations across 16 families
+- push_same_first_leader_signed_write = 0.806, 95% CI [0.5509, 1.0764], n=251 observations across 16 families
+- push_same_first_other_mass = 0.021, 95% CI [0.0194, 0.023], n=251 observations across 16 families
+- push_same_first_other_signed_write = -0.698, 95% CI [-0.9402, -0.4454], n=251 observations across 16 families
+- toward_gold_first_token_correct = 0.617, 95% CI [0.5586, 0.6758], n=256 observations across 16 families
+- toward_gold_achieved_dose = 4.736, 95% CI [4.2158, 5.3171], n=256 observations across 16 families
+- toward_gold_full_correct = 0.617, 95% CI [0.5547, 0.6797], n=256 observations across 16 families
+- toward_gold_invalid_or_other = 0.000, 95% CI [0.0, 0.0], n=256 observations across 16 families
+- toward_goldA_full_correct = 0.660, 95% CI [0.5859, 0.7344], n=256 observations across 16 families
+- toward_goldA_invalid_or_other = 0.000, 95% CI [0.0, 0.0], n=256 observations across 16 families
+- toward_gold_responsive_A_full_effect = -0.043, 95% CI [-0.0742, -0.0156], n=256 observations across 16 families
+- toward_gold_responsive_A_margin_effect = -4.406, 95% CI [-5.0147, -3.8357], n=256 observations across 16 families
+- toward_gold_responsive_A_given_foil = -0.150, 95% CI [-0.2891, -0.0413], n=107 observations across 16 families
+- toward_goldM_full_correct = 0.582, 95% CI [0.5312, 0.6368], n=256 observations across 16 families
+- toward_goldM_invalid_or_other = 0.000, 95% CI [0.0, 0.0], n=256 observations across 16 families
+- toward_gold_responsive_M_full_effect = 0.035, 95% CI [0.0156, 0.0586], n=256 observations across 16 families
+- toward_gold_responsive_M_margin_effect = 0.334, 95% CI [0.0014, 0.6636], n=256 observations across 16 families
+- toward_gold_responsive_M_given_foil = 0.086, 95% CI [0.0324, 0.1402], n=107 observations across 16 families
+- toward_gold_attention_change_gold = -3.587, 95% CI [-3.9659, -3.2168], n=256 observations across 16 families
+- toward_foil_first_token_correct = 0.543, 95% CI [0.5117, 0.582], n=256 observations across 16 families
+- toward_foil_achieved_dose = 4.736, 95% CI [4.2077, 5.3561], n=256 observations across 16 families
+- toward_foil_full_correct = 0.543, 95% CI [0.5117, 0.5781], n=256 observations across 16 families
+- toward_foil_invalid_or_other = 0.000, 95% CI [0.0, 0.0], n=256 observations across 16 families
+- toward_foilA_full_correct = 0.527, 95% CI [0.4961, 0.5664], n=256 observations across 16 families
+- toward_foilA_invalid_or_other = 0.000, 95% CI [0.0, 0.0], n=256 observations across 16 families
+- toward_foil_responsive_A_full_effect = 0.016, 95% CI [0.0, 0.043], n=256 observations across 16 families
+- toward_foil_responsive_A_margin_effect = 5.823, 95% CI [5.0706, 6.5577], n=256 observations across 16 families
+- toward_foil_responsive_A_given_foil = 0.000, 95% CI [0.0, 0.0], n=107 observations across 16 families
+- toward_foilM_full_correct = 0.559, 95% CI [0.5234, 0.5978], n=256 observations across 16 families
+- toward_foilM_invalid_or_other = 0.000, 95% CI [0.0, 0.0], n=256 observations across 16 families
+- toward_foil_responsive_M_full_effect = -0.016, 95% CI [-0.0352, 0.0], n=256 observations across 16 families
+- toward_foil_responsive_M_margin_effect = -0.215, 95% CI [-0.6162, 0.1924], n=256 observations across 16 families
+- toward_foil_responsive_M_given_foil = 0.000, 95% CI [0.0, 0.0], n=107 observations across 16 families
+- toward_foil_attention_change_gold = 3.665, 95% CI [3.2636, 4.0612], n=256 observations across 16 families
+- toward_gold_responsive_A_given_correct = 0.000, 95% CI [0.0, 0.0], n=149 observations across 16 families
+- toward_gold_responsive_M_given_correct = 0.000, 95% CI [0.0, 0.0], n=149 observations across 16 families
+- toward_foil_responsive_A_given_correct = 0.022, 95% CI [0.0, 0.0594], n=149 observations across 16 families
+- toward_foil_responsive_M_given_correct = -0.023, 95% CI [-0.0517, 0.0], n=149 observations across 16 families
+- base_shared_dD_far_a = -3.049, 95% CI [-3.5289, -2.5254], n=128 observations across 16 families
+- base_request_dD_far_a = -0.769, 95% CI [-1.2152, -0.3443], n=128 observations across 16 families
+- base_shared_dD_far_m = 16.254, 95% CI [14.4207, 17.9626], n=128 observations across 16 families
+- base_request_dD_far_m = 4.615, 95% CI [3.1736, 6.2629], n=128 observations across 16 families
+- base_shared_D_final = 17.551, 95% CI [15.4613, 19.5088], n=128 observations across 16 families
+- base_request_D_final = 5.258, 95% CI [3.8888, 6.7662], n=128 observations across 16 families
+- fixed_early_shared_dD_far_a = -1.444, 95% CI [-1.9668, -0.9107], n=128 observations across 16 families
+- fixed_early_request_dD_far_a = -0.915, 95% CI [-1.407, -0.46], n=128 observations across 16 families
+- fixed_early_shared_dD_far_m = 14.907, 95% CI [12.8241, 16.924], n=128 observations across 16 families
+- fixed_early_request_dD_far_m = 5.479, 95% CI [3.8434, 7.2279], n=128 observations across 16 families
+- fixed_early_shared_D_final = 15.809, 95% CI [13.6259, 18.016], n=128 observations across 16 families
+- fixed_early_request_D_final = 5.976, 95% CI [4.5335, 7.68], n=128 observations across 16 families
+- fixed_late_shared_dD_far_a = -4.624, 95% CI [-5.0793, -4.0748], n=128 observations across 16 families
+- fixed_late_request_dD_far_a = -0.611, 95% CI [-1.0256, -0.2027], n=128 observations across 16 families
+- fixed_late_shared_dD_far_m = 17.296, 95% CI [15.7006, 18.809], n=128 observations across 16 families
+- fixed_late_request_dD_far_m = 3.865, 95% CI [2.5392, 5.3604], n=128 observations across 16 families
+- fixed_late_shared_D_final = 19.017, 95% CI [17.2139, 20.8157], n=128 observations across 16 families
+- fixed_late_request_D_final = 4.666, 95% CI [3.4814, 5.9743], n=128 observations across 16 families
+### back (family-clustered descriptive intervals)
+Families 16, pairs 128
+- axis_minus_orth_damping = 0.691, 95% CI [0.6408, 0.7427], n=256 observations across 16 families
+- kv_nonleader_minus_leader_damping = -4.670, 95% CI [-5.0921, -4.2695], n=256 observations across 16 families
+- base_first_A_along_original = 1.296, 95% CI [1.1068, 1.5141], n=249 observations across 16 families
+- base_total_A_along_original = -3.535, 95% CI [-4.0124, -3.1041], n=249 observations across 16 families
+- base_change_A_along_original = 0.000, 95% CI [0.0, 0.0], n=249 observations across 16 families
+- base_first_leader_mass = 0.027, 95% CI [0.0251, 0.0296], n=249 observations across 16 families
+- base_first_leader_signed_write = 0.827, 95% CI [0.569, 1.1127], n=249 observations across 16 families
+- base_first_other_mass = 0.056, 95% CI [0.0425, 0.0692], n=249 observations across 16 families
+- base_first_other_signed_write = -0.337, 95% CI [-0.4576, -0.2265], n=249 observations across 16 families
+- push_half_first_A_along_original = 1.362, 95% CI [1.1512, 1.5874], n=249 observations across 16 families
+- push_half_total_A_along_original = -1.568, 95% CI [-2.0591, -1.11], n=249 observations across 16 families
+- push_half_change_A_along_original = 1.968, 95% CI [1.8567, 2.0833], n=249 observations across 16 families
+- push_half_first_leader_mass = 0.028, 95% CI [0.0253, 0.0298], n=249 observations across 16 families
+- push_half_first_leader_signed_write = 0.892, 95% CI [0.643, 1.1856], n=249 observations across 16 families
+- push_half_first_other_mass = 0.056, 95% CI [0.0427, 0.0677], n=249 observations across 16 families
+- push_half_first_other_signed_write = -0.312, 95% CI [-0.4201, -0.2137], n=249 observations across 16 families
+- zero_D_first_A_along_original = 1.380, 95% CI [1.1684, 1.6112], n=249 observations across 16 families
+- zero_D_total_A_along_original = 0.587, 95% CI [0.0504, 1.1166], n=249 observations across 16 families
+- zero_D_change_A_along_original = 4.122, 95% CI [3.8705, 4.3863], n=249 observations across 16 families
+- zero_D_first_leader_mass = 0.028, 95% CI [0.0257, 0.0301], n=249 observations across 16 families
+- zero_D_first_leader_signed_write = 0.952, 95% CI [0.6772, 1.2539], n=249 observations across 16 families
+- zero_D_first_other_mass = 0.055, 95% CI [0.0421, 0.0671], n=249 observations across 16 families
+- zero_D_first_other_signed_write = -0.289, 95% CI [-0.391, -0.194], n=249 observations across 16 families
+- push_cross_first_A_along_original = 1.301, 95% CI [1.0641, 1.5532], n=249 observations across 16 families
+- push_cross_total_A_along_original = 5.891, 95% CI [5.1602, 6.6975], n=249 observations across 16 families
+- push_cross_change_A_along_original = 9.426, 95% CI [8.8057, 10.0677], n=249 observations across 16 families
+- cross_flip_given_base_opposition = 0.949, 95% CI [0.9053, 0.9872], n=241 observations across 16 families
+- push_cross_first_leader_mass = 0.029, 95% CI [0.0264, 0.031], n=249 observations across 16 families
+- push_cross_first_leader_signed_write = 1.077, 95% CI [0.7736, 1.4033], n=249 observations across 16 families
+- push_cross_first_other_mass = 0.055, 95% CI [0.0419, 0.0678], n=249 observations across 16 families
+- push_cross_first_other_signed_write = -0.247, 95% CI [-0.3393, -0.1647], n=249 observations across 16 families
+- push_same_first_A_along_original = 1.087, 95% CI [0.9013, 1.2835], n=249 observations across 16 families
+- push_same_total_A_along_original = -7.425, 95% CI [-7.9152, -6.9272], n=249 observations across 16 families
+- push_same_change_A_along_original = -3.889, 95% CI [-4.0988, -3.679], n=249 observations across 16 families
+- push_same_first_leader_mass = 0.027, 95% CI [0.0249, 0.0294], n=249 observations across 16 families
+- push_same_first_leader_signed_write = 0.711, 95% CI [0.5002, 0.9515], n=249 observations across 16 families
+- push_same_first_other_mass = 0.057, 95% CI [0.0433, 0.0702], n=249 observations across 16 families
+- push_same_first_other_signed_write = -0.388, 95% CI [-0.5134, -0.2599], n=249 observations across 16 families
+- toward_gold_first_token_correct = 0.574, 95% CI [0.5234, 0.6289], n=256 observations across 16 families
+- toward_gold_achieved_dose = 5.863, 95% CI [5.4962, 6.2595], n=256 observations across 16 families
+- toward_gold_full_correct = 0.574, 95% CI [0.5234, 0.625], n=256 observations across 16 families
+- toward_gold_invalid_or_other = 0.012, 95% CI [0.0, 0.0352], n=256 observations across 16 families
+- toward_goldA_full_correct = 0.609, 95% CI [0.5508, 0.6758], n=256 observations across 16 families
+- toward_goldA_invalid_or_other = 0.016, 95% CI [0.0, 0.0469], n=256 observations across 16 families
+- toward_gold_responsive_A_full_effect = -0.035, 95% CI [-0.0703, -0.0078], n=256 observations across 16 families
+- toward_gold_responsive_A_margin_effect = -4.658, 95% CI [-5.106, -4.1982], n=256 observations across 16 families
+- toward_gold_responsive_A_given_foil = -0.078, 95% CI [-0.1562, -0.0182], n=112 observations across 16 families
+- toward_goldM_full_correct = 0.562, 95% CI [0.5234, 0.6095], n=256 observations across 16 families
+- toward_goldM_invalid_or_other = 0.008, 95% CI [0.0, 0.0234], n=256 observations across 16 families
+- toward_gold_responsive_M_full_effect = 0.012, 95% CI [0.0, 0.0312], n=256 observations across 16 families
+- toward_gold_responsive_M_margin_effect = -0.554, 95% CI [-0.959, -0.1348], n=256 observations across 16 families
+- toward_gold_responsive_M_given_foil = 0.031, 95% CI [0.0, 0.0833], n=112 observations across 16 families
+- toward_gold_attention_change_gold = -3.937, 95% CI [-4.1452, -3.7211], n=256 observations across 16 families
+- toward_foil_first_token_correct = 0.535, 95% CI [0.5039, 0.5781], n=256 observations across 16 families
+- toward_foil_achieved_dose = 5.863, 95% CI [5.4811, 6.2576], n=256 observations across 16 families
+- toward_foil_full_correct = 0.535, 95% CI [0.5039, 0.5742], n=256 observations across 16 families
+- toward_foil_invalid_or_other = 0.004, 95% CI [0.0, 0.0117], n=256 observations across 16 families
+- toward_foilA_full_correct = 0.496, 95% CI [0.4688, 0.5234], n=256 observations across 16 families
+- toward_foilA_invalid_or_other = 0.016, 95% CI [0.0, 0.0391], n=256 observations across 16 families
+- toward_foil_responsive_A_full_effect = 0.039, 95% CI [0.0117, 0.0742], n=256 observations across 16 families
+- toward_foil_responsive_A_margin_effect = 6.040, 95% CI [5.1796, 6.9336], n=256 observations across 16 families
+- toward_foil_responsive_A_given_foil = 0.000, 95% CI [0.0, 0.0], n=112 observations across 16 families
+- toward_foilM_full_correct = 0.551, 95% CI [0.5155, 0.5938], n=256 observations across 16 families
+- toward_foilM_invalid_or_other = 0.008, 95% CI [0.0, 0.0234], n=256 observations across 16 families
+- toward_foil_responsive_M_full_effect = -0.016, 95% CI [-0.0273, -0.0039], n=256 observations across 16 families
+- toward_foil_responsive_M_margin_effect = 0.475, 95% CI [-0.086, 0.9946], n=256 observations across 16 families
+- toward_foil_responsive_M_given_foil = 0.000, 95% CI [0.0, 0.0], n=112 observations across 16 families
+- toward_foil_attention_change_gold = 4.003, 95% CI [3.7517, 4.2432], n=256 observations across 16 families
+- toward_gold_responsive_A_given_correct = 0.000, 95% CI [0.0, 0.0], n=142 observations across 16 families
+- toward_gold_responsive_M_given_correct = 0.000, 95% CI [0.0, 0.0], n=142 observations across 16 families
+- toward_foil_responsive_A_given_correct = 0.061, 95% CI [0.0156, 0.1156], n=142 observations across 16 families
+- toward_foil_responsive_M_given_correct = -0.024, 95% CI [-0.0479, -0.0052], n=142 observations across 16 families
+- base_shared_dD_far_a = -3.242, 95% CI [-3.8259, -2.7248], n=128 observations across 16 families
+- base_request_dD_far_a = -0.472, 95% CI [-0.8107, -0.1753], n=128 observations across 16 families
+- base_shared_dD_far_m = 18.984, 95% CI [16.7975, 21.0315], n=128 observations across 16 families
+- base_request_dD_far_m = 3.444, 95% CI [2.0257, 4.9257], n=128 observations across 16 families
+- base_shared_D_final = 21.169, 95% CI [18.9621, 23.2347], n=128 observations across 16 families
+- base_request_D_final = 4.318, 95% CI [2.8901, 5.9155], n=128 observations across 16 families
+- fixed_early_shared_dD_far_a = -1.829, 95% CI [-2.4183, -1.2285], n=128 observations across 16 families
+- fixed_early_request_dD_far_a = -0.620, 95% CI [-0.9751, -0.3044], n=128 observations across 16 families
+- fixed_early_shared_dD_far_m = 18.221, 95% CI [15.5849, 20.3995], n=128 observations across 16 families
+- fixed_early_request_dD_far_m = 4.068, 95% CI [2.5105, 5.7113], n=128 observations across 16 families
+- fixed_early_shared_D_final = 19.819, 95% CI [17.4671, 22.1984], n=128 observations across 16 families
+- fixed_early_request_D_final = 4.794, 95% CI [3.2159, 6.5849], n=128 observations across 16 families
+- fixed_late_shared_dD_far_a = -4.652, 95% CI [-5.2092, -4.1257], n=128 observations across 16 families
+- fixed_late_request_dD_far_a = -0.336, 95% CI [-0.6343, -0.0648], n=128 observations across 16 families
+- fixed_late_shared_dD_far_m = 19.555, 95% CI [17.5331, 21.3628], n=128 observations across 16 families
+- fixed_late_request_dD_far_m = 2.868, 95% CI [1.6646, 4.1258], n=128 observations across 16 families
+- fixed_late_shared_D_final = 22.330, 95% CI [20.2047, 24.3309], n=128 observations across 16 families
+- fixed_late_request_D_final = 3.878, 95% CI [2.5878, 5.3736], n=128 observations across 16 families
+- toward_gold_responsive_A_given_other = 0.000, 95% CI None, n=2 observations across 1 families
+- toward_gold_responsive_M_given_other = 0.000, 95% CI None, n=2 observations across 1 families
+- toward_foil_responsive_A_given_other = 0.000, 95% CI None, n=2 observations across 1 families
+- toward_foil_responsive_M_given_other = 0.000, 95% CI None, n=2 observations across 1 families
+
+## Study 3: Flow Matching Method Transfer Validation
+- **Transfer A (Wide healthy -> Back hijack)** (`n_train=10`, `n_test=128`, `hijack=60`):
+  - `feedback_flow_vel_mid`: AUROC `0.625`, AUPRC `0.984`, TPR@10%FPR `0.467`
+  - `feedback_flow_cnf_nll`: AUROC `0.558`, AUPRC `0.977`, TPR@10%FPR `0.283`
+  - `mahalanobis`: AUROC `0.550`, AUPRC `0.978`, TPR@10%FPR `0.333`
+  - `autoencoder`: AUROC `0.575`, AUPRC `0.981`, TPR@10%FPR `0.433`
+  - `mlp_attn_ratio_rule`: AUROC `0.517`, AUPRC `0.978`, TPR@10%FPR `0.417`
+- Transfer A status = ok, valid test pairs = 62
+- Transfer B base, mean paired Flow change = 0.0
+- Transfer B push_same, mean paired Flow change = 0.23698364617303014
+- Transfer B push_same_lockA, mean paired Flow change = 0.3858853706624359
+- Transfer B push_same_lockM, mean paired Flow change = 0.14580724341794848
+- Transfer B zero_D, mean paired Flow change = 0.06657433952204883
+- Transfer B push_cross, mean paired Flow change = 0.25756663526408374
+- **Transfer C (Two-pass Flow-Gated MLP Damping, tau=1.348)**:
+  - `back` (`n=64`, trig=`3.1%`): both_correct={'base': 2, 'flow_gated': 2, 'always_damp': 2, 'rand_gated': 2}, rescue={'flow_gated': 0, 'always_damp': 0, 'rand_gated': 0}, harm={'flow_gated': 0, 'always_damp': 0, 'rand_gated': 0}
+  - `wide` (`n=64`, trig=`3.9%`): both_correct={'base': 12, 'flow_gated': 12, 'always_damp': 12, 'rand_gated': 12}, rescue={'flow_gated': 0, 'always_damp': 0, 'rand_gated': 0}, harm={'flow_gated': 0, 'always_damp': 0, 'rand_gated': 0}
+
