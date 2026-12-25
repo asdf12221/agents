@@ -1,0 +1,247 @@
+#!/usr/bin/env python3
+"""Drop-in Runner for HistoFlow v4-Slim on existing `v3_features_cache_<tag>.npz` (Zero Extra LLM Prefill).
+
+Default runs pure white-box tiers (`D1_12d_dyn_only` and `D4_28d_whitebox_phys`, ZERO structural/ID
+shortcuts and ZERO PCA), comparing:
+  1) `single_point`      : Single Flow, no peer context, t in [0.70, 0.95]
+  2) `single_peer_t70`   : Single Flow + bidirectional leave-one-out median med_{-i}, t in [0.70, 0.95]
+  3) `single_peer_full_t`: Single Flow + bidirectional leave-one-out median med_{-i}, t in [0.05, 0.95]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import time
+from collections import defaultdict
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+
+import numpy as np
+import torch
+
+from flow_v4_slim import HistoFlowV4Slim
+
+
+def _auroc(y_true: np.ndarray, scores: np.ndarray) -> float:
+    y = np.asarray(y_true, dtype=np.int32)
+    s = np.asarray(scores, dtype=np.float64)
+    pos, neg = s[y == 1], s[y == 0]
+    if len(pos) == 0 or len(neg) == 0:
+        return 0.5
+    order = np.argsort(s)
+    ranks = np.empty_like(order, dtype=np.float64)
+    ranks[order] = np.arange(1, len(s) + 1, dtype=np.float64)
+    _, inv, cnts = np.unique(s, return_inverse=True, return_counts=True)
+    if np.any(cnts > 1):
+        for u_idx in np.where(cnts > 1)[0]:
+            mask = inv == u_idx
+            ranks[mask] = ranks[mask].mean()
+    n_p, n_n = float(len(pos)), float(len(neg))
+    return float((ranks[y == 1].sum() - n_p * (n_p + 1.0) / 2.0) / (n_p * n_n))
+
+
+def _auprc(y_true: np.ndarray, scores: np.ndarray) -> float:
+    y = np.asarray(y_true, dtype=np.int32)
+    s = np.asarray(scores, dtype=np.float64)
+    n_pos = int((y == 1).sum())
+    if n_pos == 0:
+        return 0.0
+    order = np.argsort(-s)
+    y_sorted = y[order]
+    tp = np.cumsum(y_sorted == 1)
+    prec = tp / np.arange(1, len(y_sorted) + 1, dtype=np.float64)
+    return float((prec * (y_sorted == 1)).sum() / n_pos)
+
+
+def evaluate_scores(
+    scores: np.ndarray,
+    labels: np.ndarray,
+    sample_ids: Sequence[str],
+    views: Sequence[str],
+    pollution_types: Sequence[str],
+    *,
+    conformal_det: Optional[HistoFlowV4Slim] = None,
+    alpha: float = 0.10,
+    ptype_filter: Optional[str] = None,
+) -> Dict[str, float]:
+    n = len(scores)
+    mask = np.ones(n, dtype=bool)
+    if ptype_filter is not None:
+        mask = np.array(
+            [(v == "clean") or (pt == ptype_filter) for v, pt in zip(views, pollution_types)],
+            dtype=bool,
+        )
+
+    sc, lb = scores[mask], labels[mask]
+    sids = [sample_ids[i] for i in range(n) if mask[i]]
+    vws = [views[i] for i in range(n) if mask[i]]
+
+    traj_max: Dict[Tuple[str, str], float] = {}
+    traj_events: Dict[str, List[Tuple[float, int]]] = defaultdict(list)
+    for s_val, y_val, sid, vw in zip(sc, lb, sids, vws):
+        key = (sid, vw)
+        if key not in traj_max or s_val > traj_max[key]:
+            traj_max[key] = float(s_val)
+        if vw == "polluted":
+            traj_events[sid].append((float(s_val), int(y_val)))
+
+    t_y, t_s, clean_max, poll_max = [], [], [], []
+    for (_, vw), mx in traj_max.items():
+        if vw == "polluted":
+            t_y.append(1)
+            t_s.append(mx)
+            poll_max.append(mx)
+        else:
+            t_y.append(0)
+            t_s.append(mx)
+            clean_max.append(mx)
+
+    tpr10 = (
+        float(np.mean([1.0 if x > float(np.quantile(clean_max, 0.90)) else 0.0 for x in poll_max]))
+        if (clean_max and poll_max)
+        else 0.0
+    )
+    h1, h3 = [], []
+    for evs in traj_events.values():
+        if not any(y == 1 for _, y in evs):
+            continue
+        evs_s = sorted(evs, key=lambda x: x[0], reverse=True)
+        h1.append(1.0 if evs_s[0][1] == 1 else 0.0)
+        h3.append(1.0 if any(y == 1 for _, y in evs_s[:3]) else 0.0)
+
+    out = {
+        "event_auroc": _auroc(lb, sc),
+        "event_auprc": _auprc(lb, sc),
+        "traj_auroc": _auroc(np.array(t_y), np.array(t_s)),
+        "tpr_at_10fpr": tpr10,
+        "hit1": float(np.mean(h1)) if h1 else 0.0,
+        "hit3": float(np.mean(h3)) if h3 else 0.0,
+    }
+    if conformal_det is not None and conformal_det.cal_traj_scores is not None and clean_max and poll_max:
+        p_clean = conformal_det.conformal_pvalues(np.array(clean_max))
+        p_poll = conformal_det.conformal_pvalues(np.array(poll_max))
+        out["conformal_clean_fpr"] = float(np.mean(p_clean <= alpha))
+        out["conformal_poll_tpr"] = float(np.mean(p_poll <= alpha))
+    return out
+
+
+def run_v4_slim(
+    cache: Dict[str, Any],
+    *,
+    include_d5: bool = False,
+    epochs: int = 140,
+    seed: int = 42,
+    device: str = "cpu",
+) -> Dict[str, Any]:
+    tr_pfx = "tr" if "tr_base_v2" in cache else "fit"
+    te_pfx = "te" if "te_base_v2" in cache else "test"
+
+    tk_tr = [str(x) for x in cache[f"{tr_pfx}_traj_keys"].tolist()]
+    tk_cal = [str(x) for x in cache["cal_traj_keys"].tolist()]
+    tk_te = [str(x) for x in cache[f"{te_pfx}_traj_keys"].tolist()]
+    cc_tr = cache[f"{tr_pfx}_ctx_current"].astype(np.float32)
+    cc_cal = cache["cal_ctx_current"].astype(np.float32)
+    cc_te = cache[f"{te_pfx}_ctx_current"].astype(np.float32)
+
+    y_te = cache[f"{te_pfx}_labels"].astype(np.int32)
+    sids_te = [str(x) for x in cache[f"{te_pfx}_sample_ids"].tolist()]
+    views_te = [str(x) for x in cache[f"{te_pfx}_views"].tolist()]
+    ptypes_te = [str(x) for x in cache[f"{te_pfx}_pollution_types"].tolist()]
+    n_te_trajs = max(1, len(set(tk_te)))
+
+    def _get_tier(pfx: str, name: str) -> np.ndarray:
+        b = cache[f"{pfx}_base_v2"].astype(np.float32)
+        if name == "D1_12d_dyn_only":
+            return b[:, 14:26]
+        if name == "D4_28d_whitebox_phys":
+            return np.concatenate(
+                [b[:, 14:26], cache[f"{pfx}_f_r1_3"].astype(np.float32), cache[f"{pfx}_f_r3_5"].astype(np.float32)],
+                axis=1,
+            )
+        if name == "D5_36d_compact":
+            return np.concatenate(
+                [b[:, 0:14], b[:, 14:26], cache[f"{pfx}_f_r3_5"].astype(np.float32), b[:, 26:31]],
+                axis=1,
+            )
+        raise ValueError(name)
+
+    tier_names = ["D1_12d_dyn_only", "D4_28d_whitebox_phys"]
+    if include_d5:
+        tier_names.append("D5_36d_compact")
+
+    configs = [
+        ("single_point_t70", False, 0.70, 0.95),
+        ("single_peer_t70", True, 0.70, 0.95),
+        ("single_peer_full_t", True, 0.05, 0.95),
+    ]
+
+    results: Dict[str, Any] = {"overall": {}, "wrong": {}, "insufficient": {}, "meta": {}}
+    for tname in tier_names:
+        x_tr = _get_tier(tr_pfx, tname)
+        x_cal = _get_tier("cal", tname)
+        x_te = _get_tier(te_pfx, tname)
+        for cname, use_peer, t_min, t_max in configs:
+            arm = f"{tname}__{cname}"
+            det = HistoFlowV4Slim(
+                b_dim=x_tr.shape[1],
+                c_dim=cc_tr.shape[1],
+                use_peer_ctx=use_peer,
+                epochs=epochs,
+                seed=seed,
+                device=device,
+            )
+            t0 = time.time()
+            det.fit(x_tr, tk_tr, c_clean=cc_tr)
+            fit_sec = time.time() - t0
+
+            cal_sc, _ = det.score_with_attribution(x_cal, tk_cal, c=cc_cal, t_min=t_min, t_max=t_max)
+            det.fit_conformal(cal_sc, tk_cal)
+
+            if device == "cuda":
+                torch.cuda.synchronize()
+            t1 = time.time()
+            te_sc, _ = det.score_with_attribution(x_te, tk_te, c=cc_te, t_min=t_min, t_max=t_max)
+            if device == "cuda":
+                torch.cuda.synchronize()
+            infer_ms = (time.time() - t1) * 1000.0 / n_te_trajs
+
+            ov = evaluate_scores(te_sc, y_te, sids_te, views_te, ptypes_te, conformal_det=det)
+            results["overall"][arm] = ov
+            results["wrong"][arm] = evaluate_scores(te_sc, y_te, sids_te, views_te, ptypes_te, ptype_filter="wrong")
+            results["insufficient"][arm] = evaluate_scores(te_sc, y_te, sids_te, views_te, ptypes_te, ptype_filter="insufficient")
+            results["meta"][arm] = {
+                "dim": int(x_tr.shape[1]),
+                "use_peer_ctx": bool(use_peer),
+                "t_range": [t_min, t_max],
+                "num_params": int(det.num_parameters()),
+                "fit_sec": round(fit_sec, 2),
+                "infer_ms_per_traj": round(infer_ms, 3),
+            }
+            print(
+                f"[{arm:<40}] params={det.num_parameters():5d} "
+                f"EvAUC={ov['event_auroc']*100:5.2f}% TrAUC={ov['traj_auroc']*100:5.2f}% "
+                f"Hit@1={ov['hit1']*100:5.2f}% TPR@10={ov['tpr_at_10fpr']*100:5.2f}% "
+                f"({infer_ms:.2f} ms/traj)"
+            )
+    return results
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Run HistoFlow v4-Slim on existing v3/v4 NPZ cache.")
+    ap.add_argument("--cache", type=Path, required=True, help="Path to v3_features_cache_<tag>.npz")
+    ap.add_argument("--out", type=Path, required=True, help="Output JSON summary path")
+    ap.add_argument("--include-d5", action="store_true", help="Also run D5_36d_compact for reference")
+    ap.add_argument("--epochs", type=int, default=140)
+    ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--device", type=str, default="cuda" if torch.cuda.is_available() else "cpu")
+    args = ap.parse_args()
+
+    cache = dict(np.load(args.cache, allow_pickle=True))
+    res = run_v4_slim(cache, include_d5=args.include_d5, epochs=args.epochs, seed=args.seed, device=args.device)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(res, indent=2), encoding="utf-8")
+    print(f"Saved results to {args.out}")
+
+
+if __name__ == "__main__":
+    main()
