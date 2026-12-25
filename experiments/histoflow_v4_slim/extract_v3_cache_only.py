@@ -12,7 +12,7 @@ from typing import Any, Dict, List, Optional, Tuple
 ROOT = Path("/home/jingyue/icml2027/projects/steering-agent")
 V3_ABL = ROOT / "experiments" / "contextpollute_detector_v3_ablation"
 V3_DG = ROOT / "experiments" / "contextpollute_dual_gate_v3"
-for p in (V3_ABL, V3_DG):
+for p in (V3_ABL, V3_DG, Path(__file__).resolve().parent):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 

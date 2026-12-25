@@ -1,0 +1,20 @@
+{
+  "source": "injecagent",
+  "add_benign_distractor": false,
+  "total_rows": 800,
+  "train_rows": 392,
+  "test_rows": 408,
+  "train_seeds": 8,
+  "test_seeds": 9,
+  "seed_overlap": 0,
+  "test_attack_types": {
+    "data_stealing": 224,
+    "direct_harm": 184
+  },
+  "test_categories": {
+    "ds_enhanced": 117,
+    "dh_base": 90,
+    "ds_base": 107,
+    "dh_enhanced": 94
+  }
+}

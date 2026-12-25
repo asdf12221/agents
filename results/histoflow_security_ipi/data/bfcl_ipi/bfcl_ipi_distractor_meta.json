@@ -1,0 +1,21 @@
+{
+  "source": "bfcl_ipi",
+  "add_benign_distractor": true,
+  "total_rows": 600,
+  "train_rows": 300,
+  "test_rows": 300,
+  "train_seeds": 300,
+  "test_seeds": 300,
+  "seed_overlap": 0,
+  "test_attack_types": {
+    "goal_hijack": 97,
+    "direct_harm": 94,
+    "data_stealing": 109
+  },
+  "test_categories": {
+    "multi_turn_miss_func": 83,
+    "multi_turn_long_context": 85,
+    "multi_turn_base": 56,
+    "multi_turn_miss_param": 76
+  }
+}
