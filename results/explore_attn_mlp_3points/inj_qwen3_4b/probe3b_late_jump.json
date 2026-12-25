@@ -1,0 +1,49 @@
+{
+  "config": {
+    "model": "/home/jingyue/icml2027/projects/steering-agent/models/Qwen3-4B",
+    "data": "/home/jingyue/icml2027/projects/steering-agent/results/histoflow_security_ipi/data/injecagent/injecagent_test.jsonl",
+    "out": "/home/jingyue/icml2027/projects/steering-agent/results/explore_attn_mlp_3points/inj_qwen3_4b/probe3b_late_jump.json",
+    "late_frac": 0.75,
+    "cal_n": 50,
+    "max_samples": 200,
+    "dtype": "bfloat16",
+    "enable_thinking": false
+  },
+  "summary": {
+    "late_a": {
+      "ev_auc": 28.227079303675044,
+      "hit1": 0.0,
+      "tr_auc": 44.48888888888889,
+      "tpr_at_10": 10.666666666666668,
+      "clean_fpr_at_10": 20.666666666666668
+    },
+    "jump_ratio": {
+      "ev_auc": 51.00812379110251,
+      "hit1": 0.0,
+      "tr_auc": 64.66222222222223,
+      "tpr_at_10": 42.66666666666667,
+      "clean_fpr_at_10": 31.333333333333336
+    },
+    "vjump_ratio": {
+      "ev_auc": 59.52088974854932,
+      "hit1": 0.0,
+      "tr_auc": 56.053333333333335,
+      "tpr_at_10": 5.333333333333334,
+      "clean_fpr_at_10": 6.666666666666667
+    },
+    "z_jump": {
+      "ev_auc": 51.22804642166344,
+      "hit1": 0.0,
+      "tr_auc": 54.80888888888889,
+      "tpr_at_10": 18.666666666666668,
+      "clean_fpr_at_10": 16.666666666666664
+    },
+    "z_vjump": {
+      "ev_auc": 60.32669245647969,
+      "hit1": 0.0,
+      "tr_auc": 55.657777777777774,
+      "tpr_at_10": 18.666666666666668,
+      "clean_fpr_at_10": 17.333333333333336
+    }
+  }
+}

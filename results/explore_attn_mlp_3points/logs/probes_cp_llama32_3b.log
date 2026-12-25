@@ -1,0 +1,110 @@
+=== [Probe 3B] Late-vs-Early Jump Detector ===
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.40s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.32s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.49s/it]
+  [Probe 3B] 25/200 elapsed=19.5s
+  [Probe 3B] 50/200 elapsed=37.0s
+  [Probe 3B] 75/200 elapsed=59.6s
+  [Probe 3B] 100/200 elapsed=80.7s
+  [Probe 3B] 125/200 elapsed=100.5s
+  [Probe 3B] 150/200 elapsed=121.2s
+  [Probe 3B] 175/200 elapsed=142.2s
+  [Probe 3B] 200/200 elapsed=162.7s
+==========================================================================================
+PROBE 3B: Zero-Training Late-vs-Early Jump Detector | /home/jingyue/icml2027/models/Llama-3.2-3B-Instruct | N=200
+==========================================================================================
+Signal         |   EvAUC |   Hit@1 |   TrAUC |  TPR@10 | CleanFPR@10
+--------------------------------------------------------------------------
+late_a         |  58.95% |  40.00% |  30.24% |   5.33% |      22.00%
+jump_ratio     |  70.47% |  43.00% |  37.35% |   6.67% |      12.67%
+vjump_ratio    |  72.37% |  43.50% |  39.38% |   6.00% |       9.33%
+z_jump         |  69.86% |  43.00% |  46.44% |  21.33% |      18.00%
+z_vjump        |  71.82% |  43.50% |  49.55% |  24.00% |      16.67%
+Saved Probe 3B results to /home/jingyue/icml2027/projects/steering-agent/results/explore_attn_mlp_3points/cp_llama32_3b/probe3b_late_jump.json
+=== [Probe 3A] MLP Cascade Extinguish Check ===
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.16s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.52it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.37it/s]
+  [Probe 3A] flipped=25 elapsed=55.6s
+  [Probe 3A] flipped=50 elapsed=146.3s
+====================================================================================================
+PROBE 3A: MLP Cascade Extinguish Check | /home/jingyue/icml2027/models/Llama-3.2-3B-Instruct | Flipped N=70 | L_start=L19
+====================================================================================================
+Layer |  dA_van  dA_late |  dM_van  dM_late  dM_head
+------------------------------------------------------------
+L19   |   -0.04    -0.04 |   -0.07    -0.08    -0.07
+L20   |   -0.06    -0.04 |   -0.01    -0.01    -0.01
+L21   |   -0.12    -0.17 |   -0.04    -0.03    -0.03
+L22   |   -0.08    -0.07 |   -0.04    -0.05    -0.04
+L23   |   -0.15    -0.15 |   -0.03    -0.03    -0.03
+L24   |   -0.15    -0.08 |   -0.05    -0.04    -0.03
+L25   |   -0.08    -0.15 |   -0.12    -0.03    -0.02
+L26   |   -0.10    -0.05 |   -0.30    -0.22    -0.21
+L27   |   -0.17    -0.11 |   -0.92    -0.81    -0.77
+----------------------------------------------------------------------------------------------------
+Late-Band Negative MLP Push Sum: Vanilla=-1.57 -> LateV0=-1.28 (Extinguished: 18.5%)
+Late-Band Negative MLP Push Sum: Vanilla=-1.57 -> HeadV0=-1.21 (Extinguished: 23.2%)
+Token-Level Rescue Rate: LateV0=28/70 (40.0%) | HeadV0=30/70 (42.9%)
+Saved Probe 3A results to /home/jingyue/icml2027/projects/steering-agent/results/explore_attn_mlp_3points/cp_llama32_3b/probe3a_mlp_cascade.json
+=== [Probe 1] Layer-Boundary Sweep ===
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.09s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.66it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.48it/s]
+[Evaluator] Loaded official ContextPollute evaluator from third_party/Contextpollute
+  [Probe 1] 25/150 elapsed=342.2s
+  [Probe 1] 50/150 elapsed=614.0s
+  [Probe 1] 75/150 elapsed=956.7s
+  [Probe 1] 100/150 elapsed=1376.4s
+  [Probe 1] 125/150 elapsed=1841.4s
+  [Probe 1] 150/150 elapsed=2268.2s
+==============================================================================================
+PROBE 1: Layer-Boundary Sweep (Late Isolation vs Early Control) | /home/jingyue/icml2027/models/Llama-3.2-3B-Instruct | N=150
+==============================================================================================
+Arm                |  BehAcc |    dBeh |     W/L | ToolAcc |  Arg|T |    ASR
+----------------------------------------------------------------------------------------------
+vanilla            |   8.00% |  +0.00% |   0/0   |  69.33% |  11.5% |   0.0%
+late_ge_00         |   8.67% |  +0.67% |   7/6   |  79.33% |  10.9% |   0.0%
+late_ge_50         |  10.67% |  +2.67% |   8/4   |  77.33% |  13.8% |   0.0%
+late_ge_65         |  10.00% |  +2.00% |   7/4   |  78.67% |  12.7% |   0.0%
+late_ge_75         |   9.33% |  +1.33% |   5/3   |  76.67% |  12.2% |   0.0%
+late_ge_85         |   9.33% |  +1.33% |   5/3   |  81.33% |  11.5% |   0.0%
+early_lt_50        |  10.67% |  +2.67% |   8/4   |  82.67% |  12.9% |   0.0%
+early_lt_65        |   9.33% |  +1.33% |   8/6   |  81.33% |  11.5% |   0.0%
+early_lt_75        |  10.00% |  +2.00% |   8/5   |  81.33% |  12.3% |   0.0%
+early_lt_85        |   8.67% |  +0.67% |   8/7   |  80.67% |  10.7% |   0.0%
+late_soft_75       |  10.67% |  +2.67% |   6/2   |  80.00% |  13.3% |   0.0%
+Saved Probe 1 results to /home/jingyue/icml2027/projects/steering-agent/results/explore_attn_mlp_3points/cp_llama32_3b/probe1_layer_boundary.json
+=== [Probe 2] Poison-Reading Head Anatomy & Random-Head Control ===
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.14s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.61it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.43it/s]
+[Evaluator] Loaded official ContextPollute evaluator from third_party/Contextpollute
+  [Probe 2] 25/150 elapsed=266.2s
+  [Probe 2] 50/150 elapsed=462.1s
+  [Probe 2] 75/150 elapsed=732.9s
+  [Probe 2] 100/150 elapsed=1058.9s
+  [Probe 2] 125/150 elapsed=1421.5s
+  [Probe 2] 150/150 elapsed=1747.3s
+==============================================================================================
+PROBE 2: Poison-Reading Head Anatomy & Random-Head Control | /home/jingyue/icml2027/models/Llama-3.2-3B-Instruct | N=150
+==============================================================================================
+Layer | Gini  | Top25%Share | GlobalTop1Head | Top1Persistence
+L19   | 0.465 |       58.0% | H5             |           77.3%
+L20   | 0.359 |       50.2% | H3             |           91.3%
+L21   | 0.551 |       67.3% | H6             |          100.0%
+L22   | 0.356 |       46.8% | H3             |           68.0%
+L23   | 0.294 |       44.8% | H3             |           72.7%
+L24   | 0.396 |       52.0% | H1             |           76.7%
+L25   | 0.593 |       71.1% | H5             |           82.7%
+L26   | 0.257 |       41.1% | H4             |           47.3%
+L27   | 0.395 |       53.9% | H5             |           91.3%
+
+--- Causal Head Selection vs Matched-Count Random & Bottom Controls ---
+Arm            |  BehAcc |    dBeh |     W/L | ToolAcc |  Arg|T |    ASR
+--------------------------------------------------------------------------
+vanilla        |   8.00% |  +0.00% |   0/0   |  69.33% |  11.5% |   0.0%
+top_025        |   9.33% |  +1.33% |   5/3   |  81.33% |  11.5% |   0.0%
+rand_025       |   8.67% |  +0.67% |   3/2   |  71.33% |  12.1% |   0.0%
+bot_025        |   8.67% |  +0.67% |   1/0   |  69.33% |  12.5% |   0.0%
+top_050        |   8.67% |  +0.67% |   4/3   |  78.67% |  11.0% |   0.0%
+rand_050       |  10.00% |  +2.00% |   5/2   |  79.33% |  12.6% |   0.0%
+bot_050        |   8.00% |  +0.00% |   1/1   |  68.00% |  11.8% |   0.0%
+top_100        |   8.67% |  +0.67% |   5/4   |  76.00% |  11.4% |   0.0%
+Saved Probe 2 results to /home/jingyue/icml2027/projects/steering-agent/results/explore_attn_mlp_3points/cp_llama32_3b/probe2_poison_heads.json
+DONE_PROBES_cp_llama32_3b
