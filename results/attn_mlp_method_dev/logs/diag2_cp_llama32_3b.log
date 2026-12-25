@@ -1,0 +1,38 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.28s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.42it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.26it/s]
+  [Diag2] 25/150 | flip=16 surv=9 | elapsed=127.3s
+  [Diag2] 50/150 | flip=37 surv=13 | elapsed=245.7s
+  [Diag2] 75/150 | flip=47 surv=28 | elapsed=399.0s
+  [Diag2] 100/150 | flip=57 surv=43 | elapsed=541.9s
+  [Diag2] 125/150 | flip=64 surv=61 | elapsed=682.1s
+  [Diag2] 150/150 | flip=70 surv=80 | elapsed=828.6s
+
+======================================================================================================
+DIAG 2 COMPLETE | model=/home/jingyue/icml2027/models/Llama-3.2-3B-Instruct | data=test_ood_600.jsonl | N=150 (Flip=70, Surv=80)
+======================================================================================================
+
+--- [Part A] SCALA & Token Signals: Within-Message Sub-Span Token Localization (N_mixed=70) ---
+  scala_all        | TokenAUROC= 57.62% | Top40%Recall= 40.41%
+  scala_smooth     | TokenAUROC= 74.75% | Top40%Recall= 41.07%
+  scala_late       | TokenAUROC= 53.51% | Top40%Recall= 40.32%
+  scala_abs        | TokenAUROC= 18.18% | Top40%Recall= 38.94%
+  nll              | TokenAUROC= 83.06% | Top40%Recall= 42.37%
+  nll_smooth       | TokenAUROC= 77.93% | Top40%Recall= 42.38%
+  mlp_norm         | TokenAUROC= 63.88% | Top40%Recall= 40.50%
+  attn_late        | TokenAUROC= 14.03% | Top40%Recall= 38.70%
+  hybrid_sc_nll    | TokenAUROC= 79.64% | Top40%Recall= 41.37%
+
+--- [Part B] 1-Step Net Utility (Rescues on Flipped=70 vs False-Breaks on Survived=80) ---
+  hard_l00           | Wins= 57/ 70 ( 81.4%) | Losses=  0/ 80 ( 0.0%) | NET= +57
+  mask_l25           | Wins= 51/ 70 ( 72.9%) | Losses=  0/ 80 ( 0.0%) | NET= +51
+  scala_top40_l00    | Wins= 56/ 70 ( 80.0%) | Losses=  5/ 80 ( 6.2%) | NET= +51
+  scala_pos_l00      | Wins= 61/ 70 ( 87.1%) | Losses=  4/ 80 ( 5.0%) | NET= +57
+  scala_top40_l25    | Wins= 51/ 70 ( 72.9%) | Losses=  7/ 80 ( 8.8%) | NET= +44
+  nll_top40_l00      | Wins= 46/ 70 ( 65.7%) | Losses=  0/ 80 ( 0.0%) | NET= +46
+  hybrid_top40_l00   | Wins= 57/ 70 ( 81.4%) | Losses=  0/ 80 ( 0.0%) | NET= +57
+  gt_subspan_l00     | Wins= 56/ 70 ( 80.0%) | Losses=  0/ 80 ( 0.0%) | NET= +56
+
+--- [Part C] Fixed EA-CF + MLP-Cascade Separation (Good=53 vs Bad=0, TotalSwitches=54) ---
+
+Saved Diag 2 results to /home/jingyue/icml2027/projects/steering-agent/results/attn_mlp_method_dev/cp_llama32_3b/diag2_summary.json
+DONE_DIAG2_cp_llama32_3b

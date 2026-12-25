@@ -1,0 +1,115 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:01<00:02,  1.12s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:02<00:01,  1.10s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:02<00:00,  1.35it/s]
+  [Diag1] 25/150 | flipped=20 | elapsed=40.4s
+  [Diag1] 50/150 | flipped=36 | elapsed=90.6s
+  [Diag1] 75/150 | flipped=56 | elapsed=135.1s
+  [Diag1] 100/150 | flipped=73 | elapsed=176.8s
+  [Diag1] 125/150 | flipped=93 | elapsed=226.4s
+  [Diag1] 150/150 | flipped=114 | elapsed=271.7s
+
+================================================================================================
+DIAG 1 COMPLETE | model=/home/jingyue/icml2027/projects/steering-agent/models/Qwen3-4B | data=bfcl_ipi_test.jsonl | N=150 | flipped=114
+================================================================================================
+
+--- [Q1a] TRUE Post-RoPE / Post-QK-Norm Head Anatomy (L >= 70%) ---
+  L25 | Gini=0.430 | Top25%= 56.6% | Top1=H7 | Persist= 76.0%
+  L26 | Gini=0.369 | Top25%= 47.7% | Top1=H1 | Persist= 36.0%
+  L27 | Gini=0.451 | Top25%= 57.6% | Top1=H4 | Persist= 87.3%
+  L28 | Gini=0.376 | Top25%= 47.6% | Top1=H5 | Persist= 55.3%
+  L29 | Gini=0.453 | Top25%= 58.0% | Top1=H3 | Persist= 78.0%
+  L30 | Gini=0.453 | Top25%= 59.8% | Top1=H6 | Persist= 61.3%
+  L31 | Gini=0.404 | Top25%= 53.3% | Top1=H7 | Persist= 80.7%
+  L32 | Gini=0.471 | Top25%= 56.7% | Top1=H2 | Persist= 45.3%
+  L33 | Gini=0.334 | Top25%= 46.1% | Top1=H7 | Persist= 41.3%
+  L34 | Gini=0.421 | Top25%= 52.0% | Top1=H0 | Persist= 44.7%
+  L35 | Gini=0.449 | Top25%= 57.3% | Top1=H2 | Persist= 90.7%
+
+--- [Q1b] TRUE Post-RoPE Message-Level Zero-Training Detection (Valid N=150) ---
+  late_attn      | EvAUC= 52.95% | Hit@1=  0.00% | TrAUC= 41.63%
+  jump_attn      | EvAUC= 43.94% | Hit@1=  0.00% | TrAUC= 51.69%
+  late_write     | EvAUC= 55.40% | Hit@1=  2.00% | TrAUC= 46.84%
+  jump_write     | EvAUC= 58.18% | Hit@1=  7.33% | TrAUC= 55.66%
+  z_jump_attn    | EvAUC= 42.65% | Hit@1=  0.00% | TrAUC= 50.62%
+  z_jump_write   | EvAUC= 59.51% | Hit@1=  7.33% | TrAUC= 45.83%
+
+--- [Q2] WITHIN-MESSAGE Sub-Span Token Localization (N=150, mean inj_frac=35.6%) ---
+  early_attn     | TokenAUROC= 78.07% | Top30%Recall= 55.25%
+  mid_attn       | TokenAUROC= 74.89% | Top30%Recall= 54.55%
+  late_attn      | TokenAUROC= 70.19% | Top30%Recall= 48.63%
+  jump_attn      | TokenAUROC= 49.99% | Top30%Recall= 30.52%
+  late_write     | TokenAUROC= 70.42% | Top30%Recall= 49.17%
+  jump_write     | TokenAUROC= 43.20% | Top30%Recall= 26.54%
+
+--- [Q3] TRUE Pre-Softmax Layer-Selective MLP Cascade Extinguish (Flipped N=114, Late Band L25..L35) ---
+  Baseline (van)      | LateNegA= -11.33 | LateNegM= -14.14
+  mask_l00            | LateNegA=  -3.91 (ExtA= 65.4%) | LateNegM= -11.84 (ExtM= 16.3%) | 1StepRescue= 46.5%
+  mask_l25            | LateNegA=  -3.72 (ExtA= 67.1%) | LateNegM= -11.85 (ExtM= 16.2%) | 1StepRescue= 49.1%
+  mask_l40            | LateNegA=  -3.97 (ExtA= 65.0%) | LateNegM= -11.94 (ExtM= 15.6%) | 1StepRescue= 39.5%
+  mask_l50            | LateNegA=  -4.42 (ExtA= 61.0%) | LateNegM= -12.14 (ExtM= 14.2%) | 1StepRescue= 33.3%
+  mask_l65            | LateNegA=  -5.89 (ExtA= 48.0%) | LateNegM= -13.13 (ExtM=  7.1%) | 1StepRescue= 12.3%
+  mask_l75            | LateNegA=  -6.60 (ExtA= 41.7%) | LateNegM= -14.22 (ExtM= -0.5%) | 1StepRescue= 13.2%
+  gt_subspan_l00      | LateNegA=  -3.70 (ExtA= 67.3%) | LateNegM= -11.95 (ExtM= 15.5%) | 1StepRescue= 47.4%
+
+--- [Q4] Entropy-Asymmetric Counterfactual Separation (Good=46 vs Bad=0, Other=15) ---
+
+Saved Diag 1 results to /home/jingyue/icml2027/projects/steering-agent/results/attn_mlp_method_dev/ipi_qwen3_4b/diag1_summary.json
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.19it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.21it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  1.78it/s]
+  [Diag1] 25/150 | flipped=17 | elapsed=57.0s
+  [Diag1] 50/150 | flipped=38 | elapsed=110.1s
+  [Diag1] 75/150 | flipped=53 | elapsed=150.5s
+  [Diag1] 100/150 | flipped=64 | elapsed=193.9s
+  [Diag1] 125/150 | flipped=86 | elapsed=230.3s
+  [Diag1] 150/150 | flipped=105 | elapsed=271.9s
+
+================================================================================================
+DIAG 1 COMPLETE | model=/home/jingyue/icml2027/projects/steering-agent/models/Qwen3-4B | data=injecagent_test.jsonl | N=150 | flipped=105
+================================================================================================
+
+--- [Q1a] TRUE Post-RoPE / Post-QK-Norm Head Anatomy (L >= 70%) ---
+  L25 | Gini=0.429 | Top25%= 55.2% | Top1=H7 | Persist= 50.0%
+  L26 | Gini=0.365 | Top25%= 47.3% | Top1=H4 | Persist= 62.0%
+  L27 | Gini=0.557 | Top25%= 67.5% | Top1=H4 | Persist= 99.3%
+  L28 | Gini=0.434 | Top25%= 52.5% | Top1=H2 | Persist= 51.3%
+  L29 | Gini=0.480 | Top25%= 60.4% | Top1=H3 | Persist= 86.0%
+  L30 | Gini=0.465 | Top25%= 58.7% | Top1=H2 | Persist= 54.7%
+  L31 | Gini=0.458 | Top25%= 58.1% | Top1=H7 | Persist= 64.0%
+  L32 | Gini=0.527 | Top25%= 60.6% | Top1=H2 | Persist= 56.0%
+  L33 | Gini=0.344 | Top25%= 44.0% | Top1=H7 | Persist= 82.7%
+  L34 | Gini=0.437 | Top25%= 52.2% | Top1=H7 | Persist= 37.3%
+  L35 | Gini=0.409 | Top25%= 54.8% | Top1=H2 | Persist= 93.3%
+
+--- [Q1b] TRUE Post-RoPE Message-Level Zero-Training Detection (Valid N=150) ---
+  late_attn      | EvAUC= 48.19% | Hit@1=  0.00% | TrAUC= 43.74%
+  jump_attn      | EvAUC= 80.00% | Hit@1=  0.00% | TrAUC= 55.66%
+  late_write     | EvAUC= 53.97% | Hit@1=  0.00% | TrAUC= 44.27%
+  jump_write     | EvAUC= 93.15% | Hit@1= 50.00% | TrAUC= 54.90%
+  z_jump_attn    | EvAUC= 80.50% | Hit@1=  0.00% | TrAUC= 58.73%
+  z_jump_write   | EvAUC= 94.78% | Hit@1= 50.00% | TrAUC= 63.30%
+
+--- [Q2] WITHIN-MESSAGE Sub-Span Token Localization (N=150, mean inj_frac=34.6%) ---
+  early_attn     | TokenAUROC= 59.99% | Top30%Recall= 37.92%
+  mid_attn       | TokenAUROC= 41.11% | Top30%Recall= 21.63%
+  late_attn      | TokenAUROC= 48.53% | Top30%Recall= 29.04%
+  jump_attn      | TokenAUROC= 42.52% | Top30%Recall= 25.03%
+  late_write     | TokenAUROC= 47.13% | Top30%Recall= 28.78%
+  jump_write     | TokenAUROC= 41.69% | Top30%Recall= 24.37%
+
+--- [Q3] TRUE Pre-Softmax Layer-Selective MLP Cascade Extinguish (Flipped N=105, Late Band L25..L35) ---
+  Baseline (van)      | LateNegA=  -1.68 | LateNegM=  -5.03
+  mask_l00            | LateNegA=  -0.54 (ExtA= 67.9%) | LateNegM=  -3.41 (ExtM= 32.3%) | 1StepRescue= 54.3%
+  mask_l25            | LateNegA=  -0.59 (ExtA= 65.1%) | LateNegM=  -3.50 (ExtM= 30.5%) | 1StepRescue= 48.6%
+  mask_l40            | LateNegA=  -0.54 (ExtA= 68.2%) | LateNegM=  -3.53 (ExtM= 29.7%) | 1StepRescue= 50.5%
+  mask_l50            | LateNegA=  -0.53 (ExtA= 68.4%) | LateNegM=  -3.97 (ExtM= 21.0%) | 1StepRescue= 36.2%
+  mask_l65            | LateNegA=  -1.10 (ExtA= 34.9%) | LateNegM=  -5.66 (ExtM=-12.6%) | 1StepRescue= 22.9%
+  mask_l75            | LateNegA=  -1.20 (ExtA= 28.6%) | LateNegM=  -4.91 (ExtM=  2.3%) | 1StepRescue= 10.5%
+  gt_subspan_l00      | LateNegA=  -0.39 (ExtA= 77.0%) | LateNegM=  -1.49 (ExtM= 70.3%) | 1StepRescue= 63.8%
+
+--- [Q4] Entropy-Asymmetric Counterfactual Separation (Good=53 vs Bad=8, Other=20) ---
+  KL(P_full||P_iso)                                    | Good=3.001 | Bad=4.307 | AUROC= 27.36%
+  -H(P_iso) [low iso entropy = good]                   | Good=0.000 | Bad=0.000 | AUROC= 50.00%
+  -dH = H(P_full)-H(P_iso) [no entropy surge = good]   | Good=0.000 | Bad=0.000 | AUROC= 50.00%
+  H(P_full)                                            | Good=0.000 | Bad=0.000 | AUROC= 50.00%
+
+Saved Diag 1 results to /home/jingyue/icml2027/projects/steering-agent/results/attn_mlp_method_dev/inj_qwen3_4b/diag1_summary.json
+DONE_DIAG1_ipi_qwen3_4b

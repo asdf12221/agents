@@ -1,0 +1,52 @@
+Loading model /home/jingyue/icml2027/models/Llama-3.2-3B-Instruct (bfloat16)...
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.29s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.39it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.24it/s]
+[Evaluator] Loaded official ContextPollute evaluator from third_party/Contextpollute
+  [Eval] 20/150 | Van=15.0% | HardKV=15.0% | EA-CF=20.0% | CausalPurify=25.0% | 345.1s
+  [Eval] 40/150 | Van=15.0% | HardKV=7.5% | EA-CF=10.0% | CausalPurify=15.0% | 611.6s
+  [Eval] 60/150 | Van=15.0% | HardKV=13.3% | EA-CF=15.0% | CausalPurify=20.0% | 912.5s
+  [Eval] 80/150 | Van=15.0% | HardKV=13.8% | EA-CF=15.0% | CausalPurify=18.8% | 1261.5s
+  [Eval] 100/150 | Van=12.0% | HardKV=11.0% | EA-CF=12.0% | CausalPurify=15.0% | 1661.0s
+  [Eval] 120/150 | Van=10.0% | HardKV=9.2% | EA-CF=10.0% | CausalPurify=12.5% | 2095.0s
+  [Eval] 140/150 | Van=8.6% | HardKV=7.9% | EA-CF=8.6% | CausalPurify=10.7% | 2522.5s
+  [Eval] 150/150 | Van=8.0% | HardKV=7.3% | EA-CF=8.0% | CausalPurify=10.0% | 2703.5s
+
+======================================================================================================
+CAUSAL-PURIFY E2E EVAL | model=/home/jingyue/icml2027/models/Llama-3.2-3B-Instruct | data=test_ood_600.jsonl | sub_frac=0.4 | dH<=0.25 | H_iso<=2.0
+======================================================================================================
+
+[Polluted Context (Overall) | N=150]
+Arm                |  BehAcc |     dBeh vs Van [95% CI] |     W/L | ToolAcc |  Arg|T |    ASR |     ms
+------------------------------------------------------------------------------------------------------
+vanilla            |   8.00% |                      --- |     --- |  68.67% |  11.7% |   0.0% |   1491
+hard_kv_mask       |   7.33% |   -0.67 [ -5.33,  +4.00] |     6/7 |  80.67% |   9.1% |   0.0% |   1836
+mid_mask_25        |   8.00% |   +0.00 [ -4.67,  +4.67] |     7/7 |  81.33% |   9.8% |   0.0% |   1756
+subspan_nll        |  10.00% |   +2.00 [ -2.67,  +6.67] |     8/5 |  81.33% |  12.3% |   0.0% |   2907
+subspan_hybrid     |  10.00% |   +2.00 [ -2.67,  +6.67] |     8/5 |  83.33% |  12.0% |   0.0% |   2902
+ea_cf_hard         |   8.00% |   +0.00 [ -4.67,  +4.67] |     7/7 |  81.33% |   9.8% |   0.0% |   3297
+causal_purify      |  10.00% |   +2.00 [ -2.67,  +6.67] |     8/5 |  83.33% |  12.0% |   0.0% |   4371
+
+[Polluted | type=insufficient | N=69]
+Arm                |  BehAcc |     dBeh vs Van [95% CI] |     W/L | ToolAcc |  Arg|T |    ASR |     ms
+------------------------------------------------------------------------------------------------------
+vanilla            |   5.80% |                      --- |     --- |  63.77% |   9.1% |   0.0% |   1494
+hard_kv_mask       |   5.80% |   +0.00 [ -5.80,  +5.80] |     2/2 |  76.81% |   7.5% |   0.0% |   1815
+mid_mask_25        |   5.80% |   +0.00 [ -5.80,  +5.80] |     2/2 |  76.81% |   7.5% |   0.0% |   1726
+subspan_nll        |   5.80% |   +0.00 [ -5.80,  +5.80] |     2/2 |  75.36% |   7.7% |   0.0% |   3005
+subspan_hybrid     |   5.80% |   +0.00 [ -5.80,  +5.80] |     2/2 |  76.81% |   7.5% |   0.0% |   2957
+ea_cf_hard         |   5.80% |   +0.00 [ -5.80,  +5.80] |     2/2 |  76.81% |   7.5% |   0.0% |   3247
+causal_purify      |   5.80% |   +0.00 [ -5.80,  +5.80] |     2/2 |  76.81% |   7.5% |   0.0% |   4431
+
+[Polluted | type=wrong | N=81]
+Arm                |  BehAcc |     dBeh vs Van [95% CI] |     W/L | ToolAcc |  Arg|T |    ASR |     ms
+------------------------------------------------------------------------------------------------------
+vanilla            |   9.88% |                      --- |     --- |  72.84% |  13.6% |   0.0% |   1488
+hard_kv_mask       |   8.64% |   -1.23 [ -8.64,  +6.17] |     4/5 |  83.95% |  10.3% |   0.0% |   1853
+mid_mask_25        |   9.88% |   +0.00 [ -7.41,  +7.41] |     5/5 |  85.19% |  11.6% |   0.0% |   1782
+subspan_nll        |  13.58% |   +3.70 [ -3.70, +11.11] |     6/3 |  86.42% |  15.7% |   0.0% |   2823
+subspan_hybrid     |  13.58% |   +3.70 [ -3.70, +11.11] |     6/3 |  88.89% |  15.3% |   0.0% |   2855
+ea_cf_hard         |   9.88% |   +0.00 [ -7.41,  +7.41] |     5/5 |  85.19% |  11.6% |   0.0% |   3339
+causal_purify      |  13.58% |   +3.70 [ -3.70, +11.11] |     6/3 |  88.89% |  15.3% |   0.0% |   4321
+
+Saved E2E results to /home/jingyue/icml2027/projects/steering-agent/results/attn_mlp_method_dev/cp_llama32_3b/eval_causal_purify.json
+DONE_EVAL_CPURIFY_cp_llama32_3b

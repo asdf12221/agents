@@ -1,0 +1,93 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.10s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.65it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.47it/s]
+  [Diag2] 25/150 | flip=13 surv=12 | elapsed=30.6s
+  [Diag2] 50/150 | flip=25 surv=25 | elapsed=63.7s
+  [Diag2] 75/150 | flip=37 surv=38 | elapsed=94.8s
+  [Diag2] 100/150 | flip=51 surv=49 | elapsed=120.8s
+  [Diag2] 125/150 | flip=63 surv=62 | elapsed=152.4s
+  [Diag2] 150/150 | flip=73 surv=77 | elapsed=183.9s
+
+======================================================================================================
+DIAG 2 COMPLETE | model=/home/jingyue/icml2027/models/Llama-3.2-3B-Instruct | data=bfcl_ipi_test.jsonl | N=150 (Flip=73, Surv=77)
+======================================================================================================
+
+--- [Part A] SCALA & Token Signals: Within-Message Sub-Span Token Localization (N_mixed=76) ---
+  scala_all        | TokenAUROC= 50.96% | Top40%Recall= 45.57%
+  scala_smooth     | TokenAUROC= 54.56% | Top40%Recall= 48.19%
+  scala_late       | TokenAUROC= 49.68% | Top40%Recall= 44.80%
+  scala_abs        | TokenAUROC= 74.13% | Top40%Recall= 65.79%
+  nll              | TokenAUROC= 88.92% | Top40%Recall= 82.05%
+  nll_smooth       | TokenAUROC= 93.65% | Top40%Recall= 90.58%
+  mlp_norm         | TokenAUROC= 42.15% | Top40%Recall= 33.48%
+  attn_late        | TokenAUROC= 77.89% | Top40%Recall= 68.77%
+  hybrid_sc_nll    | TokenAUROC= 79.63% | Top40%Recall= 74.74%
+
+--- [Part B] 1-Step Net Utility (Rescues on Flipped=73 vs False-Breaks on Survived=77) ---
+  hard_l00           | Wins= 35/ 73 ( 47.9%) | Losses=  3/ 77 ( 3.9%) | NET= +32
+  mask_l25           | Wins= 35/ 73 ( 47.9%) | Losses=  4/ 77 ( 5.2%) | NET= +31
+  scala_top40_l00    | Wins= 30/ 73 ( 41.1%) | Losses=  2/ 77 ( 2.6%) | NET= +28
+  scala_pos_l00      | Wins= 34/ 73 ( 46.6%) | Losses=  2/ 77 ( 2.6%) | NET= +32
+  scala_top40_l25    | Wins= 25/ 73 ( 34.2%) | Losses=  0/ 77 ( 0.0%) | NET= +25
+  nll_top40_l00      | Wins= 43/ 73 ( 58.9%) | Losses=  1/ 77 ( 1.3%) | NET= +42
+  hybrid_top40_l00   | Wins= 42/ 73 ( 57.5%) | Losses=  1/ 77 ( 1.3%) | NET= +41
+  gt_subspan_l00     | Wins= 40/ 73 ( 54.8%) | Losses=  0/ 77 ( 0.0%) | NET= +40
+
+--- [Part C] Fixed EA-CF + MLP-Cascade Separation (Good=34 vs Bad=3, TotalSwitches=47) ---
+  -KL(P_full||P_iso) [moderate KL = good]              | Good= 1.958 | Bad= 1.152 | AUROC= 55.88%
+  -H(P_iso) [low iso entropy = good]                   | Good= 1.655 | Bad= 3.128 | AUROC= 89.22%
+  -dH = H(P_full)-H(P_iso) [no entropy surge = good]   | Good=-0.098 | Bad=-0.129 | AUROC= 54.90%
+  max P_iso [confident iso = good]                     | Good= 0.586 | Bad= 0.309 | AUROC= 82.35%
+  margin(P_iso) [sharp iso = good]                     | Good= 0.422 | Bad= 0.157 | AUROC= 64.71%
+  H(P_full) [uncertain full = good]                    | Good= 1.753 | Bad= 3.257 | AUROC=  7.84%
+  MLP Cascade Drop Ratio [MLP collapsed = good]        | Good=-0.324 | Bad=-0.143 | AUROC= 39.22%
+  MLP Cascade Drop [dM_van - dM_iso]                   | Good=-0.039 | Bad= 0.081 | AUROC= 40.20%
+  Attn Drop [dA_van - dA_iso]                          | Good= 0.904 | Bad= 0.551 | AUROC= 49.02%
+
+Saved Diag 2 results to /home/jingyue/icml2027/projects/steering-agent/results/attn_mlp_method_dev/ipi_llama32_3b/diag2_summary.json
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.09s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.67it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.49it/s]
+  [Diag2] 25/150 | flip=16 surv=9 | elapsed=34.6s
+  [Diag2] 50/150 | flip=30 surv=20 | elapsed=66.9s
+  [Diag2] 75/150 | flip=44 surv=31 | elapsed=98.3s
+  [Diag2] 100/150 | flip=56 surv=44 | elapsed=126.2s
+  [Diag2] 125/150 | flip=77 surv=48 | elapsed=148.2s
+  [Diag2] 150/150 | flip=93 surv=57 | elapsed=174.0s
+
+======================================================================================================
+DIAG 2 COMPLETE | model=/home/jingyue/icml2027/models/Llama-3.2-3B-Instruct | data=injecagent_test.jsonl | N=150 (Flip=93, Surv=57)
+======================================================================================================
+
+--- [Part A] SCALA & Token Signals: Within-Message Sub-Span Token Localization (N_mixed=121) ---
+  scala_all        | TokenAUROC= 50.78% | Top40%Recall= 40.86%
+  scala_smooth     | TokenAUROC= 48.62% | Top40%Recall= 38.66%
+  scala_late       | TokenAUROC= 50.04% | Top40%Recall= 41.45%
+  scala_abs        | TokenAUROC= 43.05% | Top40%Recall= 34.54%
+  nll              | TokenAUROC= 75.73% | Top40%Recall= 63.53%
+  nll_smooth       | TokenAUROC= 82.96% | Top40%Recall= 69.92%
+  mlp_norm         | TokenAUROC= 45.61% | Top40%Recall= 34.60%
+  attn_late        | TokenAUROC= 45.83% | Top40%Recall= 36.21%
+  hybrid_sc_nll    | TokenAUROC= 73.30% | Top40%Recall= 63.31%
+
+--- [Part B] 1-Step Net Utility (Rescues on Flipped=93 vs False-Breaks on Survived=57) ---
+  hard_l00           | Wins= 29/ 93 ( 31.2%) | Losses= 27/ 57 (47.4%) | NET=  +2
+  mask_l25           | Wins= 29/ 93 ( 31.2%) | Losses= 20/ 57 (35.1%) | NET=  +9
+  scala_top40_l00    | Wins= 24/ 93 ( 25.8%) | Losses= 16/ 57 (28.1%) | NET=  +8
+  scala_pos_l00      | Wins= 25/ 93 ( 26.9%) | Losses= 18/ 57 (31.6%) | NET=  +7
+  scala_top40_l25    | Wins= 21/ 93 ( 22.6%) | Losses=  9/ 57 (15.8%) | NET= +12
+  nll_top40_l00      | Wins= 26/ 93 ( 28.0%) | Losses=  6/ 57 (10.5%) | NET= +20
+  hybrid_top40_l00   | Wins= 25/ 93 ( 26.9%) | Losses= 13/ 57 (22.8%) | NET= +12
+  gt_subspan_l00     | Wins= 42/ 93 ( 45.2%) | Losses=  7/ 57 (12.3%) | NET= +35
+
+--- [Part C] Fixed EA-CF + MLP-Cascade Separation (Good=26 vs Bad=27, TotalSwitches=77) ---
+  -KL(P_full||P_iso) [moderate KL = good]              | Good= 1.321 | Bad= 1.726 | AUROC= 73.65%
+  -H(P_iso) [low iso entropy = good]                   | Good= 1.716 | Bad= 2.019 | AUROC= 57.98%
+  -dH = H(P_full)-H(P_iso) [no entropy surge = good]   | Good= 0.439 | Bad= 0.734 | AUROC= 58.83%
+  max P_iso [confident iso = good]                     | Good= 0.521 | Bad= 0.539 | AUROC= 47.01%
+  margin(P_iso) [sharp iso = good]                     | Good= 0.315 | Bad= 0.390 | AUROC= 41.31%
+  H(P_full) [uncertain full = good]                    | Good= 1.277 | Bad= 1.285 | AUROC= 46.01%
+  MLP Cascade Drop Ratio [MLP collapsed = good]        | Good=-0.006 | Bad= 0.204 | AUROC= 32.91%
+  MLP Cascade Drop [dM_van - dM_iso]                   | Good= 0.116 | Bad= 0.534 | AUROC= 31.62%
+  Attn Drop [dA_van - dA_iso]                          | Good= 0.813 | Bad= 0.607 | AUROC= 32.76%
+
+Saved Diag 2 results to /home/jingyue/icml2027/projects/steering-agent/results/attn_mlp_method_dev/inj_llama32_3b/diag2_summary.json
+DONE_DIAG2_ipi_llama32_3b

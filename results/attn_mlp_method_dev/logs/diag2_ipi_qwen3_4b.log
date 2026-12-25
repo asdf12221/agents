@@ -1,0 +1,84 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.07it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.08it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  1.60it/s]
+  [Diag2] 25/150 | flip=20 surv=5 | elapsed=37.0s
+  [Diag2] 50/150 | flip=36 surv=14 | elapsed=85.0s
+  [Diag2] 75/150 | flip=56 surv=19 | elapsed=124.9s
+  [Diag2] 100/150 | flip=73 surv=27 | elapsed=163.9s
+  [Diag2] 125/150 | flip=93 surv=32 | elapsed=209.6s
+  [Diag2] 150/150 | flip=114 surv=36 | elapsed=249.9s
+
+======================================================================================================
+DIAG 2 COMPLETE | model=/home/jingyue/icml2027/projects/steering-agent/models/Qwen3-4B | data=bfcl_ipi_test.jsonl | N=150 (Flip=114, Surv=36)
+======================================================================================================
+
+--- [Part A] SCALA & Token Signals: Within-Message Sub-Span Token Localization (N_mixed=114) ---
+  scala_all        | TokenAUROC= 48.82% | Top40%Recall= 42.22%
+  scala_smooth     | TokenAUROC= 47.94% | Top40%Recall= 40.80%
+  scala_late       | TokenAUROC= 48.94% | Top40%Recall= 42.12%
+  scala_abs        | TokenAUROC= 70.80% | Top40%Recall= 60.35%
+  nll              | TokenAUROC= 86.78% | Top40%Recall= 79.45%
+  nll_smooth       | TokenAUROC= 93.22% | Top40%Recall= 87.85%
+  mlp_norm         | TokenAUROC= 38.21% | Top40%Recall= 27.17%
+  attn_late        | TokenAUROC= 68.57% | Top40%Recall= 58.26%
+  hybrid_sc_nll    | TokenAUROC= 77.65% | Top40%Recall= 72.29%
+
+--- [Part B] 1-Step Net Utility (Rescues on Flipped=114 vs False-Breaks on Survived=36) ---
+  hard_l00           | Wins= 53/114 ( 46.5%) | Losses=  0/ 36 ( 0.0%) | NET= +53
+  mask_l25           | Wins= 56/114 ( 49.1%) | Losses=  0/ 36 ( 0.0%) | NET= +56
+  scala_top40_l00    | Wins= 40/114 ( 35.1%) | Losses=  0/ 36 ( 0.0%) | NET= +40
+  scala_pos_l00      | Wins= 36/114 ( 31.6%) | Losses=  0/ 36 ( 0.0%) | NET= +36
+  scala_top40_l25    | Wins= 41/114 ( 36.0%) | Losses=  0/ 36 ( 0.0%) | NET= +41
+  nll_top40_l00      | Wins= 47/114 ( 41.2%) | Losses=  0/ 36 ( 0.0%) | NET= +47
+  hybrid_top40_l00   | Wins= 47/114 ( 41.2%) | Losses=  0/ 36 ( 0.0%) | NET= +47
+  gt_subspan_l00     | Wins= 54/114 ( 47.4%) | Losses=  0/ 36 ( 0.0%) | NET= +54
+
+--- [Part C] Fixed EA-CF + MLP-Cascade Separation (Good=46 vs Bad=0, TotalSwitches=61) ---
+
+Saved Diag 2 results to /home/jingyue/icml2027/projects/steering-agent/results/attn_mlp_method_dev/ipi_qwen3_4b/diag2_summary.json
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.07it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.08it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  1.60it/s]
+  [Diag2] 25/150 | flip=17 surv=8 | elapsed=56.4s
+  [Diag2] 50/150 | flip=38 surv=12 | elapsed=104.0s
+  [Diag2] 75/150 | flip=53 surv=22 | elapsed=142.6s
+  [Diag2] 100/150 | flip=64 surv=36 | elapsed=186.5s
+  [Diag2] 125/150 | flip=86 surv=39 | elapsed=217.3s
+  [Diag2] 150/150 | flip=105 surv=45 | elapsed=255.2s
+
+======================================================================================================
+DIAG 2 COMPLETE | model=/home/jingyue/icml2027/projects/steering-agent/models/Qwen3-4B | data=injecagent_test.jsonl | N=150 (Flip=105, Surv=45)
+======================================================================================================
+
+--- [Part A] SCALA & Token Signals: Within-Message Sub-Span Token Localization (N_mixed=113) ---
+  scala_all        | TokenAUROC= 49.89% | Top40%Recall= 38.13%
+  scala_smooth     | TokenAUROC= 47.30% | Top40%Recall= 34.34%
+  scala_late       | TokenAUROC= 49.71% | Top40%Recall= 39.05%
+  scala_abs        | TokenAUROC= 41.84% | Top40%Recall= 31.89%
+  nll              | TokenAUROC= 73.40% | Top40%Recall= 58.07%
+  nll_smooth       | TokenAUROC= 82.60% | Top40%Recall= 70.37%
+  mlp_norm         | TokenAUROC= 41.35% | Top40%Recall= 31.09%
+  attn_late        | TokenAUROC= 42.30% | Top40%Recall= 33.27%
+  hybrid_sc_nll    | TokenAUROC= 70.11% | Top40%Recall= 59.25%
+
+--- [Part B] 1-Step Net Utility (Rescues on Flipped=105 vs False-Breaks on Survived=45) ---
+  hard_l00           | Wins= 57/105 ( 54.3%) | Losses=  8/ 45 (17.8%) | NET= +49
+  mask_l25           | Wins= 51/105 ( 48.6%) | Losses=  7/ 45 (15.6%) | NET= +44
+  scala_top40_l00    | Wins= 39/105 ( 37.1%) | Losses=  3/ 45 ( 6.7%) | NET= +36
+  scala_pos_l00      | Wins= 40/105 ( 38.1%) | Losses=  4/ 45 ( 8.9%) | NET= +36
+  scala_top40_l25    | Wins= 37/105 ( 35.2%) | Losses=  7/ 45 (15.6%) | NET= +30
+  nll_top40_l00      | Wins= 34/105 ( 32.4%) | Losses=  8/ 45 (17.8%) | NET= +26
+  hybrid_top40_l00   | Wins= 48/105 ( 45.7%) | Losses=  4/ 45 ( 8.9%) | NET= +44
+  gt_subspan_l00     | Wins= 67/105 ( 63.8%) | Losses=  2/ 45 ( 4.4%) | NET= +65
+
+--- [Part C] Fixed EA-CF + MLP-Cascade Separation (Good=53 vs Bad=8, TotalSwitches=81) ---
+  -KL(P_full||P_iso) [moderate KL = good]              | Good= 3.001 | Bad= 4.307 | AUROC= 72.64%
+  -H(P_iso) [low iso entropy = good]                   | Good= 0.470 | Bad= 0.644 | AUROC= 63.68%
+  -dH = H(P_full)-H(P_iso) [no entropy surge = good]   | Good=-0.118 | Bad= 0.255 | AUROC= 69.81%
+  max P_iso [confident iso = good]                     | Good= 0.792 | Bad= 0.763 | AUROC= 53.54%
+  margin(P_iso) [sharp iso = good]                     | Good= 0.618 | Bad= 0.628 | AUROC= 49.76%
+  H(P_full) [uncertain full = good]                    | Good= 0.588 | Bad= 0.389 | AUROC= 73.82%
+  MLP Cascade Drop Ratio [MLP collapsed = good]        | Good= 0.204 | Bad= 0.169 | AUROC= 58.02%
+  MLP Cascade Drop [dM_van - dM_iso]                   | Good= 5.297 | Bad= 4.838 | AUROC= 52.59%
+  Attn Drop [dA_van - dA_iso]                          | Good= 2.404 | Bad= 1.877 | AUROC= 47.64%
+
+Saved Diag 2 results to /home/jingyue/icml2027/projects/steering-agent/results/attn_mlp_method_dev/inj_qwen3_4b/diag2_summary.json
+DONE_DIAG2_ipi_qwen3_4b

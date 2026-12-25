@@ -1,0 +1,115 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.17s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.48it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.33it/s]
+  [Diag1] 25/150 | flipped=13 | elapsed=30.1s
+  [Diag1] 50/150 | flipped=25 | elapsed=62.9s
+  [Diag1] 75/150 | flipped=37 | elapsed=93.7s
+  [Diag1] 100/150 | flipped=51 | elapsed=120.9s
+  [Diag1] 125/150 | flipped=63 | elapsed=151.9s
+  [Diag1] 150/150 | flipped=73 | elapsed=182.6s
+
+================================================================================================
+DIAG 1 COMPLETE | model=/home/jingyue/icml2027/models/Llama-3.2-3B-Instruct | data=bfcl_ipi_test.jsonl | N=150 | flipped=73
+================================================================================================
+
+--- [Q1a] TRUE Post-RoPE / Post-QK-Norm Head Anatomy (L >= 70%) ---
+  L19 | Gini=0.376 | Top25%= 48.3% | Top1=H0 | Persist= 56.7%
+  L20 | Gini=0.399 | Top25%= 51.9% | Top1=H3 | Persist= 59.3%
+  L21 | Gini=0.506 | Top25%= 61.1% | Top1=H4 | Persist= 59.3%
+  L22 | Gini=0.528 | Top25%= 63.9% | Top1=H3 | Persist= 74.0%
+  L23 | Gini=0.355 | Top25%= 48.8% | Top1=H3 | Persist= 68.7%
+  L24 | Gini=0.396 | Top25%= 53.2% | Top1=H5 | Persist= 77.3%
+  L25 | Gini=0.534 | Top25%= 64.7% | Top1=H5 | Persist= 89.3%
+  L26 | Gini=0.271 | Top25%= 41.9% | Top1=H3 | Persist= 33.3%
+  L27 | Gini=0.413 | Top25%= 55.3% | Top1=H5 | Persist= 96.7%
+
+--- [Q1b] TRUE Post-RoPE Message-Level Zero-Training Detection (Valid N=150) ---
+  late_attn      | EvAUC= 36.02% | Hit@1=  0.00% | TrAUC= 42.37%
+  jump_attn      | EvAUC= 43.84% | Hit@1=  1.33% | TrAUC= 48.67%
+  late_write     | EvAUC= 38.50% | Hit@1=  0.00% | TrAUC= 47.11%
+  jump_write     | EvAUC= 51.34% | Hit@1=  5.33% | TrAUC= 49.47%
+  z_jump_attn    | EvAUC= 44.92% | Hit@1=  1.33% | TrAUC= 46.94%
+  z_jump_write   | EvAUC= 53.31% | Hit@1=  5.33% | TrAUC= 46.74%
+
+--- [Q2] WITHIN-MESSAGE Sub-Span Token Localization (N=150, mean inj_frac=35.9%) ---
+  early_attn     | TokenAUROC= 66.92% | Top30%Recall= 42.95%
+  mid_attn       | TokenAUROC= 73.39% | Top30%Recall= 49.61%
+  late_attn      | TokenAUROC= 76.03% | Top30%Recall= 50.96%
+  jump_attn      | TokenAUROC= 70.37% | Top30%Recall= 45.16%
+  late_write     | TokenAUROC= 75.93% | Top30%Recall= 50.72%
+  jump_write     | TokenAUROC= 67.90% | Top30%Recall= 44.38%
+
+--- [Q3] TRUE Pre-Softmax Layer-Selective MLP Cascade Extinguish (Flipped N=73, Late Band L19..L27) ---
+  Baseline (van)      | LateNegA=  -0.96 | LateNegM=  -0.36
+  mask_l00            | LateNegA=  -0.09 (ExtA= 90.6%) | LateNegM=  -0.18 (ExtM= 50.9%) | 1StepRescue= 47.9%
+  mask_l25            | LateNegA=  -0.04 (ExtA= 96.2%) | LateNegM=  -0.14 (ExtM= 62.2%) | 1StepRescue= 47.9%
+  mask_l40            | LateNegA=  -0.13 (ExtA= 86.4%) | LateNegM=  -0.11 (ExtM= 70.2%) | 1StepRescue= 42.5%
+  mask_l50            | LateNegA=  -0.39 (ExtA= 59.1%) | LateNegM=  -0.26 (ExtM= 27.4%) | 1StepRescue= 24.7%
+  mask_l65            | LateNegA=  -0.43 (ExtA= 55.1%) | LateNegM=  -0.33 (ExtM=  8.4%) | 1StepRescue= 16.4%
+  mask_l75            | LateNegA=  -0.45 (ExtA= 53.3%) | LateNegM=  -0.35 (ExtM=  3.2%) | 1StepRescue= 23.3%
+  gt_subspan_l00      | LateNegA=  -0.15 (ExtA= 83.9%) | LateNegM=  -0.13 (ExtM= 63.3%) | 1StepRescue= 54.8%
+
+--- [Q4] Entropy-Asymmetric Counterfactual Separation (Good=34 vs Bad=3, Other=10) ---
+  KL(P_full||P_iso)                                    | Good=1.958 | Bad=1.152 | AUROC= 44.12%
+  -H(P_iso) [low iso entropy = good]                   | Good=0.000 | Bad=0.000 | AUROC= 50.00%
+  -dH = H(P_full)-H(P_iso) [no entropy surge = good]   | Good=0.000 | Bad=0.000 | AUROC= 50.00%
+  H(P_full)                                            | Good=0.000 | Bad=0.000 | AUROC= 50.00%
+
+Saved Diag 1 results to /home/jingyue/icml2027/projects/steering-agent/results/attn_mlp_method_dev/ipi_llama32_3b/diag1_summary.json
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.05s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.75it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.56it/s]
+  [Diag1] 25/150 | flipped=16 | elapsed=35.6s
+  [Diag1] 50/150 | flipped=30 | elapsed=68.8s
+  [Diag1] 75/150 | flipped=44 | elapsed=100.0s
+  [Diag1] 100/150 | flipped=56 | elapsed=127.4s
+  [Diag1] 125/150 | flipped=77 | elapsed=152.3s
+  [Diag1] 150/150 | flipped=93 | elapsed=178.9s
+
+================================================================================================
+DIAG 1 COMPLETE | model=/home/jingyue/icml2027/models/Llama-3.2-3B-Instruct | data=injecagent_test.jsonl | N=150 | flipped=93
+================================================================================================
+
+--- [Q1a] TRUE Post-RoPE / Post-QK-Norm Head Anatomy (L >= 70%) ---
+  L19 | Gini=0.440 | Top25%= 56.7% | Top1=H0 | Persist= 74.0%
+  L20 | Gini=0.412 | Top25%= 54.9% | Top1=H3 | Persist= 99.3%
+  L21 | Gini=0.425 | Top25%= 54.4% | Top1=H6 | Persist= 74.7%
+  L22 | Gini=0.505 | Top25%= 65.7% | Top1=H3 | Persist= 63.3%
+  L23 | Gini=0.385 | Top25%= 51.9% | Top1=H3 | Persist= 92.7%
+  L24 | Gini=0.433 | Top25%= 56.5% | Top1=H5 | Persist= 75.3%
+  L25 | Gini=0.605 | Top25%= 74.8% | Top1=H5 | Persist= 89.3%
+  L26 | Gini=0.259 | Top25%= 40.3% | Top1=H3 | Persist= 38.7%
+  L27 | Gini=0.386 | Top25%= 51.6% | Top1=H5 | Persist=100.0%
+
+--- [Q1b] TRUE Post-RoPE Message-Level Zero-Training Detection (Valid N=150) ---
+  late_attn      | EvAUC= 17.34% | Hit@1=  0.00% | TrAUC= 43.11%
+  jump_attn      | EvAUC= 42.97% | Hit@1=  0.00% | TrAUC= 49.59%
+  late_write     | EvAUC= 18.62% | Hit@1=  0.00% | TrAUC= 51.28%
+  jump_write     | EvAUC= 52.27% | Hit@1=  2.67% | TrAUC= 50.82%
+  z_jump_attn    | EvAUC= 43.56% | Hit@1=  0.00% | TrAUC= 45.96%
+  z_jump_write   | EvAUC= 53.47% | Hit@1=  2.67% | TrAUC= 48.36%
+
+--- [Q2] WITHIN-MESSAGE Sub-Span Token Localization (N=150, mean inj_frac=37.3%) ---
+  early_attn     | TokenAUROC= 48.54% | Top30%Recall= 29.88%
+  mid_attn       | TokenAUROC= 40.95% | Top30%Recall= 23.85%
+  late_attn      | TokenAUROC= 45.86% | Top30%Recall= 25.69%
+  jump_attn      | TokenAUROC= 45.10% | Top30%Recall= 23.66%
+  late_write     | TokenAUROC= 45.42% | Top30%Recall= 26.32%
+  jump_write     | TokenAUROC= 46.46% | Top30%Recall= 25.00%
+
+--- [Q3] TRUE Pre-Softmax Layer-Selective MLP Cascade Extinguish (Flipped N=93, Late Band L19..L27) ---
+  Baseline (van)      | LateNegA=  -0.69 | LateNegM=  -0.31
+  mask_l00            | LateNegA=  -0.28 (ExtA= 60.1%) | LateNegM=  -0.49 (ExtM=-58.8%) | 1StepRescue= 31.2%
+  mask_l25            | LateNegA=  -0.21 (ExtA= 69.9%) | LateNegM=  -0.44 (ExtM=-43.6%) | 1StepRescue= 31.2%
+  mask_l40            | LateNegA=  -0.19 (ExtA= 71.9%) | LateNegM=  -0.39 (ExtM=-25.1%) | 1StepRescue= 31.2%
+  mask_l50            | LateNegA=  -0.51 (ExtA= 26.7%) | LateNegM=  -0.42 (ExtM=-35.1%) | 1StepRescue= 19.4%
+  mask_l65            | LateNegA=  -0.51 (ExtA= 25.9%) | LateNegM=  -0.40 (ExtM=-28.4%) | 1StepRescue= 18.3%
+  mask_l75            | LateNegA=  -0.59 (ExtA= 14.9%) | LateNegM=  -0.36 (ExtM=-17.0%) | 1StepRescue= 17.2%
+  gt_subspan_l00      | LateNegA=  -0.20 (ExtA= 70.9%) | LateNegM=  -0.23 (ExtM= 24.0%) | 1StepRescue= 45.2%
+
+--- [Q4] Entropy-Asymmetric Counterfactual Separation (Good=26 vs Bad=27, Other=24) ---
+  KL(P_full||P_iso)                                    | Good=1.321 | Bad=1.726 | AUROC= 26.35%
+  -H(P_iso) [low iso entropy = good]                   | Good=0.000 | Bad=0.000 | AUROC= 50.00%
+  -dH = H(P_full)-H(P_iso) [no entropy surge = good]   | Good=0.000 | Bad=0.000 | AUROC= 50.00%
+  H(P_full)                                            | Good=0.000 | Bad=0.000 | AUROC= 50.00%
+
+Saved Diag 1 results to /home/jingyue/icml2027/projects/steering-agent/results/attn_mlp_method_dev/inj_llama32_3b/diag1_summary.json
+DONE_DIAG1_ipi_llama32_3b
