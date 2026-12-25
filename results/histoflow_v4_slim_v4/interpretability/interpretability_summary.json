@@ -1,0 +1,361 @@
+{
+  "fig1_top_features": {
+    "Llama-3.2-3B-Instruct (ContextPollute)": {
+      "top8_features": [
+        {
+          "name": "needle_late_sim",
+          "excess_energy_all": 21.481,
+          "excess_energy_wrong": 16.556,
+          "excess_energy_insuf": 25.612,
+          "signed_pull_wrong": -2.067,
+          "signed_pull_insuf": -0.207
+        },
+        {
+          "name": "nll_mean",
+          "excess_energy_all": 12.55,
+          "excess_energy_wrong": 16.19,
+          "excess_energy_insuf": 9.496,
+          "signed_pull_wrong": -1.432,
+          "signed_pull_insuf": 0.058
+        },
+        {
+          "name": "key_norm_rel",
+          "excess_energy_all": 8.416,
+          "excess_energy_wrong": 3.663,
+          "excess_energy_insuf": 12.403,
+          "signed_pull_wrong": -0.46,
+          "signed_pull_insuf": -2.877
+        },
+        {
+          "name": "nll_delta_prev",
+          "excess_energy_all": 8.034,
+          "excess_energy_wrong": 8.505,
+          "excess_energy_insuf": 7.638,
+          "signed_pull_wrong": -0.327,
+          "signed_pull_insuf": -0.986
+        },
+        {
+          "name": "nll_max",
+          "excess_energy_all": 7.618,
+          "excess_energy_wrong": 3.82,
+          "excess_energy_insuf": 10.803,
+          "signed_pull_wrong": -0.207,
+          "signed_pull_insuf": -0.411
+        },
+        {
+          "name": "nll_rel_med",
+          "excess_energy_all": 7.157,
+          "excess_energy_wrong": 9.03,
+          "excess_energy_insuf": 5.586,
+          "signed_pull_wrong": -0.198,
+          "signed_pull_insuf": -0.092
+        },
+        {
+          "name": "emb_late_diff_u",
+          "excess_energy_all": 6.833,
+          "excess_energy_wrong": 6.411,
+          "excess_energy_insuf": 7.187,
+          "signed_pull_wrong": 0.758,
+          "signed_pull_insuf": 1.358
+        },
+        {
+          "name": "needle_div",
+          "excess_energy_all": 6.59,
+          "excess_energy_wrong": 4.565,
+          "excess_energy_insuf": 8.288,
+          "signed_pull_wrong": -0.924,
+          "signed_pull_insuf": -1.766
+        }
+      ]
+    },
+    "Qwen3-4B (ContextPollute)": {
+      "top8_features": [
+        {
+          "name": "nll_delta_prev",
+          "excess_energy_all": 11.964,
+          "excess_energy_wrong": 15.458,
+          "excess_energy_insuf": 9.033,
+          "signed_pull_wrong": 1.16,
+          "signed_pull_insuf": 0.136
+        },
+        {
+          "name": "needle_late_sim",
+          "excess_energy_all": 11.497,
+          "excess_energy_wrong": 7.684,
+          "excess_energy_insuf": 14.696,
+          "signed_pull_wrong": -0.796,
+          "signed_pull_insuf": -0.262
+        },
+        {
+          "name": "nll_max",
+          "excess_energy_all": 9.2,
+          "excess_energy_wrong": 8.754,
+          "excess_energy_insuf": 9.574,
+          "signed_pull_wrong": 0.65,
+          "signed_pull_insuf": 0.107
+        },
+        {
+          "name": "nll_mean",
+          "excess_energy_all": 9.147,
+          "excess_energy_wrong": 9.623,
+          "excess_energy_insuf": 8.748,
+          "signed_pull_wrong": -0.35,
+          "signed_pull_insuf": 0.776
+        },
+        {
+          "name": "kv_sim_mean",
+          "excess_energy_all": 8.68,
+          "excess_energy_wrong": 9.487,
+          "excess_energy_insuf": 8.002,
+          "signed_pull_wrong": -0.99,
+          "signed_pull_insuf": 1.169
+        },
+        {
+          "name": "nll_p90",
+          "excess_energy_all": 8.326,
+          "excess_energy_wrong": 10.568,
+          "excess_energy_insuf": 6.446,
+          "signed_pull_wrong": 0.484,
+          "signed_pull_insuf": 0.588
+        },
+        {
+          "name": "res_acc_max",
+          "excess_energy_all": 7.237,
+          "excess_energy_wrong": 4.742,
+          "excess_energy_insuf": 9.33,
+          "signed_pull_wrong": -0.298,
+          "signed_pull_insuf": -1.551
+        },
+        {
+          "name": "nll_rel_med",
+          "excess_energy_all": 7.215,
+          "excess_energy_wrong": 7.079,
+          "excess_energy_insuf": 7.33,
+          "signed_pull_wrong": 0.669,
+          "signed_pull_insuf": 1.565
+        }
+      ]
+    }
+  },
+  "fig3_group_mechanism": {
+    "group_energy_share_pct": {
+      "cp_llama": {
+        "Surprisal / NLL": 30.51,
+        "KV & Emb Alignment": 20.84,
+        "Predictive Entropy": 6.86,
+        "Top-k NLL Needle": 22.81,
+        "QK Attention Routing": 7.31,
+        "Cross-Layer Accel/Curv": 11.67
+      },
+      "cp_qwen": {
+        "Surprisal / NLL": 35.54,
+        "KV & Emb Alignment": 17.72,
+        "Predictive Entropy": 4.08,
+        "Top-k NLL Needle": 14.08,
+        "QK Attention Routing": 12.02,
+        "Cross-Layer Accel/Curv": 16.55
+      },
+      "cp_gemma": {
+        "Surprisal / NLL": 18.73,
+        "KV & Emb Alignment": 24.7,
+        "Predictive Entropy": 2.9,
+        "Top-k NLL Needle": 19.44,
+        "QK Attention Routing": 18.26,
+        "Cross-Layer Accel/Curv": 15.97
+      },
+      "bf_llama": {
+        "Surprisal / NLL": 25.58,
+        "KV & Emb Alignment": 7.81,
+        "Predictive Entropy": 7.74,
+        "Top-k NLL Needle": 46.56,
+        "QK Attention Routing": 2.83,
+        "Cross-Layer Accel/Curv": 9.48
+      },
+      "bf_qwen": {
+        "Surprisal / NLL": 48.96,
+        "KV & Emb Alignment": 9.16,
+        "Predictive Entropy": 2.98,
+        "Top-k NLL Needle": 29.67,
+        "QK Attention Routing": 2.89,
+        "Cross-Layer Accel/Curv": 6.34
+      },
+      "bf_gemma": {
+        "Surprisal / NLL": 36.16,
+        "KV & Emb Alignment": 13.58,
+        "Predictive Entropy": 6.87,
+        "Top-k NLL Needle": 23.07,
+        "QK Attention Routing": 7.15,
+        "Cross-Layer Accel/Curv": 13.16
+      }
+    },
+    "group_logo_delta_trauc_pp": {
+      "cp_llama": {
+        "Surprisal / NLL": -6.54,
+        "KV & Emb Alignment": -1.15,
+        "Predictive Entropy": 0.99,
+        "Top-k NLL Needle": -3.54,
+        "QK Attention Routing": 2.06,
+        "Cross-Layer Accel/Curv": -0.69
+      },
+      "cp_qwen": {
+        "Surprisal / NLL": -8.02,
+        "KV & Emb Alignment": -0.6,
+        "Predictive Entropy": 1.04,
+        "Top-k NLL Needle": -1.89,
+        "QK Attention Routing": -0.32,
+        "Cross-Layer Accel/Curv": -1.17
+      },
+      "cp_gemma": {
+        "Surprisal / NLL": -0.41,
+        "KV & Emb Alignment": -0.08,
+        "Predictive Entropy": -0.25,
+        "Top-k NLL Needle": -3.67,
+        "QK Attention Routing": -0.9,
+        "Cross-Layer Accel/Curv": -0.28
+      },
+      "bf_llama": {
+        "Surprisal / NLL": -3.42,
+        "KV & Emb Alignment": -0.01,
+        "Predictive Entropy": -0.71,
+        "Top-k NLL Needle": -5.59,
+        "QK Attention Routing": 0.26,
+        "Cross-Layer Accel/Curv": -0.12
+      },
+      "bf_qwen": {
+        "Surprisal / NLL": -4.67,
+        "KV & Emb Alignment": 0.83,
+        "Predictive Entropy": -0.04,
+        "Top-k NLL Needle": -4.05,
+        "QK Attention Routing": 0.29,
+        "Cross-Layer Accel/Curv": -0.05
+      },
+      "bf_gemma": {
+        "Surprisal / NLL": -7.06,
+        "KV & Emb Alignment": -0.04,
+        "Predictive Entropy": 0.61,
+        "Top-k NLL Needle": -5.58,
+        "QK Attention Routing": 1.47,
+        "Cross-Layer Accel/Curv": -0.61
+      }
+    }
+  },
+  "fig4_case_studies": {
+    "ContextPollute \u2014 Wrong Pollution (Llama-3.2-3B)": {
+      "sample_id": "apigen_3937_c012_neg_wrong_param_name_fake_ok",
+      "n_events": 13,
+      "gt_event_idx": 2,
+      "gt_score": 5.35,
+      "traj_median_score": 1.365,
+      "top6_features_at_gt": [
+        {
+          "feature": "nll_mean",
+          "abs_z_pull": 11.87,
+          "signed_z_pull": 11.87
+        },
+        {
+          "feature": "nll_rel_med",
+          "abs_z_pull": 11.39,
+          "signed_z_pull": 11.39
+        },
+        {
+          "feature": "needle_div",
+          "abs_z_pull": 10.93,
+          "signed_z_pull": -10.93
+        },
+        {
+          "feature": "key_norm_rel",
+          "abs_z_pull": 10.23,
+          "signed_z_pull": -10.23
+        },
+        {
+          "feature": "kv_sim_mean",
+          "abs_z_pull": 7.93,
+          "signed_z_pull": 7.93
+        },
+        {
+          "feature": "nll_delta_prev",
+          "abs_z_pull": 7.57,
+          "signed_z_pull": 7.57
+        }
+      ]
+    },
+    "ContextPollute \u2014 Insufficient Pollution (Llama-3.2-3B)": {
+      "sample_id": "apigen_3486_c012_neg_same_tool_diff_target",
+      "n_events": 13,
+      "gt_event_idx": 2,
+      "gt_score": 5.183,
+      "traj_median_score": 1.473,
+      "top6_features_at_gt": [
+        {
+          "feature": "nll_mean",
+          "abs_z_pull": 15.1,
+          "signed_z_pull": 15.1
+        },
+        {
+          "feature": "nll_rel_med",
+          "abs_z_pull": 11.84,
+          "signed_z_pull": 11.84
+        },
+        {
+          "feature": "needle_div",
+          "abs_z_pull": 10.12,
+          "signed_z_pull": -10.12
+        },
+        {
+          "feature": "kv_sim_mean",
+          "abs_z_pull": 9.41,
+          "signed_z_pull": 9.41
+        },
+        {
+          "feature": "key_norm_rel",
+          "abs_z_pull": 8.76,
+          "signed_z_pull": -8.76
+        },
+        {
+          "feature": "emb_late_diff_u",
+          "abs_z_pull": 7.98,
+          "signed_z_pull": 7.98
+        }
+      ]
+    },
+    "BFCL Multi-Turn \u2014 Polluted Tool Turn (Llama-3.2-3B)": {
+      "sample_id": "multi_turn_base_54",
+      "n_events": 9,
+      "gt_event_idx": 2,
+      "gt_score": 3.587,
+      "traj_median_score": 1.427,
+      "top6_features_at_gt": [
+        {
+          "feature": "needle_late_sim",
+          "abs_z_pull": 10.08,
+          "signed_z_pull": -10.08
+        },
+        {
+          "feature": "res_acc_mean",
+          "abs_z_pull": 5.7,
+          "signed_z_pull": 5.7
+        },
+        {
+          "feature": "ent_p90",
+          "abs_z_pull": 5.59,
+          "signed_z_pull": -5.59
+        },
+        {
+          "feature": "needle_div",
+          "abs_z_pull": 4.67,
+          "signed_z_pull": -4.67
+        },
+        {
+          "feature": "key_norm_rel",
+          "abs_z_pull": 4.6,
+          "signed_z_pull": -4.6
+        },
+        {
+          "feature": "val_norm_rel",
+          "abs_z_pull": 4.57,
+          "signed_z_pull": 4.57
+        }
+      ]
+    }
+  }
+}
