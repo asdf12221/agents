@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from copy import deepcopy
 from dataclasses import dataclass
-from typing import NamedTuple
+from typing import NamedTuple, Optional
 
 import torch
 
@@ -18,7 +18,7 @@ class Span(NamedTuple):
 class Arm:
     name: str
     # None skips replay. 'zero' runs a matched numerical control.
-    replay: str | None
+    replay: Optional[str]
     decode: str
 
 
