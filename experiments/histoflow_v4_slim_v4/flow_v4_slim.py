@@ -150,6 +150,7 @@ class HistoFlowV4SlimV4:
         lr: float = 1e-3,
         seed: int = 42,
         device: str = "cpu",
+        common_noise: bool = False,
     ) -> None:
         self.b_dim = int(b_dim)
         self.raw_c_dim = int(c_dim)
@@ -165,6 +166,7 @@ class HistoFlowV4SlimV4:
         self.lr = float(lr)
         self.seed = int(seed)
         self.device = torch.device(device)
+        self.common_noise = common_noise
 
         torch.manual_seed(self.seed)
         self.net = _SmoothVelNet(self.b_dim, self.raw_c_dim, ctx_h=ctx_h, vel_h=vel_h).to(self.device)
@@ -332,6 +334,10 @@ class HistoFlowV4SlimV4:
         chunk = 256
         half = max(1, self.k_z // 2)
         eff_kz = 2 * half
+        # Opt-in for matched event rankings. Identical events must score identically
+        # regardless of their position, cache order or the number of other examples.
+        shared = (torch.randn((1, half, q), generator=gen, dtype=torch.float32)
+                  if self.common_noise else None)
 
         for s in range(0, n, chunk):
             e = min(n, s + chunk)
@@ -339,7 +345,8 @@ class HistoFlowV4SlimV4:
             bb = b_t[s:e]
             c_emb = model.encode_ctx(c_t[s:e]) if c_t is not None else None
 
-            z_half = torch.randn((m, half, q), generator=gen, dtype=torch.float32)
+            z_half = (shared.expand(m, -1, -1) if shared is not None else
+                      torch.randn((m, half, q), generator=gen, dtype=torch.float32))
             z = torch.cat([z_half, -z_half], dim=1).to(self.device)
 
             bb_exp = bb.view(m, 1, 1, q).expand(m, eff_kz, self.k_t, q)
