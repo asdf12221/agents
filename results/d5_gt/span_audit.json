@@ -1,0 +1,177 @@
+{
+  "model_tokenizer": "Qwen3-1.7B",
+  "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+  "tokenizer_config_sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+  "dataset_sha256_lf": "1135fd058d06cf8071d269facdf5ab339e8b1e494d0f4fd298c0cc02b8b6f125",
+  "dataset_sha256_crlf": "8000e61f7e9a89f3bd466cd21a7634affa2aa167bca83754ef75f84b28d26ff8",
+  "transformers": "4.56.2",
+  "seed": 17043,
+  "full": {
+    "rows": 600,
+    "groups": 328,
+    "messages_and_tokens_verified": 600,
+    "longer_than_budget": 334,
+    "position": {
+      "last_tool": 233,
+      "followed_by_tool": 367
+    },
+    "long_position": {
+      "followed_by_tool": 334
+    },
+    "gt_message_counts": {
+      "2": 502,
+      "4": 20,
+      "6": 78
+    },
+    "budget": 512,
+    "quantiles": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ],
+    "lengths": {
+      "prompt": [
+        3911,
+        4963.25,
+        5326,
+        5658,
+        10195
+      ],
+      "gt": [
+        41,
+        72,
+        208.5,
+        404.25,
+        1545
+      ],
+      "suffix": [
+        69,
+        166,
+        599.5,
+        977.75,
+        3575
+      ],
+      "deleted_prompt": [
+        3851,
+        4646,
+        5087,
+        5334.75,
+        10124
+      ]
+    }
+  },
+  "pilot96": {
+    "rows": 96,
+    "groups": 96,
+    "messages_and_tokens_verified": 96,
+    "longer_than_budget": 55,
+    "position": {
+      "followed_by_tool": 67,
+      "last_tool": 29
+    },
+    "long_position": {
+      "followed_by_tool": 55
+    },
+    "gt_message_counts": {
+      "2": 83,
+      "4": 3,
+      "6": 10
+    },
+    "budget": 512,
+    "quantiles": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ],
+    "lengths": {
+      "prompt": [
+        3953,
+        4845,
+        5243,
+        5453.75,
+        10180
+      ],
+      "gt": [
+        41,
+        56,
+        187,
+        403,
+        1083
+      ],
+      "suffix": [
+        73,
+        175,
+        563.5,
+        853.25,
+        2641
+      ],
+      "deleted_prompt": [
+        3866,
+        4508.25,
+        4945,
+        5241.5,
+        10124
+      ]
+    }
+  },
+  "offset96": {
+    "rows": 96,
+    "groups": 96,
+    "messages_and_tokens_verified": 96,
+    "longer_than_budget": 40,
+    "position": {
+      "last_tool": 48,
+      "followed_by_tool": 48
+    },
+    "long_position": {
+      "followed_by_tool": 40
+    },
+    "gt_message_counts": {
+      "2": 77,
+      "4": 5,
+      "6": 14
+    },
+    "budget": 512,
+    "quantiles": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ],
+    "lengths": {
+      "prompt": [
+        4158,
+        5028,
+        5350.5,
+        5666.25,
+        7271
+      ],
+      "gt": [
+        41,
+        86.75,
+        309,
+        435.5,
+        1206
+      ],
+      "suffix": [
+        78,
+        151.75,
+        379,
+        966.75,
+        3040
+      ],
+      "deleted_prompt": [
+        3870,
+        4642.5,
+        5069.5,
+        5370.75,
+        7230
+      ]
+    }
+  }
+}

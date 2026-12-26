@@ -1,5 +1,7 @@
 # 研究进度
 
+**分支 `exp/d5-gt-repair`**　用户单独研究定位器，本分支仅使用完整 GT 注入区间。检验逐头限制污染段读取量与相同预算下选择后缀重算位置。[输入审计](results/d5_gt/README.md)已通过 600/600 条。首批固定 96 个基础任务，重算位置主比较有 55 条超预算历史。[实验协议](experiments/d5_gt/README.md)已固定，实测待汇总。以下保留父分支和原主线记录。
+
 **分支 `exp/d5-replay-qk`**　沿用 [D5 初始探针](results/cp_mech_probe/REPORT_CP_D5_MECH.md) 和冻结的 D3，检验重算后恢复原始 Key 能否保留收益，以及按事件选老化幅度能否优于固定幅度。[实验协议与命令](experiments/d5_replay/README.md) 已就绪，真实模型结果待跑。以下保留原主线进度。
 
 **当前阶段为核对先导结果。** 已收到 [Qwen3 三个规模的报告](results/README.md)。Study 1–3 共用 24 个基础任务，来源移植仅有 8B。尚未完成独立的正式验证。
