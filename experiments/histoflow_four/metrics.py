@@ -74,7 +74,10 @@ def decision(scores, cal, alpha, mode, sid, indices):
 def evaluate(cal_scores, rows, pairs, args):
     cal = np.asarray([relative(z.max(1), args.aggregation).max() for z in cal_scores])
     results = []
-    for row, (x, y) in zip(rows, pairs, strict=True):
+    pairs = list(pairs)
+    if len(rows) != len(pairs):
+        raise ValueError("Mismatched rows and pairs lengths")
+    for row, (x, y) in zip(rows, pairs):
         a, b = [decision(z, cal, args.alpha, args.aggregation, row["sid"], row[k + "_pos"])
                 for k, z in (("clean", x), ("polluted", y))]
         truth = set(row["positive"])
@@ -140,8 +143,12 @@ def compare(replicates, refs, draws, seed):
         valid = [i for i, r in enumerate(rows) if r.get(metric) is not None]
         if not valid:
             continue
+        replicates = list(replicates)
+        refs = list(refs)
+        if len(replicates) != len(refs):
+            raise ValueError("Mismatched replicates and refs lengths")
         diffs = np.array([[a[i][metric] - b[i][metric] for i in valid]
-                          for a, b in zip(replicates, refs, strict=True)]).mean(0)
+                          for a, b in zip(replicates, refs)]).mean(0)
         _, index = np.unique([rows[i]["sid"] for i in valid], return_inverse=True)
         sums, sizes = np.bincount(index, weights=diffs), np.bincount(index)
         ci = None
