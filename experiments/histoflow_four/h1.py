@@ -116,24 +116,39 @@ class RoleScaler:
         return (x - self.center[roles]) / self.scale[roles]
 
 
+@dataclass
+class RoleMetric:
+    scaler: RoleScaler
+    covariance: np.ndarray
+
+    @classmethod
+    def fit(cls, fit_pull, fit_roles):
+        a = fit_pull.astype(np.float64)
+        scaler = RoleScaler.fit(a, fit_roles)
+        ref = np.clip(scaler.transform(a, fit_roles), -10, 10)
+        matrices = []
+        for role in range(len(ROLES)):
+            group = ref[fit_roles == role]
+            if len(group) < 8:
+                group = ref
+            cov = np.atleast_2d(np.cov(group, rowvar=False))
+            diag = np.diag(np.maximum(np.diag(cov), 1e-3))
+            matrices.append(.85 * cov + .15 * diag + 1e-3 * np.eye(a.shape[1]))
+        return cls(scaler, np.stack(matrices))
+
+    def score(self, pull, roles):
+        values = np.clip(self.scaler.transform(pull.astype(np.float64), roles), -10, 10)
+        out = np.empty(len(values))
+        for role in np.unique(roles):
+            z = values[roles == role]
+            quadratic = np.sum(np.linalg.solve(self.covariance[role], z.T).T * z, axis=1)
+            out[roles == role] = np.sqrt(np.maximum(quadratic, 0) / z.shape[1] + 1e-8)
+        return out
+
+
 def role_distance(fit_pull, fit_roles, pull, roles):
     """Regularized Mahalanobis distance of the signed conditional prediction error."""
-    a, b = fit_pull.astype(np.float64), pull.astype(np.float64)
-    scaler = RoleScaler.fit(a, fit_roles)
-    ref = np.clip(scaler.transform(a, fit_roles), -10, 10)
-    values = np.clip(scaler.transform(b, roles), -10, 10)
-    out = np.empty(len(b))
-    for role in np.unique(roles):
-        group = ref[fit_roles == role]
-        if len(group) < 8:
-            group = ref
-        cov = np.atleast_2d(np.cov(group, rowvar=False))
-        diag = np.diag(np.maximum(np.diag(cov), 1e-3))
-        cov = .85 * cov + .15 * diag + 1e-3 * np.eye(a.shape[1])
-        z = values[roles == role]
-        quadratic = np.sum(np.linalg.solve(cov, z.T).T * z, axis=1)
-        out[roles == role] = np.sqrt(np.maximum(quadratic, 0) / a.shape[1] + 1e-8)
-    return out
+    return RoleMetric.fit(fit_pull, fit_roles).score(pull, roles)
 
 
 def linear_errors(b, c, y, w):
@@ -180,23 +195,27 @@ class Histories:
             longest_message=self.split(lengths),
         )
 
-    def fit_score(self, variant, seed, args):
-        start = perf_counter()
+    def fit_model(self, variant, seed, args):
         b, c = self.design(self.train, variant)
-        y, w = self.design(self.views, variant)
         model = HistoFlowV4SlimV4(b.shape[1], c.shape[1], epochs=args.epochs, seed=seed,
                                   device=args.device, k_t=args.k_t, k_z=args.k_z, common_noise=True)
         losses = model.fit(b, c)
         if not np.isfinite(losses).all():
             raise ValueError("Invalid Flow loss")
         _, fit_pull = model.extract_residuals(b, c)
+        meta = dict(parameters=model.num_parameters(), fit_events=len(b), b_dim=b.shape[1],
+                    c_dim=c.shape[1], loss_first=losses[0], loss_last=losses[-1])
+        return model, RoleMetric.fit(fit_pull, self.train_role), meta
+
+    def fit_score(self, variant, seed, args):
+        start = perf_counter()
+        model, metric, meta = self.fit_model(variant, seed, args)
+        y, w = self.design(self.views, variant)
         unsigned, pull = model.extract_residuals(y, w)
-        scores = role_distance(fit_pull, self.train_role, pull, self.role)
+        scores = metric.score(pull, self.role)
         results = {variant: self.split(scores)}
         if variant == "link":
             l2 = model.score_from_residuals(unsigned, pull, "pull_l2")
             results["link_l2"] = self.split(l2)
-        meta = dict(parameters=model.num_parameters(), fit_events=len(b), b_dim=b.shape[1],
-                    c_dim=c.shape[1], seconds=round(perf_counter() - start, 3),
-                    loss_first=losses[0], loss_last=losses[-1])
+        meta["seconds"] = round(perf_counter() - start, 3)
         return results, meta

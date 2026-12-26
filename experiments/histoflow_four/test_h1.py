@@ -1,5 +1,7 @@
 """Offline checks for H1-Link. All feature data are synthetic."""
 from copy import deepcopy
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
@@ -8,6 +10,7 @@ import numpy as np
 import torch
 
 from .h1 import CALL, Events, FACTORS, Histories, VARIANTS
+from .h1_detector import Detector
 from .h1_eval import groups, split_inputs, subset_summary
 from .metrics import evaluate
 
@@ -122,6 +125,34 @@ class H1Test(unittest.TestCase):
         a = one.fit_score("link", 43, self.args)[0]["link"][0]
         b = two.fit_score("link", 43, self.args)[0]["link"][1]
         np.testing.assert_allclose(a, b, rtol=1e-5, atol=1e-5)
+
+    def test_single_history_export_matches_evaluation(self):
+        sig = dict(controlled=False, model="/data/test", layers=[1, 2, 3, 4], dtype="torch.float32",
+                   files={}, model_revision="local", plan_sha="demo", transformers="4.53.3",
+                   strip_templates=False)
+        self.args.seed = 82
+        cal = [history(i+60) for i in range(10)]
+        d = Detector.fit(self.train, cal, sig, self.args)
+        with TemporaryDirectory() as folder:
+            path = Path(folder)/"weights.npz"
+            d.save(path)
+            loaded = Detector.load(path)
+            with self.assertRaises(FileExistsError):
+                d.save(path)
+        with self.assertRaisesRegex(ValueError, "Incompatible"):
+            loaded.predict(self.a, signature=dict(sig, layers=[2, 3, 4, 5]))
+        with self.assertRaisesRegex(ValueError, "readout"):
+            loaded.predict(self.a, signature=dict(sig, controlled=True))
+        actual = loaded.predict(self.a, signature=sig, positions=list(range(10, 19)))
+        self.assertEqual(actual["message_index"], 10 + actual["top"])
+        scores = Histories(self.train, cal + [self.b, self.a]).fit_score(
+            "link", self.args.seed, self.args)[0]["link"]
+        case = dict(sid="", uid="u", kind="k", positive=[1], clean_pos=list(range(9)),
+                    polluted_pos=list(range(10, 19)), polluted={})
+        expected = evaluate(scores[:-2], [case], [scores[-2:]], self.args)[0]["polluted"]
+        self.assertEqual(actual["order"], expected["order"])
+        self.assertEqual(actual["flag"], expected["flag"])
+        np.testing.assert_allclose(actual["events"], expected["events"], atol=1e-4, rtol=1e-4)
 
     def test_equal_calibration_scores_never_trigger(self):
         s = np.ones((3, 1))
