@@ -15,6 +15,8 @@ from ..histoflow_v4_slim_v4.flow_v4_slim import HistoFlowV4SlimV4
 CALL = 4
 ROLES = ("user", "assistant", "tool", "other", "call")
 VARIANTS = ("link", "unlinked", "rotated", "link_peers", "no_length", "metadata")
+FACTORS = ("link", "rotated", "rotate_state", "rotate_text", "zero_state",
+           "no_length", "no_length_rotated")
 # One log-mass and one log-density together reveal log(sequence / span length).
 # Drop density at all four layers for the no-length sensitivity analysis.
 WITHOUT_LENGTH = [i for i in range(28) if i % 7 != 1]
@@ -56,14 +58,20 @@ class Events:
         return result
 
     def design(self, scaler, variant):
-        if variant not in VARIANTS:
+        if variant not in VARIANTS + FACTORS:
             raise ValueError("Unsupported H1 variant")
         z = scaler.transform(self.values, self.roles)
-        p = self.partners(rotate=(variant == "rotated"))
+        p = self.partners(rotate=variant in ("rotated", "no_length_rotated"))
         other = np.zeros_like(z)
         if variant != "unlinked":
             other[p >= 0] = z[p[p >= 0]]
-        if variant == "no_length":
+        if variant in ("rotate_state", "rotate_text"):
+            shift = self.partners(rotate=True)
+            cols = slice(0, 28) if variant == "rotate_state" else slice(28, 30)
+            other[p >= 0, cols] = z[shift[p >= 0], cols]
+        if variant == "zero_state":
+            other[:, :28] = 0.
+        if variant in ("no_length", "no_length_rotated"):
             target = z[:, WITHOUT_LENGTH]
             other = other[:, WITHOUT_LENGTH + [29]]
         elif variant == "metadata":

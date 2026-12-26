@@ -13,8 +13,8 @@ import torch
 from .arms import fit_score
 from .cache import checksums, dump, read_cache, version
 from .data import canonical, digest
-from .h1 import Histories, ROLES, VARIANTS
-from .metrics import compare, evaluate, summarize
+from .h1 import FACTORS, Histories, ROLES, VARIANTS
+from .metrics import compare, evaluate
 from .score import collapse, compatible, features, reports
 
 ERROR_KINDS = ("_neg_extra_param_error", "_neg_missing_required_error", "_neg_wrong_param_name_error")
@@ -117,7 +117,7 @@ def run(args):
     views += [features(r, k) for r in test for k in ("clean", "polluted")]
     histories = Histories(train, views)
     m = len(cal)
-    arms = VARIANTS if args.controls else ("link",)
+    arms = FACTORS if args.factors else VARIANTS if args.controls else ("link",)
     ctrl = histories.controls()
     modules = Path(__file__).parent
     meta.update(git=version(), command=sys.argv, numpy=np.__version__, torch=str(torch.__version__),
@@ -174,6 +174,12 @@ def run(args):
             slices[k + "_longest_missed"] = [i for i in slices.get(k, [])
                                               if records["longest_call"][0][i]["hit1"] == 0]
     tables = {k: subset_summary(records, v, args.bootstrap) for k, v in slices.items() if v}
+    if args.factors:
+        for key, table in tables.items():
+            def select(name):
+                return [[batch[i] for i in slices[key]] for batch in records[name]]
+            table["no_length_minus_rotated"] = compare(
+                select("no_length"), select("no_length_rotated"), args.bootstrap, 241)
     dump(args.out / "summary.json", dict(metrics=collapse(summaries), slices=tables))
 
 
@@ -192,7 +198,9 @@ def main():
     p.add_argument("--alpha", type=float, default=.10)
     p.add_argument("--bootstrap", type=int, default=4000)
     p.add_argument("--partition", choices=("all", "dev", "holdout"), default="all")
-    p.add_argument("--controls", action="store_true", help="Fit all locked ablations as well")
+    controls = p.add_mutually_exclusive_group()
+    controls.add_argument("--controls", action="store_true", help="Fit all locked ablations as well")
+    controls.add_argument("--factors", action="store_true", help="Post-hoc paired state vs text diagnostics")
     p.add_argument("--cp-slices", action="store_true", help="Report ContextPollute subgroups")
     run(p.parse_args())
 
