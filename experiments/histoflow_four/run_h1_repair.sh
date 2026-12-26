@@ -38,7 +38,7 @@ case "$stage" in
             --scores "$root/cp" --test "${CP_TEST:-third_party/Contextpollute/data/test_ood_600.jsonl}" \
             --out "$actions" --groups "${N_GROUPS:-24}" --skip-groups "${SKIP_GROUPS:-0}" \
             --verify "${VERIFY:-2}" --max-new "${MAX_NEW:-96}"
-        "$py" -m "$mod.h1_impact" --measure "$actions" --out "$actions/summary.json"
+        "$py" -m "$mod.h1_impact" --measure "$actions" --cp-cache "$cache/cp/cache" --out "$actions/summary.json"
         ;;
     *) echo 'Use equal, measure, rank, cp, inj or actions' >&2; exit 2 ;;
 esac

@@ -6,7 +6,7 @@ from math import comb
 from pathlib import Path
 import numpy as np
 
-from .cache import dump, load
+from .cache import dump, load, read_cache
 from .data import read_jsonl, digest
 from .h1_trials import CASES, TARGET, read_code
 
@@ -171,7 +171,26 @@ def equal(path, scores):
                 groups={k: equal_group(sub,preds,base) for k,sub in slices.items()})
 
 
-def cp_results(path):
+def selection_audit(cases, positives, name, ids):
+    """Join outcome to edits only after all intervention policies have run."""
+    chosen, rescued, lost, length, index = [], [], [], [], []
+    for c, truth in zip(cases, positives, strict=True):
+        j = c["index"].get(name,0)
+        k = c["index"]["longest_force"]
+        base = c["outcomes"][0]["correct"]
+        outcome = c["outcomes"][j]["correct"]
+        chosen.append(bool(set(c["spans"][j]) & set(truth)))
+        rescued.append(outcome>base)
+        lost.append(outcome<base)
+        length.append(outcome-c["outcomes"][k]["correct"])
+        index.append(j==k)
+    return dict(selected_edited=sum(chosen), rescued_on_edit=sum(a and b for a,b in zip(chosen,rescued)),
+                lost_on_edit=sum(a and b for a,b in zip(chosen,lost)), same_as_longest=sum(index),
+                wins_vs_longest=length.count(1), losses_vs_longest=length.count(-1),
+                minus_longest=effect(ids,length))
+
+
+def cp_results(path, cache=None):
     complete = load(path/"complete.json")
     tag = digest(load(path/"manifest.json"))
     if tag != complete["manifest_sha"]:
@@ -181,6 +200,16 @@ def cp_results(path):
         raise ValueError("Wrong CP output")
     ids = [r["sid"] for r in rows]
     result = dict(n=len(rows), groups=len(set(ids)), signature=tag, verified=complete["verified"])
+    truth = None
+    if cache:
+        records, info, _ = read_cache(cache)
+        by_uid = {r["uid"]:r for r in records if r["split"]=="test"}
+        for r in rows:
+            if r["sid"] != by_uid[r["uid"]]["sid"]:
+                raise ValueError("CP action and edit belong to different families")
+        truth = [by_uid[r["uid"]]["positive"] for r in rows]
+        result["edit_source"] = digest(info)
+        result["multiple_edited_pairs"] = sum(len(p)>2 for p in truth)
     induced = [r["clean"]["outcomes"][0]["correct"] and not r["polluted"]["outcomes"][0]["correct"]
                for r in rows]
     result["induced"] = sum(induced)
@@ -195,6 +224,8 @@ def cp_results(path):
             info = movement(ids,base,values,[i!=0 for i in index],induced if key=="polluted" else [False]*len(ids))
             for metric in ("tool", "valid", "stopped"):
                 info[metric] = sum(o[metric] for o in outcomes)
+            if truth is not None and key=="polluted":
+                info["location"] = selection_audit(cases,truth,name,ids)
             arms[name] = info
         available = [c for c in cases if c["index"]["matched"]]
         diffs = [c["outcomes"][c["index"]["residual_force"]]["correct"]
@@ -208,8 +239,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--measure", type=Path, required=True)
     parser.add_argument("--scores", type=Path, help="Provide only for equal-token suite")
+    parser.add_argument("--cp-cache", type=Path, help="Join independent CP edit labels after generation")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     if args.out.exists():
         parser.error("Use a new output file")
-    dump(args.out, equal(args.measure,args.scores) if args.scores else cp_results(args.measure))
+    if args.scores and args.cp_cache:
+        parser.error("Choose one dataset")
+    dump(args.out, equal(args.measure,args.scores) if args.scores else cp_results(args.measure,args.cp_cache))

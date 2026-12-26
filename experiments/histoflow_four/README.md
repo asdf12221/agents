@@ -1,6 +1,6 @@
 # HistoFlow 的四个定位实验
 
-最新的 [H1 配对版](H1.md)可以复用 CP 和 InjecAgent 的缓存，详见[复核报告](../../results/histoflow_h1/REPORT.md)。四来源实验的旧缓存缺少统一的 `Code=` 前缀，需换目录重新提取。
+最新的 [H1 等长与干预实验](H1_REPAIR.md)在 Qwen3-1.7B 上评估实际生成，详见[两批先导结果](../../results/histoflow_h1_repair/REPORT.md)。此前的 [H1 配对版](H1.md)可以复用 CP 和 InjecAgent 的缓存，详见[复核报告](../../results/histoflow_h1/REPORT.md)。四来源实验的旧缓存缺少统一的 `Code=` 前缀，需换目录重新提取。
 
 这轮要回答两个问题。知道一段历史被改过，模型能否把改动排在第一位？发生决策错误时，它选出的事件经独立屏蔽后能否让答案恢复？前者由配对历史评估，后者在带独立答案的四来源实验中评估。四个假设单独训练、校准和报告，不混合分数。
 

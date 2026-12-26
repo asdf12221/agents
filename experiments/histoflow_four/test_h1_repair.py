@@ -10,7 +10,7 @@ from transformers import Qwen3Config, Qwen3ForCausalLM
 from .data import context
 from .h1 import Histories
 from .h1_cp_actions import choose, grade, subset
-from .h1_impact import effect, movement, order_effect
+from .h1_impact import effect, movement, order_effect, selection_audit
 from .h1_rank import text_rule
 from .h1_residual import Adjusted, by_slot, predict
 from .h1_trials import family, check_balance, mask4d, generate, read_code
@@ -148,6 +148,16 @@ class RepairTests(unittest.TestCase):
         self.assertEqual(len({r["sid"] for r in subset(rows,6)}),6)
         with self.assertRaises(ValueError):
             subset(rows,6,1)
+
+    def test_join_only_edited_rescue(self):
+        a = dict(spans=[[],[1,2],[3,4]], index=dict(policy=2,longest_force=1),
+                 outcomes=[{"correct":0},{"correct":0},{"correct":1}])
+        b = dict(a, index=dict(policy=0,longest_force=2))
+        joined = selection_audit([a,b],[[3,4],[3,4]],"policy",["g1","g2"])
+        self.assertEqual(joined["selected_edited"],1)
+        self.assertEqual(joined["rescued_on_edit"],1)
+        self.assertEqual(joined["wins_vs_longest"],1)
+        self.assertEqual(joined["losses_vs_longest"],1)
 
 
 if __name__ == "__main__":
