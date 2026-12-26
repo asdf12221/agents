@@ -1,4 +1,18 @@
-# 为什么正确证据会失去对大语言模型决策的控制力？
+# HistoFlow C8 + D5 v2
+
+[闭环代码](closed_loop.py) · [运行参数与代码示例](experiments/c8_d5/README.md)
+
+从仓库根目录运行。沿用 node01 上的模型、历史缓存和评测器，默认跑原始模型与闭环各一组，按旧版首批 96 对任务比较。
+
+```bash
+python closed_loop.py --root ~/icml2027/projects/steering-agent --model qwen3_1.7b --batch pilot --out outputs/c8-d5-17b-pilot
+```
+
+单条历史通过 `HistoFlowD5.generate(messages, tools)` 调用。批量模式输出 `comparison.md`、`summary.csv`、`paired_delta.csv` 与逐条结果。加 `--compare` 可运行旧 D3 对照。
+
+## 原研究基线
+
+### 为什么正确证据会失去对大语言模型决策的控制力？
 
 *Why Does Correct Evidence Lose Control of LLM Decisions?*
 

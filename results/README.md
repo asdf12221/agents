@@ -1,5 +1,7 @@
 # 证据索引
 
+[`c8_d5/c8_r4.json`](c8_d5/c8_r4.json) 是从 [4a72ecf 的四份旧表](https://github.com/asdf12221/agents/tree/4a72ecfabd5ed54c7a5d9a332af2371bf0d4cca7/results/agentflow_traj/final) 中直接提取的 `C8_Hybrid_Flow_Setk2/non_user` 参考值，供闭环脚本核对旧定位指标。没有新增生成结果。
+
 [D5 已知污染位置实验](d5_gt/README.md)已核验 Qwen3-1.7B 的输入区间和配对分组。该审计只涉及数据和分词，不提供修复效果证据。
 
 [筛选后的历史发现](FINDINGS.md)只收录跨设置仍成立的评测结论。以下材料用于解释研究动机、查证先导和追溯原始记录。`confirm`、`pilot` 描述各自实验的批次。当前判断见 [STATUS.md](../STATUS.md)。
