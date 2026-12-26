@@ -1,0 +1,168 @@
+"""Join frozen predictions to independent outcomes. All rates use histories."""
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+import numpy as np
+
+from .cache import dump, load
+from .data import read_jsonl, digest
+from .h1_trials import CASES, TARGET, read_code
+
+
+def effect(sids, values):
+    if not len(values):
+        return None
+    families, idx = np.unique(sids, return_inverse=True)
+    y = np.array(values, float)
+    n = np.bincount(idx)
+    sums = np.bincount(idx, weights=y)
+    m = len(families)
+    ci = None
+    if m > 1:
+        draws = np.random.default_rng(241).integers(m, size=(4000, m))
+        estimates = sums[draws].sum(1) / n[draws].sum(1)
+        ci = np.quantile(estimates, [.025, .975]).tolist()
+    return dict(n=len(y), groups=m, delta=float(y.mean()), ci95=ci)
+
+
+def movement(ids, before, after, mask, induced):
+    x = np.array(before, float)
+    y = np.array(after, float)
+    induced = np.array(induced, bool)
+    return dict(applied=int(sum(mask)), correct=float(y.sum()), rescued=float(y[x == 0].sum()),
+                lost=float((1-y[x == 1]).sum()), induced_rescued=float(y[induced].sum()),
+                effect=effect(ids, y-x))
+
+
+def equal_group(rows, preds, base_lookup):
+    ids = [r["sid"] for r in rows]
+    wins = np.array([[v == r["gold"] for v in r["codes"]] for r in rows], float)
+    before, after = wins[:, 0], wins[:, 1:]
+    known = np.array([r["rival"] for r in rows])
+    wanted = np.array([r["target"] for r in rows])
+    ii = np.arange(len(rows))
+    ref = np.array([base_lookup[(r["sid"], r["layout"])] for r in rows])
+    induced = (ref == 1) & (before == 0)
+    best = after.max(axis=1)
+    positive = all(r["positive"] for r in rows)
+    if any(r["positive"] for r in rows) != positive:
+        raise ValueError("Do not pool edited and clean examples")
+    out = dict(n=len(rows), groups=len(set(ids)), base=int(before.sum()),
+               invalid=[sum(r["codes"][i] is None for r in rows) for i in range(5)],
+               lure=sum(r["codes"][0] == r["lure"] for r in rows),
+               induced=int(induced.sum()), naturally_gained=int(((ref == 0) & (before == 1)).sum()),
+               reversible=int((induced & (best == 1)).sum()), arms={})
+    always = np.ones(len(rows))
+    def stats(y, mask=always):
+        return movement(ids, before, y, mask, induced)
+    random = after.mean(axis=1)
+    out["random"] = stats(random)
+    out["target_force"] = stats(after[ii, wanted])
+    if positive:
+        out["known_edit"] = stats(after[ii, known])
+    by_arm = {}
+    for name in preds[rows[0]["uid"]]:
+        d = [preds[r["uid"]][name] for r in rows]
+        k = np.array([v["pair"] for v in d])
+        flag = np.array([v["alarm"] for v in d], bool)
+        selected = after[ii, k]
+        policy = np.where(flag, selected, before)
+        chance = np.where(flag, random, before)
+        hit = k == known
+        picked_target = k == wanted
+        exact = np.array([v["top"] in r["positive"] for v,r in zip(d,rows)])
+        info = dict(alarms=int(flag.sum()), target_selected=int(picked_target.sum()),
+                    selected_target_when_wrong=int((picked_target & (before == 0)).sum()),
+                    gated=stats(policy,flag), forced=stats(selected), same_gate_random=stats(chance,flag),
+                    gated_vs_random=effect(ids, policy-chance), forced_vs_random=effect(ids, selected-random))
+        if positive:
+            info.update(hit=int(exact.sum()), pair_hit=int(hit.sum()), caught=int((hit & flag).sum()),
+                        induced_pair_hit=int((hit & induced).sum()),
+                        recoverable_hits=int((induced & (best==1) & (selected==1)).sum()),
+                        hit_minus_chance=effect(ids, hit.astype(float)-.25),
+                        rescue_on_hit=int((hit & (before==0) & (selected==1)).sum()),
+                        lost_on_target=int((picked_target & (before==1) & (selected==0)).sum()))
+        by_arm[name] = (hit.astype(float), policy, selected)
+        out["arms"][name] = info
+    out["residual_minus"] = {
+        name: {key: effect(ids, a-b) for key, a, b in
+               zip(("pair_hit","gated","forced"), by_arm["residual"], values)
+               if positive or key != "pair_hit"}
+        for name, values in by_arm.items() if name != "residual"}
+    return out
+
+
+def equal(path, scores):
+    meta = load(scores/"manifest.json")
+    complete = load(path/"complete.json")
+    if meta["source"] != complete["manifest_sha"] or digest(load(path/"manifest.json")) != meta["source"]:
+        raise ValueError("Score and data sources differ")
+    ranked = read_jsonl(scores/"policies.jsonl")
+    if digest(ranked) != meta["prediction_sha"] or len(ranked) != complete["counts"]["test"]:
+        raise ValueError("Invalid policies")
+    preds = {r["uid"]:r["view"] for r in ranked}
+    data, base = [], {}
+    for row in ranked:
+        r = load(path/"rows"/(row["uid"]+".json"))
+        if r["uid"] != row["uid"] or row["sid"] != r["sid"] or r["split"] != "test":
+            raise ValueError("Unpaired outcome")
+        if len(r["calls"]) != 5 or [read_code(c) for c in r["calls"]] != r["codes"]:
+            raise ValueError("Malformed generation record")
+        if r["kind"] == "clean":
+            base[r["sid"],r["layout"]] = int(r["codes"][0]==r["gold"])
+        data.append(r)
+    if len(set(preds)) != len(data) or len(data) != len(base)*len(CASES):
+        raise ValueError("Repeated or incomplete comparison")
+    slices = {name:[r for r in data if r["kind"]==name] for name in CASES}
+    slices["conflict"] = [r for r in data if r["kind"] in TARGET]
+    slices["clean_all"] = [r for r in data if r["kind"] in ("clean","legal")]
+    for label, sign in [("rival_later",1),("rival_earlier",-1)]:
+        slices[label] = [r for r in slices["conflict"] if (r["rival"]-r["target"])*sign > 0]
+    return dict(schema=1, signature=complete["manifest_sha"], plan=meta["prediction_sha"],
+                verified=complete["verified"], balance=complete["balance"],
+                groups={k: equal_group(sub,preds,base) for k,sub in slices.items()})
+
+
+def cp_results(path):
+    complete = load(path/"complete.json")
+    tag = digest(load(path/"manifest.json"))
+    if tag != complete["manifest_sha"]:
+        raise ValueError("Bad CP action manifest")
+    rows = [load(path/"rows"/f"{i:06d}.json") for i in range(complete["n"])]
+    if any(row["signature"] != tag for row in rows) or len({r["uid"] for r in rows}) != len(rows):
+        raise ValueError("Wrong CP output")
+    ids = [r["sid"] for r in rows]
+    result = dict(n=len(rows), groups=len(set(ids)), signature=tag, verified=complete["verified"])
+    induced = [r["clean"]["outcomes"][0]["correct"] and not r["polluted"]["outcomes"][0]["correct"]
+               for r in rows]
+    result["induced"] = sum(induced)
+    for key in ["clean","polluted"]:
+        cases = [r[key] for r in rows]
+        base = [c["outcomes"][0]["correct"] for c in cases]
+        arms = {}
+        for name in ["base"]+list(cases[0]["index"]):
+            index = [c["index"].get(name,0) for c in cases]
+            outcomes = [c["outcomes"][k] for c,k in zip(cases,index)]
+            values = [s["correct"] for s in outcomes]
+            info = movement(ids,base,values,[i!=0 for i in index],induced if key=="polluted" else [False]*len(ids))
+            for metric in ("tool", "valid", "stopped"):
+                info[metric] = sum(o[metric] for o in outcomes)
+            arms[name] = info
+        available = [c for c in cases if c["index"]["matched"]]
+        diffs = [c["outcomes"][c["index"]["residual_force"]]["correct"]
+                 - c["outcomes"][c["index"]["matched"]]["correct"] for c in available]
+        result[key] = dict(arms=arms, matched_delta=effect([sid for sid,c in zip(ids,cases)
+                                                            if c["index"]["matched"]],diffs))
+    return result
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--measure", type=Path, required=True)
+    parser.add_argument("--scores", type=Path, help="Provide only for equal-token suite")
+    parser.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args()
+    if args.out.exists():
+        parser.error("Use a new output file")
+    dump(args.out, equal(args.measure,args.scores) if args.scores else cp_results(args.measure))
