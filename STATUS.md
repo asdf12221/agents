@@ -1,6 +1,6 @@
 # 研究进度
 
-**本分支进度**　[HistoFlow 四个定位假设](experiments/histoflow_four/README.md)已实现并通过离线检查，预训练模型的效果待测。先按任务划分拟合、校准与测试集，比较报警并定位成功率，再用独立的屏蔽实验检查候选恢复。旧版 [D4 结果](results/histoflow_v4_slim_v4/) 和 [消息内定位](results/attn_mlp_method_dev/) 的候选与特征不同，不能充当这轮配对对照。
+**本分支进度**　[H1 调用与回执配对版](results/histoflow_h1/REPORT.md)已在两个 Qwen3 检查点完成缓存复算。ContextPollute 本轮留出的 395 对、218 个任务组上，首位命中和联合命中都高于原 H1，尚未稳定超过最长调用规则。InjecAgent 多轮构造的误报率超过 60%。下一步优先复验 1.7B 在新任务和长度匹配交互中的表现，分开检查改动定位与实际挽救。旧四来源缓存需用修复后的前缀重新提取。
 
 **原有主线先导**　已收到 [Qwen3 三个规模的报告](results/README.md)。Study 1–3 共用 24 个基础任务，来源移植仅有 8B。尚未完成独立的正式验证。
 
