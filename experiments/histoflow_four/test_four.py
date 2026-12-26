@@ -117,6 +117,17 @@ class FourMethods(unittest.TestCase):
                 self.assertGreater(info["parameters"], 0)
                 self.assertEqual(scores[0].shape, (4, 3 if name in ("transition", "no_previous") else 1))
 
+    def test_controlled_audit_preserves_prefix(self):
+        probe = tiny()
+        prompt = example()
+        fit = probe.extract(prompt, HYPOTHESES, digits=True, audit=False)
+        held = probe.extract(prompt, HYPOTHESES, digits=True, audit=True)
+        self.assertNotIn("audit", fit)
+        self.assertIn("audit", held)
+        held.pop("audit")
+        self.assertEqual(fit, held)
+        self.assertGreater(fit["tokens"], probe.extract(prompt, HYPOTHESES)["tokens"])
+
     def test_detection_and_independent_repair(self):
         self.assertEqual(auc([0, 1], [1, 1]), .5)
         self.assertIsNone(auc([0], [2]))

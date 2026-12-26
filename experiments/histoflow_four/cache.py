@@ -87,7 +87,8 @@ def extract(args):
                               for w in sorted(path.glob("*")) if w.suffix in {".bin", ".safetensors"}},
                      layers=list(probe.layers), delta=probe.delta, chunk=probe.chunk,
                      prefill=probe.prefill, dtype=str(dtype), device=args.device, max_length=probe.max_length,
-                     controlled=args.controlled, strip_templates=args.strip_templates,
+                     controlled=args.controlled, readout="code_all" if args.controlled else "request",
+                     strip_templates=args.strip_templates,
                      torch=torch.__version__, transformers=transformers.__version__,
                      arms=args.arms, split_seed=args.split_seed, plan_sha=digest(rows))
     spec = root / "manifest.json"
@@ -115,7 +116,8 @@ def extract(args):
                 for view in ("clean", "polluted"):
                     if view in row:
                         saved[view] = probe.extract(row[view], args.arms,
-                                                    digits=args.controlled and row["split"] == "test")
+                                                    digits=args.controlled,
+                                                    audit=(row["split"] == "test"))
             except Unusable as exc:
                 saved = dict(split=row["split"], uid=row["uid"], sid=row["sid"], skip=str(exc))
             dump(dest, saved)

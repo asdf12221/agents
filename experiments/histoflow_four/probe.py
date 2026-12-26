@@ -243,7 +243,7 @@ class Probe:
             removed.append(score(result.last_hidden_state[:, -1]))
         return {"base": score(last), "removed": removed}
 
-    def extract(self, prompt, arms, digits=False):
+    def extract(self, prompt, arms, digits=False, *, audit=True):
         x = render(self.tok, prompt, self.device, self.max_length, "binding" in arms, digits)
         state, response, last = self.observe(x.ids, x.events, "response" in arms)
         ctx, peers = context(prompt, x.events.sum(1).tolist())
@@ -254,6 +254,6 @@ class Probe:
             rec["change"] = (state - alt).cpu().tolist()
         if response is not None:
             rec["response"] = response.cpu().tolist()
-        if digits:
+        if digits and audit:
             rec["audit"] = self.audit(x, last)
         return rec
