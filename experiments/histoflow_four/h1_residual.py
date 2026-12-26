@@ -114,12 +114,24 @@ def predict(events, dist, ncal, keys):
     return out
 
 
+def by_slot(distances, nfit):
+    """Standardize against a fixed slot's clean fitting scores, never calibration/test."""
+    x = np.asarray(distances, dtype=float)
+    if x.ndim != 2 or x.shape[1] != 8 or nfit < 8 or nfit >= len(x):
+        raise ValueError("Require eight messages and at least eight clean fitting histories")
+    mu = np.median(x[:nfit], axis=0)
+    mad = 1.4826 * np.median(np.abs(x[:nfit]-mu), axis=0)
+    return (x[nfit:]-mu)/np.maximum(mad, 1e-5)
+
+
 def detectors(fit, cal, views, keys, args):
-    base = Histories(fit, cal+views)
+    extra = len(fit) if getattr(args, "slot_gap", False) else 0
+    base = Histories(fit, fit[:extra]+cal+views)
     adj = Adjusted(base)
-    events = base.views
+    events = base.views[extra:]
     sizes = len(cal)
     outputs, models = {}, {}
+    raw = {}
     for name in ARMS:
         obj = base if name in ("link", "no_length") else adj
         per_seed = []
@@ -129,8 +141,14 @@ def detectors(fit, cal, views, keys, args):
             models[name].append(dict(seed=seed, **details))
             per_seed.append(np.concatenate(result[name])[:, 0])
         agg = np.mean(per_seed, axis=0)
-        outputs[name] = predict(events, np.split(agg, base.splits), sizes, keys)
+        raw[name] = np.split(agg, base.splits)
+        outputs[name] = predict(events, raw[name][extra:], sizes, keys)
         print("scored", name, flush=True)
+    if extra:
+        a, b, c = [np.asarray(raw[k]) for k in ("residual", "alone", "rotated")]
+        for name, distances in {"gap":(a-b)[extra:], "slot_gap":by_slot(a-b,extra),
+                                "slot_wrong":by_slot(c-b,extra), "slot":by_slot(a,extra)}.items():
+            outputs[name] = predict(events, distances, sizes, keys)
     meta = dict(longest=[np.where(e.roles == CALL, np.rint(np.expm1(e.values[:, 28])), 0.)
                          for e in events],
                 overlap=[e.values[:, 29] for e in events],

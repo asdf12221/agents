@@ -30,3 +30,50 @@
 主要冲突集为 return、call、both 的合并结果，三类各自也单列。完全固定原文本和位置，仅在历史之后的每个查询对选中交互所有历史键加 log(0.25)，再做 softmax，重新计算后续层和每个解码步。0.25 是归一化前的权重因子。四个候选以同样强度枚举，预测分数和报警均不读取生成结果。原始分支与原生贪心生成做抽查。输出不补前缀、不提供候选、遇 EOS 停止。只认完整 JSON，工具名、参数集合、数值和类型严格相符。解析失败、截断都计错。仅模拟调用，从不执行输出。
 
 先导使用 120 个拟合组、60 个校准组、24 个测试组。扩展默认 240、96、96，扩展应另用新任务种子。CP 和 InjecAgent 沿用旧缓存，CP 保持 395 条留出切片和同一基础任务分组。它们只作为旧数据诊断，无法充当独立确认。
+
+## 读完首批后的追加对照
+
+首批 17041 中，残差版在 144 条冲突历史中有 125 次指向后两个位置。事后看过配对与无配对分差的几种聚合方式。以下优化单列报告，使用种子 17042 的新拟合、校准和 24 个测试任务组，规模与 17041 一致。两批不合并作正式检验。
+
+主要追加方法 slot_gap 先对每条消息取使用搭档和不使用搭档的三种子平均异常距离之差，再用干净拟合集同位置消息的中位数和 MAD 标准化。它希望区分单条消息本来就异常与给出真实搭档后更加异常。对照为不校正位置的 gap、仅校正位置的 slot、循环错配搭档的 slot_wrong。所有方法再用独立正常历史校准最高分。仍同时报告按阈值触发和每次都干预的结果。限定在相同模板的等长组，不把固定槽位校正迁移到可变长度聊天。
+
+首批 CP 的 24 个组提示强制削弱值得复查。追加批次在同一确定性顺序跳过这 24 组，再取 48 个未用于生成评估的组，每组一条。两个批次使用完全相同的缓存评分和 0.25 倍键权重。主要复核 residual_force、link_force 与基准的完整调用差，明确区别于预设的报警策略。若最高分消息不属于连续调用与回执，保持原状。对照包括最长调用、随机交互、同报警的随机、长度匹配的其他交互以及已知改动位置。全体分母保留未干预的样本。
+
+## 复现
+
+从仓库根目录运行。先导模型提取与生成使用 Python 3.11、PyTorch 2.6.0+cu124、Transformers 4.56.2、CUDA、BF16、eager attention。独立离线训练与汇总使用 Python 3.12、PyTorch 2.7.1 CPU、NumPy 2.3.5、Transformers 4.53.3，140 轮，单线程。用环境变量 PY 分别指定对应的 Python。若集群要求调度器，按集群要求启动测量脚本。模型本地目录末级为 Qwen3-1.7B。单机也可直接执行 equal 同时测量与评分。评分阶段使用空目录，测量阶段中断后可用相同参数重启，逐行校验已有结果。
+
+~~~bash
+runner=experiments/histoflow_four/run_h1_repair.sh
+export MODEL=models/Qwen3-1.7B
+
+# 两个等长先导。可分别在 GPU 节点测量，再把 OUT 下的 equal 目录移至 CPU 节点评分
+OUT=outputs/h1_17041 bash "$runner" measure
+OUT=outputs/h1_17041 bash "$runner" rank
+OUT=outputs/h1_17042 SEED=17042 bash "$runner" measure
+OUT=outputs/h1_17042 SLOT_GAP=1 bash "$runner" rank
+
+# 新任务扩展。独立任务是统计单位，每个组产生 12 条测试历史
+OUT=outputs/h1_17043 SEED=17043 FIT=240 CAL=96 TEST=96 SLOT_GAP=1 bash "$runner" equal
+
+# 重用原始 CP 与 InjecAgent 的完整 1.7B 缓存，不接受原四来源缓存
+export CACHE_ROOT=outputs/histoflow_four/Qwen3-1.7B
+export OUT=outputs/h1_field
+bash "$runner" cp
+bash "$runner" inj
+
+# GPU 上需同一份原始 CP 缓存、CP JSONL 和上一步 cp 目录中的 policies.jsonl、manifest.json
+export CP_TEST=third_party/Contextpollute/data/test_ood_600.jsonl
+N_GROUPS=24 ACTIONS_OUT="$OUT/cp24" bash "$runner" actions
+N_GROUPS=48 SKIP_GROUPS=24 ACTIONS_OUT="$OUT/cp48" bash "$runner" actions
+# 全部 395 对。包含两次抽样，不能再算独立复现
+N_GROUPS=0 ACTIONS_OUT="$OUT/cp_all" bash "$runner" actions
+~~~
+
+缓存缺失时，用 [原始提取脚本](run.sh) 分别为 cp、inj 提取。复现已有缓存的设置为 ARMS=all、PREFILL=256、CHUNK=1、DTYPE=auto、MAX_LENGTH=16384。仅获取 H1 所需状态可选 ARMS=peer。环境、精度、模型、输入和缓存改变后请重新评分。切勿拿摘要 JSON 当逐条特征缓存。跨机器复用时原始 manifest 文件内容保持不变。命令中 N_GROUPS 为 0 时使用 CP 全部留出行，正数时用任务组散列顺序，再按行 ID 散列各取一行。
+
+评分时只从单侧历史读取特征。CP 的自然阅读阶段沿用原 H1 决策位置，冻结候选后才在最终请求末尾附加统一的 JSON 格式要求。再次渲染时核对分词长度、事件掩码和历史 token。属于两阶段评估。原始和干预生成使用同一输出指令。最长 96 个新 token，工具名严格相等，arguments 对象按键排序后严格比较值和类型，不校正别名或补缺省参数。上下文只包含模拟工具，结果不会被执行。不能将该口径与其他提示协议或官方排行榜直接比较。
+
+等长实验的 summary.json 在 equal_pred 目录，重点查看 groups.conflict、groups.legal、groups.irrelevant 和 later_minus_earlier。后者以同一任务、同一改动的反序结果相减，整组重采样。CP 和 InjecAgent 的 summary.json 在每个对应目录，计数位于 counts。CP 生成评测分 clean 和 polluted，正确率差在 arms 下各策略的 effect，精确配对符号检验 sign_p 只对一组一行的二元结果计算。无有效对照时返回 null。对 CP 的 matched 仅使用真正存在另一条调用和回执长度都在 1.25 倍内的历史。该规则不使用正负标签。等长任务的随机对照是枚举四个候选后的准确率期望，CP 随机对照是单次固定散列抽样。
+
+详细结果见[先导报告](../../results/histoflow_h1_repair/REPORT.md)。

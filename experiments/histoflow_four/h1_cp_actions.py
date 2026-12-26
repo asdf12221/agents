@@ -29,16 +29,16 @@ def grade(output, gold):
     return dict(correct=int(exact), valid=int(valid), tool=int(tool), stopped=int(output["stopped"]))
 
 
-def subset(rows, groups):
-    if groups < 0:
+def subset(rows, groups, skip=0):
+    if groups < 0 or skip < 0 or (skip and not groups):
         raise ValueError("Negative group limit")
     if not groups:
         return rows
     keys = sorted({r["sid"] for r in rows}, key=lambda s: digest(["cp-pilot-17041", s]))
-    if groups > len(keys):
+    if groups + skip > len(keys):
         raise ValueError("Not enough families")
     return [min((r for r in rows if r["sid"] == sid), key=lambda r: digest(["one", r["uid"]]))
-            for sid in keys[:groups]]
+            for sid in keys[skip:skip+groups]]
 
 
 def choose(column, ranked, view, positives):
@@ -105,7 +105,7 @@ def run(args):
     examples = {r["id"]: r for r in dataset}
     if len(examples) != len(dataset):
         raise ValueError("Duplicate CP ids")
-    plan = subset(preds, args.groups)
+    plan = subset(preds, args.groups, args.skip_groups)
     tag = start_run(args, dict(protocol="cp", scores=digest(meta), subset=digest([r["uid"] for r in plan]),
                                test_hash=digest(dataset), verify=args.verify,
                                module=checksums([Path(__file__)])))
@@ -135,7 +135,12 @@ def run(args):
             spans, index = choose(col, pred, obs, row["positive"] if col=="polluted" else [])
             x = render_aligned(probe, prompt, obs)
             verify = verified < args.verify
-            answers = generate(probe.model, probe.tok, x, spans, args.retention, args.max_new, verify)
+            # Bound KV memory on long transcripts without changing tokens or span masks.
+            width = 3 if x.ids.size(1) > 5500 else 5
+            answers = []
+            for lo in range(0, len(spans), width):
+                answers.extend(generate(probe.model, probe.tok, x, spans[lo:lo+width],
+                                        args.retention, args.max_new, verify and lo == 0))
             verified += int(verify)
             result[col] = dict(index=index, spans=spans, answers=answers,
                                outcomes=[grade(z, gold) for z in answers], verified=verify)
@@ -152,5 +157,6 @@ if __name__ == "__main__":
     for name in ("cache", "scores", "test"):
         p.add_argument("--"+name, type=Path, required=True)
     p.add_argument("--groups", type=int, default=0, help="0 uses all rows; positive uses one per selected family")
+    p.add_argument("--skip-groups", type=int, default=0, help="Exclude this many initial sampled families")
     p.add_argument("--verify", type=int, default=2)
     run(p.parse_args())

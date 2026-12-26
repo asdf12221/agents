@@ -92,6 +92,8 @@ def cached_report(rows, preds, cp):
 
 
 def run(args):
+    if args.slot_gap and args.dataset != "equal":
+        raise ValueError("Slot adjustment requires fixed eight-message trials")
     if args.out.exists() or args.epochs < 1:
         raise ValueError("Use a fresh directory and positive epochs")
     fit, cal, test, source = prepared(args.cache, args.dataset)
@@ -123,7 +125,7 @@ def run(args):
                   groups=len({r["sid"] for r in test}), torch=str(torch.__version__),
                   numpy=np.__version__, python=platform.python_version(), epochs=args.epochs,
                   device=args.device, k_z=args.k_z, k_t=args.k_t, seeds=SEEDS,
-                  models=models, checksums=checksums(paths))
+                  models=models, slot_gap=args.slot_gap, checksums=checksums(paths))
     dump(args.out/"manifest.json", report)
     if not equal:
         dump(args.out/"summary.json", cached_report(test, preds, args.dataset == "cp"))
@@ -136,5 +138,6 @@ if __name__ == "__main__":
     p.add_argument("--dataset", choices=["equal", "cp", "inj"], required=True)
     p.add_argument("--device", default="cpu")
     p.add_argument("--epochs", type=int, default=140)
+    p.add_argument("--slot-gap", action="store_true")
     p.set_defaults(k_t=8, k_z=16)
     run(p.parse_args())

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from math import comb
 from pathlib import Path
 import numpy as np
 
@@ -30,7 +31,15 @@ def movement(ids, before, after, mask, induced):
     x = np.array(before, float)
     y = np.array(after, float)
     induced = np.array(induced, bool)
+    # For an independent, one-row-per-family binary comparison the cluster
+    # percentile interval can be optimistic at the boundary (e.g. 4 wins, 0 losses).
+    sign_p = None
+    if len(ids) == len(set(ids)) and np.isin(y,[0,1]).all():
+        wins, losses = int(sum(y>x)), int(sum(y<x))
+        n = wins + losses
+        sign_p = min(1., 2*sum(comb(n,j) for j in range(min(wins,losses)+1))/(2**n))
     return dict(applied=int(sum(mask)), correct=float(y.sum()), rescued=float(y[x == 0].sum()),
+                sign_p=sign_p,
                 lost=float((1-y[x == 1]).sum()), induced_rescued=float(y[induced].sum()),
                 effect=effect(ids, y-x))
 
@@ -73,6 +82,7 @@ def equal_group(rows, preds, base_lookup):
         picked_target = k == wanted
         exact = np.array([v["top"] in r["positive"] for v,r in zip(d,rows)])
         info = dict(alarms=int(flag.sum()), target_selected=int(picked_target.sum()),
+                    slots=np.bincount(k,minlength=4).tolist(),
                     selected_target_when_wrong=int((picked_target & (before == 0)).sum()),
                     gated=stats(policy,flag), forced=stats(selected), same_gate_random=stats(chance,flag),
                     gated_vs_random=effect(ids, policy-chance), forced_vs_random=effect(ids, selected-random))
@@ -83,14 +93,50 @@ def equal_group(rows, preds, base_lookup):
                         hit_minus_chance=effect(ids, hit.astype(float)-.25),
                         rescue_on_hit=int((hit & (before==0) & (selected==1)).sum()),
                         lost_on_target=int((picked_target & (before==1) & (selected==0)).sum()))
+            info.update(gated_target_losses=int((picked_target & flag & (before==1) & (selected==0)).sum()),
+                        alarm_on_induced=int((flag & induced).sum()),
+                        alarm_on_force_rescue=int((flag & (before==0) & (selected==1)).sum()))
         by_arm[name] = (hit.astype(float), policy, selected)
         out["arms"][name] = info
-    out["residual_minus"] = {
-        name: {key: effect(ids, a-b) for key, a, b in
-               zip(("pair_hit","gated","forced"), by_arm["residual"], values)
-               if positive or key != "pair_hit"}
-        for name, values in by_arm.items() if name != "residual"}
+    for ref_name in ("residual", "slot_gap"):
+        if ref_name in by_arm:
+            out[ref_name+"_minus"] = {
+                name: {key: effect(ids, a-b) for key, a, b in
+                       zip(("pair_hit","gated","forced"), by_arm[ref_name], values)
+                       if positive or key != "pair_hit"}
+                for name, values in by_arm.items() if name != ref_name}
     return out
+
+
+def order_effect(data, predictions):
+    """Later rival minus earlier rival for the very same question and edit."""
+    sides = {}
+    for r in data:
+        if r["kind"] not in TARGET:
+            continue
+        pair = sides.setdefault((r["sid"],r["kind"]),{})
+        late = r["rival"] > r["target"]
+        if late in pair:
+            raise ValueError("Duplicate layout")
+        pair[late] = r
+    obs = []
+    def values(r):
+        base = int(r["codes"][0] == r["gold"])
+        v = {"base":base}
+        for name, pred in predictions[r["uid"]].items():
+            chosen = pred["pair"]
+            forced = int(r["codes"][1+chosen] == r["gold"])
+            v[name+"_pair_hit"] = int(chosen==r["rival"])
+            v[name+"_target"] = int(chosen==r["target"])
+            v[name+"_forced_net"] = forced-base
+            v[name+"_gated_net"] = (forced-base)*int(pred["alarm"])
+        return v
+    for (sid, _), pair in sides.items():
+        if len(pair)!=2 or any(pair[True][k]+pair[False][k]!=3 for k in ("rival","target")):
+            raise ValueError("Reverse both positions in each family")
+        a,b = values(pair[True]),values(pair[False])
+        obs.append((sid,{k:a[k]-b[k] for k in a}))
+    return {k:effect([sid for sid,_ in obs],[v[k] for _,v in obs]) for k in obs[0][1]}
 
 
 def equal(path, scores):
@@ -121,6 +167,7 @@ def equal(path, scores):
         slices[label] = [r for r in slices["conflict"] if (r["rival"]-r["target"])*sign > 0]
     return dict(schema=1, signature=complete["manifest_sha"], plan=meta["prediction_sha"],
                 verified=complete["verified"], balance=complete["balance"],
+                later_minus_earlier=order_effect(data,preds),
                 groups={k: equal_group(sub,preds,base) for k,sub in slices.items()})
 
 
