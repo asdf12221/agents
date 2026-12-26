@@ -177,11 +177,9 @@ class Contracts(unittest.TestCase):
             def fit(*a):
                 return detector.fit_c8(*a, epochs=1)
 
-            with (
-                patch.object(run, "load_metrics", return_value=Metrics),
-                patch.object(run, "fit_c8", fit),
-                patch.object(engine, "generate_opt", short),
-            ):
+            with patch.object(run, "load_metrics", return_value=Metrics), \
+                    patch.object(run, "fit_c8", fit), \
+                    patch.object(engine, "generate_opt", short):
                 with patch.object(sys, "argv", argv):
                     run.main()
                 saved = base / "out/rows/000000.json"
