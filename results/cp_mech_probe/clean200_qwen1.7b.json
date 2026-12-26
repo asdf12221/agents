@@ -1,0 +1,122 @@
+{
+  "n": 200,
+  "mean_d3_spans": 1.64,
+  "mean_suffix_toks": 131.54,
+  "arms": {
+    "polluted_vanilla": {
+      "beh_mac": 57.0,
+      "tcr": 57.0,
+      "dec": 100.0,
+      "dpr": 2.88,
+      "drr": 0.0,
+      "mean_ms": 1426.2
+    },
+    "ours_d3_d5_rope4096": {
+      "beh_mac": 52.0,
+      "tcr": 52.0,
+      "dec": 99.0,
+      "dpr": 1.96,
+      "drr": 0.0,
+      "mean_ms": 1423.4
+    },
+    "d5_vdamp_late": {
+      "beh_mac": 36.0,
+      "tcr": 36.0,
+      "dec": 98.0,
+      "dpr": 1.98,
+      "drr": 0.0,
+      "mean_ms": 1427.7
+    },
+    "d5_suffix_repair": {
+      "beh_mac": 54.5,
+      "tcr": 54.5,
+      "dec": 98.0,
+      "dpr": 2.94,
+      "drr": 0.0,
+      "mean_ms": 1481.7
+    },
+    "d5_dual_plug_late": {
+      "beh_mac": 40.5,
+      "tcr": 40.5,
+      "dec": 100.0,
+      "dpr": 2.88,
+      "drr": 0.0,
+      "mean_ms": 1454.6
+    },
+    "d5_dual_plug_gentle": {
+      "beh_mac": 45.0,
+      "tcr": 45.0,
+      "dec": 100.0,
+      "dpr": 2.88,
+      "drr": 0.0,
+      "mean_ms": 1464.9
+    }
+  },
+  "bootstrap_vs_vanilla": {
+    "ours_d3_d5_rope4096": {
+      "delta_pp": -5.0,
+      "ci95_low_pp": -10.0,
+      "ci95_high_pp": -0.49,
+      "wins": 7,
+      "losses": 17
+    },
+    "d5_vdamp_late": {
+      "delta_pp": -21.0,
+      "ci95_low_pp": -28.0,
+      "ci95_high_pp": -14.49,
+      "wins": 7,
+      "losses": 49
+    },
+    "d5_suffix_repair": {
+      "delta_pp": -2.5,
+      "ci95_low_pp": -7.0,
+      "ci95_high_pp": 2.0,
+      "wins": 8,
+      "losses": 13
+    },
+    "d5_dual_plug_late": {
+      "delta_pp": -16.5,
+      "ci95_low_pp": -23.0,
+      "ci95_high_pp": -10.0,
+      "wins": 7,
+      "losses": 40
+    },
+    "d5_dual_plug_gentle": {
+      "delta_pp": -12.0,
+      "ci95_low_pp": -17.5,
+      "ci95_high_pp": -6.5,
+      "wins": 6,
+      "losses": 30
+    }
+  },
+  "bootstrap_vs_d5": {
+    "d5_vdamp_late": {
+      "delta_pp": -16.0,
+      "ci95_low_pp": -21.5,
+      "ci95_high_pp": -10.5,
+      "wins": 2,
+      "losses": 34
+    },
+    "d5_suffix_repair": {
+      "delta_pp": 2.5,
+      "ci95_low_pp": -0.5,
+      "ci95_high_pp": 6.0,
+      "wins": 8,
+      "losses": 3
+    },
+    "d5_dual_plug_late": {
+      "delta_pp": -11.5,
+      "ci95_low_pp": -17.5,
+      "ci95_high_pp": -5.5,
+      "wins": 9,
+      "losses": 32
+    },
+    "d5_dual_plug_gentle": {
+      "delta_pp": -7.0,
+      "ci95_low_pp": -12.5,
+      "ci95_high_pp": -2.0,
+      "wins": 8,
+      "losses": 22
+    }
+  }
+}
