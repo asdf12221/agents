@@ -14,6 +14,7 @@ from transformers import PreTrainedTokenizerFast
 from tokenizers import Tokenizer as Fast, models, pre_tokenizers
 
 from ..d5_replay.cache import keys
+from ..d5_gt_audit import analyze, check_scores, contrast
 from ..d5_replay.protocol import fingerprint
 from ..d5_replay.test_d5 import Metrics, Tokenizer, sample, tiny
 from .design import AGE, ALL, Prompt, prepare_input
@@ -160,6 +161,18 @@ class Physics(unittest.TestCase):
 
 
 class Protocol(unittest.TestCase):
+    def test_exact_discordance_counts_repeated_tasks(self):
+        def row(i):
+            return dict(family=str(i), arms={name: {"eval": {"behavior_correct": correct}}
+                                            for name, correct in (("a", i < 4), ("b", i == 4))})
+        rows = [row(i) for i in range(6)]
+        c = contrast(rows, "a", "b")
+        self.assertEqual((c["wins"], c["losses"], c["ties"]), (4, 1, 1))
+        self.assertEqual(c["delta_pp"], 50)
+        self.assertEqual(c["two_sided_exact_unadjusted"], 0.375)
+        rows[0]["family"] = rows[1]["family"]
+        self.assertIsNone(contrast(rows, "a", "b")["two_sided_exact_unadjusted"])
+
     def test_schedule_budget_and_score_independence(self):
         prompt = example()
         w = torch.tensor([3., 0., 2., 0., 0., 0., 1., 0., 0., 0., 0.])
@@ -248,6 +261,14 @@ class Protocol(unittest.TestCase):
             self.assertEqual(out["overall"]["induced"], 0)
             self.assertIsNone(out["overall"]["arms"]["guard"]["induced_recovery"])
             self.assertNotIn("bundle", out["config"])
+            _, checked = load_rows(root)
+            truth = [sample(i) for i in range(4)]
+            n = check_scores(checked, truth, tok, Metrics, out["config"])
+            self.assertEqual(n, len(ALL)*4)
+            self.assertEqual(analyze(checked, 3)["baseline_split"]["both_wrong"]["n"], 4)
+            checked[0]["arms"]["guard"]["eval"]["behavior_correct"] = True
+            with self.assertRaisesRegex(ValueError, "action score mismatch"):
+                check_scores(checked, truth, tok, Metrics, out["config"])
             bad = json.loads(record.read_text(encoding="utf8"))
             bad["arms"]["guard"]["eval"]["behavior_correct"] = True
             record.write_text(json.dumps(bad), encoding="utf8")

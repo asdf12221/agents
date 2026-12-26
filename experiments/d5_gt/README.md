@@ -28,6 +28,16 @@ python -m experiments.d5_gt.run --pilot 96 --suite all --out outputs/d5-gt-17b-9
 python -m experiments.d5_gt.report outputs/d5-gt-17b-96
 ```
 
+生成结束后，可以在本地对照原始输出逐条核验。下面的命令只加载分词器、原数据和本地官方评分程序。它会复核抽样、GT 对齐、重算位置、逐条行为评分、分组和配对差。补充的双侧精确检验仅在每个任务只有一行时计算，不用于重新挑选主比较。
+
+```bash
+python -m experiments.d5_gt_audit outputs/d5-gt-17b-96 \
+  --data third_party/Contextpollute/data/test_ood_600.jsonl \
+  --metrics third_party/Contextpollute/training/eval/lib_pollute_metrics.py \
+  --tokenizer models/Qwen3-1.7B \
+  --out outputs/d5-gt-17b-96/verification.json
+```
+
 `--suite pilot` 是较小的默认集合。`mass` 单独做读取量分解，`window` 单独做位置选择，`previous` 复核[上一轮两个时段与 QK 搜索](../d5_replay/README.md)。`all` 共 30 个条件，含原始生成和直接删除。完全相同的方案只生成一次，记录 `reused`。`--pilot` 控制抽样规模，与条件集合独立。`--pilot 96 --offset 96` 会取与首批不重叠的复核组。`--pilot 0` 评估所有行，包含已看过的样本。更改配置应换一个输出目录。
 
 多卡评估可在各设备分别指定 `--device cuda:0 --shards 2 --rank 0` 和 `--device cuda:1 --shards 2 --rank 1`，共享同一个新输出目录。全部完成后使用上面的报告入口。单卡会自动汇总。只支持单条无填充、全注意力的 Qwen3 和 Llama 系列。以 PyTorch 2.7.1 CPU、Transformers 4.53.3 和 4.56.2 做过离线检查。不同聊天模板必须重新核验 GT 边界。
