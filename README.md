@@ -1,6 +1,22 @@
-# HistoFlow · E5 同域补充与 E6 历史行为采样
+# HistoFlow · 单分支修复与跨域排序
 
-当前分支 `exp/histoflow-e5-e6`。只改变 C8 的干净训练历史。E5 在 5,000 条 Nemotron 历史上加入 1,000 条与已知评测来源隔离的 APIGen 历史。E6 在 Nemotron 中按五类历史行为选 5,000 条。六组定位器共享原来的校准数据、D5 和评测样本。
+当前分支 `exp/histoflow-repair-transfer-17b`。在 Qwen3-1.7B 上检验三个问题。E5 Depth 和 E0 Flow 能否提高真实工具调用的行为正确率？E6 为什么会优先选原有回执？交换两条调用的长度后，定位和修复能否保持？
+
+[研究设计与判读规则](experiments/e56_followup/README.md) · [运行入口](run_e56_followup.sh) · [证据索引](results/README.md) · [当前进度](STATUS.md)
+
+在 node01 使用已完成的 E56 训练目录，输出另存。正在运行时不要重复启动。
+
+```bash
+export E56_WORK="$HOME/icml2027/results/histoflow-e56-c259a1f/outputs/e56"
+export OUT="$PWD/outputs/e56_followup"
+train-run bash run_e56_followup.sh
+```
+
+先读 `$OUT/study/fresh/paired.csv` 和 `performance.csv`。主比较是两种单分支各自对 E0 融合的 Strict 实际生成。再读 `shift/receipt_differences.csv` 和 `stress/crossover.csv`。只在对应阶段生成 `complete.json` 后解读完整数据。技术小测和旧 pilot 不进入主比较。
+
+## 上一轮 · E5 同域补充与 E6 历史行为采样
+
+原分支 `exp/histoflow-e5-e6`。只改变 C8 的干净训练历史。E5 在 5,000 条 Nemotron 历史上加入 1,000 条与已知评测来源隔离的 APIGen 历史。E6 在 Nemotron 中按五类历史行为选 5,000 条。六组定位器共享原来的校准数据、D5 和评测样本。
 
 [实验协议、数据出处和结果口径](experiments/e56/README.md) · [本地构造统计](experiments/e56/pool_audit.json) · [训练入口](experiments/e56/run.py) · [研究进度](STATUS.md)
 
@@ -10,7 +26,7 @@
 bash run_e56.sh
 ```
 
-训练完成后查看 `outputs/e56/results/qwen3_1.7b-pilot-s42/` 中的 `detection.json`、`localization.csv`、`generation.csv` 和 `contrasts.csv`。优先看 E5 对 E3plus、E6 对 E3 和 E3repeat。当前只有数据构造和程序检查，真实模型结果待跑。
+训练完成后查看 `outputs/e56/results/qwen3_1.7b-pilot-s42/` 中的 `detection.json`、`localization.csv`、`generation.csv` 和 `contrasts.csv`。1.7B pilot 已完成。
 
 ## 上一轮 · 错误信息继承与 MLP 放大
 
