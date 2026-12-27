@@ -1,6 +1,6 @@
 # 研究进度
 
-**当前分支 `exp/histoflow-inheritance-mlp`**　[本轮协议](experiments/implicit_history/README.md)独立检验正常继承轨迹和局部 MLP 增益。先用 1.7B 的 CP pilot 比较同一 C8 候选上的真实生成、无害历史误伤和字段归属。已做离线程序检查，实测待跑。旧 v3 缺少逐层、逐字段数据，不能用于这两项新探针。
+**当前分支 `exp/histoflow-inheritance-mlp`**　[本轮协议](experiments/implicit_history/README.md)独立检验正常继承轨迹和局部 MLP 增益。**已完成 3 模型（Qwen3-1.7B / Qwen3-4B / Llama-3.2-3B）× 3 划分（`pilot 96 + check 96 + fresh 136`，共 984 对 / 1,968 视图）全部实测与汇总，详见[完整报告](results/implicit_history/REPORT_IMPLICIT_HISTORY.md)。** 核心结论：草稿期 JSON 字段边界的直接写入 `static` 在 3/3 模型上显著超越 `c8`（`712/916 = 77.7%` vs `617/916 = 67.4%`, `+10.4pp`）与 `inherit`（`623/916 = 68.0%`），且污染侧救回最高（`34/86`），但无级联否决门控时在 `4B` 干净侧误伤 `15/328`；方向 3 上 `amplify` 显著优于等范数 `random`（`+33.3pp` Hit@1），跨模型机制显示注入驱动来自参数 `value` 位点的直接写入对齐（`direct_axis_gap > 0`），晚期局部 MLP 反而呈负向偏离（`signed_late_minus_mid_gap < 0`）。
 
 **上轮 `exp/thermoloop-v3`**　[协议](experiments/c8_d5/THERMOLOOP_V3.md)比较整轮留出和调用回执条件。新实验沿用相同的 CP 配对和原始 C8，新增自然草稿的阶段测量。
 
