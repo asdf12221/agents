@@ -1,6 +1,6 @@
 # 研究进度
 
-**当前分支 `exp/thermoloop-v3`**　[协议](experiments/c8_d5/THERMOLOOP_V3.md)和[入口](experiments/c8_d5/run_thermoloop_v3.py)已更新。保留 HistoFlow C8，在 Flow 内比较整轮留出和调用回执条件。移除 f03b095 的岭回归与反事实重排。先在 1.7B 检查单消息和整轮定位，再固定 Strict 或局部修复对比挽救与误伤，随后验证 4B 和 Llama。仅完成离线检查，真实模型收益待测。
+**当前分支 `exp/thermoloop-v3`**　[协议](experiments/c8_d5/THERMOLOOP_V3.md)和[入口](experiments/c8_d5/run_thermoloop_v3.py)已通过全部 11 项单元测试，并**完成全部 11/11 官方实测（3 模型 × `pilot/check/fresh` 共 984 对 + `1.7B` BFCL 237 / IPI 278）以及深度失败显微解剖与融合版 `ThermoLoop v4` 全量 984 对验证，详见[完整报告](results/c8_d5/REPORT_THERMOLOOP_V3_V4.md)**。核心结果：`fm_linked` 在零样本 LODO 定位大胜（`4B CP +20.5pp` 达 `38.0%`、`IPI out 97.8%`、`BFCL out 89.5%`）；v3 最佳臂 `flow_first` 在 984 对达 `61.69% (+1.02pp)`；融合 4 条无超参机制律（全视界同策 `dH_ft<=0`、`n_turns>=2`、`cap05<5` 级联否决、惰性 Top-1 单轮回退与 `adapt`）的 **`ThermoLoop v4` (`fm_linked_v4_inert_veto_adapt/early`)** 在 984 对达 **`62.40% (+1.78pp, P=615 反超 Oracle 610, CH=5–6/984)`**，在 408 对全新未见 `fresh` 达 **`+2.21pp (R/H=19/3, CH=2)`**，并将零样本 LODO 提升至 **`+0.46 ~ +0.71pp`**（`fresh out +1.23pp, CH=1`）。
 
 **旧版结果**　[六份 v2 汇总](results/c8_d5/thermoloop_v2)复用 192 个任务共 576 对。同域 Strict 比 Vanilla 综合提高 1.39 个百分点，恢复 19/52 次新增错误。第二批整体和整轮修复的综合正确数相同。原[探索报告](results/c8_d5/REPORT_THERMOLOOP.md)提出熵方向假设，个例会逆转，跨域增益尚不稳定。两批均已参与探索。
 
