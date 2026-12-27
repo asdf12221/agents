@@ -1,4 +1,18 @@
-# ThermoLoop v3 · Agent 历史污染定位与修复
+# HistoFlow · 错误信息继承与 MLP 放大
+
+当前分支为 `exp/histoflow-inheritance-mlp`。[两组实验的假设、对照与运行说明](experiments/implicit_history/README.md) · [入口](experiments/implicit_history/run.py) · [进度](STATUS.md)
+
+分别检验历史事件在生成参数时是否出现异常的影响变化，以及给定同等读取信号后 MLP 的局部响应是否异常。两组各自训练和排名，共用原版 C8 候选和 D5 单轮修复。真实模型结果待运行。
+
+在 node01 的仓库根目录运行以下命令，默认使用 Qwen3-1.7B、ContextPollute 的 96 个 pilot 家庭和两组实验。
+
+```bash
+bash run_implicit_history.sh
+```
+
+输出在 `outputs/implicit-qwen3_1.7b-pilot-both/`。中断后同命令加 `--resume`。先核对 `coverage.csv`，再查看 `behavior.csv`、`paired_pp.csv`、`localization.csv`、`echo.csv` 和 `mechanism.csv`。
+
+## 上一轮 ThermoLoop v3
 
 [本轮实验协议与全部命令](experiments/c8_d5/THERMOLOOP_V3.md) · [配对实验入口](experiments/c8_d5/run_thermoloop_v3.py) · [单条调用](experiments/c8_d5/thermoloop.py) · [最新状态](STATUS.md)
 

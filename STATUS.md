@@ -1,6 +1,8 @@
 # 研究进度
 
-**当前分支 `exp/thermoloop-v3`**　[协议](experiments/c8_d5/THERMOLOOP_V3.md)和[入口](experiments/c8_d5/run_thermoloop_v3.py)已更新。保留 HistoFlow C8，在 Flow 内比较整轮留出和调用回执条件。移除 f03b095 的岭回归与反事实重排。先在 1.7B 检查单消息和整轮定位，再固定 Strict 或局部修复对比挽救与误伤，随后验证 4B 和 Llama。仅完成离线检查，真实模型收益待测。
+**当前分支 `exp/histoflow-inheritance-mlp`**　[本轮协议](experiments/implicit_history/README.md)独立检验正常继承轨迹和局部 MLP 增益。先用 1.7B 的 CP pilot 比较同一 C8 候选上的真实生成、无害历史误伤和字段归属。已做离线程序检查，实测待跑。旧 v3 缺少逐层、逐字段数据，不能用于这两项新探针。
+
+**上轮 `exp/thermoloop-v3`**　[协议](experiments/c8_d5/THERMOLOOP_V3.md)比较整轮留出和调用回执条件。新实验沿用相同的 CP 配对和原始 C8，新增自然草稿的阶段测量。
 
 **旧版结果**　[六份 v2 汇总](results/c8_d5/thermoloop_v2)复用 192 个任务共 576 对。同域 Strict 比 Vanilla 综合提高 1.39 个百分点，恢复 19/52 次新增错误。第二批整体和整轮修复的综合正确数相同。原[探索报告](results/c8_d5/REPORT_THERMOLOOP.md)提出熵方向假设，个例会逆转，跨域增益尚不稳定。两批均已参与探索。
 
