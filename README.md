@@ -1,4 +1,18 @@
-# HistoFlow C8 + D5 v2
+# ThermoLoop v3 · Agent 历史污染定位与修复
+
+[本轮实验协议与全部命令](experiments/c8_d5/THERMOLOOP_V3.md) · [配对实验入口](experiments/c8_d5/run_thermoloop_v3.py) · [单条调用](experiments/c8_d5/thermoloop.py) · [最新状态](STATUS.md)
+
+从分支根目录执行下列命令，使用 node01 现有资源。建议先跑 Qwen3-1.7B 的 96 对，比较原版 Strict、调用与回执联合定位、首次分歧验证、联合削弱和局部改写。真实模型结果待运行。
+
+```bash
+~/icml2027/.envs/commcp/bin/python -m experiments.c8_d5.run_thermoloop_v3 \
+  --root ~/icml2027/projects/steering-agent --model qwen3_1.7b \
+  --batch pilot --regimes in out --full --out outputs/v3-17b-pilot
+```
+
+先核对 `v2_replay.json` 的归档计数，再看 `comparison.md`、`localization.csv`、`paired_delta.csv` 和 `failure_funnel.csv`。中断后在同一命令末尾加 `--resume`。如需快速检查，在新输出目录使用 `--limit 2`。只测静态定位用 `--rank-only`，此时去掉 `--full`。
+
+## 原始 HistoFlow C8 + D5 v2
 
 [闭环代码](closed_loop.py) · [运行参数与代码示例](experiments/c8_d5/README.md)
 

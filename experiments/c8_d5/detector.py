@@ -54,6 +54,7 @@ def read_cache(path, model):
         polluted=views("test", "polluted"),
         test=parts["test"],
         train_ids=fam[0] | fam[1],
+        split_ids={s: [str(r["sid"]) for r in parts[s]] for s in ("fit", "cal")},
         meta=meta,
     )
 

@@ -1,6 +1,8 @@
 # 研究进度
 
-**分支 `exp/histoflow-c8-d5-loop`**　已修复 `test_loop.py` Python 3.9 语法（8/8 单测通过），完成 `HistoFlow C8 + D5 v2` 全量基线复现与归档校验（`r4check` 1.7B/4B `max_abs_delta=0.0`，`legacy_check` 96/96 `matched`，`qk_check` 0 diffs）。在基线诊断中发现原闭环 `c8_decode` 在 6 队列 576 对上净收益为负（`-0.26pp` / `out -0.35pp`，仅救回 `3/52` induced），遂从动作决策 token 机制探针出发发现跨架构 **Counterfactual Entropy-Collapse Law**（`Qwen3-1.7B / 4B / Llama-3.2-3B` 零训练 `KL` AUROC `0.870–0.897`，移除冲突熵降 $\Delta H<0$、移除合法证据熵增 $\Delta H>0$ 且多 token 级联崩塌），并提出零超参闭环方法 **`ThermoLoop`**（`c8_strict_tau15` & `c8_surg_cap05_early`）：576 对（1,152 视图）上 `in` 升至 **`62.15% (+1.39pp vs vanilla / +1.65pp vs c8_base, 19/52 ind, Qwen 384 对 +1.82~1.95pp)`**，`c8_surg_cap05_early` 在 held-out `Qwen3-4B check` 上达 **`+2.60pp [+0.52, +5.73]`**（`R/H=4/0, CH=0`，超过 Oracle `gt_decode`）且为唯一在零样本 LODO 576 对上取得正净收益的方法（`+0.52pp, CH=2/576=0.35%`）。完整报告见 [REPORT_THERMOLOOP.md](results/c8_d5/REPORT_THERMOLOOP.md)。
+**当前分支 `exp/thermoloop-v3`**　[实验协议](experiments/c8_d5/THERMOLOOP_V3.md)与[运行入口](experiments/c8_d5/run_thermoloop_v3.py)已就绪。先跑 1.7B 复核定位与干预，再做 4B 和 Llama 迁移。主对照为 `v3_local` 与 `c8_strict_tau15`，分别报告定位命中、真实生成挽救、干净误伤和分组区间。仅完成离线与随机微型模型检查，真实模型效果未知。
+
+**旧版结果**　[六份 v2 汇总](results/c8_d5/thermoloop_v2)复用 192 个任务共 576 对。同域 Strict 比 Vanilla 综合提高 1.39 个百分点，恢复 19/52 次新增错误。第二批整体和整轮修复的综合正确数相同。原[探索报告](results/c8_d5/REPORT_THERMOLOOP.md)提出熵方向假设，个例会逆转，跨域增益尚不稳定。两批均已参与探索。
 
 **分支 `exp/d5-gt-repair`**　用户单独研究定位器，本分支仅使用完整 GT 注入区间。检验逐头限制污染段读取量与相同预算下选择后缀重算位置。[输入审计](results/d5_gt/README.md)已通过 600/600 条。首批固定 96 个基础任务，重算位置主比较有 55 条超预算历史。[实验协议](experiments/d5_gt/README.md)已固定，实测待汇总。以下保留父分支和原主线记录。
 
