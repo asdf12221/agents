@@ -1,6 +1,6 @@
 # 研究进度
 
-**当前分支 `exp/thermoloop-v3`**　[实验协议](experiments/c8_d5/THERMOLOOP_V3.md)与[运行入口](experiments/c8_d5/run_thermoloop_v3.py)已就绪。先跑 1.7B 复核定位与干预，再做 4B 和 Llama 迁移。主对照为 `v3_local` 与 `c8_strict_tau15`，分别报告定位命中、真实生成挽救、干净误伤和分组区间。仅完成离线与随机微型模型检查，真实模型效果未知。
+**当前分支 `exp/thermoloop-v3`**　[协议](experiments/c8_d5/THERMOLOOP_V3.md)和[入口](experiments/c8_d5/run_thermoloop_v3.py)已更新。保留 HistoFlow C8，在 Flow 内比较整轮留出和调用回执条件。移除 f03b095 的岭回归与反事实重排。先在 1.7B 检查单消息和整轮定位，再固定 Strict 或局部修复对比挽救与误伤，随后验证 4B 和 Llama。仅完成离线检查，真实模型收益待测。
 
 **旧版结果**　[六份 v2 汇总](results/c8_d5/thermoloop_v2)复用 192 个任务共 576 对。同域 Strict 比 Vanilla 综合提高 1.39 个百分点，恢复 19/52 次新增错误。第二批整体和整轮修复的综合正确数相同。原[探索报告](results/c8_d5/REPORT_THERMOLOOP.md)提出熵方向假设，个例会逆转，跨域增益尚不稳定。两批均已参与探索。
 

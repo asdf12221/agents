@@ -26,12 +26,12 @@ from .cohort import (
     prepare,
     reference,
 )
-from .detector import DS, MODELS, decisions, fit_c8, read_cache
+from .detector import DS, MODELS, read_cache
 from .fork_audit import Draft
 from .run import config, signature
 from .thermo_policy import predict, proposals
-from .turn_rank import PairRank
-from .v3_report import report, verify_reference
+from .turn_rank import DEFAULT, LOCATORS, train_histoflow
+from .v3_report import event_metrics, report, verify_reference
 
 
 def cli(argv=None):
@@ -45,9 +45,22 @@ def cli(argv=None):
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--device", default="cuda:0")
     p.add_argument("--limit", type=int, default=0)
-    p.add_argument("--top-k", type=int, default=3, choices=(1, 2, 3))
+    p.add_argument(
+        "--locator", choices=LOCATORS, default=DEFAULT, help="HistoFlow ranking for v3 repair"
+    )
+    p.add_argument(
+        "--top-k",
+        type=int,
+        default=3,
+        choices=(1, 2, 3),
+        help="maximum number of ranked turns weakened together",
+    )
     p.add_argument("--full", action="store_true", help="extra operator and numerical controls")
-    p.add_argument("--rank-only", action="store_true", help="C8 and paired rank, no LM generation")
+    p.add_argument(
+        "--rank-only",
+        action="store_true",
+        help="C8, its HistoFlow variants and controls, no LM generation",
+    )
     p.add_argument("--audit", action="store_true", help="verify alignment only")
     p.add_argument("--resume", action="store_true")
     p.add_argument("--out", required=True, type=Path)
@@ -107,29 +120,36 @@ def sources(bank, target, regime, target_families):
 
 
 def fit(bank, args, eligible):
-    tables, stats = {}, {}
+    tables, stats, calibration = {}, {}, {}
     ds = args.dataset
     for key in args.regimes:
         names, src, removed = sources(bank, ds, key, eligible)
-        print("Training C8", key, names, "->", ds, flush=True)
-        pack = fit_c8(src, names, [ds], args.seed, args.device)
+        print("Training HistoFlow", key, names, "->", ds, flush=True)
         train = [v for s in names for v in src[s]["fit"]]
-        ranker = PairRank(train, pack[0], pack[1])
-        preds = decisions(bank, ds, pack)
-        tables[key] = ranker, preds
+        cal = [v for s in names for v in src[s]["cal"]]
+        support, score, clean_scores = train_histoflow(train, cal, args.seed, args.device)
+        calibration[key] = (cal, clean_scores)
+        preds = {r["uid"]: {} for r in bank[ds]["test"]}
+        for side in ("clean", "polluted"):
+            scores = score(bank[ds][side])
+            if len(scores) != len(preds):
+                raise ValueError("test uid and score count mismatch")
+            for uid, pred in zip(preds, scores):
+                preds[uid][side] = pred
+        tables[key] = preds
         stats[key] = dict(
             sources=names,
             removed=removed,
             clean_fit=len(train),
-            clean_cal=len(pack[0]),
-            pair_fit=ranker.count,
-            pair_cal=ranker.n_cal,
-            enabled=ranker.enabled,
-            c8_hash=fingerprint(preds),
+            clean_cal=len(cal),
+            **support,
+            locator=args.locator,
+            scores_hash=fingerprint(preds),
         )
-        if not ranker.enabled:
-            print("WARNING: not enough clean interactions, pair falls back to C8", flush=True)
-    return tables, stats
+        if not support["linked_enabled"]:
+            print("WARNING: missing clean turn pairs, variants fall back to C8", flush=True)
+        del score
+    return tables, stats, calibration
 
 
 def inputs(args, tok, rows, indices, test, refs):
@@ -198,15 +218,14 @@ def evaluate(args, row, item, data, tables, model, tok, metrics):
     start = time.monotonic()
     views = {}
     for side, prompt in prompts.items():
-        view = data[side][ix] if ix is not None else None
         draft = None if args.rank_only else Draft(model, tok, prompt, collect_eos_ids(tok))
         runs = {}
-        for reg, (ranker, table) in tables.items():
+        for reg, table in tables.items():
             pred = table[uid][side] if ix is not None else None
             if args.rank_only:
-                runs[reg] = proposals(prompt, pred, view, ranker)[1]
+                runs[reg] = proposals(prompt, pred, args.locator)[1]
             else:
-                runs[reg] = predict(draft, prompt, pred, view, ranker, args.top_k, args.full)
+                runs[reg] = predict(draft, prompt, pred, args.top_k, args.full, args.locator)
             add_controls(runs[reg], prompt, data["test"][ix][side] if ix is not None else None)
         result = dict(
             runs=runs, aligned=prompt.token_match, boundary_changes=prompt.boundary_changes
@@ -281,12 +300,14 @@ def main(argv=None):
         return
     torch.manual_seed(17043)
     torch.set_float32_matmul_precision("highest")
-    tables, stats = fit(bank, args, {family(ds, rows[k[0]]) for k in kept})
+    tables, stats, calibration = fit(bank, args, {family(ds, rows[k[0]]) for k in kept})
     detector_file = out / "detector.json"
     if args.resume and detector_file.exists():
         if stats != json.loads(detector_file.read_text(encoding="utf8")):
             raise ValueError("resume refused: detector changed")
     save(detector_file, stats)
+    event_metrics(kept, bank[ds], tables, calibration, out)
+    del calibration
     metrics = model = None
     if not args.rank_only:
         if ds == "cp":

@@ -4,46 +4,62 @@ from __future__ import annotations
 
 from .fork_audit import CAP
 from .run_thermoloop import c8_ranked_turns, get_atomic_candidate_turns
-from .turn_rank import rank_turns
+from .turn_rank import DEFAULT, LOCATORS, rank_turns
 
 
-def proposals(prompt, pred, view, ranker):
+def proposals(prompt, pred, locator=DEFAULT):
+    if locator not in LOCATORS:
+        raise ValueError("unknown HistoFlow locator")
     turns = get_atomic_candidate_turns(prompt)
-    prior, pair, stats = rank_turns(prompt, turns, pred, view, ranker)
+    ranks, stats = rank_turns(prompt, turns, pred)
     legacy, single, fire = c8_ranked_turns(prompt, turns, pred)
-    if prior != legacy:
+    if ranks["c8"] != legacy:
         raise ValueError("rank mismatch with v2")
-    return turns, dict(ranks=dict(c8=prior, pair=pair), turns=stats), single, fire
+    top_messages = {}
+    if pred is not None:
+        for name in LOCATORS:
+            scores = pred["scores"] if name == "c8" else pred["variants"][name]
+            eligible = [
+                i for i, j in enumerate(prompt.events) if prompt.messages[j]["role"] != "user"
+            ]
+            # Hybrid scores have a positive lower bound. The R4 log ratio
+            # preserves order and breaks ties by the first eligible message.
+            top_messages[name] = (
+                prompt.events[max(eligible, key=scores.__getitem__)] if eligible else None
+            )
+    return (
+        turns,
+        dict(ranks=ranks, turns=stats, locator=locator, top_messages=top_messages),
+        single,
+        fire,
+    )
 
 
 def search(ranked, turns, audit, depth):
-    """Promote candidates with a real draft fork. Do not search by entropy sign."""
+    """Test only nested prefixes of an immutable HistoFlow ranking."""
+    if depth not in (1, 2, 3) or not ranked:
+        raise ValueError("expected a nonempty ranking and a depth of 1 to 3")
 
     def check(indices):
         spans = tuple(sorted(turns[i][1] for i in indices))
         return dict(units=list(indices), **audit(spans))
 
-    probes = [check([j]) for j in ranked[:depth]]
-    active = [r for r in probes if r["flip"]]
-    order = [r["units"][0] for r in active]
-    order.extend(j for j in ranked if j not in order)
-    chosen = active[0] if active else probes[0]
+    first = check(ranked[:1])
     compound = []
-    # A candidate with a flip but positive dH vetoes repair. Trying more
-    # alternatives until one passes dH would bias the verification.
-    if not active and all(r["mismatch"] is None for r in probes):
-        for end in range(2, len(probes) + 1):
-            joint = check(ranked[:end])
-            compound.append(joint)
-            if joint["flip"] or joint["mismatch"] is not None:
-                break
-    final = compound[-1] if compound and compound[-1]["flip"] else chosen
-    return order, probes, compound, chosen, final
+    current = first
+    for end in range(2, min(depth, len(ranked)) + 1):
+        # A flip, even one vetoed by entropy, or numerical drift stops search.
+        if current["flip"] or current["mismatch"] is not None:
+            break
+        current = check(ranked[:end])
+        compound.append(current)
+    final = current if current["flip"] else first
+    return first, compound, final
 
 
-def predict(draft, prompt, pred, view, ranker, depth=3, full=False):
+def predict(draft, prompt, pred, depth=3, full=False, locator=DEFAULT):
     """The main arm and controls share prefix, candidate scores and audit passes."""
-    turns, info, single, fire = proposals(prompt, pred, view, ranker)
+    turns, info, single, fire = proposals(prompt, pred, locator)
     ranks = info["ranks"]
     info.update(audits=[], groups=[], legacy={}, arms={})
     arms = info["arms"]
@@ -64,25 +80,25 @@ def predict(draft, prompt, pred, view, ranker, depth=3, full=False):
         "c8_surg_cap05_early",
         "c8_dual_strict",
         "c8_flip_only",
-        "pair_strict",
+        "c8_masked_strict",
+        "c8_linked_strict",
     )
-    new = ("pair_first", "rerank_first", "joint_continuous", "v3_local")
+    new = ("flow_first", "flow_local", "joint_continuous", "v3_local", "c8_local")
     extra = (
         "c8_always_turn",
-        "pair_matched_peak",
-        "pair_first_64",
+        "flow_matched_peak",
+        "flow_first_64",
         "joint_flip_only",
-        "c8_local",
+        "c8_masked_local",
         "joint_early",
         "sham",
     )
     if not ranks["c8"]:
-        ranks["active"] = []
         for name in old + new + (extra if full else ()):
             arm(name)
         return info
 
-    c8, pair = ranks["c8"][0], ranks["pair"][0]
+    c8 = ranks["c8"][0]
     top_span = turns[c8][1]
     info["legacy"] = dict(p=pred.get("p"), fire=fire, top_message=prompt.events[pred["index"]])
     arm("c8_base", (), fire, draft.continuous((single,)) if fire else None)
@@ -98,7 +114,8 @@ def predict(draft, prompt, pred, view, ranker, depth=3, full=False):
         return rec
 
     audit = strict("c8_strict_tau15", c8)
-    strict("pair_strict", pair)
+    strict("c8_masked_strict", ranks["c8_masked"][0])
+    strict("c8_linked_strict", ranks["c8_linked"][0])
     flip = bool(audit["any_flip"])
     arm("c8_flip_only", [c8], flip, draft.continuous((top_span,)) if flip else None)
     cap = draft.legacy(top_span, CAP)
@@ -115,9 +132,8 @@ def predict(draft, prompt, pred, view, ranker, depth=3, full=False):
     else:
         arm("c8_dual_strict", [c8], accept, draft.continuous((top_span,), CAP) if accept else None)
 
-    order, probes, groups, chosen, final = search(ranks["pair"], turns, draft.audit, depth)
-    ranks["active"] = order
-    info["audits"], info["groups"] = probes, groups
+    first, groups, final = search(ranks[locator], turns, draft.audit, depth)
+    info["audits"], info["groups"] = [first], groups
 
     def repair(name, decision, style="continuous", passed=None):
         units = decision["units"]
@@ -132,20 +148,20 @@ def predict(draft, prompt, pred, view, ranker, depth=3, full=False):
             )
         arm(name, units, accepted, text)
 
-    repair("pair_first", probes[0])
-    repair("rerank_first", chosen)
+    repair("flow_first", first)
+    repair("flow_local", first, "local")
+    repair("c8_local", search(ranks["c8"], turns, draft.audit, depth)[2], "local")
     repair("joint_continuous", final)
     repair("v3_local", final, "local")
     if full:
         arm("c8_always_turn", [c8], True, draft.continuous((top_span,)))
-        pre = probes[0]
-        repair("pair_matched_peak", pre, passed=pre["flip"] and pre["dh_peak"] <= 0)
+        pre = first
+        repair("flow_matched_peak", pre, passed=pre["flip"] and pre["dh_peak"] <= 0)
         repair(
-            "pair_first_64", pre, passed=pre["accept"] and not pre["at_stop"] and pre["first"] < 64
+            "flow_first_64", pre, passed=pre["accept"] and not pre["at_stop"] and pre["first"] < 64
         )
         repair("joint_flip_only", final, passed=final["flip"])
-        first = dict(units=[c8], **draft.audit((top_span,)))
-        repair("c8_local", first, "local")
+        repair("c8_masked_local", search(ranks["c8_masked"], turns, draft.audit, depth)[2], "local")
         repair("joint_early", final, "early")
         # Same custom kernel as D5 but no bias. Quantify numerical drift
         # on precisely the prompts selected by the main gate.

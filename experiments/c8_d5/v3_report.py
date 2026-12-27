@@ -32,10 +32,109 @@ def induced(row, tag):
     return right(row, tag, V, C) and not right(row, tag, V)
 
 
+def event_metrics(kept, data, tables, calibration, out):
+    """Legacy non-user R4 metrics on the paired, cache-matched cohort only."""
+    from .detector import eval_predictions, project
+
+    indices = [item[2] for item in kept if item[2] is not None]
+    records = [data["test"][i] for i in indices]
+    n_labeled = sum(bool(r["positive"]) for r in records)
+    label_drift = 0
+    for _, prompts, i, _, truth in kept:
+        if i is not None:
+            messages = prompts[P].events
+            labels = {messages[j] for j in data["test"][i]["positive"]}
+            label_drift += labels != set(truth)
+    events = positives = 0
+    for idx in indices:
+        for side in (P, C):
+            mask = data[side][idx]["is_non_user"]
+            selected = np.flatnonzero(mask) if mask.any() else np.arange(len(mask))
+            events += len(selected)
+            if side == P:
+                positives += len(set(selected).intersection(data["test"][idx]["positive"]))
+    rows = []
+    labeled = [dict(family=r["sid"]) for r in records if r["positive"]]
+    for regime, scores in tables.items():
+        cal, cal_scores = calibration[regime]
+        baseline = None
+        for name, clean in cal_scores.items():
+
+            def vectors(side):
+                values = [scores[r["uid"]][side] for r in records]
+                return [
+                    np.asarray(v["scores"] if name == "c8" else v["variants"][name]) for v in values
+                ]
+
+            polluted = vectors(P)
+            hit = np.asarray(
+                [
+                    int(project(data[P][idx], sc)[0] in rec["positive"])
+                    for rec, idx, sc in zip(records, indices, polluted)
+                    if rec["positive"]
+                ],
+                dtype=int,
+            )
+            if name == "c8":
+                baseline = hit
+            if baseline is None:
+                raise ValueError("missing original C8 before variants")
+            diff = hit - baseline
+            paired = effect(labeled, diff) if n_labeled else {}
+            metrics = eval_predictions(
+                cal,
+                clean,
+                records,
+                [data[C][i] for i in indices],
+                vectors(C),
+                [data[P][i] for i in indices],
+                polluted,
+                scope="non_user",
+                agg="log_ratio_q20",
+                alpha=0.10,
+            )
+            if n_labeled and not np.isclose(hit.mean(), metrics["hit1"]):
+                raise ValueError("message ranking drift from R4")
+            if not n_labeled:
+                metrics["hit1"] = metrics["hit3"] = None
+            if not positives or positives == events:
+                metrics["evAUC"] = None
+            rows.append(
+                dict(
+                    regime=regime,
+                    locator=name,
+                    eligible=len(kept),
+                    matched=len(records),
+                    labeled=n_labeled,
+                    families=len({r["sid"] for r in records}),
+                    events=events,
+                    positive_events=positives,
+                    label_drift=label_drift,
+                    hits=int(hit.sum()),
+                    gained_vs_c8=int((diff > 0).sum()),
+                    lost_vs_c8=int((diff < 0).sum()),
+                    vs_c8_pp=paired.get("delta_pp"),
+                    ci_lo=paired.get("ci_lo"),
+                    ci_hi=paired.get("ci_hi"),
+                    **metrics,
+                )
+            )
+    table(out / "c8_event_metrics.csv", rows)
+
+
+def has_choice(row, tag):
+    """At least one annotated and one unannotated candidate, before ranking."""
+    truth = set(row["positive"])
+    hits = [bool(truth.intersection(t["messages"])) for t in run(row, tag)["turns"]]
+    return any(hits) and not all(hits)
+
+
 def ranks(rows, tag, keys, subset):
     data = [x for x in rows if x["positive"]]
     hit = {}
-    for key in ["c8"] + [k for k in keys if k != "c8"]:
+    # Score every stream against the identical set, with no imputation of wins.
+    ordered = ["c8"] + [k for k in ("c8_masked", "c8_zero", "fm_c8") if k in keys]
+    for key in ordered + [k for k in keys if k not in ordered]:
         positions, coverages = [], []
         for x in data:
             r = run(x, tag)
@@ -56,7 +155,17 @@ def ranks(rows, tag, keys, subset):
         n = len(data)
         h1 = positions.count(1)
         hit[key] = np.array([int(j == 1) for j in positions])
-        delta = effect(data, hit[key] - hit["c8"]) if n else {}
+        diff = hit[key] - hit["c8"]
+        delta = effect(data, diff) if n else {}
+        ref = {
+            "c8_linked": "c8_zero",
+            "c8_zero": "c8_masked",
+            "fm_linked": "fm_c8",
+            "fm_masked": "fm_c8",
+        }.get(key, "c8")
+        if ref not in hit:
+            ref = "c8"
+        contrast = effect(data, hit[key] - hit[ref]) if n and ref != "c8" else delta
         yield dict(
             regime=tag,
             subset=subset,
@@ -67,7 +176,13 @@ def ranks(rows, tag, keys, subset):
             hits=h1,
             hit1=h1 / n if n else None,
             mean_message_coverage=sum(coverages) / n if n else None,
+            gained_vs_c8=int((diff > 0).sum()),
+            lost_vs_c8=int((diff < 0).sum()),
             vs_c8_pp=delta.get("delta_pp"),
+            control=ref,
+            vs_control_pp=contrast.get("delta_pp"),
+            control_ci_lo=contrast.get("ci_lo"),
+            control_ci_hi=contrast.get("ci_hi"),
             ci_lo=delta.get("ci_lo"),
             ci_hi=delta.get("ci_hi"),
             families=len({x["family"] for x in data}),
@@ -160,21 +275,30 @@ def report(rows, out):
     for tag in tags:
         template = run(rows[0], tag)
         keys = list(template["ranks"])
+        locator = template["locator"]
+        strict_ref = STRICT if locator == "c8" else locator + "_strict"
         names = list(template.get("arms", {}))
         for x in rows:
             for side in (P, C):
                 r = run(x, tag, side)
-                if set(r["ranks"]) != set(keys) or set(r.get("arms", {})) != set(names):
+                if (
+                    r["locator"] != locator
+                    or set(r["ranks"]) != set(keys)
+                    or set(r.get("arms", {})) != set(names)
+                ):
                     raise ValueError("inconsistent trial arms")
         loc.extend(ranks(rows, tag, keys, "all"))
+        loc.extend(ranks([x for x in rows if has_choice(x, tag)], tag, keys, "choice"))
         if not names:
             continue
         loc.extend(ranks([x for x in rows if induced(x, tag)], tag, keys, "induced"))
         main = (
             "c8_turn_p10",
             STRICT,
-            "pair_strict",
-            "rerank_first",
+            "c8_masked_strict",
+            "c8_linked_strict",
+            "flow_first",
+            "c8_local",
             "joint_continuous",
             "v3_local",
             "c8_surg_cap05_early",
@@ -208,15 +332,18 @@ def report(rows, out):
             ("c8_turn_p10", "c8_base"),
             (STRICT, "c8_turn_p10"),
             (STRICT, "c8_flip_only"),
-            ("pair_first", "pair_strict"),
-            ("rerank_first", "pair_first"),
-            ("joint_continuous", "rerank_first"),
+            ("c8_linked_strict", "c8_masked_strict"),
+            ("flow_first", strict_ref),
+            ("joint_continuous", "flow_first"),
+            ("v3_local", "flow_local"),
+            ("v3_local", "c8_local"),
+            ("v3_local", "c8_masked_local"),
             ("v3_local", "joint_continuous"),
             ("joint_continuous", "joint_flip_only"),
-            ("pair_first", "pair_matched_peak"),
-            ("pair_first", "pair_first_64"),
+            ("flow_first", "flow_matched_peak"),
+            ("flow_first", "flow_first_64"),
         ]:
-            if name in names and ref in names:
+            if name in names and ref in names and ref != STRICT:
                 deltas.append(compare_arms(rows, tag, name, ref))
         groups = {"aligned": [r for r in rows if all(v["aligned"] for v in r["views"].values())]}
         if "oracle" in rows[0]["views"][P]:
@@ -242,17 +369,19 @@ def report(rows, out):
     lines = [
         "# ThermoLoop v3",
         "",
+        f"The repair arm uses the fixed {locator} ranking.",
         "Hit@1 counts labeled message overlap within the chosen turn.",
+        "The choice subset requires both a labeled and an unlabeled candidate turn.",
         "One paired observation includes both a polluted and a clean generation.",
         "",
-        "| regime | subset | locator | hits / labeled | MRR |",
-        "|---|---|---|---|---|",
+        "| regime | subset | locator | hits / labeled | MRR | gained / lost vs C8 |",
+        "|---|---|---|---|---|---|",
     ]
     for r in loc:
         mrr = "NA" if r["mrr"] is None else f"{r['mrr']:.4f}"
         lines.append(
             f"| {r['regime']} | {r['subset']} | {r['locator']} | "
-            f"{r['hits']}/{r['n_labeled']} | {mrr} |"
+            f"{r['hits']}/{r['n_labeled']} | {mrr} | {r['gained_vs_c8']}/{r['lost_vs_c8']} |"
         )
     if tab:
         lines.extend(
@@ -342,7 +471,10 @@ def pool(paths, out):
         settings = (
             run_meta["code_hash"],
             run_meta["files"]["data"],
-            *(opts[k] for k in ("seed", "dataset", "regimes", "top_k", "full", "rank_only")),
+            *(
+                opts[k]
+                for k in ("seed", "dataset", "regimes", "locator", "top_k", "full", "rank_only")
+            ),
         )
         if spec is not None and settings != spec:
             raise ValueError("pool requires identical code, data, seed and decision rules")

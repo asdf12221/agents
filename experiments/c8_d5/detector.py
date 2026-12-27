@@ -59,16 +59,22 @@ def read_cache(path, model):
     )
 
 
-def train_c8(train, cal, seed, device, epochs=90):
-    """Fit and calibrate exclusively on clean features. Return a reusable scoring function."""
-    if not train or not cal:
-        raise ValueError("need independent clean fit and calibration sets")
+def fit_components(train, seed, device, epochs):
+    """Original FM and depth-NLL fits, shared by the C8 replay and v3 ablations."""
     flow = SweetSpotFlowDetector(epochs=epochs, seed=seed, device=device)
     flow.fit(train)
     shape = DepthNLLDetector(
         epochs=epochs, seed=seed, device=device, use_set_loo=True, full_cov=True, df=4.0
     )
     shape.fit(train)
+    return flow, shape
+
+
+def train_c8(train, cal, seed, device, epochs=90):
+    """Fit and calibrate exclusively on clean features. Return a reusable scoring function."""
+    if not train or not cal:
+        raise ValueError("need independent clean fit and calibration sets")
+    flow, shape = fit_components(train, seed, device, epochs)
 
     def components(v):
         return flow.score_views(v), agg_layers(shape.score_layer_nlls(v), "k2_late")

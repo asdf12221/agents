@@ -16,17 +16,35 @@ import torch
 from ..d5_replay.cache import Span, keys
 from ..d5_replay.test_d5 import Metrics, Tokenizer, sample, tiny
 from . import run_thermoloop_v3 as bench
-from .detector import build_sweetspot_view, fit_c8
+from .detector import build_sweetspot_view, calibration, decide, train_c8
 from .fork_audit import CAP, Draft, audit_input, compare
 from .test_loop import feat, synthetic
 from .thermo_policy import predict, search
 from .thermoloop import ThermoLoop
-from .turn_rank import PairRank
+from .turn_rank import RANKINGS, LinkedFlow, train_histoflow, turn_view
 from .v3_report import attribution, numbers, pool, ranks, verify_reference
 
 
 def setUpModule():
     torch.set_num_threads(1)
+
+
+def scores_for(values):
+    return dict(
+        index=int(np.argmax(values)),
+        scores=values,
+        fire=True,
+        variants={key: values for key in RANKINGS if key != "c8"},
+    )
+
+
+def history(rng, roles=(0, 1, 2, 2, 1, 2)):
+    raw = feat(rng, len(roles))
+    raw["ctx_inv"] = np.eye(6)[list(roles)]
+    raw["same_role_peers"] = [
+        [j for j, r in enumerate(roles) if i != j and r == roles[i]] for i in range(len(roles))
+    ]
+    return build_sweetspot_view(raw, len_free=True)
 
 
 class RankAndVerify(TestCase):
@@ -45,7 +63,7 @@ class RankAndVerify(TestCase):
                 )
                 run = dict(
                     arms=dict(vanilla=orig, new=new),
-                    ranks={"pair": [1, 0], "c8": [0, 1]},
+                    ranks={"c8_linked": [1, 0], "c8": [0, 1]},
                     turns=[dict(messages=[1, 2]), dict(messages=[3, 4])],
                 )
                 views[side] = dict(runs={"in": run}, oracle=dict(ok=True))
@@ -64,7 +82,7 @@ class RankAndVerify(TestCase):
         funnel = attribution(rows, "in", "new")
         for key in ("miss", "different_span", "rejected_exact", "rescued"):
             self.assertEqual(funnel[key], 1)
-        rr = list(ranks(rows, "in", ["pair", "c8"], "all"))
+        rr = list(ranks(rows, "in", ["c8_linked", "c8"], "all"))
         self.assertEqual(rr[1]["vs_c8_pp"], 100.0)
 
     def test_v2_reference_check(self):
@@ -86,20 +104,82 @@ class RankAndVerify(TestCase):
             self.assertEqual(saved["compared"], ["c8_strict_tau15_in"])
             self.assertEqual(saved["diffs"], [])
 
-    def test_fit_does_not_update_on_test_views(self):
+    def test_turn_held_out_and_sibling_condition(self):
+        rng = np.random.default_rng(81)
+        raw = history(rng)
+        before = raw["z_diff"].copy()
+        original = turn_view(raw)
+        self.assertEqual(original["pairs"], 2)
+        self.assertTrue(np.array_equal(before, raw["z_diff"]))
+        x = original["z_diff"]
+        np.testing.assert_allclose(
+            x[1], raw["z_raw"][1] - np.median(raw["z_raw"][[0, 4, 5]], axis=0)
+        )
+        np.testing.assert_allclose(original["partner"][1], x[[2, 3]].mean(axis=0))
+        np.testing.assert_allclose(original["partner"][2], x[1])
+        self.assertTrue((original["partner"][0] == 0).all())
+        # Change one reply. The external reference cannot change for any member.
+        changed = dict(raw, z_raw=raw["z_raw"].copy())
+        changed["z_raw"][2] += 17
+        after = turn_view(changed)
+        for k in ("p_med", "p_mad"):
+            np.testing.assert_array_equal(after[k][1:4], original[k][1:4])
+        np.testing.assert_array_equal(after["z_diff"][1], x[1])
+        np.testing.assert_array_equal(after["partner"][[2, 3]], original["partner"][[2, 3]])
+        self.assertFalse(np.array_equal(after["partner"][1], original["partner"][1]))
+
+        # Same-width control must differ only in the value of the link.
+        def pack(linked):
+            return LinkedFlow(linked=linked, seed=1, epochs=1, device="cpu")._pack([original])
+
+        x0, p0, c0 = pack(False)
+        x1, p1, c1 = pack(True)
+        np.testing.assert_array_equal(x0, x1)
+        np.testing.assert_array_equal(p0[:, :, :20], p1[:, :, :20])
+        np.testing.assert_array_equal(c0, c1)
+        self.assertTrue((p0[:, :, 20:] == 0).all())
+        np.testing.assert_array_equal(p1[:, :, 20:], original["partner"])
+        for roles in [(0, 2, 1), (1, 2), (0, 1, 2)]:
+            v = history(rng, roles)
+            out = turn_view(v)
+            self.assertTrue(np.isfinite(out["z_diff"]).all())
+            if roles == (0, 2, 1):
+                np.testing.assert_array_equal(out["z_diff"], v["z_diff"])
+                self.assertFalse(out["present"].any())
+            elif roles == (1, 2):
+                np.testing.assert_array_equal(out["z_diff"], v["z_raw"])
+            else:
+                np.testing.assert_allclose(out["z_diff"][1], 0.35 * (v["z_raw"][1] - v["z_raw"][0]))
+
+    def test_identical_original_c8_and_frozen_test_scores(self):
         rng = np.random.default_rng(17)
-        raw = [build_sweetspot_view(feat(rng), len_free=True) for _ in range(28)]
-        scores = [rng.uniform(0, 1, 3) for _ in range(8)]
-        rank = PairRank(raw[:20], raw[20:], scores)
-        self.assertTrue(rank.enabled)
-        x = raw[3]["z_raw"].copy()
-        before = rank.combine(1.0, x, [1, 2])
-        y = x.copy()
-        y[2] += 10
-        self.assertGreater(rank.combine(1.0, y, [1, 2])[0], before[0])
-        self.assertEqual(rank.combine(1.0, x, [1, 2]), before)
-        self.assertEqual(rank.combine(1.0, x, [1]), (1.0, None))
-        self.assertEqual(PairRank([], [], []).combine(1.0, x, [1, 2]), (1.0, None))
+        fit = [history(rng) for _ in range(12)]
+        cal = [history(rng) for _ in range(5)]
+        target = [history(rng) for _ in range(2)]
+        ref, old = train_c8(fit, cal, 42, "cpu", epochs=1)
+        old_result = [decide(v, s, calibration(cal, ref)) for v, s in zip(target, old(target))]
+        support, score, clean_scores = train_histoflow(fit, cal, 42, "cpu", epochs=1)
+        self.assertEqual(support["fit_turns"], 24)
+        self.assertTrue(support["linked_enabled"])
+        np.testing.assert_array_equal(np.concatenate(ref), np.concatenate(clean_scores["c8"]))
+        new = score(target)
+        for pred, expected in zip(new, old_result):
+            self.assertEqual({k: pred[k] for k in expected}, expected)
+            self.assertEqual(set(pred["variants"]), set(RANKINGS) - {"c8"})
+            self.assertFalse(
+                np.allclose(pred["variants"]["c8_linked"], pred["variants"]["c8_zero"])
+            )
+        # No dependence on the other test history or mutation at inference.
+        different = score([target[0], history(rng)])
+        self.assertEqual(different[0], new[0])
+        self.assertEqual(new, score(target))
+        self.assertEqual(score([]), [])
+        support, score, clean_scores = train_histoflow(
+            fit, [history(rng, (0, 2, 1))], 42, "cpu", epochs=1
+        )
+        self.assertFalse(support["linked_enabled"])
+        pred = score(target)[0]
+        self.assertEqual(pred["scores"], pred["variants"]["c8_linked"])
 
     def test_split_and_remaining_families(self):
         rows = [sample(i) for i in range(406)]
@@ -148,21 +228,30 @@ class RankAndVerify(TestCase):
             self.assertEqual(spans, tuple(sorted(spans)))
             return dict(flip=len(spans) > 1, accept=len(spans) > 1, mismatch=None)
 
-        order, probes, groups, chosen, joint = search([3, 1, 2, 0], turns, audit, 3)
-        self.assertEqual(order, [3, 1, 2, 0])
-        self.assertEqual(len(probes), 3)
+        ranked = [3, 1, 2, 0]
+        first, groups, joint = search(ranked, turns, audit, 3)
+        self.assertEqual(ranked, [3, 1, 2, 0])
+        self.assertEqual(first["units"], [3])
         self.assertEqual(joint["units"], [3, 1])
         self.assertEqual(len(groups), 1)
 
-        def audit2(spans):
-            i = spans[0].start
-            return dict(flip=i in (2, 4), accept=i == 4, mismatch=None)
+        visited = []
 
-        order, _, groups, chosen, joint = search([3, 1, 2, 0], turns, audit2, 3)
-        self.assertEqual(order, [1, 2, 3, 0])
-        self.assertEqual(joint["units"], [1])
+        def audit2(spans):
+            visited.append(tuple(s.start for s in spans))
+            return dict(flip=spans[0].start in (2, 4), accept=len(spans) > 2, mismatch=None)
+
+        _, groups, joint = search(ranked, turns, audit2, 3)
+        self.assertEqual(visited, [(6,), (2, 6)])
+        self.assertEqual(joint["units"], [3, 1])
         self.assertFalse(joint["accept"])
+        self.assertEqual(len(groups), 1)
+        _, groups, joint = search(
+            ranked, turns, lambda s: dict(flip=False, accept=False, mismatch=0), 3
+        )
         self.assertFalse(groups)
+        self.assertEqual(joint["units"], [3])
+        self.assertEqual(search(ranked, turns, audit, 1)[2]["units"], [3])
 
 
 class Integration(TestCase):
@@ -173,9 +262,18 @@ class Integration(TestCase):
             prompt = synthetic()[1]["polluted"]
             draft = Draft(model, Tokenizer(), prompt, set(), budget=8)
             before = keys(draft.base, 1).clone()
-            pred = dict(index=4, scores=[1, 2, 3, 4, 5], fire=True)
-            view = build_sweetspot_view(feat(np.random.default_rng(1), 5), len_free=True)
-            result = predict(draft, prompt, pred, view, PairRank([], [], []), full=True)
+            pred = scores_for([1, 2, 3, 4, 5])
+            pred["variants"]["c8_linked"] = [0, 9, 7, 4, 3]
+            result = predict(draft, prompt, pred, full=True)
+            self.assertEqual(result["top_messages"]["c8_linked"], 1)
+            self.assertEqual(result["top_messages"]["c8"], 4)
+            self.assertEqual(result["ranks"]["c8_linked"], [0, 1])
+            self.assertEqual(result["ranks"]["c8"], [1, 0])
+            self.assertEqual(result["arms"]["flow_first"]["candidate"], [1, 2])
+            self.assertEqual(result["arms"]["c8_linked_strict"]["candidate"], [1, 2])
+            legacy = predict(draft, prompt, pred, locator="c8")
+            self.assertEqual(legacy["arms"]["v3_local"], legacy["arms"]["c8_local"])
+            self.assertEqual(legacy["ranks"], result["ranks"])
             self.assertEqual(result["arms"]["c8_base"]["candidate"], [4])
             self.assertEqual(result["arms"]["c8_turn_p10"]["candidate"], [3, 4])
             self.assertEqual(
@@ -197,7 +295,7 @@ class Integration(TestCase):
             self.assertTrue(
                 all(m.self_attn.config._attn_implementation == "sdpa" for m in model.model.layers)
             )
-            missing = predict(draft, prompt, None, None, PairRank([], [], []), full=True)
+            missing = predict(draft, prompt, None, full=True)
             self.assertEqual(set(missing["arms"]), set(result["arms"]))
             self.assertTrue(
                 all(
@@ -217,12 +315,12 @@ class Integration(TestCase):
         model.config.num_hidden_layers = 8
         model.config.layer_types = ["full_attention"] * 8
         client = ThermoLoop(type(model)(model.config).eval(), Tok())
-        client.predict = lambda views: [np.arange(len(views[0]["z_raw"]), dtype=float)]
-        client.ref = np.zeros(9)
-        client.pair_rank = PairRank([], [], [])
+        client.predict = lambda views: [scores_for(list(range(len(views[0]["z_raw"]))))]
         history = synthetic()[0]["polluted_context"]
         result = client.generate(history, max_new_tokens=3)
         self.assertIn(4, result["diagnostics"]["turns"][1]["messages"])
+        self.assertEqual(result["located_messages"], [3, 4])
+        self.assertEqual(result["diagnostics"]["locator"], "c8_linked")
         self.assertFalse(client.generate([history[-1]], max_new_tokens=3)["intervened"])
 
     def test_cli_cpu_report_and_resume(self):
@@ -283,11 +381,11 @@ class Integration(TestCase):
             )
 
             def fit(*a):
-                return fit_c8(*a, epochs=1)
+                return train_histoflow(*a, epochs=1)
 
             with ExitStack() as stack:
                 stack.enter_context(patch.object(bench, "load_metrics", return_value=Metrics))
-                stack.enter_context(patch.object(bench, "fit_c8", fit))
+                stack.enter_context(patch.object(bench, "train_histoflow", fit))
                 stack.enter_context(
                     patch.object(bench, "Draft", side_effect=lambda *a: Draft(*a, budget=4))
                 )
@@ -309,4 +407,26 @@ class Integration(TestCase):
                 report = list(csv.DictReader(f))
             self.assertEqual(len(report), len(arms))
             self.assertTrue((base / "merged/paired_delta.csv").exists())
-            self.assertTrue((base / "rank/localization.csv").exists())
+            with (base / "rank/localization.csv").open() as f:
+                loc = list(csv.DictReader(f))
+            self.assertTrue(set(RANKINGS).issubset({r["locator"] for r in loc}))
+            self.assertIn("choice", {r["subset"] for r in loc})
+            matched = [r for r in loc if r["locator"] == "c8_linked" and r["subset"] == "all"][0]
+            self.assertEqual(matched["control"], "c8_zero")
+            rank_run = json.loads((base / "rank/rows/000000.json").read_bytes())["views"][
+                "polluted"
+            ]["runs"]["in"]
+            self.assertEqual(
+                rank_run["ranks"], json.loads(original)["views"]["polluted"]["runs"]["in"]["ranks"]
+            )
+            self.assertNotIn("active", rank_run["ranks"])
+            with (base / "rank/c8_event_metrics.csv").open() as f:
+                metrics = list(csv.DictReader(f))
+            self.assertEqual(
+                {r["locator"] for r in metrics}, {"c8", "c8_masked", "c8_zero", "c8_linked"}
+            )
+            self.assertTrue(all(r["matched"] == r["labeled"] == "1" for r in metrics))
+            self.assertEqual(
+                (out / "c8_event_metrics.csv").read_bytes(),
+                (base / "rank/c8_event_metrics.csv").read_bytes(),
+            )

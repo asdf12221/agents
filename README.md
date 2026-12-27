@@ -2,15 +2,17 @@
 
 [本轮实验协议与全部命令](experiments/c8_d5/THERMOLOOP_V3.md) · [配对实验入口](experiments/c8_d5/run_thermoloop_v3.py) · [单条调用](experiments/c8_d5/thermoloop.py) · [最新状态](STATUS.md)
 
-从分支根目录执行下列命令，使用 node01 现有资源。建议先跑 Qwen3-1.7B 的 96 对，比较原版 Strict、调用与回执联合定位、首次分歧验证、联合削弱和局部改写。真实模型结果待运行。
+定位器沿用 [HistoFlow C8](experiments/c8_d5/turn_rank.py)。在同一批干净历史上比较原版 `c8`、整轮留出 `c8_masked`、再加入调用与回执轨迹条件的 `c8_linked`。三版共享原始 NLL 分支，排名在生成前固定。默认用 `c8_linked` 验证修复，也可用 `--locator c8` 切回原版。真实模型结果待运行。
+
+在分支根目录用 node01 的资源先跑 Qwen3-1.7B 的 96 对。以下命令同时比较定位与修复，旧版 v3 目录不能续跑。
 
 ```bash
 ~/icml2027/.envs/commcp/bin/python -m experiments.c8_d5.run_thermoloop_v3 \
   --root ~/icml2027/projects/steering-agent --model qwen3_1.7b \
-  --batch pilot --regimes in out --full --out outputs/v3-17b-pilot
+  --batch pilot --regimes in out --full --out outputs/hf-v3-17b-pilot
 ```
 
-先核对 `v2_replay.json` 的归档计数，再看 `comparison.md`、`localization.csv`、`paired_delta.csv` 和 `failure_funnel.csv`。中断后在同一命令末尾加 `--resume`。如需快速检查，在新输出目录使用 `--limit 2`。只测静态定位用 `--rank-only`，此时去掉 `--full`。
+只测定位时将 `--full` 换成 `--rank-only` 并另选输出目录。读 `c8_event_metrics.csv` 比单消息命中率与误报，读 `localization.csv` 比整轮命中率，尤其看有实际选择空间的 `choice` 子集。完整运行后核对 `v2_replay.json`，看 `comparison.md` 和 `paired_delta.csv` 判断固定修复时更换定位器是否有净收益。中断后同命令加 `--resume`。
 
 ## 原始 HistoFlow C8 + D5 v2
 
