@@ -1,6 +1,8 @@
 # 研究进度
 
-**当前分支 `exp/histoflow-inheritance-mlp`**　[本轮协议](experiments/implicit_history/README.md)独立检验正常继承轨迹和局部 MLP 增益。先用 1.7B 的 CP pilot 比较同一 C8 候选上的真实生成、无害历史误伤和字段归属。已做离线程序检查，实测待跑。旧 v3 缺少逐层、逐字段数据，不能用于这两项新探针。
+**当前分支 `exp/histoflow-e5-e6`**　[本轮协议](experiments/e56/README.md)固定原始 C8 和 D5，只改变干净历史的来源与配比。[构造审计](experiments/e56/pool_audit.json)记录 20,287 条 Nemotron 和 2,629 条 APIGen 候选，已隔离公开 CP 的 585 个来源。重建划分与公开验证集存在冲突，E5 属于自建同域数据。真实模型训练及评测待跑，优先看严格门控下的配对净收益与干净误伤。
+
+**前一分支 `exp/histoflow-inheritance-mlp`**　[原协议](experiments/implicit_history/README.md)独立检验正常继承轨迹和局部 MLP 增益。先用 1.7B 的 CP pilot 比较同一 C8 候选上的真实生成、无害历史误伤和字段归属。已做离线程序检查，实测待跑。旧 v3 缺少逐层、逐字段数据，不能用于这两项新探针。
 
 **上轮 `exp/thermoloop-v3`**　[协议](experiments/c8_d5/THERMOLOOP_V3.md)比较整轮留出和调用回执条件。新实验沿用相同的 CP 配对和原始 C8，新增自然草稿的阶段测量。
 

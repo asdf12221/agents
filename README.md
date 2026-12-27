@@ -1,6 +1,20 @@
-# HistoFlow · 错误信息继承与 MLP 放大
+# HistoFlow · E5 同域补充与 E6 历史行为采样
 
-当前分支为 `exp/histoflow-inheritance-mlp`。[两组实验的假设、对照与运行说明](experiments/implicit_history/README.md) · [入口](experiments/implicit_history/run.py) · [进度](STATUS.md)
+当前分支 `exp/histoflow-e5-e6`。只改变 C8 的干净训练历史。E5 在 5,000 条 Nemotron 历史上加入 1,000 条与已知评测来源隔离的 APIGen 历史。E6 在 Nemotron 中按五类历史行为选 5,000 条。六组定位器共享原来的校准数据、D5 和评测样本。
+
+[实验协议、数据出处和结果口径](experiments/e56/README.md) · [本地构造统计](experiments/e56/pool_audit.json) · [训练入口](experiments/e56/run.py) · [研究进度](STATUS.md)
+
+在 node01 仓库根目录执行。首次自动准备数据，默认 Qwen3-1.7B、种子 42、96 个 pilot 来源。中断后重复相同命令。
+
+```bash
+bash run_e56.sh
+```
+
+训练完成后查看 `outputs/e56/results/qwen3_1.7b-pilot-s42/` 中的 `detection.json`、`localization.csv`、`generation.csv` 和 `contrasts.csv`。优先看 E5 对 E3plus、E6 对 E3 和 E3repeat。当前只有数据构造和程序检查，真实模型结果待跑。
+
+## 上一轮 · 错误信息继承与 MLP 放大
+
+原分支为 `exp/histoflow-inheritance-mlp`。[两组实验的假设、对照与运行说明](experiments/implicit_history/README.md) · [入口](experiments/implicit_history/run.py) · [进度](STATUS.md)
 
 分别检验历史事件在生成参数时是否出现异常的影响变化，以及给定同等读取信号后 MLP 的局部响应是否异常。两组各自训练和排名，共用原版 C8 候选和 D5 单轮修复。真实模型结果待运行。
 

@@ -70,7 +70,7 @@ def fit_components(train, seed, device, epochs):
     return flow, shape
 
 
-def train_c8(train, cal, seed, device, epochs=90):
+def train_c8(train, cal, seed, device, epochs=90, *, export=None):
     """Fit and calibrate exclusively on clean features. Return a reusable scoring function."""
     if not train or not cal:
         raise ValueError("need independent clean fit and calibration sets")
@@ -81,6 +81,8 @@ def train_c8(train, cal, seed, device, epochs=90):
 
     a, b = components(cal)
     c = fuse_clean_standardized(a, b, a, b, w_a=0.5)
+    if export is not None:
+        export(flow, shape, a, b)
 
     def predict(views):
         x, y = components(views)

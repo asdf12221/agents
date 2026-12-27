@@ -1,0 +1,210 @@
+{
+  "available": {
+    "ap": {
+      "entity_switch": 6,
+      "inherit": 40,
+      "other": 2485,
+      "retry": 98
+    },
+    "nv": {
+      "entity_switch": 980,
+      "inherit": 1542,
+      "other": 10343,
+      "overwrite": 3310,
+      "partial": 3815,
+      "retry": 297
+    }
+  },
+  "blocked_families": 585,
+  "code": {
+    "build.py": "2b020e0852fa9a32d8746044f3255a5311976b65faeeae343022a23a77c59acb",
+    "history.py": "da1b7939aecc508fbfedc6e919b7d3d2631f56fe78be9ca885853e99341598ae",
+    "sources.py": "bf10bfd009f79b98410e638398756571ffc74c93afc8c9e6971e8a085b8e141d"
+  },
+  "cp": {
+    "ood": "1135fd058d06cf8071d269facdf5ab339e8b1e494d0f4fd298c0cc02b8b6f125",
+    "val": "c24e26000f034467004b3c138af573a10504d3553974e9a4ebd8eb131d6fa9a0"
+  },
+  "exclusions": {
+    "ood": {
+      "families": 328,
+      "reconstructed": {
+        "ood": 328
+      },
+      "rows": 600
+    },
+    "val": {
+      "families": 257,
+      "reconstructed": {
+        "ood": 3,
+        "test_indist": 59,
+        "train": 176,
+        "val": 19
+      },
+      "rows": 1121
+    }
+  },
+  "extra": 1000,
+  "files": {
+    "index.json": "9ca0bbbe6e093671e6f032119d44d6b8c470a6160f728e78c666970dbab92fc4",
+    "planned.json": "9e42c8de93603cf7a5aedf81c3d7a2026076599d5284d7ce2b080e36de1e74ef",
+    "pool.jsonl": "40600990a9858483333a1a49ddd2036c9fc438d8d44a5fd7fe7ddcb0425b13a0"
+  },
+  "files_sha": "621eb00c913652fbae8c39cb7176e8d4f05d26b7dd4d39f0538581885eada4f6",
+  "filters": {
+    "ap": {
+      "cp_family": 585,
+      "duplicate_dialog_or_cp_opener": 18,
+      "kept": 2629,
+      "no_eligible_call": 335,
+      "outside_reconstructed_train": 1433,
+      "raw": 5000
+    },
+    "nv": {
+      "duplicate_dialog_or_cp_opener": 2428,
+      "invalid": 1096,
+      "kept": 20287,
+      "no_eligible_call": 71674,
+      "raw": 95485
+    }
+  },
+  "n": 5000,
+  "plan": {
+    "arms": {
+      "e3": {
+        "char_mean": 7609.6,
+        "historical_events": 32880,
+        "ids_sha": "7d28236b47f1a114b4fa08910a5fcee437ffdc9ed3da154eae4f7f60e28a98cc",
+        "n": 5000,
+        "sources": {
+          "nv": 5000
+        },
+        "tags": {
+          "entity_switch": 235,
+          "inherit": 370,
+          "other": 2531,
+          "overwrite": 850,
+          "partial": 952,
+          "retry": 62
+        }
+      },
+      "e3plus": {
+        "char_mean": 7619.9,
+        "historical_events": 39564,
+        "ids_sha": "44e373b5baebda50af4a78884dbce060252137ce35164acb90e3e9e2e64b5b34",
+        "n": 6000,
+        "sources": {
+          "nv": 6000
+        },
+        "tags": {
+          "entity_switch": 282,
+          "inherit": 443,
+          "other": 3070,
+          "overwrite": 1019,
+          "partial": 1113,
+          "retry": 73
+        }
+      },
+      "e3repeat": {
+        "char_mean": 7372.1,
+        "historical_events": 34988,
+        "ids_sha": "a98f125c954c9c341100773384e7bc6c120f421321ee1389128cbd26a50281a4",
+        "n": 5000,
+        "sources": {
+          "nv": 5000
+        },
+        "tags": {
+          "entity_switch": 493,
+          "inherit": 758,
+          "overwrite": 1686,
+          "partial": 1919,
+          "retry": 144
+        }
+      },
+      "e5": {
+        "char_mean": 10101.0,
+        "historical_events": 46880,
+        "ids_sha": "b9856bc68a415b043e8709e4acad62837b162fa84b994506900a0e360bcd2259",
+        "n": 6000,
+        "sources": {
+          "ap": 1000,
+          "nv": 5000
+        },
+        "tags": {
+          "entity_switch": 236,
+          "inherit": 383,
+          "other": 3471,
+          "overwrite": 850,
+          "partial": 952,
+          "retry": 108
+        }
+      },
+      "e6": {
+        "char_mean": 7293.4,
+        "historical_events": 35322,
+        "ids_sha": "3c1b642ea454604f7758064ec7a0f5d74e959f9738aa7dd7c5ff5ff7e0cba168",
+        "n": 5000,
+        "sources": {
+          "nv": 5000
+        },
+        "tags": {
+          "entity_switch": 980,
+          "inherit": 1241,
+          "overwrite": 1241,
+          "partial": 1241,
+          "retry": 297
+        }
+      }
+    },
+    "overlap": {
+      "e3": {
+        "e3": 5000,
+        "e3plus": 5000,
+        "e3repeat": 2469,
+        "e5": 5000,
+        "e6": 2469
+      },
+      "e3plus": {
+        "e3": 5000,
+        "e3plus": 6000,
+        "e3repeat": 2930,
+        "e5": 5000,
+        "e6": 2930
+      },
+      "e3repeat": {
+        "e3": 2469,
+        "e3plus": 2930,
+        "e3repeat": 5000,
+        "e5": 2469,
+        "e6": 3877
+      },
+      "e5": {
+        "e3": 5000,
+        "e3plus": 5000,
+        "e3repeat": 2469,
+        "e5": 6000,
+        "e6": 2469
+      },
+      "e6": {
+        "e3": 2469,
+        "e3plus": 2930,
+        "e3repeat": 3877,
+        "e5": 2469,
+        "e6": 5000
+      }
+    }
+  },
+  "reconstructed": {
+    "ood": 489,
+    "test_indist": 902,
+    "train": 3158,
+    "val": 451
+  },
+  "seed": 17043,
+  "source_revisions": {
+    "Salesforce/APIGen-MT-5k": "abc4a517d67c541f85f6470cbd8fd3186b36830e",
+    "nvidia/Nemotron-Agentic-v1": "ea36074628ef1a48692015d15980d3b9525d0b46"
+  },
+  "stage": "CPU construction only, before tokenizer exclusions and replacement. No model metrics.",
+  "unique_planned": 10193
+}
