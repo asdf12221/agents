@@ -65,6 +65,14 @@
 
 ## 运行与交接
 
+### 73f9471 已完成结果及恢复方式
+
+初次运行的 `fresh` 和 `check` 在 node01 的 `~/icml2027/results/histoflow-followup-73f9471/outputs/study` 已完成。保留该目录的原始签名、全部行和日志。初版对照在 CP 第 9 条拟合记录误用了外部样本的工具回执要求。191 条原始 CP 记录中有两条只有普通对话，位置为 9、39（从 1 开始）。修复版对照按原 R4 顺序保留全部记录，逐一核对角色序列、特征形状和原始 token 数。外部数据的回执要求未改变。新版六条小测包含这两条记录，只影响技术测试的样本构成。
+
+继续这次实验时在修复版代码目录指定**新的** OUT，执行 `train-run bash run_e56_followup.sh smoke-shift shift stress extra pilot`。shift 会用冻结权重重算两个批次的分数，避免跨提交复用未经验证的缓存，不重跑两批行为生成。完整结果分别以原目录的两个生成批次和新目录的后续阶段为准，禁止将两处预测计作不同样本。独立诊断阶段遇到普通 Python 异常时会保留错误并继续下一个独立阶段，队列最后仍返回非零状态。小测、主批次失败和内存重试耗尽会中止队列。
+
+### 从头开始
+
 ```bash
 export E56_WORK="$HOME/icml2027/results/histoflow-e56-c259a1f/outputs/e56"
 export OUT="$PWD/outputs/e56_followup"

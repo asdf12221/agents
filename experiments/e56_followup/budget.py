@@ -9,10 +9,16 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 
+from ..agentflow_traj.data_native import align_decision_turn, _apply_template_safe
 from ..c8_d5.cohort import jsonl
-from ..c8_d5.detector import DepthNLLDetector, SweetSpotFlowDetector, agg_layers
+from ..c8_d5.detector import (
+    DepthNLLDetector,
+    SweetSpotFlowDetector,
+    agg_layers,
+    build_sweetspot_view,
+)
 from ..e56.sources import stable, sha
-from ..e56.train import extract_one, cached_view
+from ..e56.train import cached_view
 from ..e56.build import read_record
 from .io import write, cached
 from .scores import Pair, _SweetSpotFlowNet
@@ -71,33 +77,89 @@ def feature(path, sig, run):
         return int(obj["n"]), value
 
 
+def cp_indices(refs, n):
+    """Keep the full fit order. Exercise both receipt patterns in the tiny smoke."""
+    if n == len(refs):
+        return list(range(n))
+    if n != 6 or n > len(refs):
+        raise ValueError("CP requires the complete fit split or the six-row smoke")
+    plain = [i for i, v in enumerate(refs) if not np.any(v["is_tool"])]
+    tools = [i for i, v in enumerate(refs) if np.any(v["is_tool"])]
+    chosen = plain[: min(n - 1, len(plain))]
+    chosen.extend(tools[: n - len(chosen)])
+    if len(chosen) != n:
+        raise ValueError("Insufficient mixed CP smoke support")
+    return sorted(chosen)
+
+
+def cp_view(ext, data, reference):
+    """Follow R4's CP split, where an earlier assistant turn need not call a tool.
+
+    The external pool has a separate receipt requirement in e56.train.extract_one.
+    In CP a missing receipt is legal only if the archived clean roles agree.
+    """
+    msgs, cand = align_decision_turn(data["messages"])
+    if (
+        not msgs
+        or msgs[-1]["role"] != "user"
+        or not cand
+        or not any(msgs[i]["role"] in ("assistant", "tool") for i in cand)
+    ):
+        raise ValueError("Incomplete CP training history")
+    if len(cand) != len(reference["roles"]) or any(
+        (msgs[i]["role"] == "tool") != (role == "tool")
+        for i, role in zip(cand, reference["roles"])
+    ):
+        raise ValueError("CP receipt positions differ from R4")
+    _apply_template_safe(ext.tok, msgs, data["tools"], add_generation_prompt=True)
+    raw = ext.extract_view_record(msgs, cand, data["tools"])
+    if raw is None or list(raw["roles"]) != list(reference["roles"]):
+        raise ValueError("CP event roles differ from R4")
+    view = build_sweetspot_view(raw, len_free=True)
+    if view["z_raw"].shape != (len(cand), 8, 10) or not all(
+        np.isfinite(x).all() for x in view.values()
+    ):
+        raise ValueError("Invalid CP features")
+    return int(raw["n_tokens"]), view
+
+
 def cp_variants(c, dest, n):
     # Re-extract all four cells so even CP full uses the same current GPU path.
     records = torch.load(c["files"]["cp"], map_location="cpu", weights_only=False)[
         "records"
     ]
-    fits = [r for r in records if r["split"] == "fit"][:n]
+    fits = [r for r in records if r["split"] == "fit"]
+    refs = c["bank"]["fit"]
     if (
-        len(fits) != n
-        or [str(r["sid"]) for r in fits] != c["bank"]["split_ids"]["fit"][:n]
+        len(fits) != len(refs)
+        or [str(r["sid"]) for r in fits] != c["bank"]["split_ids"]["fit"]
     ):
         raise ValueError("Clean split changed")
+    indices = cp_indices(refs, n)
     raw = {r["id"]: r for r in jsonl(c["files"]["val"])}
     views, logs = {k: [] for k in CP}, []
-    for i, r in enumerate(fits):
+    for j, i in enumerate(indices, 1):
+        r, ref = fits[i], refs[i]
         row = raw[r["uid"]]
-        item = dict(uid=r["uid"], sid=str(r["sid"]), tools=len(row["current_tools"]))
+        receipts = int(np.count_nonzero(ref["is_tool"]))
+        item = dict(
+            uid=r["uid"],
+            sid=str(r["sid"]),
+            tools=len(row["current_tools"]),
+            fit_index=i,
+            receipts=receipts,
+        )
         for arm in CP:
             data = reduced(row["original_context"], row["current_tools"], arm)
             sig = stable([c["tag"], arm, r["uid"], data])
             length, v = feature(
                 dest / "features" / arm / f"{i:04d}.npz",
                 sig,
-                lambda: extract_one(c["ext"], data),
+                lambda: cp_view(c["ext"], data, r["clean"]),
             )
-            ref = c["bank"]["fit"][i]
             if (
                 not np.array_equal(v["is_tool"], ref["is_tool"])
+                or not np.array_equal(v["role_oh"], ref["role_oh"])
                 or v["z_raw"].shape != ref["z_raw"].shape
             ):
                 raise ValueError("Changed event sequence")
@@ -110,8 +172,8 @@ def cp_variants(c, dest, n):
             views[arm].append(v)
             item[arm] = length
         logs.append(item)
-        if i == 0 or (i + 1) % 20 == 0:
-            print("prefix factorial", i + 1, "/", n)
+        if j == 1 or j % 20 == 0 or j == n or not receipts:
+            print("prefix factorial", j, "/", n, "fit_index", i, "receipts", receipts)
     if any(all(x["cp"] == x[k] for x in logs) for k in CP[1:]):
         raise ValueError("Template change did not render")
     write(dest / "prefix_audit.json", logs)

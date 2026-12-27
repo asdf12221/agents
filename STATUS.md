@@ -1,6 +1,6 @@
 # 研究进度
 
-**当前分支 `exp/histoflow-repair-transfer-17b`**　[本轮协议](experiments/e56_followup/README.md)锁定 1.7B 的 E5 Depth、E0 Flow 对 E0 融合的实际修复比较。主要分析 fresh，另报 check、定长交叉实验和 E6 排序诊断。新结果待完整运行核验。
+**当前分支 `exp/histoflow-repair-transfer-17b`**　[本轮协议及续跑说明](experiments/e56_followup/README.md)。1.7B 的 fresh 与 check 两批真实生成已在 73f9471 完成。E5 Depth 与 E0 Flow 对 E0 融合的 Strict 净优势均未跨批次保持。[证据索引](results/README.md)列出原始记录。E6 对照在 CP 无回执历史处中断，修复读取后按原顺序保留 191 条，后续阶段另存，待完成核验。
 
 **前一分支 `exp/histoflow-e5-e6`**　[旧协议](experiments/e56/README.md)和[构造审计](experiments/e56/pool_audit.json)。1.7B pilot 已完成，来源与分母见[证据索引](results/README.md)。E5 的 APIGen 样本为自建补充集。单分支离线命中和最长调用规则均属于事后探索。
 

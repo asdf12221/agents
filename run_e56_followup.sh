@@ -21,6 +21,7 @@ if (( $# == 0 )); then
   stages=(smoke smoke-shift fresh check shift stress extra pilot)
 fi
 echo "Queue ${stages[*]}"
+failed=()
 for phase in "${stages[@]}"; do
   tries=0
   while true; do
@@ -44,11 +45,20 @@ for phase in "${stages[@]}"; do
     fi
     if (( status!=75 || tries>=4 )); then
       echo "$(date -Is) aborted $phase code=$status"
-      exit "$status"
+      # Only keep going for independent studies. Smoke, resource and main
+      # cohort failures must remain fatal. Never report a partial queue as OK.
+      case "$phase:$status" in
+        shift:1|stress:1|extra:1|pilot:1) failed+=("$phase"); break ;;
+        *) exit "$status" ;;
+      esac
     fi
     tries=$((tries+1))
     echo "$(date -Is) $phase memory pressure, retry in 90s"
     sleep 90
   done
 done
+if (( ${#failed[@]} )); then
+  echo "$(date -Is) incomplete stages: ${failed[*]}"
+  exit 1
+fi
 echo "$(date -Is) finished ${stages[*]}"

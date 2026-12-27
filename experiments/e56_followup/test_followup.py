@@ -10,7 +10,8 @@ from unittest.mock import patch
 
 import numpy as np
 import torch
-from .budget import reduced, fit_flow, sample_indices
+from .budget import reduced, fit_flow, sample_indices, cp_indices, cp_view
+from ..e56.train import extract_one
 from .scores import SweetSpotFlowDetector
 from .shift import compare, diagnostic, transport, align, aggregate
 from .length import pad, Unsupported, FORMATS
@@ -64,6 +65,70 @@ def fake_row(i):
 
 
 class Followup(unittest.TestCase):
+    def test_preserve_all_cp_histories_and_smoke_includes_plain_dialogs(self):
+        refs = [dict(is_tool=np.array([i not in (8, 38)])) for i in range(191)]
+        self.assertEqual(cp_indices(refs, 191), list(range(191)))
+        self.assertEqual(cp_indices(refs, 6), [0, 1, 2, 3, 8, 38])
+        with self.assertRaises(ValueError):
+            cp_indices(refs, 189)
+
+    def test_plain_cp_prefix_must_match_r4_and_not_external_pool(self):
+        user = dict(role="user", content="ask")
+        assistant = dict(role="assistant", content="answer")
+        data = dict(
+            messages=[dict(role="system", content=""), user, assistant, user], tools=[]
+        )
+        raw = dict(
+            n_tokens=100,
+            roles=["user", "assistant"],
+            traj=np.ones((2, 8, 12)),
+            ctx_inv=np.eye(2, 6),
+            all_peers=[[1], [0]],
+            same_role_peers=[[], []],
+        )
+        ext = unittest.mock.Mock()
+        ext.extract_view_record.return_value = raw
+        length, view = cp_view(ext, data, raw)
+        self.assertEqual(length, 100)
+        self.assertEqual(view["z_raw"].shape, (2, 8, 10))
+        self.assertFalse(view["is_tool"].any())
+        with self.assertRaisesRegex(ValueError, "incomplete training prefix"):
+            extract_one(ext, data)
+        with self.assertRaisesRegex(ValueError, "receipt positions"):
+            cp_view(ext, data, dict(roles=["user", "tool"]))
+        with self.assertRaisesRegex(ValueError, "event roles"):
+            cp_view(ext, data, dict(roles=["assistant", "user"]))
+        with self.assertRaisesRegex(ValueError, "Incomplete CP"):
+            cp_view(ext, dict(data, messages=[user, user]), raw)
+
+    def test_cp_tool_extraction_matches_previous_code(self):
+        msgs, _ = fixture()
+        data = dict(
+            messages=[dict(role="system", content="x")]
+            + msgs[:2]
+            + [dict(role="user", content="ask")],
+            tools=[dict(type="function", function=dict(name="tool"))],
+        )
+        raw = dict(
+            n_tokens=123,
+            roles=["assistant", "tool"],
+            traj=np.ones((2, 8, 12)),
+            ctx_inv=np.eye(4, 6)[[1, 2]],
+            all_peers=[[1], [0]],
+            same_role_peers=[[], []],
+        )
+        ext = unittest.mock.Mock()
+        ext.extract_view_record.return_value = raw
+        length, view = cp_view(ext, data, raw)
+        expected, original = extract_one(ext, data)
+        self.assertEqual(length, expected)
+        self.assertEqual(
+            ext.extract_view_record.call_args_list[0],
+            ext.extract_view_record.call_args_list[1],
+        )
+        for key in original:
+            np.testing.assert_array_equal(view[key], original[key])
+
     def test_blind_ranking_and_late_pooling(self):
         msgs, s = fixture()
 

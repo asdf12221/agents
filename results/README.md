@@ -1,5 +1,7 @@
 # 证据索引
 
+**1.7B 闭环验证，提交 73f9471**　node01 的 `~/icml2027/results/histoflow-followup-73f9471/outputs/study/{fresh,check}/` 下，`rows/*.json`、`performance.csv` 与 `paired.csv` 记录逐来源行为及配对差。fresh 的原生、E0 融合、E5 Depth、E0 Flow 在污染侧正确数为 84、84、90、87（分母 136，三种修复均为 Strict）。两项主要比较的 Holm 校正 p 值分别为 0.141、0.375。check 相应为 63、67、64、65（分母 96，其中 95 对匹配定位特征）。旧 `shift/archive.csv` 与 `shift/scaling/*.json` 可用，原始 shift 未完成，预算实验和长度交叉实验待续跑。
+
 **E56 的 1.7B pilot**　node01 上的 `~/icml2027/results/histoflow-e56-c259a1f/outputs/e56/results/qwen3_1.7b-pilot-s42/` 是本轮锚点，代码来自 [c259a1f](https://github.com/asdf12221/agents/tree/c259a1f1becce8f7ba87ff74886a0934aa95ecb6)。按 `generation.csv` 和 `rows/*.json`，96 个来源中污染侧原生行为正确 64 个，E0、E5、E6 融合加 Strict 各为 71、66、65 个。干净对而污染错有 16 对。仅 95 对可对齐定位特征。旧模型权重和逐条记录留在服务器，复核入口及单分支结论边界见[新协议](../experiments/e56_followup/README.md)。新一轮结果尚未登记。
 
 [ThermoLoop v2 六份分组汇总](c8_d5/thermoloop_v2) 和 [探针汇总](c8_d5/probe_mech_v2) 是 v3 的开发依据。192 个基础任务跨 3 个模型，污染后新增错误共 52 次，单消息、整轮与 Strict 分别恢复 3、13、19 次。跨模型复用同一任务，汇总按基础任务聚类。参见 [v3 协议](../experiments/c8_d5/THERMOLOOP_V3.md)。v3 新结果待运行，已有报告中的熵规律、跨域优势及注意力头机制仍需验证。
