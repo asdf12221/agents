@@ -1,0 +1,51 @@
+{
+  "name": "HistoFlow C8-linked v2m + ThermoLoop v5 Dual-HR + SchemaGuard",
+  "source_commit": "e535a0677ccd8ef1891e3c4edcbe9c5dfb44fab6",
+  "runner": "experiments.c8_d5.run_thermoloop_v5_clean",
+  "arm": "v2m_lex_v5_dual_hr_sg",
+  "controls": [
+    "vanilla",
+    "v2m_lex_v45_dual_sg",
+    "v2m_lex_v5_clean_sg"
+  ],
+  "reference_dir": "results/c8_d5/thermoloop_v5_clean",
+  "reference_files": {
+    "cp": [
+      "17b_cp_summary.json",
+      "4b_cp_summary.json",
+      "llama32_cp_summary.json"
+    ],
+    "bfcl": [
+      "17b_bfcl_summary.json"
+    ],
+    "ipi": [
+      "17b_ipi_summary.json"
+    ]
+  },
+  "primary_dataset": "cp",
+  "primary_regime": "in",
+  "regimes": [
+    "in",
+    "out"
+  ],
+  "settings": {
+    "seed": 42,
+    "epochs": 90,
+    "max_new_tokens": 192,
+    "locator": "v2m_lex",
+    "fm_weight": 0.5,
+    "min_turns": 2,
+    "primary_probe": "exact_tau15",
+    "veto_probe": "exact_cap05_head",
+    "veto_flips_ge": 5,
+    "dual_nc_flips": [
+      1,
+      2
+    ],
+    "q2_kl_lt": 0.05,
+    "repair": "exact_tau15_head",
+    "start_layer_fraction": 0.15,
+    "early_replay_tokens": 512,
+    "schema_guard": true
+  }
+}

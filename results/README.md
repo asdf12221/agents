@@ -1,5 +1,16 @@
 # 证据索引
 
+## 当前方法与实验台账
+
+| 需要回答的问题 | 数据与文档 |
+|---|---|
+| 基线是哪一臂？怎样比较新实验？ | [基线清单](../baseline.json) · [运行手册](../docs/REPRODUCE.md) |
+| 各模型、训练域和对照效果如何？ | [五个生成队列与消融汇总](c8_d5/thermoloop_v5_clean/) · [指标与复核](dual_hr/README.md) |
+| 哪些诱发错误被定位和修复？ | [分层统计](dual_hr/induced.csv) · [路由](dual_hr/routes.csv) · [成对差值](dual_hr/paired.csv) |
+| 为什么保留这些模块？旧线索在哪里？ | [设计依据](../docs/METHOD.md) · [实验脉络](../docs/EXPERIMENTS.md) · [分支索引](../docs/BRANCHES.md) |
+
+以下为历史来源控制研究，表中候选、提示和相位干预数据按各自先导口径保留。
+
 [筛选后的历史发现](FINDINGS.md)只收录跨设置仍成立的评测结论。以下材料用于解释研究动机、查证先导和追溯原始记录。`confirm`、`pilot` 描述各自实验的批次。当前判断见 [STATUS.md](../STATUS.md)。
 
 ## 四项研究的先导结果
