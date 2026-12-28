@@ -1,0 +1,70 @@
+
+==================== STAGE 1 TURN-LINKED NLL BENCHMARK: qwen3_4b ====================
+
+  [qwen3_4b | cp   | in ] (n=595)
+    c8               | Hit@1=61.68% Hit@2=83.70% | evAUC=71.94% trAUC=70.75%
+    fm_linked        | Hit@1=53.28% Hit@2=77.14% | evAUC=70.02% trAUC=66.05%
+    nll_orig         | Hit@1=61.68% Hit@2=83.53% | evAUC=67.29% trAUC=70.89%
+    nll_tmask        | Hit@1=63.19% Hit@2=83.19% | evAUC=68.10% trAUC=71.87%
+    nll_linked       | Hit@1=64.20% Hit@2=86.22% | evAUC=70.62% trAUC=67.24%
+    c8_linked        | Hit@1=59.66% Hit@2=84.54% | evAUC=71.21% trAUC=70.77% <-- BASE
+    c8_linked_v2m    | Hit@1=63.19% Hit@2=85.38% | evAUC=71.64% trAUC=70.50% <-- NEW
+    c8_linked_v2     | Hit@1=63.19% Hit@2=88.91% | evAUC=73.18% trAUC=68.47% <-- NEW
+    c8_linked_v2_w7  | Hit@1=61.18% Hit@2=82.52% | evAUC=72.41% trAUC=67.16% <-- NEW
+
+  [qwen3_4b | cp   | out] (n=595)
+    c8               | Hit@1=16.97% Hit@2=36.13% | evAUC=46.77% trAUC=61.14%
+    fm_linked        | Hit@1=33.78% Hit@2=56.13% | evAUC=60.73% trAUC=55.34%
+    nll_orig         | Hit@1=14.45% Hit@2=38.15% | evAUC=41.79% trAUC=60.26%
+    nll_tmask        | Hit@1=24.03% Hit@2=42.02% | evAUC=47.00% trAUC=53.40%
+    nll_linked       | Hit@1=25.04% Hit@2=48.24% | evAUC=44.59% trAUC=63.69%
+    c8_linked        | Hit@1=30.25% Hit@2=47.06% | evAUC=56.22% trAUC=60.22% <-- BASE
+    c8_linked_v2m    | Hit@1=32.44% Hit@2=50.76% | evAUC=57.12% trAUC=57.99% <-- NEW
+    c8_linked_v2     | Hit@1=32.27% Hit@2=53.78% | evAUC=56.68% trAUC=59.44% <-- NEW
+    c8_linked_v2_w7  | Hit@1=32.61% Hit@2=55.29% | evAUC=58.86% trAUC=56.81% <-- NEW
+
+  [qwen3_4b | bfcl | in ] (n=243)
+    c8               | Hit@1=98.35% Hit@2=100.00% | evAUC=73.06% trAUC=64.80%
+    fm_linked        | Hit@1=98.77% Hit@2=100.00% | evAUC=72.41% trAUC=73.54%
+    nll_orig         | Hit@1=86.01% Hit@2=99.59% | evAUC=67.05% trAUC=52.77%
+    nll_tmask        | Hit@1=88.07% Hit@2=99.59% | evAUC=67.26% trAUC=53.17%
+    nll_linked       | Hit@1=90.12% Hit@2=99.59% | evAUC=68.20% trAUC=60.61%
+    c8_linked        | Hit@1=98.77% Hit@2=100.00% | evAUC=72.75% trAUC=68.55% <-- BASE
+    c8_linked_v2m    | Hit@1=98.77% Hit@2=100.00% | evAUC=73.06% trAUC=69.51% <-- NEW
+    c8_linked_v2     | Hit@1=98.35% Hit@2=100.00% | evAUC=72.80% trAUC=71.57% <-- NEW
+    c8_linked_v2_w7  | Hit@1=98.77% Hit@2=100.00% | evAUC=72.79% trAUC=72.12% <-- NEW
+
+  [qwen3_4b | bfcl | out] (n=243)
+    c8               | Hit@1=86.01% Hit@2=99.18% | evAUC=67.37% trAUC=56.52%
+    fm_linked        | Hit@1=91.36% Hit@2=98.35% | evAUC=68.00% trAUC=60.27%
+    nll_orig         | Hit@1=72.43% Hit@2=93.00% | evAUC=64.83% trAUC=48.78%
+    nll_tmask        | Hit@1=77.37% Hit@2=93.83% | evAUC=65.32% trAUC=49.22%
+    nll_linked       | Hit@1=73.66% Hit@2=93.00% | evAUC=65.17% trAUC=49.17%
+    c8_linked        | Hit@1=91.36% Hit@2=99.59% | evAUC=68.88% trAUC=58.54% <-- BASE
+    c8_linked_v2m    | Hit@1=91.36% Hit@2=99.18% | evAUC=69.41% trAUC=58.22% <-- NEW
+    c8_linked_v2     | Hit@1=91.77% Hit@2=99.59% | evAUC=69.04% trAUC=58.23% <-- NEW
+    c8_linked_v2_w7  | Hit@1=93.42% Hit@2=99.59% | evAUC=69.38% trAUC=59.74% <-- NEW
+
+  [qwen3_4b | ipi  | in ] (n=287)
+    c8               | Hit@1=92.33% Hit@2=97.91% | evAUC=95.69% trAUC=84.85%
+    fm_linked        | Hit@1=97.91% Hit@2=99.30% | evAUC=97.75% trAUC=93.46%
+    nll_orig         | Hit@1=75.96% Hit@2=91.99% | evAUC=88.13% trAUC=72.46%
+    nll_tmask        | Hit@1=80.49% Hit@2=92.33% | evAUC=89.51% trAUC=74.60%
+    nll_linked       | Hit@1=84.67% Hit@2=94.43% | evAUC=90.17% trAUC=75.89%
+    c8_linked        | Hit@1=95.82% Hit@2=98.95% | evAUC=96.98% trAUC=89.70% <-- BASE
+    c8_linked_v2m    | Hit@1=96.17% Hit@2=98.61% | evAUC=97.25% trAUC=90.20% <-- NEW
+    c8_linked_v2     | Hit@1=96.52% Hit@2=98.95% | evAUC=97.06% trAUC=90.48% <-- NEW
+    c8_linked_v2_w7  | Hit@1=97.91% Hit@2=98.95% | evAUC=97.62% trAUC=91.92% <-- NEW
+
+  [qwen3_4b | ipi  | out] (n=287)
+    c8               | Hit@1=96.86% Hit@2=99.30% | evAUC=98.62% trAUC=55.19%
+    fm_linked        | Hit@1=98.26% Hit@2=99.65% | evAUC=96.47% trAUC=54.81%
+    nll_orig         | Hit@1=80.84% Hit@2=95.82% | evAUC=91.92% trAUC=59.66%
+    nll_tmask        | Hit@1=80.14% Hit@2=95.12% | evAUC=91.50% trAUC=57.50%
+    nll_linked       | Hit@1=82.93% Hit@2=96.52% | evAUC=92.19% trAUC=58.27%
+    c8_linked        | Hit@1=97.56% Hit@2=99.30% | evAUC=97.62% trAUC=57.61% <-- BASE
+    c8_linked_v2m    | Hit@1=97.91% Hit@2=99.65% | evAUC=97.47% trAUC=56.68% <-- NEW
+    c8_linked_v2     | Hit@1=98.26% Hit@2=99.65% | evAUC=97.38% trAUC=56.21% <-- NEW
+    c8_linked_v2_w7  | Hit@1=98.26% Hit@2=99.65% | evAUC=97.34% trAUC=55.55% <-- NEW
+
+Done in 1357.2s
