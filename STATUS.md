@@ -1,5 +1,7 @@
 # 研究进度
 
+**v6 实验进展**　[项目首页](README.md#method)介绍 Role F15。[五模型配对结果](https://github.com/asdf12221/agents/blob/fed0ba99d01acd2abb8e287a48dff02ccdf669d3/results/c8_d5/thermoloop_v6_pure/factorial_1640_summary.json)中，IN / OUT 分别救回 65/170、47/170 个诱发错误。该轮使用 v5 Replay0 作同批对照，代码和汇总见 [fed0ba9](https://github.com/asdf12221/agents/tree/fed0ba99d01acd2abb8e287a48dff02ccdf669d3)。下方保留原有三模型基线的复核记录。
+
 **基线已冻结**　[HistoFlow C8-linked v2m + ThermoLoop v5 Dual-HR + SchemaGuard](baseline.json)。源代码与原始汇总来自 [e535a06](https://github.com/asdf12221/agents/tree/e535a0677ccd8ef1891e3c4edcbe9c5dfb44fab6)。这次整理只使用已有运行记录。分支和历史报告中推荐的 Clean、v4.5、C8+D5 及旧版四项 Study 仍作为对照或研究动机。
 
 ## 已经确认

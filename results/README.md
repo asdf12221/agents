@@ -4,6 +4,7 @@
 
 | 需要回答的问题 | 数据与文档 |
 |---|---|
+| v6 Role F15 如何定位和修复？五个模型的收益和误伤如何？ | [首页说明](../README.md#results) · [五模型对照](https://github.com/asdf12221/agents/blob/fed0ba99d01acd2abb8e287a48dff02ccdf669d3/results/c8_d5/thermoloop_v6_pure/factorial_1640_summary.json) · [外部评测](https://github.com/asdf12221/agents/blob/fed0ba99d01acd2abb8e287a48dff02ccdf669d3/results/c8_d5/thermoloop_v6_pure/final_v6_pure_summary.json) · [独立定位消融](https://github.com/asdf12221/agents/blob/fed0ba99d01acd2abb8e287a48dff02ccdf669d3/results/c8_d5/thermoloop_v6_pure/stage1_detrick_30cell.json) |
 | 基线是哪一臂？怎样比较新实验？ | [基线清单](../baseline.json) · [运行手册](../docs/REPRODUCE.md) |
 | 各模型、训练域和对照效果如何？ | [五个生成队列与消融汇总](c8_d5/thermoloop_v5_clean/) · [指标与复核](dual_hr/README.md) |
 | 哪些诱发错误被定位和修复？ | [分层统计](dual_hr/induced.csv) · [路由](dual_hr/routes.csv) · [成对差值](dual_hr/paired.csv) |
