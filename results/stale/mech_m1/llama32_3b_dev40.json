@@ -1,0 +1,3106 @@
+{
+  "model": "llama32_3b",
+  "n": 40,
+  "session": {
+    "final_qk_z_mean": {
+      "best": {
+        "k": 3,
+        "new_real": 72.0,
+        "new_swap": 66.1,
+        "new_gain": 5.9,
+        "old_real": 47.4,
+        "old_swap": 39.3,
+        "old_gain": 8.0,
+        "new_gt_old": 71.0,
+        "st_old_vs_val_old": 46.8
+      },
+      "by_depth": [
+        {
+          "k": 0,
+          "new_real": 70.3,
+          "new_swap": 69.9,
+          "new_gain": 0.4,
+          "old_real": 29.9,
+          "old_swap": 29.7,
+          "old_gain": 0.2,
+          "new_gt_old": 85.7,
+          "st_old_vs_val_old": 51.1
+        },
+        {
+          "k": 1,
+          "new_real": 51.9,
+          "new_swap": 52.3,
+          "new_gain": -0.4,
+          "old_real": 25.9,
+          "old_swap": 25.9,
+          "old_gain": 0.0,
+          "new_gt_old": 71.3,
+          "st_old_vs_val_old": 56.2
+        },
+        {
+          "k": 2,
+          "new_real": 54.1,
+          "new_swap": 53.6,
+          "new_gain": 0.5,
+          "old_real": 38.1,
+          "old_swap": 36.2,
+          "old_gain": 1.9,
+          "new_gt_old": 63.2,
+          "st_old_vs_val_old": 54.2
+        },
+        {
+          "k": 3,
+          "new_real": 72.0,
+          "new_swap": 66.1,
+          "new_gain": 5.9,
+          "old_real": 47.4,
+          "old_swap": 39.3,
+          "old_gain": 8.0,
+          "new_gt_old": 71.0,
+          "st_old_vs_val_old": 46.8
+        },
+        {
+          "k": 4,
+          "new_real": 58.6,
+          "new_swap": 53.0,
+          "new_gain": 5.6,
+          "old_real": 30.5,
+          "old_swap": 29.3,
+          "old_gain": 1.2,
+          "new_gt_old": 72.4,
+          "st_old_vs_val_old": 54.9
+        },
+        {
+          "k": 5,
+          "new_real": 68.9,
+          "new_swap": 65.1,
+          "new_gain": 3.8,
+          "old_real": 38.9,
+          "old_swap": 33.7,
+          "old_gain": 5.2,
+          "new_gt_old": 75.7,
+          "st_old_vs_val_old": 49.9
+        },
+        {
+          "k": 6,
+          "new_real": 56.3,
+          "new_swap": 52.5,
+          "new_gain": 3.8,
+          "old_real": 36.8,
+          "old_swap": 31.3,
+          "old_gain": 5.5,
+          "new_gt_old": 64.2,
+          "st_old_vs_val_old": 54.6
+        },
+        {
+          "k": 7,
+          "new_real": 65.6,
+          "new_swap": 63.0,
+          "new_gain": 2.6,
+          "old_real": 56.6,
+          "old_swap": 54.3,
+          "old_gain": 2.2,
+          "new_gt_old": 58.4,
+          "st_old_vs_val_old": 50.3
+        }
+      ]
+    },
+    "final_qk_z_top5_h4": {
+      "best": {
+        "k": 7,
+        "new_real": 62.6,
+        "new_swap": 56.6,
+        "new_gain": 6.1,
+        "old_real": 35.7,
+        "old_swap": 35.9,
+        "old_gain": -0.2,
+        "new_gt_old": 71.6,
+        "st_old_vs_val_old": 47.6
+      },
+      "by_depth": [
+        {
+          "k": 0,
+          "new_real": 48.4,
+          "new_swap": 50.4,
+          "new_gain": -2.1,
+          "old_real": 29.2,
+          "old_swap": 26.3,
+          "old_gain": 2.9,
+          "new_gt_old": 63.1,
+          "st_old_vs_val_old": 54.0
+        },
+        {
+          "k": 1,
+          "new_real": 49.2,
+          "new_swap": 48.3,
+          "new_gain": 0.9,
+          "old_real": 22.5,
+          "old_swap": 22.2,
+          "old_gain": 0.3,
+          "new_gt_old": 66.9,
+          "st_old_vs_val_old": 54.1
+        },
+        {
+          "k": 2,
+          "new_real": 60.5,
+          "new_swap": 58.9,
+          "new_gain": 1.6,
+          "old_real": 34.3,
+          "old_swap": 33.8,
+          "old_gain": 0.5,
+          "new_gt_old": 71.2,
+          "st_old_vs_val_old": 53.3
+        },
+        {
+          "k": 3,
+          "new_real": 73.3,
+          "new_swap": 69.2,
+          "new_gain": 4.1,
+          "old_real": 30.8,
+          "old_swap": 27.3,
+          "old_gain": 3.5,
+          "new_gt_old": 82.2,
+          "st_old_vs_val_old": 47.4
+        },
+        {
+          "k": 4,
+          "new_real": 61.4,
+          "new_swap": 56.6,
+          "new_gain": 4.8,
+          "old_real": 32.8,
+          "old_swap": 31.9,
+          "old_gain": 0.9,
+          "new_gt_old": 70.6,
+          "st_old_vs_val_old": 51.1
+        },
+        {
+          "k": 5,
+          "new_real": 68.1,
+          "new_swap": 63.2,
+          "new_gain": 5.0,
+          "old_real": 35.6,
+          "old_swap": 32.3,
+          "old_gain": 3.3,
+          "new_gt_old": 75.5,
+          "st_old_vs_val_old": 53.3
+        },
+        {
+          "k": 6,
+          "new_real": 64.0,
+          "new_swap": 58.2,
+          "new_gain": 5.8,
+          "old_real": 47.1,
+          "old_swap": 47.0,
+          "old_gain": 0.1,
+          "new_gt_old": 63.5,
+          "st_old_vs_val_old": 49.2
+        },
+        {
+          "k": 7,
+          "new_real": 62.6,
+          "new_swap": 56.6,
+          "new_gain": 6.1,
+          "old_real": 35.7,
+          "old_swap": 35.9,
+          "old_gain": -0.2,
+          "new_gt_old": 71.6,
+          "st_old_vs_val_old": 47.6
+        }
+      ]
+    },
+    "final_attn_enrich": {
+      "best": {
+        "k": 3,
+        "new_real": 74.6,
+        "new_swap": 66.0,
+        "new_gain": 8.6,
+        "old_real": 56.9,
+        "old_swap": 46.2,
+        "old_gain": 10.7,
+        "new_gt_old": 67.8,
+        "st_old_vs_val_old": 47.7
+      },
+      "by_depth": [
+        {
+          "k": 0,
+          "new_real": 56.7,
+          "new_swap": 56.7,
+          "new_gain": -0.1,
+          "old_real": 31.6,
+          "old_swap": 32.9,
+          "old_gain": -1.3,
+          "new_gt_old": 69.8,
+          "st_old_vs_val_old": 57.8
+        },
+        {
+          "k": 1,
+          "new_real": 47.0,
+          "new_swap": 46.3,
+          "new_gain": 0.7,
+          "old_real": 33.0,
+          "old_swap": 31.5,
+          "old_gain": 1.5,
+          "new_gt_old": 60.1,
+          "st_old_vs_val_old": 62.1
+        },
+        {
+          "k": 2,
+          "new_real": 66.0,
+          "new_swap": 61.7,
+          "new_gain": 4.3,
+          "old_real": 48.3,
+          "old_swap": 47.0,
+          "old_gain": 1.4,
+          "new_gt_old": 64.9,
+          "st_old_vs_val_old": 52.1
+        },
+        {
+          "k": 3,
+          "new_real": 74.6,
+          "new_swap": 66.0,
+          "new_gain": 8.6,
+          "old_real": 56.9,
+          "old_swap": 46.2,
+          "old_gain": 10.7,
+          "new_gt_old": 67.8,
+          "st_old_vs_val_old": 47.7
+        },
+        {
+          "k": 4,
+          "new_real": 56.4,
+          "new_swap": 46.0,
+          "new_gain": 10.4,
+          "old_real": 28.5,
+          "old_swap": 29.3,
+          "old_gain": -0.8,
+          "new_gt_old": 72.9,
+          "st_old_vs_val_old": 52.3
+        },
+        {
+          "k": 5,
+          "new_real": 72.2,
+          "new_swap": 63.6,
+          "new_gain": 8.6,
+          "old_real": 47.4,
+          "old_swap": 41.2,
+          "old_gain": 6.2,
+          "new_gt_old": 71.4,
+          "st_old_vs_val_old": 50.5
+        },
+        {
+          "k": 6,
+          "new_real": 61.1,
+          "new_swap": 53.8,
+          "new_gain": 7.4,
+          "old_real": 42.2,
+          "old_swap": 36.3,
+          "old_gain": 5.9,
+          "new_gt_old": 65.6,
+          "st_old_vs_val_old": 51.5
+        },
+        {
+          "k": 7,
+          "new_real": 67.1,
+          "new_swap": 61.4,
+          "new_gain": 5.6,
+          "old_real": 60.4,
+          "old_swap": 57.1,
+          "old_gain": 3.3,
+          "new_gt_old": 56.9,
+          "st_old_vs_val_old": 51.8
+        }
+      ]
+    },
+    "final_top4head_mass": {
+      "best": {
+        "k": 5,
+        "new_real": 79.5,
+        "new_swap": 67.2,
+        "new_gain": 12.3,
+        "old_real": 45.6,
+        "old_swap": 37.4,
+        "old_gain": 8.2,
+        "new_gt_old": 77.2,
+        "st_old_vs_val_old": 46.2
+      },
+      "by_depth": [
+        {
+          "k": 0,
+          "new_real": 57.4,
+          "new_swap": 57.5,
+          "new_gain": -0.0,
+          "old_real": 27.0,
+          "old_swap": 26.8,
+          "old_gain": 0.2,
+          "new_gt_old": 73.1,
+          "st_old_vs_val_old": 51.2
+        },
+        {
+          "k": 1,
+          "new_real": 49.4,
+          "new_swap": 48.0,
+          "new_gain": 1.3,
+          "old_real": 26.7,
+          "old_swap": 27.3,
+          "old_gain": -0.6,
+          "new_gt_old": 68.6,
+          "st_old_vs_val_old": 58.2
+        },
+        {
+          "k": 2,
+          "new_real": 72.8,
+          "new_swap": 66.4,
+          "new_gain": 6.4,
+          "old_real": 46.6,
+          "old_swap": 41.6,
+          "old_gain": 5.0,
+          "new_gt_old": 68.3,
+          "st_old_vs_val_old": 52.3
+        },
+        {
+          "k": 3,
+          "new_real": 75.6,
+          "new_swap": 65.9,
+          "new_gain": 9.8,
+          "old_real": 56.0,
+          "old_swap": 45.1,
+          "old_gain": 10.9,
+          "new_gt_old": 69.0,
+          "st_old_vs_val_old": 45.9
+        },
+        {
+          "k": 4,
+          "new_real": 59.1,
+          "new_swap": 48.1,
+          "new_gain": 11.0,
+          "old_real": 25.3,
+          "old_swap": 22.5,
+          "old_gain": 2.8,
+          "new_gt_old": 78.5,
+          "st_old_vs_val_old": 47.3
+        },
+        {
+          "k": 5,
+          "new_real": 79.5,
+          "new_swap": 67.2,
+          "new_gain": 12.3,
+          "old_real": 45.6,
+          "old_swap": 37.4,
+          "old_gain": 8.2,
+          "new_gt_old": 77.2,
+          "st_old_vs_val_old": 46.2
+        },
+        {
+          "k": 6,
+          "new_real": 64.9,
+          "new_swap": 54.4,
+          "new_gain": 10.5,
+          "old_real": 37.0,
+          "old_swap": 31.2,
+          "old_gain": 5.8,
+          "new_gt_old": 71.9,
+          "st_old_vs_val_old": 51.9
+        },
+        {
+          "k": 7,
+          "new_real": 77.4,
+          "new_swap": 68.5,
+          "new_gain": 9.0,
+          "old_real": 52.4,
+          "old_swap": 52.0,
+          "old_gain": 0.4,
+          "new_gt_old": 71.1,
+          "st_old_vs_val_old": 46.0
+        }
+      ]
+    },
+    "qspan_qk_z_top5_h4": {
+      "best": {
+        "k": 3,
+        "new_real": 77.7,
+        "new_swap": 71.0,
+        "new_gain": 6.7,
+        "old_real": 61.7,
+        "old_swap": 34.7,
+        "old_gain": 27.0,
+        "new_gt_old": 66.1,
+        "st_old_vs_val_old": 34.9
+      },
+      "by_depth": [
+        {
+          "k": 0,
+          "new_real": 72.9,
+          "new_swap": 71.0,
+          "new_gain": 2.0,
+          "old_real": 32.4,
+          "old_swap": 27.5,
+          "old_gain": 5.0,
+          "new_gt_old": 83.2,
+          "st_old_vs_val_old": 49.3
+        },
+        {
+          "k": 1,
+          "new_real": 65.5,
+          "new_swap": 64.5,
+          "new_gain": 1.0,
+          "old_real": 54.7,
+          "old_swap": 50.4,
+          "old_gain": 4.3,
+          "new_gt_old": 61.7,
+          "st_old_vs_val_old": 40.9
+        },
+        {
+          "k": 2,
+          "new_real": 78.4,
+          "new_swap": 67.3,
+          "new_gain": 11.1,
+          "old_real": 48.1,
+          "old_swap": 29.7,
+          "old_gain": 18.4,
+          "new_gt_old": 77.1,
+          "st_old_vs_val_old": 39.4
+        },
+        {
+          "k": 3,
+          "new_real": 77.7,
+          "new_swap": 71.0,
+          "new_gain": 6.7,
+          "old_real": 61.7,
+          "old_swap": 34.7,
+          "old_gain": 27.0,
+          "new_gt_old": 66.1,
+          "st_old_vs_val_old": 34.9
+        },
+        {
+          "k": 4,
+          "new_real": 76.9,
+          "new_swap": 69.5,
+          "new_gain": 7.3,
+          "old_real": 48.0,
+          "old_swap": 41.9,
+          "old_gain": 6.1,
+          "new_gt_old": 74.1,
+          "st_old_vs_val_old": 38.6
+        },
+        {
+          "k": 5,
+          "new_real": 74.1,
+          "new_swap": 73.1,
+          "new_gain": 1.0,
+          "old_real": 52.9,
+          "old_swap": 38.2,
+          "old_gain": 14.7,
+          "new_gt_old": 70.2,
+          "st_old_vs_val_old": 35.0
+        },
+        {
+          "k": 6,
+          "new_real": 78.4,
+          "new_swap": 72.4,
+          "new_gain": 6.0,
+          "old_real": 74.6,
+          "old_swap": 67.5,
+          "old_gain": 7.2,
+          "new_gt_old": 57.2,
+          "st_old_vs_val_old": 44.4
+        },
+        {
+          "k": 7,
+          "new_real": 82.4,
+          "new_swap": 76.4,
+          "new_gain": 6.0,
+          "old_real": 66.8,
+          "old_swap": 62.6,
+          "old_gain": 4.1,
+          "new_gt_old": 67.9,
+          "st_old_vs_val_old": 36.1
+        }
+      ]
+    },
+    "qspan_attn_enrich": {
+      "best": {
+        "k": 3,
+        "new_real": 83.0,
+        "new_swap": 71.3,
+        "new_gain": 11.7,
+        "old_real": 58.3,
+        "old_swap": 39.0,
+        "old_gain": 19.3,
+        "new_gt_old": 75.0,
+        "st_old_vs_val_old": 40.8
+      },
+      "by_depth": [
+        {
+          "k": 0,
+          "new_real": 71.1,
+          "new_swap": 71.5,
+          "new_gain": -0.4,
+          "old_real": 39.7,
+          "old_swap": 38.5,
+          "old_gain": 1.2,
+          "new_gt_old": 76.6,
+          "st_old_vs_val_old": 50.8
+        },
+        {
+          "k": 1,
+          "new_real": 65.6,
+          "new_swap": 60.2,
+          "new_gain": 5.3,
+          "old_real": 54.1,
+          "old_swap": 52.0,
+          "old_gain": 2.0,
+          "new_gt_old": 63.6,
+          "st_old_vs_val_old": 49.3
+        },
+        {
+          "k": 2,
+          "new_real": 77.3,
+          "new_swap": 70.1,
+          "new_gain": 7.2,
+          "old_real": 51.6,
+          "old_swap": 39.8,
+          "old_gain": 11.8,
+          "new_gt_old": 75.1,
+          "st_old_vs_val_old": 46.5
+        },
+        {
+          "k": 3,
+          "new_real": 83.0,
+          "new_swap": 71.3,
+          "new_gain": 11.7,
+          "old_real": 58.3,
+          "old_swap": 39.0,
+          "old_gain": 19.3,
+          "new_gt_old": 75.0,
+          "st_old_vs_val_old": 40.8
+        },
+        {
+          "k": 4,
+          "new_real": 75.5,
+          "new_swap": 68.4,
+          "new_gain": 7.1,
+          "old_real": 57.1,
+          "old_swap": 48.0,
+          "old_gain": 9.1,
+          "new_gt_old": 69.0,
+          "st_old_vs_val_old": 46.7
+        },
+        {
+          "k": 5,
+          "new_real": 79.2,
+          "new_swap": 70.5,
+          "new_gain": 8.7,
+          "old_real": 55.4,
+          "old_swap": 42.8,
+          "old_gain": 12.5,
+          "new_gt_old": 73.7,
+          "st_old_vs_val_old": 43.7
+        },
+        {
+          "k": 6,
+          "new_real": 75.5,
+          "new_swap": 64.8,
+          "new_gain": 10.7,
+          "old_real": 61.7,
+          "old_swap": 51.0,
+          "old_gain": 10.7,
+          "new_gt_old": 66.1,
+          "st_old_vs_val_old": 48.1
+        },
+        {
+          "k": 7,
+          "new_real": 74.3,
+          "new_swap": 67.7,
+          "new_gain": 6.6,
+          "old_real": 64.5,
+          "old_swap": 60.1,
+          "old_gain": 4.4,
+          "new_gt_old": 61.7,
+          "st_old_vs_val_old": 49.5
+        }
+      ]
+    },
+    "write_to_res": {
+      "best": {
+        "k": 5,
+        "new_real": 75.4,
+        "new_swap": 61.4,
+        "new_gain": 14.0,
+        "old_real": 43.5,
+        "old_swap": 38.5,
+        "old_gain": 5.0,
+        "new_gt_old": 74.7,
+        "st_old_vs_val_old": 47.2
+      },
+      "by_depth": [
+        {
+          "k": 0,
+          "new_real": 58.7,
+          "new_swap": 58.7,
+          "new_gain": -0.0,
+          "old_real": 34.4,
+          "old_swap": 35.1,
+          "old_gain": -0.7,
+          "new_gt_old": 68.2,
+          "st_old_vs_val_old": 47.1
+        },
+        {
+          "k": 1,
+          "new_real": 55.2,
+          "new_swap": 54.4,
+          "new_gain": 0.8,
+          "old_real": 26.6,
+          "old_swap": 28.1,
+          "old_gain": -1.5,
+          "new_gt_old": 73.6,
+          "st_old_vs_val_old": 56.9
+        },
+        {
+          "k": 2,
+          "new_real": 75.8,
+          "new_swap": 70.1,
+          "new_gain": 5.7,
+          "old_real": 49.6,
+          "old_swap": 45.7,
+          "old_gain": 3.9,
+          "new_gt_old": 70.2,
+          "st_old_vs_val_old": 47.9
+        },
+        {
+          "k": 3,
+          "new_real": 75.2,
+          "new_swap": 68.4,
+          "new_gain": 6.8,
+          "old_real": 58.1,
+          "old_swap": 44.8,
+          "old_gain": 13.3,
+          "new_gt_old": 67.2,
+          "st_old_vs_val_old": 44.6
+        },
+        {
+          "k": 4,
+          "new_real": 65.1,
+          "new_swap": 52.9,
+          "new_gain": 12.2,
+          "old_real": 25.5,
+          "old_swap": 23.5,
+          "old_gain": 2.0,
+          "new_gt_old": 81.6,
+          "st_old_vs_val_old": 46.2
+        },
+        {
+          "k": 5,
+          "new_real": 75.4,
+          "new_swap": 61.4,
+          "new_gain": 14.0,
+          "old_real": 43.5,
+          "old_swap": 38.5,
+          "old_gain": 5.0,
+          "new_gt_old": 74.7,
+          "st_old_vs_val_old": 47.2
+        },
+        {
+          "k": 6,
+          "new_real": 64.6,
+          "new_swap": 54.5,
+          "new_gain": 10.1,
+          "old_real": 54.6,
+          "old_swap": 46.1,
+          "old_gain": 8.5,
+          "new_gt_old": 59.1,
+          "st_old_vs_val_old": 46.8
+        },
+        {
+          "k": 7,
+          "new_real": 79.8,
+          "new_swap": 72.4,
+          "new_gain": 7.4,
+          "old_real": 49.9,
+          "old_swap": 46.6,
+          "old_gain": 3.3,
+          "new_gt_old": 75.8,
+          "st_old_vs_val_old": 42.2
+        }
+      ]
+    },
+    "cos_w_hq": {
+      "best": {
+        "k": 6,
+        "new_real": 79.8,
+        "new_swap": 63.9,
+        "new_gain": 15.9,
+        "old_real": 47.9,
+        "old_swap": 50.5,
+        "old_gain": -2.5,
+        "new_gt_old": 75.8,
+        "st_old_vs_val_old": 38.6
+      },
+      "by_depth": [
+        {
+          "k": 0,
+          "new_real": 22.9,
+          "new_swap": 23.3,
+          "new_gain": -0.4,
+          "old_real": 9.2,
+          "old_swap": 8.4,
+          "old_gain": 0.7,
+          "new_gt_old": 70.9,
+          "st_old_vs_val_old": 80.8
+        },
+        {
+          "k": 1,
+          "new_real": 46.4,
+          "new_swap": 48.2,
+          "new_gain": -1.8,
+          "old_real": 24.6,
+          "old_swap": 22.8,
+          "old_gain": 1.8,
+          "new_gt_old": 71.0,
+          "st_old_vs_val_old": 62.5
+        },
+        {
+          "k": 2,
+          "new_real": 57.4,
+          "new_swap": 55.4,
+          "new_gain": 2.0,
+          "old_real": 39.7,
+          "old_swap": 39.7,
+          "old_gain": 0.1,
+          "new_gt_old": 64.6,
+          "st_old_vs_val_old": 57.9
+        },
+        {
+          "k": 3,
+          "new_real": 71.1,
+          "new_swap": 66.0,
+          "new_gain": 5.1,
+          "old_real": 54.7,
+          "old_swap": 45.2,
+          "old_gain": 9.4,
+          "new_gt_old": 63.4,
+          "st_old_vs_val_old": 52.9
+        },
+        {
+          "k": 4,
+          "new_real": 44.7,
+          "new_swap": 33.9,
+          "new_gain": 10.8,
+          "old_real": 14.5,
+          "old_swap": 16.9,
+          "old_gain": -2.3,
+          "new_gt_old": 78.9,
+          "st_old_vs_val_old": 59.3
+        },
+        {
+          "k": 5,
+          "new_real": 72.4,
+          "new_swap": 58.7,
+          "new_gain": 13.7,
+          "old_real": 60.5,
+          "old_swap": 51.4,
+          "old_gain": 9.0,
+          "new_gt_old": 61.9,
+          "st_old_vs_val_old": 46.1
+        },
+        {
+          "k": 6,
+          "new_real": 79.8,
+          "new_swap": 63.9,
+          "new_gain": 15.9,
+          "old_real": 47.9,
+          "old_swap": 50.5,
+          "old_gain": -2.5,
+          "new_gt_old": 75.8,
+          "st_old_vs_val_old": 38.6
+        },
+        {
+          "k": 7,
+          "new_real": 38.7,
+          "new_swap": 28.8,
+          "new_gain": 9.9,
+          "old_real": 51.8,
+          "old_swap": 40.1,
+          "old_gain": 11.7,
+          "new_gt_old": 38.7,
+          "st_old_vs_val_old": 53.3
+        }
+      ]
+    },
+    "cos_w_mlp": {
+      "best": {
+        "k": 3,
+        "new_real": 33.6,
+        "new_swap": 53.5,
+        "new_gain": -19.9,
+        "old_real": 44.7,
+        "old_swap": 47.5,
+        "old_gain": -2.8,
+        "new_gt_old": 42.8,
+        "st_old_vs_val_old": 41.1
+      },
+      "by_depth": [
+        {
+          "k": 0,
+          "new_real": 85.5,
+          "new_swap": 85.6,
+          "new_gain": -0.1,
+          "old_real": 85.8,
+          "old_swap": 86.3,
+          "old_gain": -0.5,
+          "new_gt_old": 47.7,
+          "st_old_vs_val_old": 34.2
+        },
+        {
+          "k": 1,
+          "new_real": 49.0,
+          "new_swap": 47.4,
+          "new_gain": 1.6,
+          "old_real": 80.6,
+          "old_swap": 79.6,
+          "old_gain": 1.0,
+          "new_gt_old": 20.9,
+          "st_old_vs_val_old": 39.1
+        },
+        {
+          "k": 2,
+          "new_real": 51.7,
+          "new_swap": 53.9,
+          "new_gain": -2.2,
+          "old_real": 72.7,
+          "old_swap": 71.3,
+          "old_gain": 1.4,
+          "new_gt_old": 32.7,
+          "st_old_vs_val_old": 43.1
+        },
+        {
+          "k": 3,
+          "new_real": 33.6,
+          "new_swap": 53.5,
+          "new_gain": -19.9,
+          "old_real": 44.7,
+          "old_swap": 47.5,
+          "old_gain": -2.8,
+          "new_gt_old": 42.8,
+          "st_old_vs_val_old": 41.1
+        },
+        {
+          "k": 4,
+          "new_real": 26.5,
+          "new_swap": 39.7,
+          "new_gain": -13.2,
+          "old_real": 41.4,
+          "old_swap": 54.6,
+          "old_gain": -13.2,
+          "new_gt_old": 38.4,
+          "st_old_vs_val_old": 51.9
+        },
+        {
+          "k": 5,
+          "new_real": 28.3,
+          "new_swap": 30.6,
+          "new_gain": -2.3,
+          "old_real": 36.0,
+          "old_swap": 36.7,
+          "old_gain": -0.7,
+          "new_gt_old": 43.8,
+          "st_old_vs_val_old": 54.4
+        },
+        {
+          "k": 6,
+          "new_real": 55.7,
+          "new_swap": 53.2,
+          "new_gain": 2.5,
+          "old_real": 64.8,
+          "old_swap": 61.1,
+          "old_gain": 3.7,
+          "new_gt_old": 42.8,
+          "st_old_vs_val_old": 49.8
+        },
+        {
+          "k": 7,
+          "new_real": 30.7,
+          "new_swap": 34.1,
+          "new_gain": -3.3,
+          "old_real": 52.8,
+          "old_swap": 45.7,
+          "old_gain": 7.1,
+          "new_gt_old": 30.8,
+          "st_old_vs_val_old": 56.4
+        }
+      ]
+    },
+    "cos_w_final": {
+      "best": {
+        "k": 7,
+        "new_real": 38.7,
+        "new_swap": 28.8,
+        "new_gain": 9.9,
+        "old_real": 51.8,
+        "old_swap": 40.1,
+        "old_gain": 11.7,
+        "new_gt_old": 38.7,
+        "st_old_vs_val_old": 53.3
+      },
+      "by_depth": [
+        {
+          "k": 0,
+          "new_real": 63.1,
+          "new_swap": 67.6,
+          "new_gain": -4.5,
+          "old_real": 57.8,
+          "old_swap": 66.2,
+          "old_gain": -8.5,
+          "new_gt_old": 54.9,
+          "st_old_vs_val_old": 35.0
+        },
+        {
+          "k": 1,
+          "new_real": 32.6,
+          "new_swap": 28.2,
+          "new_gain": 4.4,
+          "old_real": 81.6,
+          "old_swap": 73.8,
+          "old_gain": 7.8,
+          "new_gt_old": 12.5,
+          "st_old_vs_val_old": 52.7
+        },
+        {
+          "k": 2,
+          "new_real": 30.3,
+          "new_swap": 32.6,
+          "new_gain": -2.3,
+          "old_real": 57.2,
+          "old_swap": 51.3,
+          "old_gain": 5.9,
+          "new_gt_old": 28.8,
+          "st_old_vs_val_old": 52.2
+        },
+        {
+          "k": 3,
+          "new_real": 23.7,
+          "new_swap": 20.1,
+          "new_gain": 3.6,
+          "old_real": 57.9,
+          "old_swap": 54.3,
+          "old_gain": 3.6,
+          "new_gt_old": 24.4,
+          "st_old_vs_val_old": 47.5
+        },
+        {
+          "k": 4,
+          "new_real": 41.3,
+          "new_swap": 45.7,
+          "new_gain": -4.5,
+          "old_real": 70.8,
+          "old_swap": 74.6,
+          "old_gain": -3.8,
+          "new_gt_old": 26.8,
+          "st_old_vs_val_old": 48.4
+        },
+        {
+          "k": 5,
+          "new_real": 47.2,
+          "new_swap": 45.9,
+          "new_gain": 1.3,
+          "old_real": 39.6,
+          "old_swap": 34.8,
+          "old_gain": 4.8,
+          "new_gt_old": 57.4,
+          "st_old_vs_val_old": 54.6
+        },
+        {
+          "k": 6,
+          "new_real": 24.2,
+          "new_swap": 16.8,
+          "new_gain": 7.4,
+          "old_real": 70.6,
+          "old_swap": 71.5,
+          "old_gain": -0.9,
+          "new_gt_old": 15.1,
+          "st_old_vs_val_old": 57.7
+        },
+        {
+          "k": 7,
+          "new_real": 38.7,
+          "new_swap": 28.8,
+          "new_gain": 9.9,
+          "old_real": 51.8,
+          "old_swap": 40.1,
+          "old_gain": 11.7,
+          "new_gt_old": 38.7,
+          "st_old_vs_val_old": 53.3
+        }
+      ]
+    },
+    "cos_u_mean_hq": {
+      "best": {
+        "k": 5,
+        "new_real": 66.7,
+        "new_swap": 52.1,
+        "new_gain": 14.6,
+        "old_real": 56.8,
+        "old_swap": 46.8,
+        "old_gain": 10.0,
+        "new_gt_old": 58.9,
+        "st_old_vs_val_old": 47.0
+      },
+      "by_depth": [
+        {
+          "k": 0,
+          "new_real": 51.7,
+          "new_swap": 49.7,
+          "new_gain": 2.0,
+          "old_real": 37.3,
+          "old_swap": 37.0,
+          "old_gain": 0.3,
+          "new_gt_old": 61.9,
+          "st_old_vs_val_old": 61.6
+        },
+        {
+          "k": 1,
+          "new_real": 62.9,
+          "new_swap": 62.3,
+          "new_gain": 0.6,
+          "old_real": 32.7,
+          "old_swap": 31.5,
+          "old_gain": 1.2,
+          "new_gt_old": 72.2,
+          "st_old_vs_val_old": 52.8
+        },
+        {
+          "k": 2,
+          "new_real": 88.5,
+          "new_swap": 88.2,
+          "new_gain": 0.4,
+          "old_real": 62.7,
+          "old_swap": 61.2,
+          "old_gain": 1.5,
+          "new_gt_old": 79.5,
+          "st_old_vs_val_old": 42.0
+        },
+        {
+          "k": 3,
+          "new_real": 94.1,
+          "new_swap": 93.4,
+          "new_gain": 0.7,
+          "old_real": 59.2,
+          "old_swap": 60.6,
+          "old_gain": -1.4,
+          "new_gt_old": 83.4,
+          "st_old_vs_val_old": 45.0
+        },
+        {
+          "k": 4,
+          "new_real": 91.9,
+          "new_swap": 87.2,
+          "new_gain": 4.7,
+          "old_real": 66.2,
+          "old_swap": 67.3,
+          "old_gain": -1.1,
+          "new_gt_old": 79.5,
+          "st_old_vs_val_old": 46.9
+        },
+        {
+          "k": 5,
+          "new_real": 66.7,
+          "new_swap": 52.1,
+          "new_gain": 14.6,
+          "old_real": 56.8,
+          "old_swap": 46.8,
+          "old_gain": 10.0,
+          "new_gt_old": 58.9,
+          "st_old_vs_val_old": 47.0
+        },
+        {
+          "k": 6,
+          "new_real": 86.8,
+          "new_swap": 84.1,
+          "new_gain": 2.7,
+          "old_real": 82.0,
+          "old_swap": 80.5,
+          "old_gain": 1.5,
+          "new_gt_old": 55.6,
+          "st_old_vs_val_old": 43.8
+        },
+        {
+          "k": 7,
+          "new_real": 80.5,
+          "new_swap": 75.5,
+          "new_gain": 5.0,
+          "old_real": 89.8,
+          "old_swap": 89.6,
+          "old_gain": 0.2,
+          "new_gt_old": 34.7,
+          "st_old_vs_val_old": 41.1
+        }
+      ]
+    },
+    "cos_u_top5_hq": {
+      "best": {
+        "k": 7,
+        "new_real": 71.4,
+        "new_swap": 58.5,
+        "new_gain": 12.9,
+        "old_real": 73.8,
+        "old_swap": 69.2,
+        "old_gain": 4.5,
+        "new_gt_old": 48.4,
+        "st_old_vs_val_old": 47.4
+      },
+      "by_depth": [
+        {
+          "k": 0,
+          "new_real": 34.3,
+          "new_swap": 32.6,
+          "new_gain": 1.7,
+          "old_real": 14.0,
+          "old_swap": 14.0,
+          "old_gain": 0.0,
+          "new_gt_old": 73.4,
+          "st_old_vs_val_old": 68.7
+        },
+        {
+          "k": 1,
+          "new_real": 29.0,
+          "new_swap": 27.6,
+          "new_gain": 1.3,
+          "old_real": 12.5,
+          "old_swap": 12.6,
+          "old_gain": -0.2,
+          "new_gt_old": 70.7,
+          "st_old_vs_val_old": 64.8
+        },
+        {
+          "k": 2,
+          "new_real": 23.6,
+          "new_swap": 22.6,
+          "new_gain": 1.0,
+          "old_real": 9.6,
+          "old_swap": 9.2,
+          "old_gain": 0.4,
+          "new_gt_old": 68.2,
+          "st_old_vs_val_old": 67.9
+        },
+        {
+          "k": 3,
+          "new_real": 89.3,
+          "new_swap": 86.6,
+          "new_gain": 2.6,
+          "old_real": 40.3,
+          "old_swap": 42.5,
+          "old_gain": -2.2,
+          "new_gt_old": 88.0,
+          "st_old_vs_val_old": 45.3
+        },
+        {
+          "k": 4,
+          "new_real": 72.2,
+          "new_swap": 69.1,
+          "new_gain": 3.0,
+          "old_real": 44.1,
+          "old_swap": 42.8,
+          "old_gain": 1.3,
+          "new_gt_old": 72.3,
+          "st_old_vs_val_old": 47.8
+        },
+        {
+          "k": 5,
+          "new_real": 37.2,
+          "new_swap": 42.2,
+          "new_gain": -5.0,
+          "old_real": 16.9,
+          "old_swap": 14.0,
+          "old_gain": 2.9,
+          "new_gt_old": 71.2,
+          "st_old_vs_val_old": 51.9
+        },
+        {
+          "k": 6,
+          "new_real": 79.9,
+          "new_swap": 73.4,
+          "new_gain": 6.5,
+          "old_real": 66.7,
+          "old_swap": 67.0,
+          "old_gain": -0.3,
+          "new_gt_old": 63.9,
+          "st_old_vs_val_old": 41.9
+        },
+        {
+          "k": 7,
+          "new_real": 71.4,
+          "new_swap": 58.5,
+          "new_gain": 12.9,
+          "old_real": 73.8,
+          "old_swap": 69.2,
+          "old_gain": 4.5,
+          "new_gt_old": 48.4,
+          "st_old_vs_val_old": 47.4
+        }
+      ]
+    },
+    "cos_h_mean_hq": {
+      "best": {
+        "k": 7,
+        "new_real": 58.7,
+        "new_swap": 35.6,
+        "new_gain": 23.1,
+        "old_real": 76.6,
+        "old_swap": 55.5,
+        "old_gain": 21.1,
+        "new_gt_old": 34.6,
+        "st_old_vs_val_old": 38.1
+      },
+      "by_depth": [
+        {
+          "k": 0,
+          "new_real": 33.8,
+          "new_swap": 34.2,
+          "new_gain": -0.4,
+          "old_real": 15.7,
+          "old_swap": 15.4,
+          "old_gain": 0.3,
+          "new_gt_old": 71.5,
+          "st_old_vs_val_old": 65.1
+        },
+        {
+          "k": 1,
+          "new_real": 16.2,
+          "new_swap": 16.0,
+          "new_gain": 0.2,
+          "old_real": 10.6,
+          "old_swap": 10.7,
+          "old_gain": -0.1,
+          "new_gt_old": 62.3,
+          "st_old_vs_val_old": 66.6
+        },
+        {
+          "k": 2,
+          "new_real": 14.4,
+          "new_swap": 13.7,
+          "new_gain": 0.7,
+          "old_real": 13.8,
+          "old_swap": 13.7,
+          "old_gain": 0.1,
+          "new_gt_old": 53.1,
+          "st_old_vs_val_old": 67.7
+        },
+        {
+          "k": 3,
+          "new_real": 24.4,
+          "new_swap": 18.3,
+          "new_gain": 6.1,
+          "old_real": 16.8,
+          "old_swap": 16.5,
+          "old_gain": 0.3,
+          "new_gt_old": 59.8,
+          "st_old_vs_val_old": 62.5
+        },
+        {
+          "k": 4,
+          "new_real": 50.4,
+          "new_swap": 36.9,
+          "new_gain": 13.5,
+          "old_real": 35.2,
+          "old_swap": 31.1,
+          "old_gain": 4.1,
+          "new_gt_old": 62.3,
+          "st_old_vs_val_old": 53.1
+        },
+        {
+          "k": 5,
+          "new_real": 70.4,
+          "new_swap": 56.8,
+          "new_gain": 13.6,
+          "old_real": 63.2,
+          "old_swap": 52.4,
+          "old_gain": 10.8,
+          "new_gt_old": 57.4,
+          "st_old_vs_val_old": 47.0
+        },
+        {
+          "k": 6,
+          "new_real": 63.5,
+          "new_swap": 45.8,
+          "new_gain": 17.7,
+          "old_real": 67.0,
+          "old_swap": 53.6,
+          "old_gain": 13.4,
+          "new_gt_old": 48.4,
+          "st_old_vs_val_old": 47.6
+        },
+        {
+          "k": 7,
+          "new_real": 58.7,
+          "new_swap": 35.6,
+          "new_gain": 23.1,
+          "old_real": 76.6,
+          "old_swap": 55.5,
+          "old_gain": 21.1,
+          "new_gt_old": 34.6,
+          "st_old_vs_val_old": 38.1
+        }
+      ]
+    },
+    "cos_h_mean_qspan": {
+      "best": {
+        "k": 1,
+        "new_real": 86.0,
+        "new_swap": 81.1,
+        "new_gain": 4.9,
+        "old_real": 71.1,
+        "old_swap": 58.0,
+        "old_gain": 13.1,
+        "new_gt_old": 63.3,
+        "st_old_vs_val_old": 51.2
+      },
+      "by_depth": [
+        {
+          "k": 0,
+          "new_real": 88.2,
+          "new_swap": 84.0,
+          "new_gain": 4.3,
+          "old_real": 70.4,
+          "old_swap": 62.3,
+          "old_gain": 8.1,
+          "new_gt_old": 67.9,
+          "st_old_vs_val_old": 50.1
+        },
+        {
+          "k": 1,
+          "new_real": 86.0,
+          "new_swap": 81.1,
+          "new_gain": 4.9,
+          "old_real": 71.1,
+          "old_swap": 58.0,
+          "old_gain": 13.1,
+          "new_gt_old": 63.3,
+          "st_old_vs_val_old": 51.2
+        },
+        {
+          "k": 2,
+          "new_real": 84.1,
+          "new_swap": 75.7,
+          "new_gain": 8.4,
+          "old_real": 67.3,
+          "old_swap": 55.5,
+          "old_gain": 11.8,
+          "new_gt_old": 66.7,
+          "st_old_vs_val_old": 55.7
+        },
+        {
+          "k": 3,
+          "new_real": 87.2,
+          "new_swap": 83.4,
+          "new_gain": 3.8,
+          "old_real": 78.9,
+          "old_swap": 67.5,
+          "old_gain": 11.4,
+          "new_gt_old": 59.4,
+          "st_old_vs_val_old": 48.5
+        },
+        {
+          "k": 4,
+          "new_real": 85.7,
+          "new_swap": 82.6,
+          "new_gain": 3.1,
+          "old_real": 86.4,
+          "old_swap": 81.0,
+          "old_gain": 5.4,
+          "new_gt_old": 51.5,
+          "st_old_vs_val_old": 48.2
+        },
+        {
+          "k": 5,
+          "new_real": 85.5,
+          "new_swap": 81.9,
+          "new_gain": 3.7,
+          "old_real": 87.6,
+          "old_swap": 82.4,
+          "old_gain": 5.2,
+          "new_gt_old": 47.8,
+          "st_old_vs_val_old": 46.2
+        },
+        {
+          "k": 6,
+          "new_real": 83.8,
+          "new_swap": 77.4,
+          "new_gain": 6.4,
+          "old_real": 87.3,
+          "old_swap": 82.7,
+          "old_gain": 4.6,
+          "new_gt_old": 45.8,
+          "st_old_vs_val_old": 46.4
+        },
+        {
+          "k": 7,
+          "new_real": 88.2,
+          "new_swap": 87.8,
+          "new_gain": 0.4,
+          "old_real": 86.5,
+          "old_swap": 86.3,
+          "old_gain": 0.2,
+          "new_gt_old": 52.6,
+          "st_old_vs_val_old": 46.3
+        }
+      ]
+    }
+  },
+  "turn": {
+    "final_qk_z_mean": {
+      "best": {
+        "k": 3,
+        "new_real": 58.9,
+        "new_swap": 51.5,
+        "new_gain": 7.4,
+        "old_real": 36.8,
+        "old_swap": 32.8,
+        "old_gain": 4.1,
+        "new_gt_old": 73.3,
+        "st_old_vs_val_old": 48.6
+      },
+      "by_depth": [
+        {
+          "k": 0,
+          "new_real": 50.2,
+          "new_swap": 51.6,
+          "new_gain": -1.4,
+          "old_real": 34.2,
+          "old_swap": 34.9,
+          "old_gain": -0.7,
+          "new_gt_old": 67.3,
+          "st_old_vs_val_old": 48.6
+        },
+        {
+          "k": 1,
+          "new_real": 35.9,
+          "new_swap": 37.3,
+          "new_gain": -1.4,
+          "old_real": 34.4,
+          "old_swap": 35.9,
+          "old_gain": -1.5,
+          "new_gt_old": 54.6,
+          "st_old_vs_val_old": 53.7
+        },
+        {
+          "k": 2,
+          "new_real": 35.5,
+          "new_swap": 35.3,
+          "new_gain": 0.2,
+          "old_real": 33.2,
+          "old_swap": 33.7,
+          "old_gain": -0.5,
+          "new_gt_old": 53.9,
+          "st_old_vs_val_old": 49.2
+        },
+        {
+          "k": 3,
+          "new_real": 58.9,
+          "new_swap": 51.5,
+          "new_gain": 7.4,
+          "old_real": 36.8,
+          "old_swap": 32.8,
+          "old_gain": 4.1,
+          "new_gt_old": 73.3,
+          "st_old_vs_val_old": 48.6
+        },
+        {
+          "k": 4,
+          "new_real": 47.9,
+          "new_swap": 42.8,
+          "new_gain": 5.2,
+          "old_real": 36.9,
+          "old_swap": 37.6,
+          "old_gain": -0.7,
+          "new_gt_old": 61.9,
+          "st_old_vs_val_old": 51.1
+        },
+        {
+          "k": 5,
+          "new_real": 58.3,
+          "new_swap": 55.0,
+          "new_gain": 3.3,
+          "old_real": 39.0,
+          "old_swap": 36.6,
+          "old_gain": 2.4,
+          "new_gt_old": 68.2,
+          "st_old_vs_val_old": 49.0
+        },
+        {
+          "k": 6,
+          "new_real": 54.6,
+          "new_swap": 50.3,
+          "new_gain": 4.3,
+          "old_real": 37.9,
+          "old_swap": 37.7,
+          "old_gain": 0.2,
+          "new_gt_old": 67.2,
+          "st_old_vs_val_old": 49.7
+        },
+        {
+          "k": 7,
+          "new_real": 52.3,
+          "new_swap": 50.7,
+          "new_gain": 1.5,
+          "old_real": 38.8,
+          "old_swap": 39.8,
+          "old_gain": -1.0,
+          "new_gt_old": 63.9,
+          "st_old_vs_val_old": 47.0
+        }
+      ]
+    },
+    "final_qk_z_top5_h4": {
+      "best": {
+        "k": 3,
+        "new_real": 69.7,
+        "new_swap": 64.3,
+        "new_gain": 5.3,
+        "old_real": 40.0,
+        "old_swap": 34.4,
+        "old_gain": 5.6,
+        "new_gt_old": 78.8,
+        "st_old_vs_val_old": 49.5
+      },
+      "by_depth": [
+        {
+          "k": 0,
+          "new_real": 58.1,
+          "new_swap": 60.3,
+          "new_gain": -2.2,
+          "old_real": 38.0,
+          "old_swap": 38.2,
+          "old_gain": -0.2,
+          "new_gt_old": 68.8,
+          "st_old_vs_val_old": 48.2
+        },
+        {
+          "k": 1,
+          "new_real": 48.5,
+          "new_swap": 49.7,
+          "new_gain": -1.2,
+          "old_real": 40.1,
+          "old_swap": 41.5,
+          "old_gain": -1.3,
+          "new_gt_old": 59.1,
+          "st_old_vs_val_old": 55.9
+        },
+        {
+          "k": 2,
+          "new_real": 51.5,
+          "new_swap": 51.0,
+          "new_gain": 0.5,
+          "old_real": 40.5,
+          "old_swap": 39.2,
+          "old_gain": 1.3,
+          "new_gt_old": 60.8,
+          "st_old_vs_val_old": 51.2
+        },
+        {
+          "k": 3,
+          "new_real": 69.7,
+          "new_swap": 64.3,
+          "new_gain": 5.3,
+          "old_real": 40.0,
+          "old_swap": 34.4,
+          "old_gain": 5.6,
+          "new_gt_old": 78.8,
+          "st_old_vs_val_old": 49.5
+        },
+        {
+          "k": 4,
+          "new_real": 64.6,
+          "new_swap": 59.0,
+          "new_gain": 5.5,
+          "old_real": 39.5,
+          "old_swap": 37.0,
+          "old_gain": 2.5,
+          "new_gt_old": 71.9,
+          "st_old_vs_val_old": 50.0
+        },
+        {
+          "k": 5,
+          "new_real": 70.2,
+          "new_swap": 65.9,
+          "new_gain": 4.2,
+          "old_real": 48.8,
+          "old_swap": 46.8,
+          "old_gain": 2.0,
+          "new_gt_old": 69.1,
+          "st_old_vs_val_old": 44.2
+        },
+        {
+          "k": 6,
+          "new_real": 66.9,
+          "new_swap": 63.6,
+          "new_gain": 3.3,
+          "old_real": 46.1,
+          "old_swap": 43.1,
+          "old_gain": 3.0,
+          "new_gt_old": 71.2,
+          "st_old_vs_val_old": 45.1
+        },
+        {
+          "k": 7,
+          "new_real": 63.9,
+          "new_swap": 60.3,
+          "new_gain": 3.6,
+          "old_real": 44.3,
+          "old_swap": 45.9,
+          "old_gain": -1.5,
+          "new_gt_old": 69.6,
+          "st_old_vs_val_old": 43.0
+        }
+      ]
+    },
+    "final_attn_enrich": {
+      "best": {
+        "k": 3,
+        "new_real": 61.3,
+        "new_swap": 50.5,
+        "new_gain": 10.8,
+        "old_real": 42.2,
+        "old_swap": 34.3,
+        "old_gain": 7.8,
+        "new_gt_old": 69.6,
+        "st_old_vs_val_old": 49.8
+      },
+      "by_depth": [
+        {
+          "k": 0,
+          "new_real": 46.0,
+          "new_swap": 47.6,
+          "new_gain": -1.5,
+          "old_real": 30.7,
+          "old_swap": 31.3,
+          "old_gain": -0.6,
+          "new_gt_old": 66.4,
+          "st_old_vs_val_old": 52.2
+        },
+        {
+          "k": 1,
+          "new_real": 32.8,
+          "new_swap": 34.2,
+          "new_gain": -1.4,
+          "old_real": 36.3,
+          "old_swap": 36.9,
+          "old_gain": -0.6,
+          "new_gt_old": 48.8,
+          "st_old_vs_val_old": 58.1
+        },
+        {
+          "k": 2,
+          "new_real": 39.3,
+          "new_swap": 38.3,
+          "new_gain": 1.0,
+          "old_real": 35.3,
+          "old_swap": 33.6,
+          "old_gain": 1.7,
+          "new_gt_old": 55.4,
+          "st_old_vs_val_old": 52.2
+        },
+        {
+          "k": 3,
+          "new_real": 61.3,
+          "new_swap": 50.5,
+          "new_gain": 10.8,
+          "old_real": 42.2,
+          "old_swap": 34.3,
+          "old_gain": 7.8,
+          "new_gt_old": 69.6,
+          "st_old_vs_val_old": 49.8
+        },
+        {
+          "k": 4,
+          "new_real": 57.2,
+          "new_swap": 47.6,
+          "new_gain": 9.6,
+          "old_real": 37.5,
+          "old_swap": 36.8,
+          "old_gain": 0.7,
+          "new_gt_old": 68.2,
+          "st_old_vs_val_old": 52.6
+        },
+        {
+          "k": 5,
+          "new_real": 57.8,
+          "new_swap": 52.0,
+          "new_gain": 5.8,
+          "old_real": 42.7,
+          "old_swap": 38.7,
+          "old_gain": 4.0,
+          "new_gt_old": 63.8,
+          "st_old_vs_val_old": 51.9
+        },
+        {
+          "k": 6,
+          "new_real": 56.0,
+          "new_swap": 50.6,
+          "new_gain": 5.5,
+          "old_real": 41.9,
+          "old_swap": 38.4,
+          "old_gain": 3.5,
+          "new_gt_old": 64.4,
+          "st_old_vs_val_old": 51.2
+        },
+        {
+          "k": 7,
+          "new_real": 50.9,
+          "new_swap": 47.5,
+          "new_gain": 3.4,
+          "old_real": 39.5,
+          "old_swap": 39.5,
+          "old_gain": 0.0,
+          "new_gt_old": 60.7,
+          "st_old_vs_val_old": 48.5
+        }
+      ]
+    },
+    "final_top4head_mass": {
+      "best": {
+        "k": 4,
+        "new_real": 78.4,
+        "new_swap": 66.5,
+        "new_gain": 11.9,
+        "old_real": 49.9,
+        "old_swap": 47.5,
+        "old_gain": 2.4,
+        "new_gt_old": 74.4,
+        "st_old_vs_val_old": 52.0
+      },
+      "by_depth": [
+        {
+          "k": 0,
+          "new_real": 63.8,
+          "new_swap": 65.2,
+          "new_gain": -1.4,
+          "old_real": 41.9,
+          "old_swap": 42.0,
+          "old_gain": -0.1,
+          "new_gt_old": 69.9,
+          "st_old_vs_val_old": 51.0
+        },
+        {
+          "k": 1,
+          "new_real": 48.1,
+          "new_swap": 50.5,
+          "new_gain": -2.4,
+          "old_real": 47.1,
+          "old_swap": 47.0,
+          "old_gain": 0.0,
+          "new_gt_old": 50.9,
+          "st_old_vs_val_old": 54.8
+        },
+        {
+          "k": 2,
+          "new_real": 55.0,
+          "new_swap": 55.8,
+          "new_gain": -0.8,
+          "old_real": 49.1,
+          "old_swap": 47.3,
+          "old_gain": 1.8,
+          "new_gt_old": 56.0,
+          "st_old_vs_val_old": 47.9
+        },
+        {
+          "k": 3,
+          "new_real": 72.2,
+          "new_swap": 61.7,
+          "new_gain": 10.4,
+          "old_real": 54.2,
+          "old_swap": 45.4,
+          "old_gain": 8.8,
+          "new_gt_old": 67.3,
+          "st_old_vs_val_old": 45.7
+        },
+        {
+          "k": 4,
+          "new_real": 78.4,
+          "new_swap": 66.5,
+          "new_gain": 11.9,
+          "old_real": 49.9,
+          "old_swap": 47.5,
+          "old_gain": 2.4,
+          "new_gt_old": 74.4,
+          "st_old_vs_val_old": 52.0
+        },
+        {
+          "k": 5,
+          "new_real": 73.4,
+          "new_swap": 65.2,
+          "new_gain": 8.2,
+          "old_real": 51.8,
+          "old_swap": 48.3,
+          "old_gain": 3.5,
+          "new_gt_old": 68.0,
+          "st_old_vs_val_old": 48.5
+        },
+        {
+          "k": 6,
+          "new_real": 69.2,
+          "new_swap": 63.5,
+          "new_gain": 5.6,
+          "old_real": 54.3,
+          "old_swap": 48.4,
+          "old_gain": 5.8,
+          "new_gt_old": 65.0,
+          "st_old_vs_val_old": 47.5
+        },
+        {
+          "k": 7,
+          "new_real": 68.5,
+          "new_swap": 65.2,
+          "new_gain": 3.3,
+          "old_real": 53.8,
+          "old_swap": 52.0,
+          "old_gain": 1.8,
+          "new_gt_old": 64.6,
+          "st_old_vs_val_old": 44.1
+        }
+      ]
+    },
+    "qspan_qk_z_top5_h4": {
+      "best": {
+        "k": 3,
+        "new_real": 82.9,
+        "new_swap": 74.2,
+        "new_gain": 8.7,
+        "old_real": 66.4,
+        "old_swap": 47.8,
+        "old_gain": 18.6,
+        "new_gt_old": 68.6,
+        "st_old_vs_val_old": 42.6
+      },
+      "by_depth": [
+        {
+          "k": 0,
+          "new_real": 66.4,
+          "new_swap": 63.7,
+          "new_gain": 2.6,
+          "old_real": 47.3,
+          "old_swap": 43.3,
+          "old_gain": 4.1,
+          "new_gt_old": 69.6,
+          "st_old_vs_val_old": 46.5
+        },
+        {
+          "k": 1,
+          "new_real": 64.7,
+          "new_swap": 63.7,
+          "new_gain": 0.9,
+          "old_real": 46.7,
+          "old_swap": 42.2,
+          "old_gain": 4.5,
+          "new_gt_old": 66.8,
+          "st_old_vs_val_old": 52.0
+        },
+        {
+          "k": 2,
+          "new_real": 76.4,
+          "new_swap": 66.4,
+          "new_gain": 10.0,
+          "old_real": 60.8,
+          "old_swap": 45.7,
+          "old_gain": 15.2,
+          "new_gt_old": 68.3,
+          "st_old_vs_val_old": 48.0
+        },
+        {
+          "k": 3,
+          "new_real": 82.9,
+          "new_swap": 74.2,
+          "new_gain": 8.7,
+          "old_real": 66.4,
+          "old_swap": 47.8,
+          "old_gain": 18.6,
+          "new_gt_old": 68.6,
+          "st_old_vs_val_old": 42.6
+        },
+        {
+          "k": 4,
+          "new_real": 83.9,
+          "new_swap": 70.8,
+          "new_gain": 13.1,
+          "old_real": 55.9,
+          "old_swap": 46.6,
+          "old_gain": 9.3,
+          "new_gt_old": 79.8,
+          "st_old_vs_val_old": 42.8
+        },
+        {
+          "k": 5,
+          "new_real": 84.5,
+          "new_swap": 74.3,
+          "new_gain": 10.2,
+          "old_real": 64.2,
+          "old_swap": 53.4,
+          "old_gain": 10.8,
+          "new_gt_old": 72.3,
+          "st_old_vs_val_old": 40.0
+        },
+        {
+          "k": 6,
+          "new_real": 77.6,
+          "new_swap": 67.8,
+          "new_gain": 9.8,
+          "old_real": 61.1,
+          "old_swap": 50.0,
+          "old_gain": 11.1,
+          "new_gt_old": 65.2,
+          "st_old_vs_val_old": 42.5
+        },
+        {
+          "k": 7,
+          "new_real": 69.8,
+          "new_swap": 65.8,
+          "new_gain": 4.0,
+          "old_real": 54.0,
+          "old_swap": 50.6,
+          "old_gain": 3.4,
+          "new_gt_old": 66.2,
+          "st_old_vs_val_old": 41.4
+        }
+      ]
+    },
+    "qspan_attn_enrich": {
+      "best": {
+        "k": 3,
+        "new_real": 80.7,
+        "new_swap": 67.1,
+        "new_gain": 13.5,
+        "old_real": 55.7,
+        "old_swap": 40.3,
+        "old_gain": 15.4,
+        "new_gt_old": 78.1,
+        "st_old_vs_val_old": 47.1
+      },
+      "by_depth": [
+        {
+          "k": 0,
+          "new_real": 57.7,
+          "new_swap": 57.7,
+          "new_gain": 0.1,
+          "old_real": 40.3,
+          "old_swap": 38.4,
+          "old_gain": 1.9,
+          "new_gt_old": 67.1,
+          "st_old_vs_val_old": 52.2
+        },
+        {
+          "k": 1,
+          "new_real": 56.3,
+          "new_swap": 53.2,
+          "new_gain": 3.1,
+          "old_real": 42.4,
+          "old_swap": 39.5,
+          "old_gain": 2.9,
+          "new_gt_old": 64.0,
+          "st_old_vs_val_old": 55.5
+        },
+        {
+          "k": 2,
+          "new_real": 70.6,
+          "new_swap": 61.1,
+          "new_gain": 9.6,
+          "old_real": 46.5,
+          "old_swap": 36.7,
+          "old_gain": 9.8,
+          "new_gt_old": 75.0,
+          "st_old_vs_val_old": 52.8
+        },
+        {
+          "k": 3,
+          "new_real": 80.7,
+          "new_swap": 67.1,
+          "new_gain": 13.5,
+          "old_real": 55.7,
+          "old_swap": 40.3,
+          "old_gain": 15.4,
+          "new_gt_old": 78.1,
+          "st_old_vs_val_old": 47.1
+        },
+        {
+          "k": 4,
+          "new_real": 69.4,
+          "new_swap": 56.7,
+          "new_gain": 12.8,
+          "old_real": 46.2,
+          "old_swap": 42.1,
+          "old_gain": 4.1,
+          "new_gt_old": 74.0,
+          "st_old_vs_val_old": 49.4
+        },
+        {
+          "k": 5,
+          "new_real": 72.7,
+          "new_swap": 62.2,
+          "new_gain": 10.5,
+          "old_real": 50.9,
+          "old_swap": 41.3,
+          "old_gain": 9.7,
+          "new_gt_old": 71.7,
+          "st_old_vs_val_old": 45.8
+        },
+        {
+          "k": 6,
+          "new_real": 65.6,
+          "new_swap": 56.0,
+          "new_gain": 9.6,
+          "old_real": 48.6,
+          "old_swap": 41.1,
+          "old_gain": 7.5,
+          "new_gt_old": 66.4,
+          "st_old_vs_val_old": 49.4
+        },
+        {
+          "k": 7,
+          "new_real": 61.0,
+          "new_swap": 55.7,
+          "new_gain": 5.3,
+          "old_real": 46.6,
+          "old_swap": 44.3,
+          "old_gain": 2.3,
+          "new_gt_old": 64.0,
+          "st_old_vs_val_old": 45.7
+        }
+      ]
+    },
+    "write_to_res": {
+      "best": {
+        "k": 4,
+        "new_real": 77.2,
+        "new_swap": 64.9,
+        "new_gain": 12.3,
+        "old_real": 48.7,
+        "old_swap": 47.7,
+        "old_gain": 1.0,
+        "new_gt_old": 73.9,
+        "st_old_vs_val_old": 51.5
+      },
+      "by_depth": [
+        {
+          "k": 0,
+          "new_real": 56.4,
+          "new_swap": 57.9,
+          "new_gain": -1.5,
+          "old_real": 40.4,
+          "old_swap": 39.8,
+          "old_gain": 0.6,
+          "new_gt_old": 65.3,
+          "st_old_vs_val_old": 51.9
+        },
+        {
+          "k": 1,
+          "new_real": 47.9,
+          "new_swap": 49.7,
+          "new_gain": -1.8,
+          "old_real": 45.8,
+          "old_swap": 46.2,
+          "old_gain": -0.4,
+          "new_gt_old": 52.6,
+          "st_old_vs_val_old": 56.6
+        },
+        {
+          "k": 2,
+          "new_real": 54.6,
+          "new_swap": 54.2,
+          "new_gain": 0.4,
+          "old_real": 47.4,
+          "old_swap": 44.7,
+          "old_gain": 2.8,
+          "new_gt_old": 56.6,
+          "st_old_vs_val_old": 48.6
+        },
+        {
+          "k": 3,
+          "new_real": 70.4,
+          "new_swap": 60.7,
+          "new_gain": 9.7,
+          "old_real": 53.2,
+          "old_swap": 43.4,
+          "old_gain": 9.8,
+          "new_gt_old": 66.3,
+          "st_old_vs_val_old": 45.2
+        },
+        {
+          "k": 4,
+          "new_real": 77.2,
+          "new_swap": 64.9,
+          "new_gain": 12.3,
+          "old_real": 48.7,
+          "old_swap": 47.7,
+          "old_gain": 1.0,
+          "new_gt_old": 73.9,
+          "st_old_vs_val_old": 51.5
+        },
+        {
+          "k": 5,
+          "new_real": 67.6,
+          "new_swap": 58.8,
+          "new_gain": 8.9,
+          "old_real": 51.4,
+          "old_swap": 47.3,
+          "old_gain": 4.1,
+          "new_gt_old": 62.7,
+          "st_old_vs_val_old": 51.2
+        },
+        {
+          "k": 6,
+          "new_real": 65.6,
+          "new_swap": 61.9,
+          "new_gain": 3.8,
+          "old_real": 58.0,
+          "old_swap": 52.7,
+          "old_gain": 5.2,
+          "new_gt_old": 58.4,
+          "st_old_vs_val_old": 49.6
+        },
+        {
+          "k": 7,
+          "new_real": 65.1,
+          "new_swap": 63.2,
+          "new_gain": 2.0,
+          "old_real": 52.4,
+          "old_swap": 51.2,
+          "old_gain": 1.2,
+          "new_gt_old": 60.8,
+          "st_old_vs_val_old": 42.4
+        }
+      ]
+    },
+    "cos_w_hq": {
+      "best": {
+        "k": 7,
+        "new_real": 60.5,
+        "new_swap": 44.9,
+        "new_gain": 15.6,
+        "old_real": 54.4,
+        "old_swap": 52.0,
+        "old_gain": 2.5,
+        "new_gt_old": 56.3,
+        "st_old_vs_val_old": 52.1
+      },
+      "by_depth": [
+        {
+          "k": 0,
+          "new_real": 53.9,
+          "new_swap": 54.2,
+          "new_gain": -0.3,
+          "old_real": 53.7,
+          "old_swap": 54.8,
+          "old_gain": -1.1,
+          "new_gt_old": 50.4,
+          "st_old_vs_val_old": 44.5
+        },
+        {
+          "k": 1,
+          "new_real": 64.7,
+          "new_swap": 64.3,
+          "new_gain": 0.4,
+          "old_real": 51.6,
+          "old_swap": 49.7,
+          "old_gain": 1.9,
+          "new_gt_old": 63.4,
+          "st_old_vs_val_old": 51.5
+        },
+        {
+          "k": 2,
+          "new_real": 67.9,
+          "new_swap": 64.4,
+          "new_gain": 3.5,
+          "old_real": 61.6,
+          "old_swap": 62.3,
+          "old_gain": -0.7,
+          "new_gt_old": 56.0,
+          "st_old_vs_val_old": 47.7
+        },
+        {
+          "k": 3,
+          "new_real": 77.1,
+          "new_swap": 71.0,
+          "new_gain": 6.2,
+          "old_real": 68.2,
+          "old_swap": 62.0,
+          "old_gain": 6.2,
+          "new_gt_old": 64.7,
+          "st_old_vs_val_old": 53.1
+        },
+        {
+          "k": 4,
+          "new_real": 62.1,
+          "new_swap": 53.6,
+          "new_gain": 8.5,
+          "old_real": 46.6,
+          "old_swap": 42.5,
+          "old_gain": 4.1,
+          "new_gt_old": 65.0,
+          "st_old_vs_val_old": 55.6
+        },
+        {
+          "k": 5,
+          "new_real": 58.0,
+          "new_swap": 50.2,
+          "new_gain": 7.8,
+          "old_real": 69.6,
+          "old_swap": 57.4,
+          "old_gain": 12.2,
+          "new_gt_old": 40.2,
+          "st_old_vs_val_old": 60.3
+        },
+        {
+          "k": 6,
+          "new_real": 68.3,
+          "new_swap": 55.9,
+          "new_gain": 12.4,
+          "old_real": 51.1,
+          "old_swap": 43.8,
+          "old_gain": 7.3,
+          "new_gt_old": 66.8,
+          "st_old_vs_val_old": 48.5
+        },
+        {
+          "k": 7,
+          "new_real": 60.5,
+          "new_swap": 44.9,
+          "new_gain": 15.6,
+          "old_real": 54.4,
+          "old_swap": 52.0,
+          "old_gain": 2.5,
+          "new_gt_old": 56.3,
+          "st_old_vs_val_old": 52.1
+        }
+      ]
+    },
+    "cos_w_mlp": {
+      "best": {
+        "k": 3,
+        "new_real": 34.0,
+        "new_swap": 45.4,
+        "new_gain": -11.4,
+        "old_real": 31.6,
+        "old_swap": 39.8,
+        "old_gain": -8.3,
+        "new_gt_old": 52.3,
+        "st_old_vs_val_old": 41.0
+      },
+      "by_depth": [
+        {
+          "k": 0,
+          "new_real": 48.2,
+          "new_swap": 45.6,
+          "new_gain": 2.6,
+          "old_real": 47.2,
+          "old_swap": 49.9,
+          "old_gain": -2.6,
+          "new_gt_old": 49.4,
+          "st_old_vs_val_old": 56.1
+        },
+        {
+          "k": 1,
+          "new_real": 33.2,
+          "new_swap": 35.2,
+          "new_gain": -2.0,
+          "old_real": 53.9,
+          "old_swap": 55.2,
+          "old_gain": -1.3,
+          "new_gt_old": 30.9,
+          "st_old_vs_val_old": 46.8
+        },
+        {
+          "k": 2,
+          "new_real": 35.5,
+          "new_swap": 35.9,
+          "new_gain": -0.4,
+          "old_real": 41.3,
+          "old_swap": 43.6,
+          "old_gain": -2.3,
+          "new_gt_old": 44.1,
+          "st_old_vs_val_old": 51.7
+        },
+        {
+          "k": 3,
+          "new_real": 34.0,
+          "new_swap": 45.4,
+          "new_gain": -11.4,
+          "old_real": 31.6,
+          "old_swap": 39.8,
+          "old_gain": -8.3,
+          "new_gt_old": 52.3,
+          "st_old_vs_val_old": 41.0
+        },
+        {
+          "k": 4,
+          "new_real": 56.4,
+          "new_swap": 53.2,
+          "new_gain": 3.2,
+          "old_real": 51.9,
+          "old_swap": 45.2,
+          "old_gain": 6.7,
+          "new_gt_old": 54.8,
+          "st_old_vs_val_old": 52.1
+        },
+        {
+          "k": 5,
+          "new_real": 39.5,
+          "new_swap": 47.8,
+          "new_gain": -8.3,
+          "old_real": 41.0,
+          "old_swap": 36.4,
+          "old_gain": 4.5,
+          "new_gt_old": 49.6,
+          "st_old_vs_val_old": 52.9
+        },
+        {
+          "k": 6,
+          "new_real": 53.5,
+          "new_swap": 49.3,
+          "new_gain": 4.2,
+          "old_real": 63.0,
+          "old_swap": 57.7,
+          "old_gain": 5.2,
+          "new_gt_old": 42.2,
+          "st_old_vs_val_old": 47.6
+        },
+        {
+          "k": 7,
+          "new_real": 40.4,
+          "new_swap": 41.6,
+          "new_gain": -1.3,
+          "old_real": 51.5,
+          "old_swap": 45.4,
+          "old_gain": 6.2,
+          "new_gt_old": 38.7,
+          "st_old_vs_val_old": 59.2
+        }
+      ]
+    },
+    "cos_w_final": {
+      "best": {
+        "k": 7,
+        "new_real": 60.5,
+        "new_swap": 44.9,
+        "new_gain": 15.6,
+        "old_real": 54.4,
+        "old_swap": 52.0,
+        "old_gain": 2.5,
+        "new_gt_old": 56.3,
+        "st_old_vs_val_old": 52.1
+      },
+      "by_depth": [
+        {
+          "k": 0,
+          "new_real": 57.8,
+          "new_swap": 56.7,
+          "new_gain": 1.1,
+          "old_real": 48.5,
+          "old_swap": 51.3,
+          "old_gain": -2.8,
+          "new_gt_old": 58.5,
+          "st_old_vs_val_old": 51.4
+        },
+        {
+          "k": 1,
+          "new_real": 52.7,
+          "new_swap": 51.6,
+          "new_gain": 1.1,
+          "old_real": 53.0,
+          "old_swap": 51.9,
+          "old_gain": 1.1,
+          "new_gt_old": 49.7,
+          "st_old_vs_val_old": 53.7
+        },
+        {
+          "k": 2,
+          "new_real": 55.4,
+          "new_swap": 45.2,
+          "new_gain": 10.2,
+          "old_real": 51.0,
+          "old_swap": 44.7,
+          "old_gain": 6.3,
+          "new_gt_old": 55.4,
+          "st_old_vs_val_old": 50.6
+        },
+        {
+          "k": 3,
+          "new_real": 45.8,
+          "new_swap": 37.9,
+          "new_gain": 7.9,
+          "old_real": 48.7,
+          "old_swap": 54.0,
+          "old_gain": -5.2,
+          "new_gt_old": 47.9,
+          "st_old_vs_val_old": 49.3
+        },
+        {
+          "k": 4,
+          "new_real": 40.2,
+          "new_swap": 47.9,
+          "new_gain": -7.7,
+          "old_real": 45.0,
+          "old_swap": 52.2,
+          "old_gain": -7.2,
+          "new_gt_old": 45.1,
+          "st_old_vs_val_old": 48.9
+        },
+        {
+          "k": 5,
+          "new_real": 49.2,
+          "new_swap": 42.9,
+          "new_gain": 6.3,
+          "old_real": 52.0,
+          "old_swap": 40.6,
+          "old_gain": 11.4,
+          "new_gt_old": 46.8,
+          "st_old_vs_val_old": 61.1
+        },
+        {
+          "k": 6,
+          "new_real": 53.4,
+          "new_swap": 46.2,
+          "new_gain": 7.2,
+          "old_real": 61.2,
+          "old_swap": 58.3,
+          "old_gain": 2.9,
+          "new_gt_old": 44.3,
+          "st_old_vs_val_old": 54.0
+        },
+        {
+          "k": 7,
+          "new_real": 60.5,
+          "new_swap": 44.9,
+          "new_gain": 15.6,
+          "old_real": 54.4,
+          "old_swap": 52.0,
+          "old_gain": 2.5,
+          "new_gt_old": 56.3,
+          "st_old_vs_val_old": 52.1
+        }
+      ]
+    },
+    "cos_u_mean_hq": {
+      "best": {
+        "k": 7,
+        "new_real": 67.6,
+        "new_swap": 52.0,
+        "new_gain": 15.6,
+        "old_real": 75.8,
+        "old_swap": 66.4,
+        "old_gain": 9.4,
+        "new_gt_old": 39.7,
+        "st_old_vs_val_old": 46.5
+      },
+      "by_depth": [
+        {
+          "k": 0,
+          "new_real": 53.2,
+          "new_swap": 52.9,
+          "new_gain": 0.3,
+          "old_real": 54.2,
+          "old_swap": 53.8,
+          "old_gain": 0.4,
+          "new_gt_old": 47.2,
+          "st_old_vs_val_old": 47.7
+        },
+        {
+          "k": 1,
+          "new_real": 45.3,
+          "new_swap": 44.6,
+          "new_gain": 0.6,
+          "old_real": 36.7,
+          "old_swap": 36.5,
+          "old_gain": 0.3,
+          "new_gt_old": 59.1,
+          "st_old_vs_val_old": 59.1
+        },
+        {
+          "k": 2,
+          "new_real": 71.2,
+          "new_swap": 70.5,
+          "new_gain": 0.7,
+          "old_real": 64.6,
+          "old_swap": 64.1,
+          "old_gain": 0.4,
+          "new_gt_old": 56.4,
+          "st_old_vs_val_old": 45.6
+        },
+        {
+          "k": 3,
+          "new_real": 75.2,
+          "new_swap": 75.5,
+          "new_gain": -0.3,
+          "old_real": 49.9,
+          "old_swap": 51.2,
+          "old_gain": -1.3,
+          "new_gt_old": 73.1,
+          "st_old_vs_val_old": 47.3
+        },
+        {
+          "k": 4,
+          "new_real": 46.7,
+          "new_swap": 43.6,
+          "new_gain": 3.1,
+          "old_real": 32.3,
+          "old_swap": 31.7,
+          "old_gain": 0.6,
+          "new_gt_old": 66.7,
+          "st_old_vs_val_old": 50.6
+        },
+        {
+          "k": 5,
+          "new_real": 41.6,
+          "new_swap": 33.5,
+          "new_gain": 8.1,
+          "old_real": 41.4,
+          "old_swap": 31.0,
+          "old_gain": 10.4,
+          "new_gt_old": 50.7,
+          "st_old_vs_val_old": 46.1
+        },
+        {
+          "k": 6,
+          "new_real": 61.5,
+          "new_swap": 54.4,
+          "new_gain": 7.1,
+          "old_real": 60.4,
+          "old_swap": 56.2,
+          "old_gain": 4.3,
+          "new_gt_old": 49.4,
+          "st_old_vs_val_old": 39.7
+        },
+        {
+          "k": 7,
+          "new_real": 67.6,
+          "new_swap": 52.0,
+          "new_gain": 15.6,
+          "old_real": 75.8,
+          "old_swap": 66.4,
+          "old_gain": 9.4,
+          "new_gt_old": 39.7,
+          "st_old_vs_val_old": 46.5
+        }
+      ]
+    },
+    "cos_u_top5_hq": {
+      "best": {
+        "k": 7,
+        "new_real": 73.5,
+        "new_swap": 59.3,
+        "new_gain": 14.3,
+        "old_real": 78.2,
+        "old_swap": 68.3,
+        "old_gain": 9.8,
+        "new_gt_old": 44.0,
+        "st_old_vs_val_old": 47.8
+      },
+      "by_depth": [
+        {
+          "k": 0,
+          "new_real": 69.8,
+          "new_swap": 69.9,
+          "new_gain": -0.1,
+          "old_real": 51.3,
+          "old_swap": 51.6,
+          "old_gain": -0.3,
+          "new_gt_old": 68.2,
+          "st_old_vs_val_old": 45.7
+        },
+        {
+          "k": 1,
+          "new_real": 60.8,
+          "new_swap": 60.8,
+          "new_gain": 0.0,
+          "old_real": 34.6,
+          "old_swap": 34.6,
+          "old_gain": 0.0,
+          "new_gt_old": 77.0,
+          "st_old_vs_val_old": 59.5
+        },
+        {
+          "k": 2,
+          "new_real": 78.2,
+          "new_swap": 77.5,
+          "new_gain": 0.7,
+          "old_real": 60.1,
+          "old_swap": 59.3,
+          "old_gain": 0.9,
+          "new_gt_old": 70.9,
+          "st_old_vs_val_old": 44.5
+        },
+        {
+          "k": 3,
+          "new_real": 81.0,
+          "new_swap": 79.9,
+          "new_gain": 1.1,
+          "old_real": 57.4,
+          "old_swap": 56.1,
+          "old_gain": 1.3,
+          "new_gt_old": 76.5,
+          "st_old_vs_val_old": 49.8
+        },
+        {
+          "k": 4,
+          "new_real": 68.4,
+          "new_swap": 65.5,
+          "new_gain": 2.9,
+          "old_real": 40.7,
+          "old_swap": 40.1,
+          "old_gain": 0.6,
+          "new_gt_old": 77.3,
+          "st_old_vs_val_old": 45.4
+        },
+        {
+          "k": 5,
+          "new_real": 59.4,
+          "new_swap": 58.4,
+          "new_gain": 1.0,
+          "old_real": 49.2,
+          "old_swap": 42.0,
+          "old_gain": 7.1,
+          "new_gt_old": 60.8,
+          "st_old_vs_val_old": 46.4
+        },
+        {
+          "k": 6,
+          "new_real": 66.4,
+          "new_swap": 62.8,
+          "new_gain": 3.6,
+          "old_real": 59.2,
+          "old_swap": 55.5,
+          "old_gain": 3.8,
+          "new_gt_old": 57.4,
+          "st_old_vs_val_old": 40.5
+        },
+        {
+          "k": 7,
+          "new_real": 73.5,
+          "new_swap": 59.3,
+          "new_gain": 14.3,
+          "old_real": 78.2,
+          "old_swap": 68.3,
+          "old_gain": 9.8,
+          "new_gt_old": 44.0,
+          "st_old_vs_val_old": 47.8
+        }
+      ]
+    },
+    "cos_h_mean_hq": {
+      "best": {
+        "k": 7,
+        "new_real": 65.0,
+        "new_swap": 41.6,
+        "new_gain": 23.4,
+        "old_real": 68.2,
+        "old_swap": 48.4,
+        "old_gain": 19.8,
+        "new_gt_old": 46.6,
+        "st_old_vs_val_old": 40.6
+      },
+      "by_depth": [
+        {
+          "k": 0,
+          "new_real": 48.1,
+          "new_swap": 47.8,
+          "new_gain": 0.3,
+          "old_real": 34.2,
+          "old_swap": 33.7,
+          "old_gain": 0.5,
+          "new_gt_old": 64.8,
+          "st_old_vs_val_old": 58.8
+        },
+        {
+          "k": 1,
+          "new_real": 27.5,
+          "new_swap": 27.0,
+          "new_gain": 0.5,
+          "old_real": 22.6,
+          "old_swap": 21.3,
+          "old_gain": 1.3,
+          "new_gt_old": 57.4,
+          "st_old_vs_val_old": 70.0
+        },
+        {
+          "k": 2,
+          "new_real": 34.3,
+          "new_swap": 32.9,
+          "new_gain": 1.5,
+          "old_real": 26.0,
+          "old_swap": 24.9,
+          "old_gain": 1.1,
+          "new_gt_old": 58.7,
+          "st_old_vs_val_old": 66.8
+        },
+        {
+          "k": 3,
+          "new_real": 49.0,
+          "new_swap": 41.8,
+          "new_gain": 7.2,
+          "old_real": 35.4,
+          "old_swap": 31.7,
+          "old_gain": 3.8,
+          "new_gt_old": 64.5,
+          "st_old_vs_val_old": 60.6
+        },
+        {
+          "k": 4,
+          "new_real": 67.7,
+          "new_swap": 55.8,
+          "new_gain": 11.9,
+          "old_real": 48.2,
+          "old_swap": 41.7,
+          "old_gain": 6.5,
+          "new_gt_old": 68.1,
+          "st_old_vs_val_old": 55.2
+        },
+        {
+          "k": 5,
+          "new_real": 76.1,
+          "new_swap": 61.5,
+          "new_gain": 14.6,
+          "old_real": 56.7,
+          "old_swap": 45.7,
+          "old_gain": 11.0,
+          "new_gt_old": 67.1,
+          "st_old_vs_val_old": 51.2
+        },
+        {
+          "k": 6,
+          "new_real": 78.2,
+          "new_swap": 61.8,
+          "new_gain": 16.4,
+          "old_real": 65.7,
+          "old_swap": 51.2,
+          "old_gain": 14.5,
+          "new_gt_old": 61.9,
+          "st_old_vs_val_old": 50.2
+        },
+        {
+          "k": 7,
+          "new_real": 65.0,
+          "new_swap": 41.6,
+          "new_gain": 23.4,
+          "old_real": 68.2,
+          "old_swap": 48.4,
+          "old_gain": 19.8,
+          "new_gt_old": 46.6,
+          "st_old_vs_val_old": 40.6
+        }
+      ]
+    },
+    "cos_h_mean_qspan": {
+      "best": {
+        "k": 1,
+        "new_real": 88.6,
+        "new_swap": 77.8,
+        "new_gain": 10.8,
+        "old_real": 65.1,
+        "old_swap": 48.4,
+        "old_gain": 16.7,
+        "new_gt_old": 78.9,
+        "st_old_vs_val_old": 49.4
+      },
+      "by_depth": [
+        {
+          "k": 0,
+          "new_real": 88.7,
+          "new_swap": 82.2,
+          "new_gain": 6.5,
+          "old_real": 64.7,
+          "old_swap": 54.7,
+          "old_gain": 10.0,
+          "new_gt_old": 78.3,
+          "st_old_vs_val_old": 48.4
+        },
+        {
+          "k": 1,
+          "new_real": 88.6,
+          "new_swap": 77.8,
+          "new_gain": 10.8,
+          "old_real": 65.1,
+          "old_swap": 48.4,
+          "old_gain": 16.7,
+          "new_gt_old": 78.9,
+          "st_old_vs_val_old": 49.4
+        },
+        {
+          "k": 2,
+          "new_real": 88.7,
+          "new_swap": 76.7,
+          "new_gain": 12.0,
+          "old_real": 65.5,
+          "old_swap": 48.9,
+          "old_gain": 16.6,
+          "new_gt_old": 81.7,
+          "st_old_vs_val_old": 54.1
+        },
+        {
+          "k": 3,
+          "new_real": 87.9,
+          "new_swap": 75.5,
+          "new_gain": 12.4,
+          "old_real": 68.1,
+          "old_swap": 52.3,
+          "old_gain": 15.7,
+          "new_gt_old": 77.1,
+          "st_old_vs_val_old": 47.9
+        },
+        {
+          "k": 4,
+          "new_real": 88.9,
+          "new_swap": 79.1,
+          "new_gain": 9.8,
+          "old_real": 74.5,
+          "old_swap": 61.4,
+          "old_gain": 13.1,
+          "new_gt_old": 73.1,
+          "st_old_vs_val_old": 41.9
+        },
+        {
+          "k": 5,
+          "new_real": 87.8,
+          "new_swap": 77.2,
+          "new_gain": 10.6,
+          "old_real": 81.1,
+          "old_swap": 67.2,
+          "old_gain": 13.9,
+          "new_gt_old": 65.4,
+          "st_old_vs_val_old": 39.2
+        },
+        {
+          "k": 6,
+          "new_real": 87.2,
+          "new_swap": 74.9,
+          "new_gain": 12.2,
+          "old_real": 82.8,
+          "old_swap": 69.2,
+          "old_gain": 13.7,
+          "new_gt_old": 62.1,
+          "st_old_vs_val_old": 38.5
+        },
+        {
+          "k": 7,
+          "new_real": 88.7,
+          "new_swap": 76.8,
+          "new_gain": 11.9,
+          "old_real": 82.0,
+          "old_swap": 69.6,
+          "old_gain": 12.4,
+          "new_gt_old": 63.1,
+          "st_old_vs_val_old": 36.1
+        }
+      ]
+    }
+  },
+  "pairs": {
+    "SESSION (K=5)": {
+      "pair_cos_u_mean": {
+        "best_k": 6,
+        "real_auc": 98.8,
+        "swap_auc": 98.8,
+        "top1_pair_pct": 92.5,
+        "curve_real": [
+          91.4,
+          89.3,
+          93.4,
+          90.0,
+          92.8,
+          98.0,
+          98.8,
+          92.6
+        ],
+        "curve_swap": [
+          91.4,
+          89.3,
+          93.4,
+          90.0,
+          92.8,
+          98.0,
+          98.8,
+          92.6
+        ]
+      },
+      "pair_cos_h_mean": {
+        "best_k": 7,
+        "real_auc": 99.7,
+        "swap_auc": 99.7,
+        "top1_pair_pct": 95.0,
+        "curve_real": [
+          88.5,
+          89.9,
+          86.1,
+          88.0,
+          97.1,
+          97.9,
+          96.8,
+          99.7
+        ],
+        "curve_swap": [
+          88.5,
+          89.9,
+          86.1,
+          88.0,
+          97.1,
+          97.9,
+          96.8,
+          99.7
+        ]
+      },
+      "pair_cos_w": {
+        "best_k": 0,
+        "real_auc": 90.0,
+        "swap_auc": 89.8,
+        "top1_pair_pct": 42.5,
+        "curve_real": [
+          90.0,
+          59.0,
+          73.2,
+          61.9,
+          82.1,
+          63.8,
+          66.8,
+          75.7
+        ],
+        "curve_swap": [
+          89.8,
+          58.8,
+          70.8,
+          65.5,
+          79.6,
+          64.0,
+          70.4,
+          77.0
+        ]
+      },
+      "pair_cross_attn": {
+        "best_k": 5,
+        "real_auc": 57.4,
+        "swap_auc": 57.5,
+        "top1_pair_pct": 17.5,
+        "curve_real": [
+          45.3,
+          56.5,
+          48.2,
+          45.6,
+          56.0,
+          57.4,
+          51.2,
+          56.0
+        ],
+        "curve_swap": [
+          45.3,
+          56.6,
+          48.3,
+          45.5,
+          56.0,
+          57.5,
+          51.2,
+          56.0
+        ]
+      }
+    },
+    "USER-TURN (~18 turns)": {
+      "pair_cos_u_mean": {
+        "best_k": 4,
+        "real_auc": 94.3,
+        "swap_auc": 94.3,
+        "top1_pair_pct": 12.5,
+        "curve_real": [
+          93.7,
+          91.9,
+          86.8,
+          85.9,
+          94.3,
+          93.9,
+          93.1,
+          87.3
+        ],
+        "curve_swap": [
+          93.7,
+          91.9,
+          86.8,
+          85.9,
+          94.3,
+          93.9,
+          93.1,
+          87.3
+        ]
+      },
+      "pair_cos_h_mean": {
+        "best_k": 7,
+        "real_auc": 92.1,
+        "swap_auc": 92.1,
+        "top1_pair_pct": 25.0,
+        "curve_real": [
+          90.4,
+          88.6,
+          85.9,
+          87.1,
+          91.0,
+          91.6,
+          91.8,
+          92.1
+        ],
+        "curve_swap": [
+          90.4,
+          88.6,
+          85.9,
+          87.1,
+          91.0,
+          91.6,
+          91.8,
+          92.1
+        ]
+      },
+      "pair_cos_w": {
+        "best_k": 0,
+        "real_auc": 67.9,
+        "swap_auc": 66.5,
+        "top1_pair_pct": 2.5,
+        "curve_real": [
+          67.9,
+          59.6,
+          66.3,
+          58.5,
+          62.9,
+          43.7,
+          56.6,
+          63.5
+        ],
+        "curve_swap": [
+          66.5,
+          56.9,
+          68.4,
+          52.8,
+          55.8,
+          43.0,
+          54.1,
+          55.6
+        ]
+      },
+      "pair_cross_attn": {
+        "best_k": 1,
+        "real_auc": 68.5,
+        "swap_auc": 68.5,
+        "top1_pair_pct": 0.0,
+        "curve_real": [
+          62.4,
+          68.5,
+          65.8,
+          64.9,
+          64.5,
+          63.0,
+          62.2,
+          58.3
+        ],
+        "curve_swap": [
+          62.4,
+          68.5,
+          65.8,
+          64.9,
+          64.5,
+          62.9,
+          62.2,
+          58.3
+        ]
+      }
+    }
+  }
+}
