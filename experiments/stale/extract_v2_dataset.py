@@ -61,6 +61,8 @@ def get_split_cohort(all_items: List[Dict[str, Any]], split_name: str, seed: int
         return _interleave(dev_t1 + tst_t1[:40], dev_t2 + tst_t2[:40])
     if split_name == "val40":
         return _interleave(tst_t1[40:60], tst_t2[40:60])
+    if split_name == "test140":
+        return _interleave(tst_t1[60:130], tst_t2[60:130])
     if split_name == "test60":
         return _interleave(tst_t1[-30:], tst_t2[-30:])
     raise ValueError(f"Unknown split: {split_name}")
@@ -229,7 +231,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", type=Path, default=Path("."))
     ap.add_argument("--model", choices=tuple(MODEL_PATHS.keys()), required=True)
-    ap.add_argument("--split", choices=("dev30", "train160", "val40", "test60"), required=True)
+    ap.add_argument("--split", choices=("dev30", "train160", "val40", "test60", "test140"), required=True)
     ap.add_argument("--mode", choices=("official", "all_synthetic"), default="official")
     ap.add_argument("--dim", default="dim3_query")
     ap.add_argument("--k-sessions", type=int, default=5)
@@ -247,7 +249,9 @@ def main() -> None:
     cohort = get_split_cohort(all_items, args.split, seed=2026)
 
     if args.mode == "all_synthetic":
-        stale_wins, valid_wins = build_all_synthetic_windows(cohort, all_items, k_sessions=args.k_sessions, seed=2026)
+        # Strict zero-leakage: train160 & val40 draw synthetic distractors ONLY from their own split!
+        pool_items = cohort if args.split in ("train160", "val40") else all_items
+        stale_wins, valid_wins = build_all_synthetic_windows(cohort, pool_items, k_sessions=args.k_sessions, seed=2026)
     else:
         stale_wins, valid_wins = build_deconfounded_windows(cohort, k_sessions=args.k_sessions, match_length=True, seed=2026)
 
