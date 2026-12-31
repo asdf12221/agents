@@ -1,0 +1,240 @@
+{
+  "bench": "stale_syn",
+  "model": "qwen3_4b",
+  "n": 60,
+  "sig_summary": {
+    "M0_DirectQuery": {
+      "med_rank": 3.0,
+      "rec1": 11.1,
+      "rec3": 66.7,
+      "auc_vs_dist": 74.1
+    },
+    "M1_Anchor_HMaxSim": {
+      "med_rank": 3.0,
+      "rec1": 22.2,
+      "rec3": 66.7,
+      "auc_vs_dist": 83.3
+    },
+    "M2_Anchor_VMaxSim": {
+      "med_rank": 3.0,
+      "rec1": 22.2,
+      "rec3": 66.7,
+      "auc_vs_dist": 74.1
+    },
+    "M3_CausalBackAttn": {
+      "med_rank": 2.0,
+      "rec1": 11.1,
+      "rec3": 55.6,
+      "auc_vs_dist": 48.1
+    },
+    "M4_CF_MaskEnr": {
+      "med_rank": 3.0,
+      "rec1": 0.0,
+      "rec3": 55.6,
+      "auc_vs_dist": 33.3
+    },
+    "M4_CF_DeltaEnr": {
+      "med_rank": 2.0,
+      "rec1": 33.3,
+      "rec3": 55.6,
+      "auc_vs_dist": 44.4
+    },
+    "M6_MidSim_LateShift": {
+      "med_rank": 3.0,
+      "rec1": 22.2,
+      "rec3": 55.6,
+      "auc_vs_dist": 72.2
+    },
+    "H2_HV_Bridge": {
+      "med_rank": 3.0,
+      "rec1": 22.2,
+      "rec3": 66.7,
+      "auc_vs_dist": 79.6
+    },
+    "H2_Full_Bridge": {
+      "med_rank": 3.0,
+      "rec1": 33.3,
+      "rec3": 66.7,
+      "auc_vs_dist": 87.0
+    },
+    "H2_Full_Bridge_CF": {
+      "med_rank": 3.0,
+      "rec1": 22.2,
+      "rec3": 66.7,
+      "auc_vs_dist": 75.9
+    }
+  },
+  "strats": {
+    "old_stage1": {
+      "chain_both": 60.0,
+      "latest_in_pair": 85.0,
+      "both_latest": 60.0,
+      "by_mode": {
+        "T1": 70.0,
+        "T2": 50.0
+      }
+    },
+    "H2_HV_Bridge_top1": {
+      "chain_both": 38.33,
+      "latest_in_pair": 81.67,
+      "both_latest": 38.33,
+      "by_mode": {
+        "T1": 40.0,
+        "T2": 36.7
+      }
+    },
+    "H2_HV_Bridge_chain_z0.8": {
+      "chain_both": 56.67,
+      "latest_in_pair": 83.33,
+      "both_latest": 56.67,
+      "by_mode": {
+        "T1": 66.7,
+        "T2": 46.7
+      }
+    },
+    "H2_HV_Bridge_chain_z1.2": {
+      "chain_both": 58.33,
+      "latest_in_pair": 83.33,
+      "both_latest": 58.33,
+      "by_mode": {
+        "T1": 66.7,
+        "T2": 50.0
+      }
+    },
+    "H2_HV_Bridge_chain_z1.6": {
+      "chain_both": 61.67,
+      "latest_in_pair": 88.33,
+      "both_latest": 61.67,
+      "by_mode": {
+        "T1": 70.0,
+        "T2": 53.3
+      }
+    },
+    "H2_Full_Bridge_top1": {
+      "chain_both": 38.33,
+      "latest_in_pair": 81.67,
+      "both_latest": 38.33,
+      "by_mode": {
+        "T1": 40.0,
+        "T2": 36.7
+      }
+    },
+    "H2_Full_Bridge_chain_z0.8": {
+      "chain_both": 56.67,
+      "latest_in_pair": 85.0,
+      "both_latest": 56.67,
+      "by_mode": {
+        "T1": 66.7,
+        "T2": 46.7
+      }
+    },
+    "H2_Full_Bridge_chain_z1.2": {
+      "chain_both": 61.67,
+      "latest_in_pair": 88.33,
+      "both_latest": 61.67,
+      "by_mode": {
+        "T1": 70.0,
+        "T2": 53.3
+      }
+    },
+    "H2_Full_Bridge_chain_z1.6": {
+      "chain_both": 61.67,
+      "latest_in_pair": 88.33,
+      "both_latest": 61.67,
+      "by_mode": {
+        "T1": 70.0,
+        "T2": 53.3
+      }
+    },
+    "H2_Full_Bridge_CF_top1": {
+      "chain_both": 40.0,
+      "latest_in_pair": 83.33,
+      "both_latest": 40.0,
+      "by_mode": {
+        "T1": 40.0,
+        "T2": 40.0
+      }
+    },
+    "H2_Full_Bridge_CF_chain_z0.8": {
+      "chain_both": 56.67,
+      "latest_in_pair": 83.33,
+      "both_latest": 56.67,
+      "by_mode": {
+        "T1": 70.0,
+        "T2": 43.3
+      }
+    },
+    "H2_Full_Bridge_CF_chain_z1.2": {
+      "chain_both": 60.0,
+      "latest_in_pair": 86.67,
+      "both_latest": 60.0,
+      "by_mode": {
+        "T1": 70.0,
+        "T2": 50.0
+      }
+    },
+    "H2_Full_Bridge_CF_chain_z1.6": {
+      "chain_both": 61.67,
+      "latest_in_pair": 88.33,
+      "both_latest": 61.67,
+      "by_mode": {
+        "T1": 70.0,
+        "T2": 53.3
+      }
+    },
+    "M4_CF_MaskEnr_top1": {
+      "chain_both": 25.0,
+      "latest_in_pair": 65.0,
+      "both_latest": 25.0,
+      "by_mode": {
+        "T1": 30.0,
+        "T2": 20.0
+      }
+    },
+    "M4_CF_MaskEnr_chain_z0.8": {
+      "chain_both": 38.33,
+      "latest_in_pair": 85.0,
+      "both_latest": 38.33,
+      "by_mode": {
+        "T1": 46.7,
+        "T2": 30.0
+      }
+    },
+    "M4_CF_MaskEnr_chain_z1.2": {
+      "chain_both": 53.33,
+      "latest_in_pair": 86.67,
+      "both_latest": 53.33,
+      "by_mode": {
+        "T1": 66.7,
+        "T2": 40.0
+      }
+    },
+    "M4_CF_MaskEnr_chain_z1.6": {
+      "chain_both": 60.0,
+      "latest_in_pair": 86.67,
+      "both_latest": 60.0,
+      "by_mode": {
+        "T1": 70.0,
+        "T2": 50.0
+      }
+    },
+    "hop2_g3_max": {
+      "chain_both": 55.0,
+      "latest_in_pair": 88.33,
+      "both_latest": 55.0,
+      "by_mode": {
+        "T1": 66.7,
+        "T2": 43.3
+      }
+    },
+    "hop2_g3_latest_yes": {
+      "chain_both": 53.33,
+      "latest_in_pair": 88.33,
+      "both_latest": 53.33,
+      "by_mode": {
+        "T1": 63.3,
+        "T2": 43.3
+      }
+    }
+  }
+}

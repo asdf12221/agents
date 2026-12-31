@@ -1,0 +1,103 @@
+{
+  "model": "llama31_8b",
+  "n_loc": 190,
+  "loc_ablations": {
+    "old_s1": {
+      "chain_both": 82.11,
+      "latest_in_pair": 14.21,
+      "both_latest": 14.21,
+      "by_mode": {
+        "anti_trap": 13.3,
+        "compound": 0.0,
+        "salience": 0.0,
+        "sequence": 47.6,
+        "status": 6.1
+      }
+    },
+    "1hop_raw_m3": {
+      "chain_both": 77.89,
+      "latest_in_pair": 57.37,
+      "both_latest": 53.16,
+      "by_mode": {
+        "anti_trap": 33.3,
+        "compound": 22.2,
+        "salience": 66.7,
+        "sequence": 57.1,
+        "status": 56.1
+      }
+    },
+    "1hop_enr_m3": {
+      "chain_both": 67.89,
+      "latest_in_pair": 62.11,
+      "both_latest": 56.32,
+      "by_mode": {
+        "anti_trap": 26.7,
+        "compound": 50.0,
+        "salience": 69.7,
+        "sequence": 54.8,
+        "status": 58.5
+      }
+    },
+    "1hop_enr_blend": {
+      "chain_both": 68.42,
+      "latest_in_pair": 63.16,
+      "both_latest": 56.32,
+      "by_mode": {
+        "anti_trap": 26.7,
+        "compound": 44.4,
+        "salience": 75.8,
+        "sequence": 42.9,
+        "status": 63.4
+      }
+    },
+    "1hop_enr_row": {
+      "chain_both": 70.53,
+      "latest_in_pair": 64.21,
+      "both_latest": 56.84,
+      "by_mode": {
+        "anti_trap": 26.7,
+        "compound": 44.4,
+        "salience": 72.7,
+        "sequence": 45.2,
+        "status": 64.6
+      }
+    },
+    "2hop_enr_row": {
+      "chain_both": 55.26,
+      "latest_in_pair": 50.53,
+      "both_latest": 43.68,
+      "by_mode": {
+        "anti_trap": 20.0,
+        "compound": 33.3,
+        "salience": 54.5,
+        "sequence": 35.7,
+        "status": 50.0
+      }
+    },
+    "1hop_enr_z11": {
+      "chain_both": 63.16,
+      "latest_in_pair": 64.21,
+      "both_latest": 56.32,
+      "by_mode": {
+        "anti_trap": 40.0,
+        "compound": 50.0,
+        "salience": 69.7,
+        "sequence": 45.2,
+        "status": 61.0
+      }
+    },
+    "1hop_enr_z16": {
+      "chain_both": 73.16,
+      "latest_in_pair": 59.47,
+      "both_latest": 54.21,
+      "by_mode": {
+        "anti_trap": 26.7,
+        "compound": 33.3,
+        "salience": 69.7,
+        "sequence": 54.8,
+        "status": 57.3
+      }
+    }
+  },
+  "hero_3node_both_lat": 62.11
+}

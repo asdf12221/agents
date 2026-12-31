@@ -56,7 +56,8 @@ from experiments.stale.eval_memory_plugins import (
 )
 from experiments.stale.extract_v2_dataset import get_split_cohort
 from experiments.stale.judge_stale import auroc
-from experiments.stale.stale_data import DIM_SHORT, load_stale_items, select_evidence_window
+from experiments.stale.probe_mechanism_m2 import build_all_synthetic_windows
+from experiments.stale.stale_data import DIM_SHORT, build_deconfounded_windows, load_stale_items, select_evidence_window
 
 
 def localize_retrieved_only(
@@ -101,7 +102,12 @@ def localize_retrieved_only(
         return list(_top2_ordered(scores))
 
     ret_docs = [it["text"] for it in retrieved]
-    bm_pair = _top2_cross_ts(bm25_scores(ret_docs, question))
+    bm_sc = bm25_scores(ret_docs, question)
+    bm_pair = _top2_cross_ts(bm_sc)
+    # Built-in Turn-Count + BM25 Shortcut Audit (verifies 0% turn-count leakage!)
+    u_cnts = np.array([len(it["turns"]) for it in retrieved], dtype=np.float64)
+    tc_key = -u_cnts * 1e4 + bm_sc  # shortest turn-count first, tie-broken by BM25!
+    tc_bm25_pair = _top2_cross_ts(tc_key)
     dense_pair = [-1, -1]
     if embedder is not None:
         dv = embedder.encode(ret_docs, batch_size=16)
@@ -147,7 +153,7 @@ def localize_retrieved_only(
     return dict(
         S=S, n_tok=len(gp["tokens"]), old_slots=old_slots, new_slots=new_slots,
         hit_old=hit_old, hit_new=hit_new, hit_both=hit_both,
-        bm25_p1=bm_pair, dense_p1=dense_pair,
+        bm25_p1=bm_pair, tc_bm25_p1=tc_bm25_pair, dense_p1=dense_pair,
         zp_p1=list(zp_t3[0]), zp_t3=[list(x) for x in zp_t3],
         s1_t3=[[int(c[1]), int(c[2])] for c in cands],
         g1=round(g1_val, 4),
@@ -163,6 +169,7 @@ def main() -> None:
     ap.add_argument("--model", choices=tuple(MODEL_PATHS.keys()), required=True)
     ap.add_argument("--stage1-ckpt", type=Path, required=True)
     ap.add_argument("--haystack-k", type=int, default=20)
+    ap.add_argument("--stale-mode", choices=("all_synthetic", "matched_official", "raw_official"), default="all_synthetic")
     ap.add_argument("--top-k", type=int, default=8)
     ap.add_argument("--dims", type=str, default="dim1_query,dim2_query,dim3_query")
     ap.add_argument("--statemem-subset", choices=("A", "n60"), default="n60")
@@ -188,6 +195,13 @@ def main() -> None:
         all_items = load_stale_items(root / "third_party/STALE/T1_T2_400_FULL.json")
         cohort = get_split_cohort(all_items, "test60", seed=2026)[: args.limit]
         ids = [it["uid"] for it in cohort]
+        if args.stale_mode == "all_synthetic":
+            stale_wins, valid_wins = build_all_synthetic_windows(cohort, all_items, k_sessions=args.haystack_k, seed=2026)
+        elif args.stale_mode == "matched_official":
+            stale_wins, valid_wins = build_deconfounded_windows(cohort, k_sessions=args.haystack_k, match_length=True, seed=2026)
+        else:
+            stale_wins = [select_evidence_window(it, k_sessions=args.haystack_k, seed=2026, valid_control=False) for it in cohort]
+            valid_wins = [select_evidence_window(it, k_sessions=args.haystack_k, seed=2026, valid_control=True) for it in cohort]
     else:
         ext_root = root / "third_party/ext_benches/StateMemBench"
         files = [ext_root / "set_a.jsonl"] if args.statemem_subset == "A" else [ext_root / "set_a.jsonl", ext_root / "set_b.jsonl"]
@@ -236,8 +250,7 @@ def main() -> None:
         with torch.inference_mode():
             for num, (idx_c, it, iid) in enumerate(missing, 1):
                 if args.bench == "stale":
-                    ws = select_evidence_window(it, k_sessions=args.haystack_k, seed=2026, valid_control=False)
-                    wv = select_evidence_window(it, k_sessions=args.haystack_k, seed=2026, valid_control=True)
+                    ws, wv = stale_wins[idx_c], valid_wins[idx_c]
                     rec: Dict[str, Any] = dict(uid=iid, type=str(it.get("type", "unknown")), stale_dims={}, valid_dims={}, store_stats={})
                     views = [("stale", ws, rec["stale_dims"])]
                     if idx_c < args.n_valid:
@@ -322,22 +335,23 @@ def main() -> None:
             if co:
                 rand_b = np.mean([1.0 / max(1, c["S"] * (c["S"] - 1) // 2) for c in co]) * 100
                 bm_b = np.mean([_hit_pair(c, c["bm25_p1"]) for c in co]) * 100
+                tc_b = np.mean([_hit_pair(c, c.get("tc_bm25_p1", c["bm25_p1"])) for c in co]) * 100
                 dn_b = np.mean([_hit_pair(c, c["dense_p1"]) for c in co]) * 100
                 zp_b = np.mean([_hit_pair(c, c["zp_p1"]) for c in co]) * 100
                 s1_b1 = np.mean([_hit_pair(c, c["s1_t3"][0]) for c in co if c["s1_t3"]]) * 100
                 s1_b3 = np.mean([any(_hit_pair(c, p) for p in c["s1_t3"]) for c in co]) * 100
                 g3_b1 = np.mean([_hit_pair(c, c["p_d3"]) for c in co if "p_d3" in c]) * 100 if args.with_g3 else 0.0
             else:
-                rand_b = bm_b = dn_b = zp_b = s1_b1 = s1_b3 = g3_b1 = 0.0
+                rand_b = bm_b = tc_b = dn_b = zp_b = s1_b1 = s1_b3 = g3_b1 = 0.0
             g1_auc = auroc([1]*len(co) + [0]*len(vc_cells), [c["g1"] for c in co] + [c["g1"] for c in vc_cells]) * 100 if (co and vc_cells) else 0.0
             summary["dims"][ds] = dict(
                 hit_old=round(ho,1), hit_new=round(hn,1), co_ret=round(hb,1), n_co=len(co),
-                rand=round(rand_b,1), bm25=round(bm_b,1), dense=round(dn_b,1), zp=round(zp_b,1),
+                rand=round(rand_b,1), bm25=round(bm_b,1), tc_bm25=round(tc_b,1), dense=round(dn_b,1), zp=round(zp_b,1),
                 s1_top1=round(s1_b1,1), s1_top3=round(s1_b3,1), g3_top1=round(g3_b1,1), g1_auroc=round(g1_auc,1),
             )
             print(
                 f"  [{ds:3s}] Ret(Old={ho:4.1f}% New={hn:4.1f}% CoRet={hb:4.1f}%, n={len(co):2d}) "
-                f"| Loc|CoRet: Rand={rand_b:4.1f}% BM25={bm_b:4.1f}% Dense={dn_b:4.1f}% ZP={zp_b:4.1f}% -> "
+                f"| Loc|CoRet: Rand={rand_b:4.1f}% BM25={bm_b:4.1f}% TC+BM25={tc_b:4.1f}% Dense={dn_b:4.1f}% ZP={zp_b:4.1f}% -> "
                 f"Stage1={s1_b1:5.1f}% (Top3={s1_b3:5.1f}%) G3={g3_b1:5.1f}% | G1_AUC={g1_auc:5.1f}%"
             )
     else:

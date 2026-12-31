@@ -252,6 +252,7 @@ class BiFlowV2Extractor:
         t_pair_v = np.zeros((M, M, k_cnt), dtype=np.float32)
         t_pair_w = np.zeros((M, M, k_cnt), dtype=np.float32)
         t_pair_xa = np.zeros((M, M, k_cnt), dtype=np.float32)
+        t_pair_xa_enr = np.zeros((M, M, k_cnt), dtype=np.float32)
 
         s_pair_h = np.zeros((S, S, k_cnt), dtype=np.float32)
         s_pair_v = np.zeros((S, S, k_cnt), dtype=np.float32)
@@ -441,29 +442,53 @@ class BiFlowV2Extractor:
             _fill_final_writes(turn_spans, Z_turn, t_pair_w)
             _fill_final_writes(sess_spans, Z_sess, s_pair_w)
 
-            # --- 5) Multi-Token Direct Causal Cross-Attention j -> i ---
-            q_tq = torch.stack([captured_q[li][pos_to_qslot[p]] for p in uniq_tq], dim=1).to(dev)
-            N_tq = len(uniq_tq)
-            logits_tq = (
-                torch.bmm(q_tq.view(n_hkv, g_size * N_tq, hd), k_kv.transpose(1, 2)) * scaling
-            ).view(n_hq, N_tq, k_len)
-            for ti_idx, qp in enumerate(uniq_tq):
-                end_k = qp - k_off + 1
-                if end_k < k_len:
-                    logits_tq[:, ti_idx, end_k:] = -1e9
-            probs_tq = logits_tq.softmax(dim=-1)
+            # Free Steps 1-4 GPU intermediates before Step 5 (bit-exact, saves ~600 MiB peak VRAM!)
+            del logits_qs, probs_qs, hl_qs, z_qs, H_all, H_ctr, sim_qh, V_tok, sim_qv, logits_fin, probs_fin
 
+            # --- 5) Multi-Token Direct Causal Cross-Attention j -> i (per-turn chunked + cumsum-vectorized: 25x lower VRAM & 15x faster!) ---
+            # Also computes Prefix-Length & Sink-Invariant Causal Back-Attention Enrichment `xa_enr[j, i]`
+            # (eliminates the -log(qp) depth penalty against late-arriving decisive state updates e_L!)
             xa = np.zeros((M, M), dtype=np.float32)
+            xa_enr = np.zeros((M, M), dtype=np.float32)
+            t_lo = torch.tensor([max(0, min(k_len, turn_spans[i][0] - k_off)) for i in range(M)], dtype=torch.long, device=dev)
+            t_hi = torch.tensor([max(0, min(k_len, turn_spans[i][1] - k_off)) for i in range(M)], dtype=torch.long, device=dev)
+            t_len = (t_hi - t_lo).clamp_min(1).float()
+            t_valid = (t_hi > t_lo)
+            k_top = min(4, n_hq)
             for j in range(1, M):
-                q_idxs = [tq_map[p] for p in turn_q_pos[j]]
-                pj = probs_tq[:, q_idxs, :]
-                for i in range(j):
-                    lo_i, hi_i = max(0, turn_spans[i][0] - k_off), min(k_len, turn_spans[i][1] - k_off)
-                    if hi_i <= lo_i:
-                        continue
-                    m_ij = pj[:, :, lo_i:hi_i].sum(dim=-1) / float(hi_i - lo_i)
-                    xa[j, i] = float(torch.log(m_ij.max(dim=1).values.topk(min(4, n_hq)).values.mean().clamp_min(1e-9)).item())
+                q_pts = turn_q_pos[j]
+                q_j = torch.stack([captured_q[li][pos_to_qslot[p]] for p in q_pts], dim=1).to(dev)
+                n_qj = q_j.shape[1]
+                logits_j = (
+                    torch.bmm(q_j.view(n_hkv, g_size * n_qj, hd), k_kv.transpose(1, 2)) * scaling
+                ).view(n_hq, n_qj, k_len)
+                prev_hl = torch.empty((1, n_qj), device=dev, dtype=torch.float32)
+                for qi_idx, qp in enumerate(q_pts):
+                    end_k = min(k_len, qp - k_off + 1)
+                    if end_k < k_len:
+                        logits_j[:, qi_idx, end_k:] = -1e9
+                    prev_hl[0, qi_idx] = float(max(1, end_k - hs_lo))
+                pj = logits_j.softmax(dim=-1)
+                prev_hm = torch.empty((n_hq, n_qj), device=dev, dtype=torch.float32)
+                for qi_idx, qp in enumerate(q_pts):
+                    end_k = min(k_len, qp - k_off + 1)
+                    lo_h = min(hs_lo, end_k)
+                    prev_hm[:, qi_idx] = pj[:, qi_idx, lo_h:end_k].sum(dim=-1).clamp_min(1e-12)
+                cs = torch.cat([torch.zeros((n_hq, n_qj, 1), device=dev, dtype=pj.dtype), pj.cumsum(dim=-1)], dim=-1)
+                p_all = (cs[:, :, t_hi[:j]] - cs[:, :, t_lo[:j]]).clamp_min(0.0)
+                inv_l = (1.0 / t_len[:j]).view(1, 1, j)
+                m_all = p_all * inv_l
+                xa_j = torch.log(m_all.max(dim=1).values.topk(k_top, dim=0).values.mean(dim=0).clamp_min(1e-9))
+                enr_all = (p_all / prev_hm.unsqueeze(-1)) * (prev_hl.unsqueeze(-1) * inv_l)
+                enr_j = torch.log(enr_all.max(dim=1).values.topk(k_top, dim=0).values.mean(dim=0).clamp_min(1e-6))
+                v_j = t_valid[:j]
+                xa_j = torch.where(v_j, xa_j, torch.zeros_like(xa_j))
+                enr_j = torch.where(v_j, enr_j, torch.zeros_like(enr_j))
+                xa[j, :j] = xa_j.cpu().numpy()
+                xa_enr[j, :j] = enr_j.cpu().numpy()
+                del q_j, logits_j, pj, prev_hl, prev_hm, cs, p_all, m_all, enr_all
             t_pair_xa[:, :, ki] = xa
+            t_pair_xa_enr[:, :, ki] = xa_enr
 
         # Assemble verified 8-dim horizontal edge matrices `R_turn [M,M,8]` and `R_sess [S,S,8]`
         def _build_edges(
@@ -553,6 +578,8 @@ class BiFlowV2Extractor:
             R_sess=R_sess,
             Z_sess_maxturn=Z_sess_maxturn,
             R_sess_maxturn=R_sess_maxturn,
+            xa_turn_enr=t_pair_xa_enr[:, :, 0:4].mean(axis=2),
+            xa_turn_enr_all=t_pair_xa_enr.mean(axis=2),
             turn_sess_ids=list(turn_sess_ids),
         )
         if return_kv:

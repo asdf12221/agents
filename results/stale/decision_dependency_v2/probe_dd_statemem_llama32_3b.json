@@ -1,0 +1,297 @@
+{
+  "bench": "statemem_a",
+  "model": "llama32_3b",
+  "n": 190,
+  "sig_summary": {
+    "M0_DirectQuery": {
+      "med_rank": 3.0,
+      "rec1": 17.6,
+      "rec3": 52.9,
+      "auc_vs_dist": 80.8
+    },
+    "M1_Anchor_HMaxSim": {
+      "med_rank": 2.0,
+      "rec1": 32.0,
+      "rec3": 61.4,
+      "auc_vs_dist": 84.1
+    },
+    "M2_Anchor_VMaxSim": {
+      "med_rank": 2.0,
+      "rec1": 35.3,
+      "rec3": 62.7,
+      "auc_vs_dist": 84.8
+    },
+    "M3_CausalBackAttn": {
+      "med_rank": 3.0,
+      "rec1": 26.8,
+      "rec3": 56.9,
+      "auc_vs_dist": 80.1
+    },
+    "M4_CF_MaskEnr": {
+      "med_rank": 6.0,
+      "rec1": 1.3,
+      "rec3": 24.2,
+      "auc_vs_dist": 64.6
+    },
+    "M4_CF_DeltaEnr": {
+      "med_rank": 13.0,
+      "rec1": 1.3,
+      "rec3": 5.9,
+      "auc_vs_dist": 28.1
+    },
+    "M6_MidSim_LateShift": {
+      "med_rank": 3.0,
+      "rec1": 24.8,
+      "rec3": 56.9,
+      "auc_vs_dist": 81.2
+    },
+    "H2_HV_Bridge": {
+      "med_rank": 2.0,
+      "rec1": 32.7,
+      "rec3": 62.1,
+      "auc_vs_dist": 84.9
+    },
+    "H2_Full_Bridge": {
+      "med_rank": 2.0,
+      "rec1": 37.3,
+      "rec3": 64.7,
+      "auc_vs_dist": 87.2
+    },
+    "H2_Full_Bridge_CF": {
+      "med_rank": 2.0,
+      "rec1": 35.9,
+      "rec3": 63.4,
+      "auc_vs_dist": 87.1
+    }
+  },
+  "strats": {
+    "old_stage1": {
+      "chain_both": 82.63,
+      "latest_in_pair": 19.47,
+      "both_latest": 17.89,
+      "by_mode": {
+        "anti_trap": 20.0,
+        "compound": 11.1,
+        "salience": 0.0,
+        "sequence": 57.1,
+        "status": 6.1
+      }
+    },
+    "H2_HV_Bridge_top1": {
+      "chain_both": 56.32,
+      "latest_in_pair": 31.58,
+      "both_latest": 30.0,
+      "by_mode": {
+        "anti_trap": 33.3,
+        "compound": 5.6,
+        "salience": 33.3,
+        "sequence": 14.3,
+        "status": 41.5
+      }
+    },
+    "H2_HV_Bridge_chain_z0.8": {
+      "chain_both": 55.79,
+      "latest_in_pair": 60.53,
+      "both_latest": 47.37,
+      "by_mode": {
+        "anti_trap": 26.7,
+        "compound": 38.9,
+        "salience": 57.6,
+        "sequence": 28.6,
+        "status": 58.5
+      }
+    },
+    "H2_HV_Bridge_chain_z1.2": {
+      "chain_both": 66.84,
+      "latest_in_pair": 57.89,
+      "both_latest": 51.58,
+      "by_mode": {
+        "anti_trap": 53.3,
+        "compound": 22.2,
+        "salience": 57.6,
+        "sequence": 45.2,
+        "status": 58.5
+      }
+    },
+    "H2_HV_Bridge_chain_z1.6": {
+      "chain_both": 75.79,
+      "latest_in_pair": 53.68,
+      "both_latest": 49.47,
+      "by_mode": {
+        "anti_trap": 46.7,
+        "compound": 5.6,
+        "salience": 48.5,
+        "sequence": 61.9,
+        "status": 53.7
+      }
+    },
+    "H2_Full_Bridge_top1": {
+      "chain_both": 58.42,
+      "latest_in_pair": 34.21,
+      "both_latest": 32.63,
+      "by_mode": {
+        "anti_trap": 40.0,
+        "compound": 5.6,
+        "salience": 39.4,
+        "sequence": 14.3,
+        "status": 43.9
+      }
+    },
+    "H2_Full_Bridge_chain_z0.8": {
+      "chain_both": 59.47,
+      "latest_in_pair": 62.11,
+      "both_latest": 50.53,
+      "by_mode": {
+        "anti_trap": 46.7,
+        "compound": 33.3,
+        "salience": 60.6,
+        "sequence": 33.3,
+        "status": 59.8
+      }
+    },
+    "H2_Full_Bridge_chain_z1.2": {
+      "chain_both": 74.74,
+      "latest_in_pair": 57.89,
+      "both_latest": 53.68,
+      "by_mode": {
+        "anti_trap": 60.0,
+        "compound": 11.1,
+        "salience": 54.5,
+        "sequence": 57.1,
+        "status": 59.8
+      }
+    },
+    "H2_Full_Bridge_chain_z1.6": {
+      "chain_both": 77.37,
+      "latest_in_pair": 50.0,
+      "both_latest": 46.84,
+      "by_mode": {
+        "anti_trap": 46.7,
+        "compound": 11.1,
+        "salience": 42.4,
+        "sequence": 61.9,
+        "status": 48.8
+      }
+    },
+    "H2_Full_Bridge_CF_top1": {
+      "chain_both": 58.95,
+      "latest_in_pair": 34.21,
+      "both_latest": 32.63,
+      "by_mode": {
+        "anti_trap": 40.0,
+        "compound": 5.6,
+        "salience": 45.5,
+        "sequence": 14.3,
+        "status": 41.5
+      }
+    },
+    "H2_Full_Bridge_CF_chain_z0.8": {
+      "chain_both": 60.0,
+      "latest_in_pair": 59.47,
+      "both_latest": 48.95,
+      "by_mode": {
+        "anti_trap": 40.0,
+        "compound": 22.2,
+        "salience": 54.5,
+        "sequence": 40.5,
+        "status": 58.5
+      }
+    },
+    "H2_Full_Bridge_CF_chain_z1.2": {
+      "chain_both": 75.79,
+      "latest_in_pair": 55.79,
+      "both_latest": 51.58,
+      "by_mode": {
+        "anti_trap": 60.0,
+        "compound": 5.6,
+        "salience": 54.5,
+        "sequence": 61.9,
+        "status": 53.7
+      }
+    },
+    "H2_Full_Bridge_CF_chain_z1.6": {
+      "chain_both": 78.95,
+      "latest_in_pair": 42.11,
+      "both_latest": 40.53,
+      "by_mode": {
+        "anti_trap": 26.7,
+        "compound": 11.1,
+        "salience": 36.4,
+        "sequence": 66.7,
+        "status": 37.8
+      }
+    },
+    "M4_CF_MaskEnr_top1": {
+      "chain_both": 1.58,
+      "latest_in_pair": 3.16,
+      "both_latest": 1.58,
+      "by_mode": {
+        "anti_trap": 0.0,
+        "compound": 0.0,
+        "salience": 6.1,
+        "sequence": 0.0,
+        "status": 1.2
+      }
+    },
+    "M4_CF_MaskEnr_chain_z0.8": {
+      "chain_both": 0.0,
+      "latest_in_pair": 20.0,
+      "both_latest": 0.0,
+      "by_mode": {
+        "anti_trap": 0.0,
+        "compound": 0.0,
+        "salience": 0.0,
+        "sequence": 0.0,
+        "status": 0.0
+      }
+    },
+    "M4_CF_MaskEnr_chain_z1.2": {
+      "chain_both": 2.11,
+      "latest_in_pair": 19.47,
+      "both_latest": 0.0,
+      "by_mode": {
+        "anti_trap": 0.0,
+        "compound": 0.0,
+        "salience": 0.0,
+        "sequence": 0.0,
+        "status": 0.0
+      }
+    },
+    "M4_CF_MaskEnr_chain_z1.6": {
+      "chain_both": 11.58,
+      "latest_in_pair": 19.47,
+      "both_latest": 2.11,
+      "by_mode": {
+        "anti_trap": 0.0,
+        "compound": 0.0,
+        "salience": 0.0,
+        "sequence": 9.5,
+        "status": 0.0
+      }
+    },
+    "hop2_g3_max": {
+      "chain_both": 76.32,
+      "latest_in_pair": 28.95,
+      "both_latest": 25.79,
+      "by_mode": {
+        "anti_trap": 20.0,
+        "compound": 0.0,
+        "salience": 36.4,
+        "sequence": 66.7,
+        "status": 7.3
+      }
+    },
+    "hop2_g3_latest_yes": {
+      "chain_both": 37.89,
+      "latest_in_pair": 50.53,
+      "both_latest": 31.05,
+      "by_mode": {
+        "anti_trap": 20.0,
+        "compound": 55.6,
+        "salience": 48.5,
+        "sequence": 4.8,
+        "status": 34.1
+      }
+    }
+  }
+}

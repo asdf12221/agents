@@ -1,0 +1,278 @@
+{
+  "model": "llama32_3b",
+  "n_loc": 190,
+  "loc_ablations": {
+    "old_s1": {
+      "chain_both": 82.63,
+      "latest_in_pair": 19.47,
+      "both_latest": 17.89,
+      "by_mode": {
+        "anti_trap": 20.0,
+        "compound": 11.1,
+        "salience": 0.0,
+        "sequence": 57.1,
+        "status": 6.1
+      }
+    },
+    "1hop_raw_m3": {
+      "chain_both": 70.53,
+      "latest_in_pair": 48.95,
+      "both_latest": 41.58,
+      "by_mode": {
+        "anti_trap": 33.3,
+        "compound": 27.8,
+        "salience": 33.3,
+        "sequence": 42.9,
+        "status": 48.8
+      }
+    },
+    "1hop_enr_m3": {
+      "chain_both": 65.26,
+      "latest_in_pair": 59.47,
+      "both_latest": 51.05,
+      "by_mode": {
+        "anti_trap": 26.7,
+        "compound": 33.3,
+        "salience": 54.5,
+        "sequence": 45.2,
+        "status": 61.0
+      }
+    },
+    "1hop_enr_row": {
+      "chain_both": 65.26,
+      "latest_in_pair": 62.11,
+      "both_latest": 52.11,
+      "by_mode": {
+        "anti_trap": 26.7,
+        "compound": 38.9,
+        "salience": 57.6,
+        "sequence": 47.6,
+        "status": 59.8
+      }
+    },
+    "2hop_enr_row": {
+      "chain_both": 45.79,
+      "latest_in_pair": 44.74,
+      "both_latest": 34.74,
+      "by_mode": {
+        "anti_trap": 26.7,
+        "compound": 22.2,
+        "salience": 39.4,
+        "sequence": 35.7,
+        "status": 36.6
+      }
+    },
+    "2hop_enr_row_z11": {
+      "chain_both": 34.21,
+      "latest_in_pair": 38.95,
+      "both_latest": 25.79,
+      "by_mode": {
+        "anti_trap": 26.7,
+        "compound": 22.2,
+        "salience": 33.3,
+        "sequence": 23.8,
+        "status": 24.4
+      }
+    },
+    "2hop_enr_row_z16": {
+      "chain_both": 58.95,
+      "latest_in_pair": 45.79,
+      "both_latest": 38.42,
+      "by_mode": {
+        "anti_trap": 26.7,
+        "compound": 22.2,
+        "salience": 39.4,
+        "sequence": 42.9,
+        "status": 41.5
+      }
+    }
+  },
+  "hero_3node_both_lat": 43.16,
+  "n_gen": 80,
+  "arms": {
+    "vanilla": {
+      "gold": 20.0,
+      "drift": 65.0,
+      "conf_gold": 3.08,
+      "anti_gold": 93.33,
+      "dGold": 0.0,
+      "CI95": [
+        0.0,
+        0.0
+      ],
+      "dConf": 0.0,
+      "Conf_CI95": [
+        0.0,
+        0.0
+      ],
+      "by_mode": {
+        "anti_trap": 93.3,
+        "compound": 5.6,
+        "salience": 5.9,
+        "sequence": 0.0,
+        "status": 0.0
+      }
+    },
+    "old_s1_echo003": {
+      "gold": 22.5,
+      "drift": 60.0,
+      "conf_gold": 7.69,
+      "anti_gold": 86.67,
+      "dGold": 2.5,
+      "CI95": [
+        -3.75,
+        10.0
+      ],
+      "dConf": 4.62,
+      "Conf_CI95": [
+        -1.54,
+        10.77
+      ],
+      "by_mode": {
+        "anti_trap": 86.7,
+        "compound": 0.0,
+        "salience": 5.9,
+        "sequence": 26.7,
+        "status": 0.0
+      }
+    },
+    "old_s1_latest_keep": {
+      "gold": 21.25,
+      "drift": 58.75,
+      "conf_gold": 3.08,
+      "anti_gold": 100.0,
+      "dGold": 1.25,
+      "CI95": [
+        -2.5,
+        5.0
+      ],
+      "dConf": 0.0,
+      "Conf_CI95": [
+        -4.62,
+        4.62
+      ],
+      "by_mode": {
+        "anti_trap": 100.0,
+        "compound": 5.6,
+        "salience": 5.9,
+        "sequence": 0.0,
+        "status": 0.0
+      }
+    },
+    "m3_chain_bridge_keep": {
+      "gold": 25.0,
+      "drift": 52.5,
+      "conf_gold": 9.23,
+      "anti_gold": 93.33,
+      "dGold": 5.0,
+      "CI95": [
+        -2.5,
+        12.5
+      ],
+      "dConf": 6.15,
+      "Conf_CI95": [
+        -1.54,
+        15.38
+      ],
+      "by_mode": {
+        "anti_trap": 93.3,
+        "compound": 5.6,
+        "salience": 29.4,
+        "sequence": 0.0,
+        "status": 0.0
+      }
+    },
+    "m3_latest_only_keep": {
+      "gold": 23.75,
+      "drift": 58.75,
+      "conf_gold": 7.69,
+      "anti_gold": 93.33,
+      "dGold": 3.75,
+      "CI95": [
+        -2.5,
+        10.0
+      ],
+      "dConf": 4.62,
+      "Conf_CI95": [
+        -1.54,
+        10.77
+      ],
+      "by_mode": {
+        "anti_trap": 93.3,
+        "compound": 0.0,
+        "salience": 29.4,
+        "sequence": 0.0,
+        "status": 0.0
+      }
+    },
+    "oracle_latest_only_keep": {
+      "gold": 27.5,
+      "drift": 63.75,
+      "conf_gold": 12.31,
+      "anti_gold": 93.33,
+      "dGold": 7.5,
+      "CI95": [
+        0.0,
+        15.0
+      ],
+      "dConf": 9.23,
+      "Conf_CI95": [
+        1.54,
+        16.92
+      ],
+      "by_mode": {
+        "anti_trap": 93.3,
+        "compound": 5.6,
+        "salience": 41.2,
+        "sequence": 0.0,
+        "status": 0.0
+      }
+    },
+    "1hop_enr_m3_latest_keep": {
+      "gold": 23.75,
+      "drift": 58.75,
+      "conf_gold": 7.69,
+      "anti_gold": 93.33,
+      "dGold": 3.75,
+      "CI95": [
+        -2.5,
+        10.0
+      ],
+      "dConf": 4.62,
+      "Conf_CI95": [
+        -1.54,
+        10.77
+      ],
+      "by_mode": {
+        "anti_trap": 93.3,
+        "compound": 5.6,
+        "salience": 23.5,
+        "sequence": 0.0,
+        "status": 0.0
+      }
+    },
+    "1hop_enr_m3_chain_keep": {
+      "gold": 23.75,
+      "drift": 55.0,
+      "conf_gold": 6.15,
+      "anti_gold": 100.0,
+      "dGold": 3.75,
+      "CI95": [
+        -2.5,
+        10.0
+      ],
+      "dConf": 3.08,
+      "Conf_CI95": [
+        -4.62,
+        10.77
+      ],
+      "by_mode": {
+        "anti_trap": 100.0,
+        "compound": 5.6,
+        "salience": 17.6,
+        "sequence": 0.0,
+        "status": 0.0
+      }
+    }
+  }
+}
