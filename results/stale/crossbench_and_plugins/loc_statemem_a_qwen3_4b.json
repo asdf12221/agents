@@ -1,0 +1,262 @@
+{
+  "bench": "statemem_a",
+  "model": "qwen3_4b",
+  "n_total": 190,
+  "n_multi_ev": 190,
+  "avg_S": 18.0,
+  "random": {
+    "hit1_any": 41.31,
+    "hit1_both": 5.18,
+    "hit3_both": 14.15
+  },
+  "methods": {
+    "BM25_Top2": {
+      "hit1_any": 96.32,
+      "hit1_both": 64.21,
+      "hit3_both": 78.95,
+      "latest_new": 8.95
+    },
+    "ZeroParam_HierTri": {
+      "hit1_any": 98.42,
+      "hit1_both": 78.95,
+      "hit3_both": 91.58,
+      "latest_new": 17.37
+    },
+    "Stage1_stage1_syncross_qwen3_4b": {
+      "hit1_any": 98.95,
+      "hit1_both": 79.47,
+      "hit3_both": 93.16,
+      "latest_new": 13.68
+    },
+    "Stage1_univ_small_350p": {
+      "hit1_any": 97.89,
+      "hit1_both": 84.74,
+      "hit3_both": 92.11,
+      "latest_new": 13.68
+    },
+    "Stage1+G3_Dual_T3": {
+      "hit1_any": 98.42,
+      "hit1_both": 80.53,
+      "hit3_both": 93.16,
+      "latest_new": 7.37
+    },
+    "Stage1+G3_Orig_T3": {
+      "hit1_any": 98.95,
+      "hit1_both": 81.58,
+      "hit3_both": 93.16,
+      "latest_new": 12.11
+    }
+  },
+  "by_mode": {
+    "anti_trap": {
+      "BM25_Top2": {
+        "hit1_any": 100.0,
+        "hit1_both": 73.33,
+        "hit3_both": 86.67,
+        "latest_new": 6.67
+      },
+      "ZeroParam_HierTri": {
+        "hit1_any": 100.0,
+        "hit1_both": 73.33,
+        "hit3_both": 93.33,
+        "latest_new": 13.33
+      },
+      "Stage1_stage1_syncross_qwen3_4b": {
+        "hit1_any": 100.0,
+        "hit1_both": 73.33,
+        "hit3_both": 100.0,
+        "latest_new": 13.33
+      },
+      "Stage1_univ_small_350p": {
+        "hit1_any": 93.33,
+        "hit1_both": 86.67,
+        "hit3_both": 100.0,
+        "latest_new": 6.67
+      },
+      "Stage1+G3_Dual_T3": {
+        "hit1_any": 100.0,
+        "hit1_both": 66.67,
+        "hit3_both": 100.0,
+        "latest_new": 6.67
+      },
+      "Stage1+G3_Orig_T3": {
+        "hit1_any": 100.0,
+        "hit1_both": 66.67,
+        "hit3_both": 100.0,
+        "latest_new": 6.67
+      }
+    },
+    "compound": {
+      "BM25_Top2": {
+        "hit1_any": 100.0,
+        "hit1_both": 66.67,
+        "hit3_both": 83.33,
+        "latest_new": 5.56
+      },
+      "ZeroParam_HierTri": {
+        "hit1_any": 100.0,
+        "hit1_both": 100.0,
+        "hit3_both": 100.0,
+        "latest_new": 11.11
+      },
+      "Stage1_stage1_syncross_qwen3_4b": {
+        "hit1_any": 100.0,
+        "hit1_both": 94.44,
+        "hit3_both": 100.0,
+        "latest_new": 0.0
+      },
+      "Stage1_univ_small_350p": {
+        "hit1_any": 100.0,
+        "hit1_both": 100.0,
+        "hit3_both": 100.0,
+        "latest_new": 0.0
+      },
+      "Stage1+G3_Dual_T3": {
+        "hit1_any": 100.0,
+        "hit1_both": 94.44,
+        "hit3_both": 100.0,
+        "latest_new": 5.56
+      },
+      "Stage1+G3_Orig_T3": {
+        "hit1_any": 100.0,
+        "hit1_both": 94.44,
+        "hit3_both": 100.0,
+        "latest_new": 0.0
+      }
+    },
+    "salience": {
+      "BM25_Top2": {
+        "hit1_any": 93.94,
+        "hit1_both": 42.42,
+        "hit3_both": 78.79,
+        "latest_new": 0.0
+      },
+      "ZeroParam_HierTri": {
+        "hit1_any": 100.0,
+        "hit1_both": 75.76,
+        "hit3_both": 84.85,
+        "latest_new": 0.0
+      },
+      "Stage1_stage1_syncross_qwen3_4b": {
+        "hit1_any": 100.0,
+        "hit1_both": 78.79,
+        "hit3_both": 93.94,
+        "latest_new": 0.0
+      },
+      "Stage1_univ_small_350p": {
+        "hit1_any": 100.0,
+        "hit1_both": 90.91,
+        "hit3_both": 96.97,
+        "latest_new": 9.09
+      },
+      "Stage1+G3_Dual_T3": {
+        "hit1_any": 96.97,
+        "hit1_both": 81.82,
+        "hit3_both": 93.94,
+        "latest_new": 6.06
+      },
+      "Stage1+G3_Orig_T3": {
+        "hit1_any": 96.97,
+        "hit1_both": 81.82,
+        "hit3_both": 93.94,
+        "latest_new": 12.12
+      }
+    },
+    "sequence": {
+      "BM25_Top2": {
+        "hit1_any": 100.0,
+        "hit1_both": 64.29,
+        "hit3_both": 69.05,
+        "latest_new": 30.95
+      },
+      "ZeroParam_HierTri": {
+        "hit1_any": 97.62,
+        "hit1_both": 83.33,
+        "hit3_both": 95.24,
+        "latest_new": 54.76
+      },
+      "Stage1_stage1_syncross_qwen3_4b": {
+        "hit1_any": 100.0,
+        "hit1_both": 80.95,
+        "hit3_both": 92.86,
+        "latest_new": 47.62
+      },
+      "Stage1_univ_small_350p": {
+        "hit1_any": 100.0,
+        "hit1_both": 80.95,
+        "hit3_both": 85.71,
+        "latest_new": 45.24
+      },
+      "Stage1+G3_Dual_T3": {
+        "hit1_any": 100.0,
+        "hit1_both": 73.81,
+        "hit3_both": 92.86,
+        "latest_new": 21.43
+      },
+      "Stage1+G3_Orig_T3": {
+        "hit1_any": 100.0,
+        "hit1_both": 76.19,
+        "hit3_both": 92.86,
+        "latest_new": 38.1
+      }
+    },
+    "status": {
+      "BM25_Top2": {
+        "hit1_any": 93.9,
+        "hit1_both": 70.73,
+        "hit3_both": 81.71,
+        "latest_new": 2.44
+      },
+      "ZeroParam_HierTri": {
+        "hit1_any": 97.56,
+        "hit1_both": 74.39,
+        "hit3_both": 90.24,
+        "latest_new": 7.32
+      },
+      "Stage1_stage1_syncross_qwen3_4b": {
+        "hit1_any": 97.56,
+        "hit1_both": 76.83,
+        "hit3_both": 90.24,
+        "latest_new": 4.88
+      },
+      "Stage1_univ_small_350p": {
+        "hit1_any": 96.34,
+        "hit1_both": 80.49,
+        "hit3_both": 90.24,
+        "latest_new": 3.66
+      },
+      "Stage1+G3_Dual_T3": {
+        "hit1_any": 97.56,
+        "hit1_both": 82.93,
+        "hit3_both": 90.24,
+        "latest_new": 1.22
+      },
+      "Stage1+G3_Orig_T3": {
+        "hit1_any": 98.78,
+        "hit1_both": 84.15,
+        "hit3_both": 90.24,
+        "latest_new": 2.44
+      }
+    }
+  },
+  "gate": {
+    "g1_auroc": 55.58,
+    "g1_fire_21": [
+      96.0,
+      100.0
+    ],
+    "g3d_auroc": 34.5,
+    "g3o_fire": [
+      98.9,
+      100.0
+    ],
+    "g3d_fire": [
+      98.9,
+      100.0
+    ],
+    "g1g3_fire": [
+      94.9,
+      100.0
+    ]
+  }
+}

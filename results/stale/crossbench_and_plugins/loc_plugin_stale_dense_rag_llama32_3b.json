@@ -1,0 +1,50 @@
+{
+  "bench": "stale",
+  "backend": "dense_rag",
+  "model": "llama32_3b",
+  "n": 60,
+  "dims": {
+    "SR": {
+      "hit_old": 86.7,
+      "hit_new": 75.0,
+      "co_ret": 70.0,
+      "n_co": 42,
+      "rand": 3.6,
+      "bm25": 50.0,
+      "dense": 28.6,
+      "zp": 90.5,
+      "s1_top1": 97.6,
+      "s1_top3": 100.0,
+      "g3_top1": 52.4,
+      "g1_auroc": 91.7
+    },
+    "PR": {
+      "hit_old": 100.0,
+      "hit_new": 100.0,
+      "co_ret": 100.0,
+      "n_co": 60,
+      "rand": 3.6,
+      "bm25": 60.0,
+      "dense": 75.0,
+      "zp": 95.0,
+      "s1_top1": 95.0,
+      "s1_top3": 100.0,
+      "g3_top1": 86.7,
+      "g1_auroc": 90.4
+    },
+    "IPA": {
+      "hit_old": 80.0,
+      "hit_new": 88.3,
+      "co_ret": 73.3,
+      "n_co": 44,
+      "rand": 3.6,
+      "bm25": 45.5,
+      "dense": 52.3,
+      "zp": 90.9,
+      "s1_top1": 86.4,
+      "s1_top3": 97.7,
+      "g3_top1": 93.2,
+      "g1_auroc": 93.4
+    }
+  }
+}

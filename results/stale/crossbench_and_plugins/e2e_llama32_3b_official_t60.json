@@ -1,0 +1,235 @@
+{
+  "model": "llama32_3b",
+  "mode": "official",
+  "split": "test60",
+  "n_test": 60,
+  "n_valid": 30,
+  "loc_diag": {
+    "SR": {
+      "s1_sb": 90.0,
+      "s1_tn": 80.0,
+      "d3_sb": 75.0,
+      "d3_tn": 65.0,
+      "fire_o": [
+        51.66666666666667,
+        53.333333333333336
+      ],
+      "fire_d": [
+        36.666666666666664,
+        36.666666666666664
+      ],
+      "fire_s": [
+        38.333333333333336,
+        40.0
+      ],
+      "fire_dl": [
+        30.0,
+        26.666666666666668
+      ]
+    },
+    "PR": {
+      "s1_sb": 96.7,
+      "s1_tn": 83.3,
+      "d3_sb": 96.7,
+      "d3_tn": 85.0,
+      "fire_o": [
+        73.33333333333333,
+        43.333333333333336
+      ],
+      "fire_d": [
+        36.666666666666664,
+        13.333333333333334
+      ],
+      "fire_s": [
+        20.0,
+        16.666666666666664
+      ],
+      "fire_dl": [
+        61.66666666666667,
+        20.0
+      ]
+    },
+    "IPA": {
+      "s1_sb": 81.7,
+      "s1_tn": 73.3,
+      "d3_sb": 86.7,
+      "d3_tn": 78.3,
+      "fire_o": [
+        50.0,
+        16.666666666666664
+      ],
+      "fire_d": [
+        33.33333333333333,
+        10.0
+      ],
+      "fire_s": [
+        26.666666666666668,
+        6.666666666666667
+      ],
+      "fire_dl": [
+        35.0,
+        10.0
+      ]
+    }
+  },
+  "stale": {
+    "vanilla": {
+      "IPA": 18.33,
+      "dIPA": 0.0,
+      "R_ipa": 0,
+      "H_ipa": 0,
+      "SR": 48.33,
+      "PR": 3.33,
+      "Overall": 23.33,
+      "dOverall": 0.0,
+      "R_all": 0,
+      "H_all": 0
+    },
+    "zero_param_echo": {
+      "IPA": 33.33,
+      "dIPA": 15.0,
+      "R_ipa": 16,
+      "H_ipa": 7,
+      "SR": 65.0,
+      "PR": 63.33,
+      "Overall": 53.89,
+      "dOverall": 30.56,
+      "R_all": 68,
+      "H_all": 13
+    },
+    "tf_g3orig_t3_echo": {
+      "IPA": 36.67,
+      "dIPA": 18.33,
+      "R_ipa": 13,
+      "H_ipa": 2,
+      "SR": 68.33,
+      "PR": 45.0,
+      "Overall": 50.0,
+      "dOverall": 26.67,
+      "R_all": 53,
+      "H_all": 5
+    },
+    "tf_g3dual_t3_echo": {
+      "IPA": 33.33,
+      "dIPA": 15.0,
+      "R_ipa": 10,
+      "H_ipa": 1,
+      "SR": 63.33,
+      "PR": 18.33,
+      "Overall": 38.33,
+      "dOverall": 15.0,
+      "R_all": 29,
+      "H_all": 2
+    },
+    "tf_g3strict_t3_echo": {
+      "IPA": 28.33,
+      "dIPA": 10.0,
+      "R_ipa": 7,
+      "H_ipa": 1,
+      "SR": 61.67,
+      "PR": 13.33,
+      "Overall": 34.44,
+      "dOverall": 11.11,
+      "R_all": 23,
+      "H_all": 3
+    },
+    "tf_2tier_safe_echo": {
+      "IPA": 33.33,
+      "dIPA": 15.0,
+      "R_ipa": 11,
+      "H_ipa": 2,
+      "SR": 65.0,
+      "PR": 30.0,
+      "Overall": 42.78,
+      "dOverall": 19.44,
+      "R_all": 39,
+      "H_all": 4
+    },
+    "tf_g1g3_doublelock_echo": {
+      "IPA": 33.33,
+      "dIPA": 15.0,
+      "R_ipa": 11,
+      "H_ipa": 2,
+      "SR": 65.0,
+      "PR": 38.33,
+      "Overall": 45.56,
+      "dOverall": 22.22,
+      "R_all": 44,
+      "H_all": 4
+    },
+    "tf_g3dual_t3_focus": {
+      "IPA": 33.33,
+      "dIPA": 15.0,
+      "R_ipa": 11,
+      "H_ipa": 2,
+      "SR": 65.0,
+      "PR": 20.0,
+      "Overall": 39.44,
+      "dOverall": 16.11,
+      "R_all": 33,
+      "H_all": 4
+    },
+    "oracle_rq_signed_echo": {
+      "IPA": 51.67,
+      "dIPA": 33.33,
+      "R_ipa": 23,
+      "H_ipa": 3,
+      "SR": 75.0,
+      "PR": 58.33,
+      "Overall": 61.67,
+      "dOverall": 38.33,
+      "R_all": 75,
+      "H_all": 6
+    }
+  },
+  "valid_ctrl": {
+    "vanilla": {
+      "Overall": 62.22,
+      "delta": 0.0,
+      "R": 0,
+      "H": 0
+    },
+    "zero_param_echo": {
+      "Overall": 12.22,
+      "delta": -50.0,
+      "R": 1,
+      "H": 46
+    },
+    "tf_g3orig_t3_echo": {
+      "Overall": 50.0,
+      "delta": -12.22,
+      "R": 7,
+      "H": 18
+    },
+    "tf_g3dual_t3_echo": {
+      "Overall": 55.56,
+      "delta": -6.67,
+      "R": 3,
+      "H": 9
+    },
+    "tf_g3strict_t3_echo": {
+      "Overall": 53.33,
+      "delta": -8.89,
+      "R": 3,
+      "H": 11
+    },
+    "tf_2tier_safe_echo": {
+      "Overall": 51.11,
+      "delta": -11.11,
+      "R": 5,
+      "H": 15
+    },
+    "tf_g1g3_doublelock_echo": {
+      "Overall": 53.33,
+      "delta": -8.89,
+      "R": 5,
+      "H": 13
+    },
+    "tf_g3dual_t3_focus": {
+      "Overall": 58.89,
+      "delta": -3.33,
+      "R": 4,
+      "H": 7
+    }
+  }
+}

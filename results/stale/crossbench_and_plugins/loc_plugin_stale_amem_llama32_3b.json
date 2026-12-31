@@ -1,0 +1,54 @@
+{
+  "bench": "stale",
+  "backend": "amem",
+  "model": "llama32_3b",
+  "n": 30,
+  "amem_graph": {
+    "avg_edges": 39.9,
+    "avg_evolved": 17.4
+  },
+  "dims": {
+    "SR": {
+      "hit_old": 80.0,
+      "hit_new": 66.7,
+      "co_ret": 60.0,
+      "n_co": 18,
+      "rand": 3.6,
+      "bm25": 22.2,
+      "dense": 22.2,
+      "zp": 94.4,
+      "s1_top1": 94.4,
+      "s1_top3": 100.0,
+      "g3_top1": 66.7,
+      "g1_auroc": 88.9
+    },
+    "PR": {
+      "hit_old": 100.0,
+      "hit_new": 100.0,
+      "co_ret": 100.0,
+      "n_co": 30,
+      "rand": 3.6,
+      "bm25": 63.3,
+      "dense": 73.3,
+      "zp": 93.3,
+      "s1_top1": 93.3,
+      "s1_top3": 100.0,
+      "g3_top1": 90.0,
+      "g1_auroc": 94.7
+    },
+    "IPA": {
+      "hit_old": 83.3,
+      "hit_new": 80.0,
+      "co_ret": 70.0,
+      "n_co": 21,
+      "rand": 3.6,
+      "bm25": 47.6,
+      "dense": 61.9,
+      "zp": 90.5,
+      "s1_top1": 90.5,
+      "s1_top3": 95.2,
+      "g3_top1": 95.2,
+      "g1_auroc": 96.2
+    }
+  }
+}

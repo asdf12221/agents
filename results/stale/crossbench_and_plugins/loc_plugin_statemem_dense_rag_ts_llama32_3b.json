@@ -1,0 +1,17 @@
+{
+  "bench": "statemem",
+  "backend": "dense_rag",
+  "model": "llama32_3b",
+  "n": 60,
+  "statemem": {
+    "hit_new": 41.7,
+    "co_ret": 31.7,
+    "n_co": 19,
+    "bm25": 21.1,
+    "dense": 26.3,
+    "zp": 26.3,
+    "s1_top1": 26.3,
+    "s1_top3": 47.4,
+    "g3_top1": 26.3
+  }
+}

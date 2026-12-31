@@ -167,6 +167,7 @@ def main() -> None:
     ap.add_argument("--prefill-chunk", type=int, default=512)
     ap.add_argument("--gpu-mib", type=str, default="")
     ap.add_argument("--device", type=str, default="cuda:0")
+    ap.add_argument("--judge-bs", type=int, default=4)
     ap.add_argument("--skip-judge", action="store_true", help="Skip judge step (run unified judge pass later!)")
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--out", type=Path, required=True)
@@ -422,20 +423,32 @@ def main() -> None:
                 )
                 jobs.append((uid, "valid_ctrl", arm, SYSTEM_PROMPT_VALID_CONTROL_JUDGE, usr))
 
-    print(f"[SmallMassive-Judge] Remaining official judge calls: {len(jobs)} (judge={args.judge_model})", flush=True)
-    if jobs:
+    # Deduplicate bit-identical `(uid, bkt, a1, a2, a3)` response triplets across arms (100% exact, ~3x faster judge!)
+    dedup_jobs = []
+    dedup_map: Dict[Tuple[str, str, str, str, str], List[str]] = {}
+    for uid, bkt, arm, sys_p, usr_p in jobs:
+        key = (uid, bkt, sys_p, usr_p, "")
+        if key not in dedup_map:
+            dedup_map[key] = [arm]
+            dedup_jobs.append((uid, bkt, key, sys_p, usr_p))
+        else:
+            dedup_map[key].append(arm)
+
+    print(f"[SmallMassive-Judge] Remaining calls: {len(jobs)} -> unique after exact dedup: {len(dedup_jobs)} (judge={args.judge_model}, bs={args.judge_bs})", flush=True)
+    if dedup_jobs:
         j_weights = MODEL_PATHS[args.judge_model]
         j_tok = transformers.AutoTokenizer.from_pretrained(j_weights, use_fast=True, local_files_only=True)
         j_model = load_model_with_caps(j_weights, args.gpu_mib, 0, args.device)
         t0 = time.time()
-        for s in range(0, len(jobs), 32):
-            sub = jobs[s : s + 32]
-            res = judge_batch(j_model, j_tok, [(j[3], j[4]) for j in sub], batch_size=8)
-            for (uid, bkt, arm, _, _), ev in zip(sub, res):
-                grades[uid][bkt][arm] = ev
+        for s in range(0, len(dedup_jobs), 32):
+            sub = dedup_jobs[s : s + 32]
+            res = judge_batch(j_model, j_tok, [(j[3], j[4]) for j in sub], batch_size=args.judge_bs)
+            for (uid, bkt, key, _, _), ev in zip(sub, res):
+                for arm in dedup_map[key]:
+                    grades[uid][bkt][arm] = ev
             save(grades_path, grades)
-            if (s // 32) % 3 == 0 or s + 32 >= len(jobs):
-                print(f"  [SmallMassive-Judge {min(s+32, len(jobs)):4d}/{len(jobs)}] elapsed={time.time()-t0:.0f}s", flush=True)
+            if (s // 32) % 3 == 0 or s + 32 >= len(dedup_jobs):
+                print(f"  [SmallMassive-Judge {min(s+32, len(dedup_jobs)):4d}/{len(dedup_jobs)}] elapsed={time.time()-t0:.0f}s", flush=True)
 
     # Full Diagnostic + Closed-Loop Report!
     print(f"\n================ [{args.model}/{args.mode}/{args.split}] DECOUPLED LOCALIZATION & TRAINING-FREE GATE (N={len(rows)}) ================")

@@ -1,0 +1,17 @@
+{
+  "bench": "statemem",
+  "backend": "bm25",
+  "model": "llama32_3b",
+  "n": 60,
+  "statemem": {
+    "hit_new": 26.7,
+    "co_ret": 26.7,
+    "n_co": 16,
+    "bm25": 68.8,
+    "dense": 62.5,
+    "zp": 50.0,
+    "s1_top1": 50.0,
+    "s1_top3": 75.0,
+    "g3_top1": 50.0
+  }
+}
