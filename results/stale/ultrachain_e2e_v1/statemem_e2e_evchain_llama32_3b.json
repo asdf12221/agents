@@ -1,0 +1,213 @@
+{
+  "model": "llama32_3b",
+  "n_gen": 80,
+  "arms": {
+    "vanilla": {
+      "gold": 21.25,
+      "drift": 65.0,
+      "conf_gold": 4.62,
+      "anti_gold": 93.33,
+      "dGold": 0.0,
+      "CI95": [
+        0.0,
+        0.0
+      ],
+      "dConf": 0.0,
+      "Conf_CI95": [
+        0.0,
+        0.0
+      ],
+      "by_mode": {
+        "anti_trap": 93.3,
+        "compound": 5.6,
+        "salience": 11.8,
+        "sequence": 0.0,
+        "status": 0.0
+      }
+    },
+    "bm25_top4_chain": {
+      "gold": 25.0,
+      "drift": 57.5,
+      "conf_gold": 7.69,
+      "anti_gold": 100.0,
+      "dGold": 3.75,
+      "CI95": [
+        -2.5,
+        10.0
+      ],
+      "dConf": 3.08,
+      "Conf_CI95": [
+        -4.62,
+        10.77
+      ],
+      "by_mode": {
+        "anti_trap": 100.0,
+        "compound": 11.1,
+        "salience": 17.6,
+        "sequence": 0.0,
+        "status": 0.0
+      }
+    },
+    "qrel_top4_chain": {
+      "gold": 21.25,
+      "drift": 62.5,
+      "conf_gold": 3.08,
+      "anti_gold": 100.0,
+      "dGold": 0.0,
+      "CI95": [
+        -6.25,
+        6.25
+      ],
+      "dConf": -1.54,
+      "Conf_CI95": [
+        -7.69,
+        4.62
+      ],
+      "by_mode": {
+        "anti_trap": 100.0,
+        "compound": 0.0,
+        "salience": 11.8,
+        "sequence": 0.0,
+        "status": 0.0
+      }
+    },
+    "d3_pair_latest_only": {
+      "gold": 23.75,
+      "drift": 62.5,
+      "conf_gold": 7.69,
+      "anti_gold": 93.33,
+      "dGold": 2.5,
+      "CI95": [
+        -2.5,
+        8.75
+      ],
+      "dConf": 3.08,
+      "Conf_CI95": [
+        -3.08,
+        9.23
+      ],
+      "by_mode": {
+        "anti_trap": 93.3,
+        "compound": 5.6,
+        "salience": 23.5,
+        "sequence": 0.0,
+        "status": 0.0
+      }
+    },
+    "d3chain_endpoints": {
+      "gold": 23.75,
+      "drift": 53.75,
+      "conf_gold": 7.69,
+      "anti_gold": 93.33,
+      "dGold": 2.5,
+      "CI95": [
+        -3.75,
+        10.0
+      ],
+      "dConf": 3.08,
+      "Conf_CI95": [
+        -4.62,
+        10.77
+      ],
+      "by_mode": {
+        "anti_trap": 93.3,
+        "compound": 0.0,
+        "salience": 29.4,
+        "sequence": 0.0,
+        "status": 0.0
+      }
+    },
+    "d3chain_adapt_full": {
+      "gold": 25.0,
+      "drift": 65.0,
+      "conf_gold": 7.69,
+      "anti_gold": 100.0,
+      "dGold": 3.75,
+      "CI95": [
+        -2.5,
+        10.0
+      ],
+      "dConf": 3.08,
+      "Conf_CI95": [
+        -4.62,
+        10.77
+      ],
+      "by_mode": {
+        "anti_trap": 100.0,
+        "compound": 0.0,
+        "salience": 29.4,
+        "sequence": 0.0,
+        "status": 0.0
+      }
+    },
+    "flatchain_latest_only": {
+      "gold": 22.5,
+      "drift": 53.75,
+      "conf_gold": 6.15,
+      "anti_gold": 93.33,
+      "dGold": 1.25,
+      "CI95": [
+        -3.75,
+        7.5
+      ],
+      "dConf": 1.54,
+      "Conf_CI95": [
+        -3.08,
+        6.15
+      ],
+      "by_mode": {
+        "anti_trap": 93.3,
+        "compound": 0.0,
+        "salience": 23.5,
+        "sequence": 0.0,
+        "status": 0.0
+      }
+    },
+    "flatchain_top4_full": {
+      "gold": 26.25,
+      "drift": 61.25,
+      "conf_gold": 9.23,
+      "anti_gold": 100.0,
+      "dGold": 5.0,
+      "CI95": [
+        -1.25,
+        12.5
+      ],
+      "dConf": 4.62,
+      "Conf_CI95": [
+        -3.08,
+        12.31
+      ],
+      "by_mode": {
+        "anti_trap": 100.0,
+        "compound": 5.6,
+        "salience": 29.4,
+        "sequence": 0.0,
+        "status": 0.0
+      }
+    },
+    "oracle_full_chain": {
+      "gold": 30.0,
+      "drift": 51.25,
+      "conf_gold": 13.85,
+      "anti_gold": 100.0,
+      "dGold": 8.75,
+      "CI95": [
+        2.5,
+        16.25
+      ],
+      "dConf": 9.23,
+      "Conf_CI95": [
+        1.54,
+        18.46
+      ],
+      "by_mode": {
+        "anti_trap": 100.0,
+        "compound": 0.0,
+        "salience": 52.9,
+        "sequence": 0.0,
+        "status": 0.0
+      }
+    }
+  }
+}
