@@ -1,0 +1,437 @@
+{
+  "bench": "statemem_a",
+  "model": "llama32_3b",
+  "n": 190,
+  "avg_M": 163.2,
+  "methods": {
+    "A_univ350_raw": {
+      "BothLat": 16.32,
+      "LatExact": 16.32,
+      "LatAny": 17.37,
+      "ChainBoth": 77.37,
+      "by_mode": {
+        "anti_trap": 13.3,
+        "compound": 16.7,
+        "salience": 0.0,
+        "sequence": 50.0,
+        "status": 6.1
+      }
+    },
+    "A_univ350_m3_z135": {
+      "BothLat": 48.42,
+      "LatExact": 48.95,
+      "LatAny": 55.79,
+      "ChainBoth": 61.58,
+      "by_mode": {
+        "anti_trap": 40.0,
+        "compound": 44.4,
+        "salience": 60.6,
+        "sequence": 47.6,
+        "status": 46.3
+      }
+    },
+    "A_univ350_m3_z160": {
+      "BothLat": 49.47,
+      "LatExact": 50.0,
+      "LatAny": 53.68,
+      "ChainBoth": 67.37,
+      "by_mode": {
+        "anti_trap": 26.7,
+        "compound": 33.3,
+        "salience": 60.6,
+        "sequence": 57.1,
+        "status": 48.8
+      }
+    },
+    "B1_same218_raw": {
+      "BothLat": 18.95,
+      "LatExact": 18.95,
+      "LatAny": 20.0,
+      "ChainBoth": 81.05,
+      "by_mode": {
+        "anti_trap": 20.0,
+        "compound": 11.1,
+        "salience": 0.0,
+        "sequence": 57.1,
+        "status": 8.5
+      }
+    },
+    "B1_same218_m3_z135": {
+      "BothLat": 53.16,
+      "LatExact": 53.68,
+      "LatAny": 62.63,
+      "ChainBoth": 63.68,
+      "by_mode": {
+        "anti_trap": 46.7,
+        "compound": 44.4,
+        "salience": 66.7,
+        "sequence": 45.2,
+        "status": 54.9
+      }
+    },
+    "B1_same218_m3_z160": {
+      "BothLat": 57.37,
+      "LatExact": 57.89,
+      "LatAny": 62.11,
+      "ChainBoth": 71.58,
+      "by_mode": {
+        "anti_trap": 33.3,
+        "compound": 38.9,
+        "salience": 69.7,
+        "sequence": 52.4,
+        "status": 63.4
+      }
+    },
+    "B2_xfam218_raw": {
+      "BothLat": 19.47,
+      "LatExact": 20.53,
+      "LatAny": 22.11,
+      "ChainBoth": 70.53,
+      "by_mode": {
+        "anti_trap": 6.7,
+        "compound": 11.1,
+        "salience": 15.2,
+        "sequence": 59.5,
+        "status": 4.9
+      }
+    },
+    "B2_xfam218_m3_z135": {
+      "BothLat": 45.79,
+      "LatExact": 46.32,
+      "LatAny": 54.21,
+      "ChainBoth": 58.95,
+      "by_mode": {
+        "anti_trap": 20.0,
+        "compound": 44.4,
+        "salience": 57.6,
+        "sequence": 50.0,
+        "status": 43.9
+      }
+    },
+    "B2_xfam218_m3_z160": {
+      "BothLat": 44.21,
+      "LatExact": 44.74,
+      "LatAny": 52.11,
+      "ChainBoth": 60.53,
+      "by_mode": {
+        "anti_trap": 13.3,
+        "compound": 38.9,
+        "salience": 57.6,
+        "sequence": 54.8,
+        "status": 40.2
+      }
+    },
+    "D0_sess_0p_q_raw": {
+      "BothLat": 17.89,
+      "LatExact": 18.42,
+      "LatAny": 19.47,
+      "ChainBoth": 82.11,
+      "by_mode": {
+        "anti_trap": 20.0,
+        "compound": 5.6,
+        "salience": 0.0,
+        "sequence": 59.5,
+        "status": 6.1
+      }
+    },
+    "D1_sess_0p_q_m3": {
+      "BothLat": 54.21,
+      "LatExact": 54.21,
+      "LatAny": 63.16,
+      "ChainBoth": 67.89,
+      "by_mode": {
+        "anti_trap": 26.7,
+        "compound": 44.4,
+        "salience": 57.6,
+        "sequence": 52.4,
+        "status": 61.0
+      }
+    },
+    "D2_sess_0p_qw_raw": {
+      "BothLat": 17.89,
+      "LatExact": 18.42,
+      "LatAny": 19.47,
+      "ChainBoth": 82.11,
+      "by_mode": {
+        "anti_trap": 20.0,
+        "compound": 5.6,
+        "salience": 0.0,
+        "sequence": 59.5,
+        "status": 6.1
+      }
+    },
+    "D3_sess_0p_qw_m3": {
+      "BothLat": 55.79,
+      "LatExact": 55.79,
+      "LatAny": 63.16,
+      "ChainBoth": 68.42,
+      "by_mode": {
+        "anti_trap": 46.7,
+        "compound": 44.4,
+        "salience": 57.6,
+        "sequence": 57.1,
+        "status": 58.5
+      }
+    },
+    "D1_sess_0p_q_m3_z160": {
+      "BothLat": 55.26,
+      "LatExact": 55.79,
+      "LatAny": 63.16,
+      "ChainBoth": 73.16,
+      "by_mode": {
+        "anti_trap": 26.7,
+        "compound": 44.4,
+        "salience": 57.6,
+        "sequence": 54.8,
+        "status": 62.2
+      }
+    },
+    "D3_sess_0p_qw_m3_z160": {
+      "BothLat": 55.79,
+      "LatExact": 56.32,
+      "LatAny": 62.11,
+      "ChainBoth": 73.16,
+      "by_mode": {
+        "anti_trap": 33.3,
+        "compound": 44.4,
+        "salience": 57.6,
+        "sequence": 57.1,
+        "status": 61.0
+      }
+    },
+    "C0_flat_qsal_top2_z15": {
+      "BothLat": 10.53,
+      "LatExact": 11.05,
+      "LatAny": 11.05,
+      "ChainBoth": 62.63,
+      "by_mode": {
+        "anti_trap": 13.3,
+        "compound": 5.6,
+        "salience": 0.0,
+        "sequence": 35.7,
+        "status": 2.4
+      }
+    },
+    "C1_flat_1anc_bidir_m3_z15": {
+      "BothLat": 51.05,
+      "LatExact": 51.05,
+      "LatAny": 53.68,
+      "ChainBoth": 60.0,
+      "by_mode": {
+        "anti_trap": 40.0,
+        "compound": 22.2,
+        "salience": 57.6,
+        "sequence": 47.6,
+        "status": 58.5
+      }
+    },
+    "C2_flat_1anc_m3_q_z15": {
+      "BothLat": 48.42,
+      "LatExact": 48.42,
+      "LatAny": 51.05,
+      "ChainBoth": 58.42,
+      "by_mode": {
+        "anti_trap": 26.7,
+        "compound": 16.7,
+        "salience": 63.6,
+        "sequence": 52.4,
+        "status": 51.2
+      }
+    },
+    "C3_flat_pairtri_raw_z15": {
+      "BothLat": 12.11,
+      "LatExact": 12.63,
+      "LatAny": 13.16,
+      "ChainBoth": 60.53,
+      "by_mode": {
+        "anti_trap": 13.3,
+        "compound": 0.0,
+        "salience": 3.0,
+        "sequence": 40.5,
+        "status": 3.7
+      }
+    },
+    "C4_flat_pairtri_m3_z15": {
+      "BothLat": 45.79,
+      "LatExact": 48.95,
+      "LatAny": 58.42,
+      "ChainBoth": 47.37,
+      "by_mode": {
+        "anti_trap": 20.0,
+        "compound": 66.7,
+        "salience": 51.5,
+        "sequence": 28.6,
+        "status": 52.4
+      }
+    },
+    "C5_flat_reentry_q_z15": {
+      "BothLat": 33.16,
+      "LatExact": 34.21,
+      "LatAny": 51.05,
+      "ChainBoth": 34.21,
+      "by_mode": {
+        "anti_trap": 20.0,
+        "compound": 55.6,
+        "salience": 42.4,
+        "sequence": 28.6,
+        "status": 29.3
+      }
+    },
+    "C6_flat_autoep_q_z15": {
+      "BothLat": 34.21,
+      "LatExact": 36.32,
+      "LatAny": 52.11,
+      "ChainBoth": 35.26,
+      "by_mode": {
+        "anti_trap": 20.0,
+        "compound": 50.0,
+        "salience": 42.4,
+        "sequence": 21.4,
+        "status": 36.6
+      }
+    },
+    "C7_flat_reentry_qw_z15": {
+      "BothLat": 26.84,
+      "LatExact": 28.42,
+      "LatAny": 55.79,
+      "ChainBoth": 27.37,
+      "by_mode": {
+        "anti_trap": 26.7,
+        "compound": 61.1,
+        "salience": 27.3,
+        "sequence": 21.4,
+        "status": 22.0
+      }
+    },
+    "C8_flat_autoep_qw_z15": {
+      "BothLat": 26.84,
+      "LatExact": 29.47,
+      "LatAny": 55.26,
+      "ChainBoth": 27.89,
+      "by_mode": {
+        "anti_trap": 26.7,
+        "compound": 55.6,
+        "salience": 33.3,
+        "sequence": 11.9,
+        "status": 25.6
+      }
+    },
+    "C0_flat_qsal_top2_z18": {
+      "BothLat": 10.53,
+      "LatExact": 11.05,
+      "LatAny": 11.05,
+      "ChainBoth": 62.63,
+      "by_mode": {
+        "anti_trap": 13.3,
+        "compound": 5.6,
+        "salience": 0.0,
+        "sequence": 35.7,
+        "status": 2.4
+      }
+    },
+    "C1_flat_1anc_bidir_m3_z18": {
+      "BothLat": 51.05,
+      "LatExact": 51.05,
+      "LatAny": 53.68,
+      "ChainBoth": 60.53,
+      "by_mode": {
+        "anti_trap": 33.3,
+        "compound": 22.2,
+        "salience": 60.6,
+        "sequence": 47.6,
+        "status": 58.5
+      }
+    },
+    "C2_flat_1anc_m3_q_z18": {
+      "BothLat": 48.42,
+      "LatExact": 48.42,
+      "LatAny": 51.05,
+      "ChainBoth": 58.95,
+      "by_mode": {
+        "anti_trap": 26.7,
+        "compound": 16.7,
+        "salience": 63.6,
+        "sequence": 52.4,
+        "status": 51.2
+      }
+    },
+    "C3_flat_pairtri_raw_z18": {
+      "BothLat": 12.11,
+      "LatExact": 12.63,
+      "LatAny": 13.16,
+      "ChainBoth": 60.53,
+      "by_mode": {
+        "anti_trap": 13.3,
+        "compound": 0.0,
+        "salience": 3.0,
+        "sequence": 40.5,
+        "status": 3.7
+      }
+    },
+    "C4_flat_pairtri_m3_z18": {
+      "BothLat": 46.84,
+      "LatExact": 52.11,
+      "LatAny": 59.47,
+      "ChainBoth": 48.42,
+      "by_mode": {
+        "anti_trap": 26.7,
+        "compound": 61.1,
+        "salience": 54.5,
+        "sequence": 28.6,
+        "status": 53.7
+      }
+    },
+    "C5_flat_reentry_q_z18": {
+      "BothLat": 38.95,
+      "LatExact": 43.16,
+      "LatAny": 56.84,
+      "ChainBoth": 40.53,
+      "by_mode": {
+        "anti_trap": 26.7,
+        "compound": 50.0,
+        "salience": 45.5,
+        "sequence": 33.3,
+        "status": 39.0
+      }
+    },
+    "C6_flat_autoep_q_z18": {
+      "BothLat": 42.63,
+      "LatExact": 47.37,
+      "LatAny": 58.95,
+      "ChainBoth": 44.74,
+      "by_mode": {
+        "anti_trap": 20.0,
+        "compound": 44.4,
+        "salience": 45.5,
+        "sequence": 33.3,
+        "status": 50.0
+      }
+    },
+    "C7_flat_reentry_qw_z18": {
+      "BothLat": 31.05,
+      "LatExact": 37.37,
+      "LatAny": 59.47,
+      "ChainBoth": 32.63,
+      "by_mode": {
+        "anti_trap": 33.3,
+        "compound": 55.6,
+        "salience": 30.3,
+        "sequence": 26.2,
+        "status": 28.0
+      }
+    },
+    "C8_flat_autoep_qw_z18": {
+      "BothLat": 36.32,
+      "LatExact": 43.16,
+      "LatAny": 62.11,
+      "ChainBoth": 37.89,
+      "by_mode": {
+        "anti_trap": 26.7,
+        "compound": 55.6,
+        "salience": 39.4,
+        "sequence": 26.2,
+        "status": 37.8
+      }
+    }
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "bench": "stale_off",
+  "model": "llama32_3b",
+  "n": 60,
+  "avg_M": 18.4,
+  "methods": {
+    "A_univ350_raw": {
+      "TurnNew": 71.7,
+      "TurnBoth": 50.0,
+      "SessNew": 81.7,
+      "SessBoth": 80.0,
+      "T1_TurnNew": 76.7,
+      "T2_TurnNew": 66.7
+    },
+    "A_univ350_m3_z135": {
+      "TurnNew": 61.7,
+      "TurnBoth": 45.0,
+      "SessNew": 70.0,
+      "SessBoth": 68.3,
+      "T1_TurnNew": 70.0,
+      "T2_TurnNew": 53.3
+    },
+    "A_univ350_m3_z160": {
+      "TurnNew": 63.3,
+      "TurnBoth": 45.0,
+      "SessNew": 71.7,
+      "SessBoth": 70.0,
+      "T1_TurnNew": 73.3,
+      "T2_TurnNew": 53.3
+    },
+    "B1_same218_raw": {
+      "TurnNew": 75.0,
+      "TurnBoth": 53.3,
+      "SessNew": 81.7,
+      "SessBoth": 78.3,
+      "T1_TurnNew": 76.7,
+      "T2_TurnNew": 73.3
+    },
+    "B1_same218_m3_z135": {
+      "TurnNew": 65.0,
+      "TurnBoth": 46.7,
+      "SessNew": 70.0,
+      "SessBoth": 66.7,
+      "T1_TurnNew": 70.0,
+      "T2_TurnNew": 60.0
+    },
+    "B1_same218_m3_z160": {
+      "TurnNew": 66.7,
+      "TurnBoth": 46.7,
+      "SessNew": 71.7,
+      "SessBoth": 68.3,
+      "T1_TurnNew": 73.3,
+      "T2_TurnNew": 60.0
+    },
+    "B2_xfam218_raw": {
+      "TurnNew": 61.7,
+      "TurnBoth": 36.7,
+      "SessNew": 66.7,
+      "SessBoth": 63.3,
+      "T1_TurnNew": 60.0,
+      "T2_TurnNew": 63.3
+    },
+    "B2_xfam218_m3_z135": {
+      "TurnNew": 51.7,
+      "TurnBoth": 31.7,
+      "SessNew": 56.7,
+      "SessBoth": 53.3,
+      "T1_TurnNew": 50.0,
+      "T2_TurnNew": 53.3
+    },
+    "B2_xfam218_m3_z160": {
+      "TurnNew": 53.3,
+      "TurnBoth": 31.7,
+      "SessNew": 58.3,
+      "SessBoth": 55.0,
+      "T1_TurnNew": 53.3,
+      "T2_TurnNew": 53.3
+    },
+    "D0_sess_0p_q_raw": {
+      "TurnNew": 40.0,
+      "TurnBoth": 28.3,
+      "SessNew": 73.3,
+      "SessBoth": 70.0,
+      "T1_TurnNew": 36.7,
+      "T2_TurnNew": 43.3
+    },
+    "D1_sess_0p_q_m3": {
+      "TurnNew": 36.7,
+      "TurnBoth": 25.0,
+      "SessNew": 68.3,
+      "SessBoth": 66.7,
+      "T1_TurnNew": 33.3,
+      "T2_TurnNew": 40.0
+    },
+    "D2_sess_0p_qw_raw": {
+      "TurnNew": 33.3,
+      "TurnBoth": 21.7,
+      "SessNew": 73.3,
+      "SessBoth": 70.0,
+      "T1_TurnNew": 26.7,
+      "T2_TurnNew": 40.0
+    },
+    "D3_sess_0p_qw_m3": {
+      "TurnNew": 31.7,
+      "TurnBoth": 20.0,
+      "SessNew": 68.3,
+      "SessBoth": 66.7,
+      "T1_TurnNew": 26.7,
+      "T2_TurnNew": 36.7
+    },
+    "D1_sess_0p_q_m3_z160": {
+      "TurnNew": 36.7,
+      "TurnBoth": 25.0,
+      "SessNew": 68.3,
+      "SessBoth": 66.7,
+      "T1_TurnNew": 33.3,
+      "T2_TurnNew": 40.0
+    },
+    "D3_sess_0p_qw_m3_z160": {
+      "TurnNew": 31.7,
+      "TurnBoth": 20.0,
+      "SessNew": 68.3,
+      "SessBoth": 66.7,
+      "T1_TurnNew": 26.7,
+      "T2_TurnNew": 36.7
+    },
+    "C0_flat_qsal_top2_z15": {
+      "TurnNew": 35.0,
+      "TurnBoth": 10.0,
+      "SessNew": 61.7,
+      "SessBoth": 26.7,
+      "T1_TurnNew": 43.3,
+      "T2_TurnNew": 26.7
+    },
+    "C1_flat_1anc_bidir_m3_z15": {
+      "TurnNew": 23.3,
+      "TurnBoth": 1.7,
+      "SessNew": 68.3,
+      "SessBoth": 11.7,
+      "T1_TurnNew": 33.3,
+      "T2_TurnNew": 13.3
+    },
+    "C2_flat_1anc_m3_q_z15": {
+      "TurnNew": 23.3,
+      "TurnBoth": 1.7,
+      "SessNew": 65.0,
+      "SessBoth": 10.0,
+      "T1_TurnNew": 33.3,
+      "T2_TurnNew": 13.3
+    },
+    "C3_flat_pairtri_raw_z15": {
+      "TurnNew": 33.3,
+      "TurnBoth": 1.7,
+      "SessNew": 65.0,
+      "SessBoth": 13.3,
+      "T1_TurnNew": 50.0,
+      "T2_TurnNew": 16.7
+    },
+    "C4_flat_pairtri_m3_z15": {
+      "TurnNew": 26.7,
+      "TurnBoth": 0.0,
+      "SessNew": 66.7,
+      "SessBoth": 5.0,
+      "T1_TurnNew": 26.7,
+      "T2_TurnNew": 26.7
+    },
+    "C5_flat_reentry_q_z15": {
+      "TurnNew": 15.0,
+      "TurnBoth": 0.0,
+      "SessNew": 66.7,
+      "SessBoth": 31.7,
+      "T1_TurnNew": 16.7,
+      "T2_TurnNew": 13.3
+    },
+    "C6_flat_autoep_q_z15": {
+      "TurnNew": 26.7,
+      "TurnBoth": 3.3,
+      "SessNew": 63.3,
+      "SessBoth": 31.7,
+      "T1_TurnNew": 33.3,
+      "T2_TurnNew": 20.0
+    },
+    "C7_flat_reentry_qw_z15": {
+      "TurnNew": 15.0,
+      "TurnBoth": 0.0,
+      "SessNew": 71.7,
+      "SessBoth": 30.0,
+      "T1_TurnNew": 20.0,
+      "T2_TurnNew": 10.0
+    },
+    "C8_flat_autoep_qw_z15": {
+      "TurnNew": 23.3,
+      "TurnBoth": 3.3,
+      "SessNew": 61.7,
+      "SessBoth": 28.3,
+      "T1_TurnNew": 26.7,
+      "T2_TurnNew": 20.0
+    },
+    "C0_flat_qsal_top2_z18": {
+      "TurnNew": 35.0,
+      "TurnBoth": 10.0,
+      "SessNew": 61.7,
+      "SessBoth": 26.7,
+      "T1_TurnNew": 43.3,
+      "T2_TurnNew": 26.7
+    },
+    "C1_flat_1anc_bidir_m3_z18": {
+      "TurnNew": 23.3,
+      "TurnBoth": 1.7,
+      "SessNew": 66.7,
+      "SessBoth": 13.3,
+      "T1_TurnNew": 33.3,
+      "T2_TurnNew": 13.3
+    },
+    "C2_flat_1anc_m3_q_z18": {
+      "TurnNew": 28.3,
+      "TurnBoth": 3.3,
+      "SessNew": 68.3,
+      "SessBoth": 15.0,
+      "T1_TurnNew": 36.7,
+      "T2_TurnNew": 20.0
+    },
+    "C3_flat_pairtri_raw_z18": {
+      "TurnNew": 33.3,
+      "TurnBoth": 1.7,
+      "SessNew": 65.0,
+      "SessBoth": 13.3,
+      "T1_TurnNew": 50.0,
+      "T2_TurnNew": 16.7
+    },
+    "C4_flat_pairtri_m3_z18": {
+      "TurnNew": 30.0,
+      "TurnBoth": 0.0,
+      "SessNew": 68.3,
+      "SessBoth": 11.7,
+      "T1_TurnNew": 33.3,
+      "T2_TurnNew": 26.7
+    },
+    "C5_flat_reentry_q_z18": {
+      "TurnNew": 16.7,
+      "TurnBoth": 0.0,
+      "SessNew": 65.0,
+      "SessBoth": 33.3,
+      "T1_TurnNew": 16.7,
+      "T2_TurnNew": 16.7
+    },
+    "C6_flat_autoep_q_z18": {
+      "TurnNew": 26.7,
+      "TurnBoth": 3.3,
+      "SessNew": 61.7,
+      "SessBoth": 31.7,
+      "T1_TurnNew": 33.3,
+      "T2_TurnNew": 20.0
+    },
+    "C7_flat_reentry_qw_z18": {
+      "TurnNew": 18.3,
+      "TurnBoth": 1.7,
+      "SessNew": 71.7,
+      "SessBoth": 35.0,
+      "T1_TurnNew": 23.3,
+      "T2_TurnNew": 13.3
+    },
+    "C8_flat_autoep_qw_z18": {
+      "TurnNew": 23.3,
+      "TurnBoth": 3.3,
+      "SessNew": 60.0,
+      "SessBoth": 28.3,
+      "T1_TurnNew": 26.7,
+      "T2_TurnNew": 20.0
+    }
+  }
+}
