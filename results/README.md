@@ -1,5 +1,7 @@
 # 证据索引
 
+[FlatChain Main 的 StateMemBench 定位结果](stale/flatchain_main/README.md) 包含双模型分组、Top-8 对照、评测口径和迁移局限。
+
 [ThermoLoop v2 六份分组汇总](c8_d5/thermoloop_v2) 和 [探针汇总](c8_d5/probe_mech_v2) 是 v3 的开发依据。192 个基础任务跨 3 个模型，污染后新增错误共 52 次，单消息、整轮与 Strict 分别恢复 3、13、19 次。跨模型复用同一任务，汇总按基础任务聚类。参见 [v3 协议](../experiments/c8_d5/THERMOLOOP_V3.md)。v3 新结果待运行，已有报告中的熵规律、跨域优势及注意力头机制仍需验证。
 
 [`c8_d5/c8_r4.json`](c8_d5/c8_r4.json) 是从 [4a72ecf 的四份旧表](https://github.com/asdf12221/agents/tree/4a72ecfabd5ed54c7a5d9a332af2371bf0d4cca7/results/agentflow_traj/final) 中直接提取的 `C8_Hybrid_Flow_Setk2/non_user` 参考值，供闭环脚本核对旧定位指标。没有新增生成结果。
